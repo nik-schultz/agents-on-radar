@@ -1,0 +1,47 @@
+{
+ "slug": "teach-your-bot-a-job-by-showing-it-once",
+ "title": "Teach your bot a job by showing it once",
+ "category": "work",
+ "source_date": "2026-11-13",
+ "summary": "Hard to explain a fiddly computer job in words? Grok Bot, ChatGPT and Claude can now watch you do it once (up to about 10 minutes), turn what they saw into a saved skill, and repeat it for you later. You check the draft, test it on a safe example, then put it on a schedule.",
+ "what_the_bot_does": [
+  "You start a recording ('Teach a task' in Grok Bot, 'Record a skill' in ChatGPT or Claude) and say what result you're about to show.",
+  "You do the job once the normal way, such as checking three websites, filing an expense or downloading a monthly report. In Claude you can talk while you work to explain your choices.",
+  "The bot turns the recording into a written skill: when to use it, what it needs, the steps, and how to check it worked.",
+  "You read the draft, add rules it couldn't see (what to do when something's missing, what needs your OK), and test it once on a safe example.",
+  "Next time you just ask for the skill by name, or have a routine run it on a schedule."
+ ],
+ "what_you_end_up_with": "A saved, reusable skill for a job you used to do by hand, made without writing long instructions, that your bot can run on request or every week.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "grok-bot", "note": "Teach a task: open a one-to-one Bot chat's computer view; records the screen for up to 10 minutes, no microphone; may not be visible for everyone yet"},
+  {"id": "chatgpt-work", "note": "Record & Replay: Mac desktop app with Work (or Codex) and Computer Use turned on; Plugins > + > Record a skill"},
+  {"id": "claude-cowork", "note": "Record a skill: Cowork in Claude for Mac on Pro, Max, Ultra or Team; about 10 minutes, with optional narration"}
+ ],
+ "prompt": "I'm going to show you a job once so you can do it for me later. The job: [e.g. check the prices on these 3 websites / download last month's statement and save it in my Reports folder]. The result I want: [what done looks like].\n\nThings that change each time: [e.g. the date range, the file name].\nAfter you watch me, write the skill with: when to use it, what it needs, the steps, how to check the result, and what to do if a page looks different or something is missing (stop and tell me; don't guess).\nNever send, buy, delete or submit anything without asking me first, and never type or store passwords.\n\nThen run it once on a safe example and show me the result before I put it on a schedule.",
+ "setup": [
+  "Pick a job you already know well that follows the same steps each time and takes under 10 minutes.",
+  "Close anything private (other tabs, chats, banking) before you start: everything on screen is captured, and in Claude your voice too.",
+  "Start the recording: Grok Bot, open a one-to-one Bot chat and its computer view, then Teach a task. ChatGPT (Mac), turn on Work or pick Codex, open Plugins, + and Record a skill. Claude (Mac), open Cowork, + and Record a skill.",
+  "Do the job once at a normal pace, then stop. Read the skill it drafts and add missing rules, like what needs your approval.",
+  "Test it on a safe example, then ask for it by name or set a routine (for example 'every weekday at 8 AM run my price-check skill and only tell me if something changed')."
+ ],
+ "watch_out": [
+  "Don't type passwords or show private messages while recording. Grok Bot says to use its secure handoff for logins, and Claude warns everything on screen and anything you say is captured (xAI docs, Claude Help).",
+  "One demonstration is a draft, not a finished skill. Add decision rules, what to do when things fail, and where it must stop for approval (xAI docs).",
+  "It's Mac-only in ChatGPT and Claude for now, Claude needs a paid Pro, Max, Ultra or Team plan, and Grok Bot's Teach a task is rolling out gradually. If you don't see it, ask the bot to write a skill from a job it just finished.",
+  "Websites change. Re-test the skill after a site redesign, and tell it to stop and report rather than guess when a page looks different.",
+  "A test run does real work (clicks, files, connected apps), so test with safe inputs (xAI docs)."
+ ],
+ "sources": [
+  {"label": "xAI docs, 'Skills and routines' (Grok Bot): Teach a task records visible computer interaction for up to ten minutes, no microphone audio; the learned skill is a draft; test on a safe example before scheduling; may be enabled gradually", "url": "https://docs.x.ai/grok-bot/skills-routines-and-automations", "kind": "official"},
+  {"label": "ChatGPT Learn, 'Record & Replay': show ChatGPT or Codex a workflow once on your Mac (e.g. file an expense, book a parking space, download a recurring report) and it drafts a reusable skill; avoid secrets and sensitive data", "url": "https://learn.chatgpt.com/docs/extend/record-and-replay", "kind": "official"},
+  {"label": "Claude Help Center, 'How to create custom skills' (2026-10-30): Record a skill in Cowork in Claude for Mac on Pro, Max, Ultra and Team; about 10 minutes; narrate while you work; video and audio aren't kept, screenshots stay in the task", "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills", "kind": "official"},
+  {"label": "How-To Geek, 'Stop writing prompts for Claude — you can now show it what you want done instead' by Dibakar Ghosh (2026-08-31): recorded skills made Claude reliably fill the right boxes in a 10-15 minute publishing checklist that failed when described in text", "url": "https://www.howtogeek.com/stop-writing-prompts-for-claude/", "kind": "article"},
+  {"label": "Medium, Zoya Vasquez, 'I built the same 3 agents in Grok Bot, ChatGPT Dots and Claude Duet' (2026-11-13): recorded herself checking three competitors' pricing pages once with Teach a Task; the bot stayed silent on 8 of 10 weekday mornings and caught a real price change and a new plan tier on the other two", "url": "https://medium.com/@ZoyaVasquez/i-built-the-same-3-agents-in-grok-bot-chatgpt-dots-and-claude-duet-4bb91b0186c0", "kind": "article"},
+  {"label": "Hacker News 47353957: 'Show HN: Understudy – Teach a desktop agent by demonstrating a task once' (120 points / 41 comments, measured 2026-11-30)", "url": "https://news.ycombinator.com/item?id=47353957", "kind": "hn", "stats": {"points": 120, "comments": 41}, "posted_at": "2026-03-12", "measured_at": "2026-11-30"},
+  {"label": "Hacker News 49024620: 'Launch HN: Screenpipe (YC S26) – Record how you work and turn that into agents' (88 points / 67 comments, measured 2026-11-30)", "url": "https://news.ycombinator.com/item?id=49024620", "kind": "hn", "stats": {"points": 88, "comments": 67}, "posted_at": "2026-07-23", "measured_at": "2026-11-30"}
+ ],
+ "popularity": null,
+ "tags": ["teach by showing", "record a skill", "teach a task", "skills", "beginners", "no prompt writing", "screen recording"]
+}

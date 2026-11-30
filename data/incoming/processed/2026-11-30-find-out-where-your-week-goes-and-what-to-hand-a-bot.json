@@ -1,0 +1,116 @@
+{
+ "slug": "find-out-where-your-week-goes-and-what-to-hand-a-bot",
+ "title": "Find out where your week goes and which jobs to hand a bot",
+ "category": "work",
+ "source_date": "2026-11-28",
+ "summary": "Not sure what to automate first? Let your bot look at one normal week of your calendar, sent email and to-do list, list the jobs that keep coming back with the time each one takes, and rank the ones that are safe to hand off. Then you pick one and set up a bot for just that job.",
+ "what_the_bot_does": [
+  "Looks at one normal week: your calendar, the emails you sent, and your to-do or notes app (only the apps you connect).",
+  "Lists every job that happened more than once, how often, and roughly how many minutes each took, marking which numbers are measured and which are guesses.",
+  "Scores each job on three things: hours a week, how much it follows the same steps, and how safe it is if the bot gets it wrong.",
+  "Shows you the top 3 with a one-line plan for each (for example 'draft the weekly update every Friday for you to send').",
+  "Waits for you to pick one, then helps you set up a bot or routine for only that job, with drafts and approvals instead of sending on its own."
+ ],
+ "what_you_end_up_with": "A short ranked list of the repeat jobs eating your week, with real time estimates, and one bot set up for the job that's most worth handing off.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "grok-bot",
+   "note": "Can read connected email, calendar and docs and set up a routine for the job you pick; reading everything every day uses up the weekly limit fast"
+  },
+  {
+   "id": "claude",
+   "note": "Paste or connect a week of calendar and to-do data and ask for the ranked list"
+  },
+  {
+   "id": "chatgpt"
+  },
+  {
+   "id": "gemini-spark",
+   "note": "Tasks in Gemini can work from Gmail and Google Calendar"
+  },
+  {
+   "id": "hermes-agent",
+   "note": "Runs on your own computer, so it can read the raw week privately and pass only a short summary to a cloud bot"
+  }
+ ],
+ "prompt": "Help me find which of my repeat jobs are worth handing to a bot. Look at last week (a normal week) in my [calendar], [sent email] and [to-do / notes app]. Only read; don't send, delete, buy or change anything.\n\n1. List every job that happened more than once: what it was, how often, and about how many minutes each time. Mark each number M (measured from the data) or E (your estimate).\n2. Score each job: hours a week x how much it's the same steps every time (1-5) x how safe it is if you get it wrong (1-5, where 1 = money, legal, health or a relationship).\n3. Show me the top 3 as a short table, with one sentence on how a bot could take it over while I still approve anything that goes out.\n4. Skip anything private I wouldn't want summarised, like [medical / personal threads].\n\nThen stop and ask which one I want to set up first. Don't create any bots or routines until I say which.",
+ "setup": [
+  "Pick a normal week, not a holiday week, and decide which apps the bot may read. Calendar plus sent email is enough to start.",
+  "Run the prompt once in a normal chat. Check the top 3 against your memory and fix anything it got wrong.",
+  "Choose one job only. Ask the bot to set up that job as a routine that drafts for you, and test it once on a safe example.",
+  "After two weeks, check how often you had to fix its work. If it's usually right, keep it; if not, fix the instructions or drop it and try job number 2.",
+  "Want more privacy or fewer limits used? Let a bot on your own computer (such as Hermes) read the week and hand your main bot only a short summary."
+ ],
+ "watch_out": [
+  "Reading your inbox, docs and calendar every day is a lot of access for one bot and burns through weekly limits; one X user's fix was a local model that reads everything and passes a 15-line daily summary (X @coolerwave, Nov 28).",
+  "The biggest time sink isn't always the best one to automate. In Rize's example, email and Slack triage took 10 hours a week but ranked last because it's hard to hand off safely.",
+  "Memory guesses are wrong: in the same example, a timesheet filled in from memory missed 9 hours of admin in one week. Use real calendar and email data, and mark guesses.",
+  "Jobs under about 10 minutes can get slower once you count the time spent checking the bot's work. Start with longer reading, drafting or report jobs.",
+  "Viral posts promise the bot will 'watch how you work and build bots for everything'. Keep the first pass read-only and set up one bot at a time."
+ ],
+ "sources": [
+  {
+   "label": "Rize, 'The Time Audit Playbook' (updated 2026-11-17): see one real week, spot the repeats, score them (hours a week x repeatable x safe to hand off), pick 3 and measure; example team where memory missed 9 hours of admin and triage ranked last despite 10 hours a week",
+   "url": "https://rize.io/workshops/time-audit-automation/playbook",
+   "kind": "article"
+  },
+  {
+   "label": "Charlotte Bjuren, 'The AI Time Audit': use a typical week's calendar and sent messages, name tasks precisely, multiply frequency by minutes, mark estimated vs measured figures, and only trial tasks you can check before a mistake reaches someone",
+   "url": "https://charlottebjuren.com/library/ai-time-audit",
+   "kind": "article"
+  },
+  {
+   "label": "BuiltWithAgents.ai, 'How to Find Tasks to Automate With AI: A 2-Week Audit': log tasks for ten working days, have Claude or ChatGPT group them, score the top ten, pick exactly one, set a pass mark and pilot for two weeks with a person checking everything",
+   "url": "https://www.builtwithagents.ai/blog/how-to-find-tasks-to-automate-with-ai",
+   "kind": "article"
+  },
+  {
+   "label": "Taim.io, 'How to find automation opportunities in your week': write down trigger, time and frequency for each task in a normal week, then rate it",
+   "url": "https://www.taim.io/no-code-automation/automation-audit-your-week",
+   "kind": "article"
+  },
+  {
+   "label": "InPics Solutions, 'I Let AI Plan My Whole Week for 30 Days' (Sept 2026 test): four timed jobs took 175 minutes by hand vs about 5.5 minutes of AI time plus 51 minutes of review; anything under roughly 10 minutes by hand got slower once checking was counted",
+   "url": "https://inpics.net/i-let-ai-plan-my-whole-week-for-30-days-5-things-genuinely-surprised-me/",
+   "kind": "article"
+  },
+  {
+   "label": "X post by @Bober_smart (2026-11-28): 'Let Grok Bot watch how you work for a week': it finds where your time goes and sets up bots for that work; says Elon Musk reposted it (107 likes / 5 reposts / 28 replies / 76 bookmarks / 4,380 views, measured 2026-11-30)",
+   "url": "https://x.com/Bober_smart/status/2126670330190090508",
+   "kind": "x"
+  },
+  {
+   "label": "X post by @coolerwave (2026-11-28): a daily time audit makes Grok Bot read inbox, docs and calendar and can eat the weekly limit in 12 hours; split it so Hermes on your PC reads everything with a local model and Grok Bot gets a 15-line summary, nothing sends or pays without your OK (149 likes / 8 reposts / 51 replies / 95 bookmarks / 4,889 views, measured 2026-11-30)",
+   "url": "https://x.com/coolerwave/status/2126661959789502714",
+   "kind": "x"
+  },
+  {
+   "label": "X post by @mintzdev (2026-11-28): a 7-day prompt that logs where time really goes, ranks the 5 worst time sinks, then builds a bot for each (24 likes / 13 bookmarks / 474 views, measured 2026-11-30)",
+   "url": "https://x.com/mintzdev/status/2126629752127533155",
+   "kind": "x"
+  }
+ ],
+ "popularity": {
+  "platform": "x",
+  "post_id": "2126670330190090508",
+  "author": "@Bober_smart",
+  "url": "https://x.com/Bober_smart/status/2126670330190090508",
+  "posted_at": "2026-11-28",
+  "likes": 107,
+  "reposts": 5,
+  "replies": 28,
+  "bookmarks": 76,
+  "views": 4380,
+  "measured_at": "2026-11-30"
+ },
+ "tags": [
+  "time audit",
+  "what to automate",
+  "beginners",
+  "productivity",
+  "calendar",
+  "email",
+  "first bot"
+ ]
+}
