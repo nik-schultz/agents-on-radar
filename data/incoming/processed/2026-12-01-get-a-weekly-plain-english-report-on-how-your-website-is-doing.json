@@ -1,0 +1,48 @@
+{
+ "slug": "get-a-weekly-plain-english-report-on-how-your-website-is-doing",
+ "title": "Get a weekly plain-English report on how your website is doing",
+ "category": "business",
+ "source_date": "2026-11-20",
+ "summary": "Run a small business site or a blog but never open Google Analytics? Connect it and Search Console to Claude or ChatGPT read-only, ask 'how is my website doing?', then put it on a weekly schedule: what went up, what went down, which pages people find you through, and the one thing to fix first.",
+ "what_the_bot_does": [
+  "Reads your Google Analytics 4 and Search Console numbers through a read-only connector. It can't change any settings.",
+  "Compares the last 7 days with the week before: visitors, where they came from (Google, social, AI chat apps), top pages and top searches.",
+  "Explains what changed in plain words and picks the likely reason, such as a new post, a page that dropped in Google, or a page that isn't indexed yet.",
+  "Lists searches where you're on page two of Google and suggests which page to improve first.",
+  "Every Monday morning it sends a short digest with the numbers, the date range and one suggested fix, and says so when the data is incomplete."
+ ],
+ "what_you_end_up_with": "A short Monday message that tells you how your site did last week and the one thing worth fixing, without logging in to Google Analytics.",
+ "difficulty": "Medium",
+ "tools": [
+  {"id": "claude", "note": "Add a hosted read-only GA4 + Search Console connector under Settings > Connectors > Add custom connector, or Google's free analytics-mcp server in Claude Desktop or Claude Code"},
+  {"id": "claude-cowork", "note": "Scheduled task to run the weekly digest every Monday"},
+  {"id": "chatgpt", "note": "Custom MCP connector needs developer mode or an admin (Pro, Business, Enterprise and Edu, web); scheduled tasks for the weekly run"},
+  {"id": "gemini", "note": "Google's analytics-mcp also works with Google's Antigravity CLI and IDE"}
+ ],
+ "prompt": "You have read-only access to my Google Analytics 4 and Search Console for [my site, e.g. example.com]. Write my weekly website digest for the last 7 complete days compared with the 7 days before:\n1. Visitors and sessions, up or down, with the numbers.\n2. Where visitors came from (Google search, social, email, AI chat apps like ChatGPT) and what changed.\n3. Top 5 pages and top 5 Google searches, and any that rose or fell a lot.\n4. Searches where I'm on page two of Google that are worth improving, and which page to improve.\n5. The ONE thing I should fix or do first this week, in plain words.\nShow the date range and the source (GA4 or Search Console) for every number. If data is missing or still processing, say so; never guess a number. Read only: don't change any settings. Keep it under 200 words.\n\nOnce I'm happy with it: run this every Monday at [8 AM] and send it to me.",
+ "setup": [
+  "Make sure your site is in Google Analytics 4 and Google Search Console, and that you can see it when signed in to your Google account.",
+  "Pick a way to connect. Easiest: a hosted read-only connector (for example TrafficClaw, free) that you add in Claude under Settings > Connectors > Add custom connector, then sign in with Google and choose your site. Free and private but more technical: Google's own analytics-mcp server for Claude Desktop, Claude Code, Cursor or Antigravity, which needs a Google Cloud project.",
+  "Approve read-only access only. Check that the connector lists your site.",
+  "Paste the prompt, fill in your site, and run it once. Compare two or three numbers with the Google Analytics screen to check they match.",
+  "Then schedule it: a Claude Cowork scheduled task or ChatGPT scheduled task every Monday at 8 AM."
+ ],
+ "watch_out": [
+  "Approve read-only access only. Google's analytics-mcp server is read-only by design, and the hosted connectors described here ask Google for read-only access (Google for Developers, TrafficClaw).",
+  "A hosted connector means a third company can read your site numbers. If you'd rather not, use Google's free server and accept the harder setup (KKV Labs comparison).",
+  "Search Console data lags by about two to three days, so 'last 7 days' may look low at the end. Ask for the last 7 complete days and to flag partial data.",
+  "Ask for the date range and source next to every number, and spot-check a couple against Google Analytics the first few weeks. Models can misread or mix up metrics.",
+  "Custom connectors depend on your plan: ChatGPT needs developer mode or an admin, and Claude Team and Enterprise need an Owner to add them (TrafficClaw)."
+ ],
+ "sources": [
+  {"label": "Google for Developers, 'Try the Google Analytics MCP server' (updated 2026-11-10): connects GA4 to AI agents such as Gemini and Claude, read-only (can't change settings), with sample prompts like 'How many users did I have yesterday?'; setup needs Python and a Google Cloud project", "url": "https://developers.google.com/analytics/devguides/MCP", "kind": "official"},
+  {"label": "GitHub: googleanalytics/google-analytics-mcp, Google's official read-only Google Analytics MCP server (Apache-2.0; 3,903 stars, measured 2026-12-01)", "url": "https://github.com/googleanalytics/google-analytics-mcp", "kind": "github", "stats": {"stars": 3903}, "posted_at": "2025-07-16", "measured_at": "2026-12-01"},
+  {"label": "GitHub: AminForou/mcp-gsc, 'Google Search Console Insights with Claude AI for SEOs': search analytics, period comparisons, URL inspection and sitemaps (MIT; 2,318 stars, measured 2026-12-01)", "url": "https://github.com/AminForou/mcp-gsc", "kind": "github", "stats": {"stars": 2318}, "posted_at": "2025-03-14", "measured_at": "2026-12-01"},
+  {"label": "TrafficClaw guide, 'Connect Google Search Console and GA4 to Claude': free, read-only hosted connector for Claude and ChatGPT; example asks include 'Write my weekly digest: what went up, what went down and what to fix first' and 'Is my newest blog post indexed?'", "url": "https://trafficclaw.com/guides/connect-search-console-to-claude", "kind": "article"},
+  {"label": "KKV Labs, 'Best GA4 and Search Console MCP Servers (2026 Comparison)' (2026-11-20): free self-hosted servers (Google's analytics-mcp, about 3,800 stars; mcp-gsc, about 2,200 stars) vs hosted connectors you add with one link; local servers can't be added to claude.ai or chatgpt.com", "url": "https://www.kkvlabs.com/site-insights/best-google-analytics-search-console-mcp-servers", "kind": "article"},
+  {"label": "Analytify MCP: hosted server that lets Claude, ChatGPT and other assistants read GA4 and Search Console and answer in plain English; notes Google's own server is free, open source and experimental", "url": "https://analytify.io/mcp/", "kind": "article"},
+  {"label": "X post by @mojoneill (2026-11-30): 'I'm really enjoying the ability to just ask my Claude or ChatGPT a question about how a website is doing', using Google's MCP connectors for GA and GSC, and it can open its own browser to look at the site (0 likes / 50 views, measured 2026-12-01)", "url": "https://x.com/mojoneill/status/2127193468531597439", "kind": "x"}
+ ],
+ "popularity": null,
+ "tags": ["website", "google analytics", "search console", "weekly report", "small business", "bloggers", "read-only", "mcp", "scheduled"]
+}

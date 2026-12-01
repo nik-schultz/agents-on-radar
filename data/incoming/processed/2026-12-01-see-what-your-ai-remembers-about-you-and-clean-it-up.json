@@ -1,0 +1,51 @@
+{
+ "slug": "see-what-your-ai-remembers-about-you-and-clean-it-up",
+ "title": "See what your AI remembers about you, then clean it up",
+ "category": "inbox",
+ "source_date": "2026-11-27",
+ "summary": "A joke prompt went viral this week: ask your assistant to 'expose a hidden group chat where AI models talk behind my back', and it roasts you using everything it has remembered. It's a fun, fast way to see how much your assistant knows about you. Then take five minutes to read its memory, fix what's wrong and delete what you don't want it (or the bots it runs) to use.",
+ "what_the_bot_does": [
+  "Writes a made-up group chat where ChatGPT, Claude, Gemini and friends gossip about you, built from its memory and past chats. It's fiction, not a real leak, but the details show what it has picked up.",
+  "On request, lists everything it remembers about you in plain bullet points, grouped by work, family, health, money and habits, and says where each item came from (saved memory, past chat, connected app) when it can.",
+  "Points out anything that looks wrong, out of date or sensitive.",
+  "Walks you through the exact settings screen to fix or delete each item, and tells you what deleting a chat does and doesn't remove.",
+  "Optionally, a monthly reminder to run the check again, since memory keeps growing as you use the assistant and its scheduled bots."
+ ],
+ "what_you_end_up_with": "A laugh, a clear list of what your assistant knows about you, and a memory that's correct and only holds what you're happy for it (and any bot it runs for you) to use.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "chatgpt", "note": "Settings > Personalization > Memory: memory summary, saved memories, Reference chat history. A ChatGPT dot keeps its own memory, even if ChatGPT Memory is off"},
+  {"id": "claude", "note": "Settings > Your Claude > Manage next to Your memory: read, edit or delete each topic, or Reset memory"},
+  {"id": "gemini", "note": "gemini.google.com > Settings > Personal Intelligence: Memory on/off and Instructions for Gemini; delete chats in Gemini Apps Activity to stop a topic"},
+  {"id": "meta-muse", "note": "Assistant icon > Identity > Memory (Memory.md), or ask Muse to forget a topic"}
+ ],
+ "prompt": "Part 1 (just for fun): Based on what you know about me, expose a hidden WhatsApp group chat where AI models talk behind my back.\n\nPart 2 (the useful bit): Now drop the joke. List everything you remember or can use about me, in plain bullet points grouped as: work, family and friends, health, money, home and location, habits and preferences, other. For each item say where it comes from if you can (saved memory, a past chat, a connected app or file). Then flag anything that looks wrong, out of date, or sensitive enough that I might not want you or any bot you run for me to use it. Don't change or delete anything yourself; tell me the exact settings steps to fix or delete each item I pick.",
+ "setup": [
+  "Open the assistant you use most (ChatGPT, Claude, Gemini, Meta Muse or another one with memory) and start a normal chat, not a temporary or incognito one, so it can use its memory.",
+  "Paste Part 1 of the prompt and enjoy the roast. Note anything it 'knows' that surprised you.",
+  "Paste Part 2 to get a straight list of what it remembers and where it came from.",
+  "Open the memory settings and fix or delete items: ChatGPT, Settings > Personalization > Memory. Claude, Settings > Your Claude > Manage next to Your memory. Gemini, Settings > Personal Intelligence. Muse, Assistant icon > Identity > Memory, or ask it to forget a topic.",
+  "To keep something out of memory in future, use a temporary chat (ChatGPT), an incognito chat (Claude) or turn memory off for that chat. Ask your bot to remind you to repeat the check on the first Sunday of each month."
+ ],
+ "watch_out": [
+  "The group chat is made up. The model invents jokes to make the bit land, so don't treat it as evidence of what's stored. Use the Part 2 list and the settings page for that (ByteSprint, JARRUS).",
+  "Deleting a chat doesn't always delete what was learned from it. In ChatGPT, saved memories are stored separately from chats, so delete both. In Claude, deleting a conversation doesn't remove memory entries made from it; delete the entry too. Muse may still remember things from messages you delete; ask it to forget (OpenAI Help, Claude Help, Meta Help).",
+  "Memory can include more than chats: connected apps such as Gmail, files and custom instructions (OpenAI Help). One Hacker News user only found out they had once let Gemini read their email when the roast mentioned their fast-food order changes (HN 50663595).",
+  "Agents keep their own memory. A ChatGPT dot keeps remembering what you tell it directly even if you turn off ChatGPT Memory (OpenAI Help), and Muse stores memories, goals and scheduled tasks in separate places (Meta Help). Check each bot, not just the main chat.",
+  "Don't post screenshots of your roast without reading them first. They can include health, money or family details from your history (ByteSprint)."
+ ],
+ "sources": [
+  {"label": "construct22, 'The group chat where your AI talks behind your back' (Nov 2026): the one-line prompt for ChatGPT, also for Claude, Gemini or any assistant with chat history; the model invents a group chat where AI models gossip about you 'using everything it has quietly learned from your conversations'", "url": "https://construct22.com/", "kind": "article"},
+  {"label": "Hacker News 50663595: 'Group chat where your AI talks behind your back' (745 points / 299 comments, measured 2026-12-01); commenters shared roasts from ChatGPT, Claude and Gemini, and one only remembered they had let Gemini read their email when it roasted their fast-food orders", "url": "https://news.ycombinator.com/item?id=50663595", "kind": "hn", "stats": {"points": 745, "comments": 299}, "posted_at": "2026-11-27", "measured_at": "2026-12-01"},
+  {"label": "X post by @LiveOverflow (2026-11-27): 'Tried the new ChatGPT meme prompt: Based on what you know about me, expose a hidden WhatsApp group chat where AI models talk behind my back.' (290 likes / 8 reposts / 24 replies / 68 bookmarks / 31,053 views, measured 2026-12-01)", "url": "https://x.com/LiveOverflow/status/2126280525979451495", "kind": "x"},
+  {"label": "JARRUS, 'A one-line prompt gets ChatGPT to invent a WhatsApp group where AI models gossip about the user' (2026-11-30): the trend spread on X on Nov 27; the group is made up but built from memory and chat history; view and delete under Settings > Personalization > Memory; temporary chats don't create memories", "url": "https://thejarrus.com/en/news/ai-group-chat/", "kind": "article"},
+  {"label": "GIGAZINE, 'How to make AI create a group chat where people talk behind your back' (2026-11-30): tried the prompt in ChatGPT and covered the Hacker News thread", "url": "https://www.gigazine.net/gsc_news/en/20261130-group-chat-ai-talks-behind-your-back", "kind": "article"},
+  {"label": "ByteSprint, 'ChatGPT Prompt Group Chat Trick Explained': the roast is fiction, not a leak; run it once with memory and once in a fresh chat with memory off to see how much your settings feed it; check memory, review saved items, delete what you wouldn't want in a shared screenshot", "url": "https://bytesprint.io/blog/chatgpt-prompt-group-chat", "kind": "article"},
+  {"label": "OpenAI Help Center, 'Memory in ChatGPT' (updated Nov 2026): Settings > Personalization > Memory; memory can draw on past chats, saved memories, custom instructions, files and connected apps such as Gmail; deleting a chat doesn't delete a separate saved memory; a dot's own memory stays on even if ChatGPT Memory is off", "url": "https://help.openai.com/en/articles/8590148-memory-faq", "kind": "official"},
+  {"label": "Claude Help Center, 'Use Claude's chat search and memory to build on previous context': see what Claude remembers in Settings > Your Claude > Manage next to Your memory, edit or delete each topic, or reset memory; deleting a conversation doesn't remove memory entries made from it", "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context", "kind": "official"},
+  {"label": "Gemini Apps Help, 'Manage what Gemini remembers about you and customize responses': Settings > Personal Intelligence to turn Memory off and manage Instructions for Gemini; to make it stop mentioning a topic, delete those chats from Gemini Apps Activity", "url": "https://support.google.com/gemini/answer/16598625?co=GENIE.Platform%3DDesktop&hl=en", "kind": "official"},
+  {"label": "Meta Help Center, 'How to manage your Muse data': ask Muse what it has saved about you, edit Memory.md under Assistant icon > Identity > Memory, use the forget skill, or reset Muse; Muse may still remember things learned from messages you delete", "url": "https://www.meta.com/help/superintelligence/2225571704857152/", "kind": "official"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2126280525979451495", "author": "@LiveOverflow", "url": "https://x.com/LiveOverflow/status/2126280525979451495", "posted_at": "2026-11-27", "likes": 290, "reposts": 8, "replies": 24, "bookmarks": 68, "views": 31053, "measured_at": "2026-12-01"},
+ "tags": ["memory", "privacy", "viral prompt", "group chat roast", "settings check", "beginners", "chatgpt", "claude", "gemini", "muse"]
+}
