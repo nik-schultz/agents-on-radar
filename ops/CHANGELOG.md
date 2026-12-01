@@ -1525,3 +1525,4 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - Today page: data/today.json untouched (no days["2026-11-30"] override). The automatic Monday Nov 30 edition now shows google-account-suspensions-sms-verification, anthropic-delays-next-model-pacing-essay, cursor-is-now-grok-build (was ...agentic-black-friday-stripe-shopify, aws-quick-docs-sheets-slides-proactive this morning). /news/ header unchanged.
 - 4 BACKLOG notes + skips under "PM news 2026-11-30".
 - Validate 0 errors; build 234 pages; check_links 21,501 links, 0 broken internal; test_today OK; check_today --site site OK (Monday, Nov 30).
+- Deployed (~2:40 PM CT, no other run in progress, remote main was 2f64d420): local main `112bf34a`, publish `cd72e912` (`2f64d420..cd72e912`), Actions run 46506946267 succeeded; live scripts/check_today.py OK (Monday, Nov 30) on the first check; live /news/ shows the new items.
