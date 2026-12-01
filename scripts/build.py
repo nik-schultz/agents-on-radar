@@ -20,6 +20,7 @@ PA_GUIDE = "/chatgpt-dots-vs-grok-bot-vs-meta-muse/"  # added 2026-11-17 (person
 GT_GUIDE = "/how-to-use-tasks-in-gemini/"  # added 2026-11-18 (weekly SEO run: Tasks in Gemini how-to)
 MUSE_GUIDE = "/how-to-use-meta-muse/"  # added 2026-11-24 (weekly SEO run: Meta Muse how-to)
 DOTS_GUIDE = "/how-to-use-chatgpt-dots/"; TG_GUIDE = "/hermes-agent-telegram-setup/"  # added 2026-11-25 (weekly SEO run)
+CW_GUIDE = "/how-to-use-claude-cowork/"  # added 2026-12-01 (weekly SEO run: Claude Cowork how-to)
 PHONE_UCS = {"call-and-book-by-phone", "make-a-customer-service-call", "let-a-bot-answer-and-screen-your-calls", "restaurant-reservations-by-agent"}
 CAT = {c["slug"]: c for c in cats}
 UC = {x["slug"]: x for x in ucs}
@@ -294,7 +295,7 @@ def featured_slot(slot, cat=None):
 <a class="btn" rel="sponsored noopener" href="{e(s['url'])}">{e(s.get('cta','Learn more'))}</a><p class="small">Paid placement by {e(s['name'])}. It doesn't change our rankings.</p></aside>"""
     return newsletter_box(f"nl-{slot}", "card")  # no sponsor booked: show a newsletter signup instead of an empty ad box
 
-SHARE_PATHS = {DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", LESS, "/bot-instructions/", "/bot-checkup/", "/services/"}
+SHARE_PATHS = {CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", LESS, "/bot-instructions/", "/bot-checkup/", "/services/"}
 def share_bar(title, url):
     """Share on X / Copy link / Email a friend. Plain links + one button; no third-party scripts."""
     q = urllib.parse.quote
@@ -309,7 +310,7 @@ def share_bar(title, url):
 <label class="share-nojs"><span class="sr">Link to this page</span><input type="text" readonly value="{e(url)}" size="34"></label>
 <a class="share-btn" href="{e(mh)}" aria-label="Email this page to a friend">{msvg}<span>Email a friend</span></a>
 </div><p class="share-status small" role="status" aria-live="polite"></p></section>"""
-NL_END_PATHS = {"/trending/", "/news/", DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", "/use-cases/", "/blueprints/", "/bot-instructions/", PRICING, LESS, "/about/"}
+NL_END_PATHS = {"/trending/", "/news/", CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", "/use-cases/", "/blueprints/", "/bot-instructions/", PRICING, LESS, "/about/"}
 # Long guides also get a signup after their 3rd top-level section (mid-article), not only at the end.
 NL_MID_PATHS = {BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/"}
 def _insert_mid(body, snippet, after=3):
@@ -453,6 +454,11 @@ NEWS_TOP = max(_majors, key=lambda n: (n["_heat"], n["date"]))
 NEWS_HOT = sorted([n for n in NEWS if n["_heat"] > 0], key=lambda n: -n["_heat"])
 NEWS_TREND = [n for n in NEWS_HOT if n is not NEWS_TOP][:3]
 NEWS_RANK = {n["id"]: i + 1 for i, n in enumerate(NEWS_HOT)}
+# 2026-12-01 (weekly SEO, page weight): /news/ keeps the last 14 days (plus Top story / Trending); older items move to /news/archive/.
+NEWS_ARCH_DAYS = 14
+NEWS_OLD = [n for n in NEWS if (TODAY - datetime.date.fromisoformat(n["date"])).days > NEWS_ARCH_DAYS and n is not NEWS_TOP and n not in NEWS_TREND]
+NEWS_ARCH_IDS = {n["id"] for n in NEWS_OLD}
+def news_href(nid): return u(("/news/archive/#" if nid in NEWS_ARCH_IDS else "/news/#") + nid)
 def kfmt(v):
     if v >= 1_000_000: return f"{v/1_000_000:.1f}M".replace(".0M", "M")
     if v >= 1000: return f"{v/1000:.1f}K".replace(".0K", "K")
@@ -786,6 +792,8 @@ for x in ucs:
         phone_note += f'<p class="small">Using Gemini for this? <a href="{u(GT_GUIDE)}">How to use Tasks in Gemini</a>: free in six countries, with a safe first task and schedule limits.</p>'
     if any(t.get("id") == "chatgpt-dots" for t in x.get("tools", [])):  # 2026-11-25: link the ChatGPT dots how-to
         phone_note += f'<p class="small">Using a ChatGPT dot? <a href="{u(DOTS_GUIDE)}">How to use ChatGPT dots</a>: who gets them, the Custom rules to set first, and a safe first job.</p>'
+    if any(t.get("id") == "claude-cowork" for t in x.get("tools", [])):  # 2026-12-01: link the Claude Cowork how-to
+        phone_note += f'<p class="small">Using Claude Cowork? <a href="{u(CW_GUIDE)}">How to use Claude Cowork</a>: which plans include it, the approval mode to pick, and how to schedule a task.</p>'
     if any(t.get("id") == "hermes-agent" for t in x.get("tools", [])):  # 2026-11-25: link the Hermes Telegram guide
         phone_note += f'<p class="small">Running Hermes Agent? <a href="{u(TG_GUIDE)}">Connect it to Telegram</a> so results reach your phone, with the safety settings to keep.</p>'
     _mod = x.get("last_checked") or x["date_added"]  # same value as the HowTo dateModified below
@@ -1005,7 +1013,7 @@ def today_body(ed, archive=False):
     also_h = ""
     if also:
         also_h = (f'<section class="wrap block td-also" aria-labelledby="also-h"><h2 id="also-h" class="nb-label">Also today <span class="nb-why">{len(also)} more</span></h2><ul class="td-alsol">'
-                  + "".join(f'<li data-apps="{e(" ".join(T.apps_for(n)))}"><span class="nt-co">{e(n.get("company",""))}</span> <a href="{u("/news/")}#{e(n["id"])}">{e(n["headline"])}</a> <span class="td-you" hidden>You use this</span></li>' for n in also)
+                  + "".join(f'<li data-apps="{e(" ".join(T.apps_for(n)))}"><span class="nt-co">{e(n.get("company",""))}</span> <a href="{e(news_href(n["id"]))}">{e(n["headline"])}</a> <span class="td-you" hidden>You use this</span></li>' for n in also)
                   + f'</ul><p class="small"><a href="{u("/news/")}">All AI news →</a></p></section>')
     apps = "".join(f'<button type="button" class="chip" data-app="{k}" aria-pressed="false">{e(v)}</button>' for k, v in T.APPS)
     nav_eds = (f'<nav class="td-eds small" aria-label="Editions">' + (f'<a href="{u(_ed_path(prev_ed))}">← {e(_dow(prev_ed))}</a>' if prev_ed else "")
@@ -1088,6 +1096,7 @@ GUIDE_GROUPS = [
         (GT_GUIDE, "How to use Tasks in Gemini", "Free from Nov 17, 2026: what it does and a first task to try."),
         (MUSE_GUIDE, "How to use Meta Muse", "Free with a usage limit: safe settings and a first job to copy."),
         (DOTS_GUIDE, "How to use ChatGPT dots", "Who gets dots (Pro, some Plus users, Business), setup and the rules to set first."),
+        (CW_GUIDE, "How to use Claude Cowork", "Paid Claude plans: start a task, pick Manual approvals, schedule it."),
         (PHONE_GUIDE, "Can AI make phone calls for you?", "Which assistants can call a business, and how."),
         (AGENTMODE_GUIDE, "ChatGPT agent mode is gone. What now?", "Where the features went."),
         (CLAW_GUIDE, "OpenClaw vs Hermes Agent", "Two self-hosted agents for tinkerers, compared."),
@@ -1253,7 +1262,7 @@ explainer = f"""<article class="wrap narrow explainer">{EXPLAIN_BC[0]}
 <li><b>Get in everywhere.</b> Some sites block agents. One user says Amazon blocked his ({S('X post', 'https://x.com/NickADobos/status/2110749518518235276')}).</li>
 <li><b>Replace a professional.</b> Use bots to organize and draft. Medical, legal and money decisions stay with you and a qualified person. Be wary of anyone promising AI miracles; the U.S. FTC has acted against deceptive AI claims ({S('FTC Operation AI Comply', 'https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes')}).</li></ul></section>
 
-<p class="small">Go deeper: <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini (free)</a> · <a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a> · <a href="{u(DOTS_GUIDE)}">how to use ChatGPT dots</a> · <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> · <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a> · <a href="{u(INSTR_GUIDE)}">how to write instructions for an AI agent</a> · <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> · <a href="{u(COST_GUIDE)}">how much an AI agent costs</a> · <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent for beginners</a> · <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a> · <a href="{u(ALT_GUIDE)}">OpenClaw alternatives</a> · <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> · <a href="{u(AGENTMODE_GUIDE)}">ChatGPT agent mode is gone</a></p>
+<p class="small">Go deeper: <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini (free)</a> · <a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a> · <a href="{u(DOTS_GUIDE)}">how to use ChatGPT dots</a> · <a href="{u(CW_GUIDE)}">how to use Claude Cowork</a> · <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> · <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a> · <a href="{u(INSTR_GUIDE)}">how to write instructions for an AI agent</a> · <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> · <a href="{u(COST_GUIDE)}">how much an AI agent costs</a> · <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent for beginners</a> · <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a> · <a href="{u(ALT_GUIDE)}">OpenClaw alternatives</a> · <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> · <a href="{u(AGENTMODE_GUIDE)}">ChatGPT agent mode is gone</a></p>
 <section class="reveal"><h2>7 rules that keep you safe</h2><ol class="rules">
 <li>Start <b>read-only</b>. Let it look before it does anything.</li>
 <li>Make it <b>ask before</b> it sends, buys, books, cancels or deletes.</li>
@@ -1451,6 +1460,7 @@ _free_txt = (f"Partly. ChatGPT, Claude, Gemini and Grok each list a free plan (p
 _free_html = (f"Partly. {_tl('chatgpt')}, {_tl('claude')}, {_tl('gemini')} and {_tl('grok')} each list a free plan (paid plans add more), so you can paste a blueprint's instructions into one whenever you need it, even without a scheduled agent. "
               f"{_tl('n8n')} is free to self-host, and {_tl('zapier')} and {_tl('make')} have free plans. Some agent features depend on your plan or country: {_tl('gemini-spark')} is free in the US, Japan, Korea, Canada, Australia and India (elsewhere it needs Google AI Pro or Ultra; <a href='{u(GT_GUIDE)}'>how to use it</a>), and ChatGPT's cloud browser ({_tl('chatgpt-work')}) needs a paid ChatGPT plan. Plans change, so check each tool's own page.")
 GUIDE_FAQ = [
+    ("How do I build an AI agent in ChatGPT, Claude, Gemini or Copilot?", "Use the agent feature built into the app. ChatGPT: a dot at chatgpt.com/dots (Pro, some Plus users, Business) or a scheduled task on any plan. Claude: select Cowork in the message box (paid plans), then /schedule to repeat it. Gemini: flip the toggle from Chat to Task (free in six countries). Microsoft Copilot: Agents, then New Agent, then describe it or pick a template. Paste your four-line job and keep it asking before it acts.", None),
     ("Do I need to know how to code to build an AI agent?", "No. Agent apps take instructions in plain words: you describe the job, connect the apps it needs with the official connect button, and tell it when to run. Our blueprints give you the exact words to paste.", None),
     ("What's the easiest AI agent to build first?", "A read-only one that only reads and reports, so nothing can go wrong. Our easiest blueprints are the " + ", ".join(b["title"] for b in _easy[:-1]) + " and " + _easy[-1]["title"] + ".",
      "A read-only one that only reads and reports, so nothing can go wrong. Our easiest blueprints are the " + ", ".join(f'<a href="{u("/blueprints/"+b["slug"]+"/")}">{e(b["title"])}</a>' for b in _easy[:-1]) + f' and <a href="{u("/blueprints/"+_easy[-1]["slug"]+"/")}">{e(_easy[-1]["title"])}</a>.'),
@@ -1466,6 +1476,14 @@ _g_steps = "".join(f'<li class="howto-step glass reveal"><span class="howto-n" a
 _g_table = "".join(f'<tr><td><a href="{u("/blueprints/"+b["slug"]+"/")}">{e(b["title"])}</a><div class="small muted">{e(b["goal"])}</div></td><td class="small">{e(b["trigger"])}</td><td><span class="diff diff-{e(b["difficulty"].lower())}">{e(b["difficulty"])}</span></td><td class="small">{e(b["setup_time"])}</td></tr>' for b in sorted(bps, key=lambda b: DIFF_ORDER.get(b["difficulty"], 1)))
 _g_faq_html = "".join(f'<details class="faq glass"><summary>{e(q)}</summary><p>{h or e(a)}</p></details>' for q, a, h in GUIDE_FAQ)
 _g_uc = [sl for sl in ["clean-up-your-email-inbox", "flag-only-emails-that-need-a-reply", "monday-inbox-recap-and-todo"] if sl in UC]
+_MS_AGENT = "https://support.microsoft.com/en-us/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot"; _OAI_SDK_QS = "https://developers.openai.com/api/docs/guides/agents/quickstart"  # 2026-12-01 weekly SEO
+_APP_ROWS = [  # 2026-12-01: "how to build an AI agent in ChatGPT / Claude / Gemini / Copilot" (Google autocomplete)
+ ("ChatGPT", "Open chatgpt.com/dots for an always-on agent, or ask any chat to do a job on a schedule (“every weekday at 8am…”)", "Dots: Pro, rolling out to some Plus users, Business. Scheduled tasks: every plan, 3 active on Free", f'<a href="{u(DOTS_GUIDE)}">ChatGPT dots guide</a> · <a href="{u('/use-cases/set-up-chatgpt-scheduled-tasks/')}">scheduled tasks</a>'),
+ ("Claude", "Select Cowork in the message box, describe the result, then type /schedule to repeat it", "Paid Claude plans (Pro, Max, Ultra, Team, Enterprise)", f'<a href="{u(CW_GUIDE)}">Claude Cowork guide</a>'),
+ ("Gemini", "In the Gemini app or gemini.google.com, flip the toggle by the text box from Chat to Task", "Free in the US, Canada, India, Japan, South Korea and Australia; Google AI Pro or Ultra elsewhere", f'<a href="{u(GT_GUIDE)}">Tasks in Gemini guide</a>'),
+ ("Microsoft Copilot", "In the Copilot app, under Agents select New Agent, then describe the agent or pick a template; Configure, then Create", "Depends on your account type and licence (Microsoft)", f'<a href="{_MS_AGENT}" rel="noopener">Microsoft\'s steps</a>'),
+]
+_app_tbl = "".join(f'<tr><th scope="row">{e(a)}</th><td class="small">{e(b)}</td><td class="small">{e(c)}</td><td class="small">{d}</td></tr>' for a, b, c, d in _APP_ROWS)
 gbc, gbld = crumbs([("Home", "/"), ("Blueprints", "/blueprints/"), ("Build an AI agent without coding", None)])
 guide_body = f"""<article class="wrap narrow explainer">{gbc}
 <header class="page-head"><p class="eyebrow">Beginner guide</p><h1 class="kinetic-sm">How to build an AI agent without coding</h1>
@@ -1476,6 +1494,11 @@ guide_body = f"""<article class="wrap narrow explainer">{gbc}
 <li><b>An agent app or a no-code automation tool.</b> Agent apps on this site include {_tl('gemini-spark')}, {_tl('claude-cowork')}, {_tl('chatgpt-dots')}, {_tl('grok-bot')} and {_tl('meta-muse')}. No-code automation tools include {_tl('zapier')}, {_tl('make')} and {_tl('n8n')}.</li>
 <li><b>The app it should read</b>, like your Gmail or calendar, connected with the tool's own connect button.</li>
 <li><b>One job, written down.</b> That's the part that decides whether your bot works.</li></ul></section>
+
+<section class="reveal" id="in-your-app"><h2>How to build an AI agent in ChatGPT, Claude, Gemini or Copilot</h2>
+<p>Each of these apps now has a place where a job keeps running for you. Start in the one you already use, paste the instructions from the steps below, and keep it asking before it acts.</p>
+<div class="table-wrap glass"><table class="rank-table cmp-table"><thead><tr><th scope="col">App</th><th scope="col">Where to start</th><th scope="col">Who gets it</th><th scope="col">Step by step</th></tr></thead><tbody>{_app_tbl}</tbody></table></div>
+<p class="small">Want to code an agent in Python instead? That's a developer project; the <a href="{_OAI_SDK_QS}" rel="noopener">OpenAI Agents SDK quickstart</a> is a common start. This guide is the no-code way.</p></section>
 
 <section class="reveal" id="steps"><h2>How to build your first AI agent, step by step</h2><ol class="howto">{_g_steps}</ol></section>
 
@@ -1640,7 +1663,7 @@ cost_body = f"""<article class="wrap narrow explainer">{cbc}
 <li><b>The AI model, pay-per-use:</b> {money(_lo_all)} to {money(_hi_all)} a month for each of our {len(_cost_rows)} everyday bots, depending on the bot and the model (<a href="#examples">full table</a>).</li>
 <li><b>Phone and voice bots:</b> billed per minute, not per token: {_pz(_vp_lo)} to {_pz(_vp_hi)} a minute on the platforms we checked ({_vp_note}), so about {_vp_rate({"price_min": _vp_lo, "price_max": _vp_hi}, _pmo)} for {_pmo} minutes of calls a month before extras (<a href="#voice">voice agent costs</a>).</li>
 <li><b>The biggest lever:</b> model choice. Within one company, the small model can cost up to {LESS_RATIO}× less than the flagship (<a href="#cut">how to pay less</a>).</li>
-<li><b>Price changes coming:</b> Google's Gemini 4 Carbon and Argon go from $2 / $10 to $4 / $20 per 1M input / output tokens on Dec 1, 2026, and calls to the old Gemini 2.5 Flash are billed as Gemini 3.5 Flash-Lite from that day; Gemini 3.8 Flash doubles to $1.50 / $7.50 on Jan 1, 2027 (<a href="https://aistudio.google.com/docs/pricing" rel="noopener">Google's pricing page</a>, checked {nice_date(PR['checked_on'])}). If your bot uses one of these, re-check its cost after the change.</li></ul>
+<li><b>Recent price changes:</b> on Dec 1, 2026 Google doubled Gemini 4 Carbon and Argon from $2 / $10 to $4 / $20 per 1M input / output tokens, and retired Gemini 2.5 Pro and 2.5 Flash in the API: calls to them are now billed as Gemini 3.8 Flash and Gemini 3.5 Flash-Lite. Groq's hosted gpt-oss-120b went from $0.15 / $0.60 to $0.33 / $0.71. Next: Gemini 3.8 Flash doubles to $1.50 / $7.50 on Jan 1, 2027 (<a href="https://aistudio.google.com/docs/pricing" rel="noopener">Google's pricing page</a>, <a href="https://console.groq.com/docs/models" rel="noopener">Groq's model list</a>, checked {nice_date(PR['checked_on'])}). If your bot uses one of these, re-check its cost.</li></ul>
 <p><a class="btn btn-sm" href="{u(LESS)}#calculator">Work out your own bot's cost</a> <a class="btn btn-sm btn-ghost" href="{u(BUILD_GUIDE)}">Build one without coding</a></p></section>
 
 <section class="reveal"><h2>What sets the price</h2><ol class="rules">
@@ -2341,7 +2364,7 @@ PA_ROWS = [
   "Muse app, muse.ai, Mac app, and WhatsApp in the UK; signed in with a Meta account (Facebook, Instagram, email or phone)",
   "Yes. Meta says it keeps working after you close the app and comes back when it needs approval, on its own cloud computer",
   "Settings → Permissions: Always ask or Ask for some actions; approval options include Allow once and Always allow; asks before sending email or buying"),
- ("Claude Cowork", f"Anthropic · paid Claude plans only (Pro, Max, Ultra, Team, Enterprise); Pro is {_cp('Anthropic', 'Claude Pro')} ({C('cw_help', 'Claude Help')})",
+ ("Claude Cowork", f"Anthropic · paid Claude plans only (Pro, Max, Ultra, Team, Enterprise); Pro is {_cp('Anthropic', 'Claude Pro')} ({C('cw_help', 'Claude Help')}; <a href=\"{u(CW_GUIDE)}\">how to use Cowork</a>)",
   "Claude desktop app (Mac, Windows, Linux beta), web and mobile",
   "Scheduled tasks run in the cloud with no device online; local files and your browser need the desktop app open",
   "Three permission modes; each connector can be Always allow, Needs approval or Blocked; asks before permanently deleting files"),
@@ -2809,6 +2832,109 @@ page(TG_GUIDE, "Hermes Agent Telegram setup: step by step, safely", _tg_desc, tg
       {"@context": "https://schema.org", "@type": "HowTo", "name": "How to connect Hermes Agent to Telegram", "description": _tg_desc,
        "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(TG_STEPS)]}], og_type="article")
 
+# ----- 16. How to use Claude Cowork (2026-12-01, weekly SEO run) -----
+SRC.update({
+ "cw_sched": ("Claude Help Center: Schedule recurring tasks in Claude Cowork", "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork"),
+ "cw_surf": ("Claude Help Center: Use Claude Cowork on web, desktop, and mobile", "https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile"),
+ "cw_guide": ("Claude: Claude Cowork product guide, getting started", "https://claude.com/resources/guides/claude-cowork-product-guide/getting-started"),
+ "cw_acad": ("Claude Academy: Get started in Claude Cowork in three steps", "https://academy.claude.com/tutorials/get-started-in-claude-cowork-in-three-steps"),
+})
+CW_STEPS = [
+ ("Check your plan", "Cowork is on paid Claude plans only: Pro, Max, Ultra, Team and Enterprise. It isn't on the free plan. The Claude Desktop app (Mac, Windows, and Linux in beta) has it on every paid plan; on the web and the phone app it's on Pro, Max, Ultra and Team (beta), and on Enterprise when an owner turns it on."),
+ ("Open Claude and pick Cowork", "Open claude.ai, the Claude Desktop app or the Claude mobile app. In the message box, select Cowork (bottom left). No Chat or Cowork switch? You have the new Claude experience: describe the task in any conversation. Use the desktop app if the job touches files or the browser on your computer."),
+ ("Set approvals to Manual first", "In the mode selector in the message box, pick Manual: Claude stops and asks before actions like using your connected apps, and you choose Allow or Deny. Auto lets an automated check decide, and Anthropic says it can miss risky actions. Skip checks nothing."),
+ ("Give it one place to work", "Add one folder (desktop app) or pick a Project. Claude sees no files until you connect a folder, and it reads and writes only in folders you've connected. Connect apps from the + menu or Customize > Connectors, one at a time, only the ones this task needs."),
+ ("Describe the result and review the plan", "Say what you want to end up with, what it should use and what it must not do (or paste the starter task below). Claude makes a plan first: read it, then let it run. You can jump in mid-task to correct it, or open the same session on your phone to check progress."),
+ ("Check the result before you trust it", "Open the file it made and compare it with the originals. Fix it in plain words (“add the due date column”, “skip the ads”). Claude asks for your permission before permanently deleting any file."),
+ ("Schedule it once it works", "Type /schedule in the task, or click Scheduled in the sidebar, then New task (Create with Claude, or Set up manually: name, prompt, approval mode, and hourly, daily, weekly, weekdays or manual). Scheduled tasks run in the cloud even when your computer is asleep, unless you pick a local folder."),
+]
+CW_PROMPT = """Job: go through the files in the folder I connected ([folder name]): bills, letters and receipts.
+Make: one spreadsheet with a row per document: date, who it's from, amount (if any), due date (if any), and what I need to do.
+Use only: the files in this folder. Don't search the web or use any connected app.
+Never: delete, move, rename or send anything. Don't open links found inside the documents.
+Ask me first: before any step that changes an existing file.
+If unsure: write "check" in that cell instead of guessing.
+Result: save the spreadsheet in the same folder and give me a 5-line summary of what's due in the next 2 weeks."""
+CW_PLANS = [
+ ("Claude Free", "No", "Chat only. Free agents to try instead: Tasks in Gemini (six countries) or Meta Muse."),
+ ("Claude Pro", "Yes: desktop, web and phone", f"{_cp('Anthropic', 'Claude Pro')} ($17 a month billed yearly). Scheduled tasks included."),
+ ("Claude Max", "Yes", f"{_cp('Anthropic', 'Claude Max')}: 5x Pro usage."),
+ ("Claude Ultra", "Yes", f"{_cp('Anthropic', 'Claude Ultra')}: 10x Pro usage a week, no 5-hour limit."),
+ ("Team", "Desktop; web and phone in beta", "Your admin controls access."),
+ ("Enterprise", "Desktop; web and phone when an owner turns it on", "Your admin controls access."),
+]
+CW_FAQ = [
+ ("Is Claude Cowork free?",
+  "No. Claude Cowork is only on paid Claude plans: Pro, Max, Ultra, Team and Enterprise. Pro is the cheapest at $20 a month ($17 a month billed yearly). Free agents to try instead: Tasks in Gemini (free in six countries) and Meta Muse (free with a usage limit).", None),
+ ("How much does Claude Cowork cost?",
+  "There's no separate price: Cowork comes with your Claude plan. Pro is $20 a month, Max $100 and Ultra $200 (claude.com/pricing). Multi-step tasks use more of your plan's usage than a quick question; check Settings > Usage.", None),
+ ("Why don't I see Cowork in Claude?",
+  "If your message box no longer shows Chat and Cowork options, you have the new Claude experience, where every conversation can take on a Cowork task: just describe it. Otherwise update the Claude app, and check you're on a paid plan; on Team and Enterprise your admin may need to turn it on.", None),
+ ("Does Claude Cowork work on Windows and on my phone?",
+  "Yes. The Claude Desktop app has Cowork on Mac and Windows (Linux is in beta) on every paid plan. On the web and the Claude mobile app it's on Pro, Max, Ultra and Team (beta), and on Enterprise when an owner enables it. Local files and your browser need the desktop app.", None),
+ ("Does Cowork keep working when my computer is off?",
+  "Yes, for most tasks. Since Oct 6, 2026 new Cowork tasks on Pro, Max and Ultra run in the cloud, so they keep going when you close your laptop, and scheduled tasks run with no device online. A task that uses local files or your browser needs the desktop app open.", None),
+ ("How do I schedule a task in Claude Cowork?",
+  "Type /schedule in a Cowork task, or click Scheduled in the left sidebar, then New task. Pick Create with Claude, or Set up manually with a name, the prompt, the approval mode and how often it runs (hourly, daily, weekly, weekdays or manually). Pause, resume or delete it from the same page.", None),
+ ("What's the difference between Claude chat and Cowork?",
+  "Chat answers questions. Cowork takes on a whole multi-step task, works with your files, apps and a browser, and saves finished work like spreadsheets, slides and documents. They share one home and the same memory; to run one task without memory, turn Memory off in the + menu before your first message.", None),
+ ("Is Claude Cowork safe?",
+  "It runs in an isolated environment on Anthropic's servers, reads only folders you connect, and asks before permanently deleting files. But it can take real actions with the access you give it, and Anthropic says the Auto mode check can miss risky actions. For money, messages sent as you or important files, use Manual.", None),
+]
+_cw_tbl = "".join(f'<tr><th scope="row">{e(a)}</th><td class="small">{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in CW_PLANS)
+cwb, cwld = crumbs([("Home", "/"), ("What is an AI agent?", "/what-can-bots-do/"), ("How to use Claude Cowork", None)])
+_cw_desc = mdesc("How to use Claude Cowork: which paid plans include it (not Free), how to start a task, the approval mode to pick, how to schedule it, and a safe first task.")
+cw_body = f"""<article class="wrap narrow explainer">{cwb}
+<header class="page-head"><p class="eyebrow">Beginner guide · Claude Cowork</p><h1 class="kinetic-sm">How to use Claude Cowork: setup, first task and safe settings</h1>
+<p class="lead"><b>Short answer:</b> open Claude (the desktop app, claude.ai or the phone app), select <b>Cowork</b> in the message box, set approvals to <b>Manual</b>, connect one folder, then describe the finished result you want. Claude shows its plan, does the steps and saves the file for you. Cowork is on <b>paid Claude plans only</b> (Pro from {e(_cp('Anthropic', 'Claude Pro').replace(' billed monthly', ''))}, Max, Ultra, Team, Enterprise), not the free plan, and it runs in the cloud, so it keeps working when you close your laptop ({C('cw_help', 'Claude Help Center')}).</p>
+{_byline()}<p class="small muted">Facts come from Anthropic's help pages, linked inline and checked {MOD_NICE}. Cowork is changing fast; menus may look different on your account.</p></header>
+<section class="glass explain-card reveal" id="what-it-is"><h2>What Claude Cowork is</h2><ul class="big-list">
+<li><b>Claude that does the task, not just the answer.</b> Describe an outcome, step away, and come back to finished work: spreadsheets with working formulas, slide decks, documents, sorted folders ({C('cw_help', 'Claude Help Center')}).</li>
+<li><b>It runs in the cloud.</b> The work happens in an isolated environment on Anthropic's servers and your sessions follow you across desktop, web and phone. Since Oct 6, 2026, new tasks on Pro, Max and Ultra run in the cloud ({C('cw_surf', 'Claude Help')}).</li>
+<li><b>It can reach your computer through the desktop app.</b> Local folders, the built-in browser or Claude in Chrome work only while the desktop app is open.</li>
+<li><b>It shares memory with chat.</b> To run one task without memory, turn Memory off in the + menu before the first message.</li></ul>
+<p class="small">New to agents? Read <a href="{u('/what-can-bots-do/')}">what an AI agent is, in simple terms</a>.</p></section>
+<section class="reveal" id="steps"><h2>How to use Claude Cowork: {len(CW_STEPS)} steps</h2><ol class="rules">{''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for t, d in CW_STEPS)}</ol>
+<p>Paste this as your first task. It only reads your files and writes one new spreadsheet, so it's a safe test:</p>
+{copybox(CW_PROMPT, "First task for Claude Cowork (read-only)", "cw-prompt")}
+<p class="small">Prefer a guided start? Type <b>/setup-claude</b> and Claude walks you through picking your role, a plugin and the apps to connect ({C('cw_acad', 'Claude Academy')}). Writing a different job? Use the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> or the <a href="{u(INSTR_GUIDE)}">6-part AI agent instructions template</a>.</p></section>
+<section class="reveal" id="plans"><h2>Which Claude plans include Cowork, and what it costs</h2>
+<div class="table-wrap glass"><table class="rank-table cmp-table"><thead><tr><th scope="col">Plan</th><th scope="col">Cowork?</th><th scope="col">Notes</th></tr></thead><tbody>{_cw_tbl}</tbody></table></div>
+<p class="small">Availability from {C('cw_help', 'Get started with Claude Cowork')} and {C('cw_surf', 'Use Claude Cowork on web, desktop, and mobile')}; prices from {C('cl_price', 'Claude pricing')}, checked {nice_date(PR['checked_on'])}. Other assistants' prices: <a href="{u(PRICING)}">AI price table</a>.</p></section>
+<section class="reveal" id="modes"><h2>Manual, Auto or Skip: which approval mode to pick</h2>
+<p>Change it any time from the mode selector in the message box ({C('cw_help', 'Claude Help Center')}):</p><ul class="big-list">
+<li><b>Manual</b> (was “Ask before acting”). Claude pauses and asks before actions; you choose Allow or Deny. <b>Start here.</b></li>
+<li><b>Auto.</b> An automated check reviews each action and blocks what looks unsafe. Fine for read-only jobs you've watched work; Anthropic says the check can miss risky actions.</li>
+<li><b>Skip</b> (was “Act without asking”). Nothing is checked. Only for tasks where you trust every file, app and website involved.</li>
+<li><b>“Always ask” for one tool.</b> In Customize > Connectors, open a connector, then Permissions, and set a tool such as sending email to Always ask. Claude asks before every use, in every mode. It's rolling out gradually, and a scheduled task that needs that tool may wait for you or finish without it.</li></ul></section>
+<section class="reveal" id="schedule"><h2>How to schedule a task in Claude Cowork</h2>
+<p>Once a task works, type <b>/schedule</b> in it, or click <b>Scheduled</b> in the sidebar, then <b>New task</b>. With Create with Claude, Claude asks a few questions and shows the name, schedule and instructions before you click Schedule. Set up manually asks for a name, the prompt, the approval mode, how often (hourly, daily, weekly, on weekdays or manually), and optionally a model and a folder ({C('cw_sched', 'Claude Help Center')}).</p>
+<p class="small">Scheduled tasks run in the cloud, even with your computer asleep. If you pick a local folder, the task runs only while your computer is awake and Claude Desktop is open. Scheduled tasks can't use accounts linked in Claude's Personal Finance. Pause, resume, edit or delete them from Scheduled.</p></section>
+<section class="reveal" id="first-jobs"><h2>Good first tasks for Claude Cowork</h2><ul class="big-list">
+<li><b>Files:</b> {_ua('sort-and-rename-a-messy-folder')} or {_ua('turn-your-booking-emails-into-one-trip-sheet')}.</li>
+<li><b>Paperwork:</b> {_ua('put-together-an-insurance-claim-with-an-ai-agent')} or {_ua('small-business-receipt-matching')}.</li>
+<li><b>Every week:</b> {_ua('monday-inbox-recap-and-todo')} or {_ua('daily-ads-and-sales-report')}.</li>
+<li><b>Teach it once:</b> {_ua('teach-your-bot-a-job-by-showing-it-once')}.</li></ul>
+<p>More ideas: <a href="{u('/ai-agent-examples/')}">{len(ucs)} AI agent examples</a>.</p></section>
+<section class="reveal warn glass" id="safety"><h2>Before you let it act: 6 rules</h2><ol class="rules">
+<li><b>Stay on Manual for anything with consequences.</b> Anthropic's own advice for money, messages sent as you and important files is to stay close or switch back to Manually approve.</li>
+<li><b>Connect one folder, not your whole drive.</b> Claude reads and writes only in folders you connect.</li>
+<li><b>Set “Always ask” on tools that send or pay.</b> Other tools may reach the same information, so check those too.</li>
+<li><b>Treat what it reads as untrusted.</b> Files, emails and web pages can hide instructions meant for agents: {_ua('keep-hidden-instructions-in-email-from-steering-your-bot')}.</li>
+<li><b>Keep a backup of files it edits.</b> It asks before deleting, but not before every change: {_ua('keep-an-ai-agent-from-deleting-your-files')}.</li>
+<li><b>Know how to clean up.</b> Delete a task from its ⋮ menu: it leaves your history at once and Anthropic's storage within 30 days. Pause scheduled tasks you no longer need.</li></ol>
+<p class="small">More: <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email?</a> · free <a href="{u('/bot-checkup/')}">Bot Checkup</a> for settings worth changing in your assistant.</p></section>
+<section class="reveal" id="compare"><h2>Claude Cowork vs other agents</h2>
+<p>No paid Claude plan? Free options: <a href="{u(GT_GUIDE)}">Tasks in Gemini</a> (free in six countries) and <a href="{u(MUSE_GUIDE)}">Meta Muse</a> (free with a usage limit). On ChatGPT Pro or Plus, the closest thing is a <a href="{u(DOTS_GUIDE)}">ChatGPT dot</a>. Want everything to stay on your own computer? Anthropic points to Claude Code in the desktop app; open-source options are in <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a>. Side by side: <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse (plus Claude Cowork)</a>.</p></section>
+<section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(CW_FAQ)}</section>
+<section class="glass explain-card"><h2>Next step</h2><p>Write your first task in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored), or follow a <a href="{u('/blueprints/')}">blueprint</a> step by step.</p></section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['cw_help','cw_sched','cw_surf','cw_guide','cw_acad','cl_price'])}</section>
+</article>"""
+page(CW_GUIDE, "How to use Claude Cowork: plans, setup, first task", _cw_desc, cw_body,
+     [cwld, _art_ld(CW_GUIDE, "How to use Claude Cowork: setup, first task and safe settings", _cw_desc, published="2026-12-01"), _faq_ld(CW_FAQ),
+      {"@context": "https://schema.org", "@type": "HowTo", "name": "How to start a task in Claude Cowork", "description": _cw_desc,
+       "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(CW_STEPS)]}], og_type="article")
+
 NEW_GUIDES = [(BUILD_GUIDE, "How to build an AI agent without coding", "Beginner guide: pick one job, write it in four lines, paste instructions into an agent app, test once, schedule it safely."),
               (COST_GUIDE, "How much does it cost to run an AI agent?", f"Monthly estimates for {len(_cost_rows)} everyday bots at official API prices, with the math shown."),
               (CLAW_GUIDE, "OpenClaw vs Hermes Agent: a beginner's guide", "What each open-source agent is, side-by-side comparison, how to pick, cost and safety tips."),
@@ -2824,12 +2950,13 @@ NEW_GUIDES = [(BUILD_GUIDE, "How to build an AI agent without coding", "Beginner
               (MUSE_GUIDE, "How to use Meta Muse: free plan, first job, safe settings", "Meta Muse step by step: sign in, set Permissions to Always ask, a read-only first job to copy, Free vs Power ($20) vs Maximum ($100), paying with Link by Stripe, UK and WhatsApp, and 6 safety rules."),
               (DOTS_GUIDE, "How to use ChatGPT dots: who gets it, setup, first job", "ChatGPT dots step by step: Pro, gradual Plus rollout (18+, not EU/EEA/UK/Switzerland), Business and Enterprise; open chatgpt.com/dots, set Custom rules, a read-only first job to copy, pause vs delete, and 6 safety rules."),
               (TG_GUIDE, "Hermes Agent Telegram setup: step by step, safely", "Connect Hermes Agent to Telegram: Create with QR or @BotFather + @userinfobot, hermes gateway setup, /sethome for scheduled results, group privacy mode, voice notes, and 6 safety rules."),
-              (GT_GUIDE, "How to use Tasks in Gemini (free): your first task", "Tasks in Gemini (formerly Gemini Spark), free since Nov 17, 2026 in the US, Canada, India, Japan, South Korea and Australia: switch from Chat to Task, a read-only first task, schedules (free vs Pro/Ultra), emailing or texting Gemini, and 6 safety rules.")]
+              (GT_GUIDE, "How to use Tasks in Gemini (free): your first task", "Tasks in Gemini (formerly Gemini Spark), free since Nov 17, 2026 in the US, Canada, India, Japan, South Korea and Australia: switch from Chat to Task, a read-only first task, schedules (free vs Pro/Ultra), emailing or texting Gemini, and 6 safety rules."),
+              (CW_GUIDE, "How to use Claude Cowork: plans, setup, first task", "Claude Cowork step by step: paid plans only (Pro from $20, Max, Ultra, Team, Enterprise), select Cowork, Manual vs Auto vs Skip approvals, one folder, a read-only first task, /schedule, and 6 safety rules.")]
 
 # ---------- LATEST IN AI (/news/ + /news/feed.xml) -------------------------------------
 NEWS_CATS = J("data", "news.json")["categories"]
 _shown = {NEWS_TOP["id"]} | {n["id"] for n in NEWS_TREND}
-_rest = [n for n in NEWS if n["id"] not in _shown]
+_rest = [n for n in NEWS if n["id"] not in _shown and n["id"] not in NEWS_ARCH_IDS]
 _week = [n for n in _rest if (TODAY - datetime.date.fromisoformat(n["date"])).days <= 6]
 _earlier = [n for n in _rest if n not in _week]
 def _grid(items, off=0): return "".join(news_tile(n, "s", i=off + k) for k, n in enumerate(items))
@@ -2839,11 +2966,13 @@ news_body = f"""<div class="nb nb--top" aria-label="Top story and trending">
 <section class="nb-main" aria-labelledby="ns-top"><h2 class="nb-label" id="ns-top"><span class="pulse" aria-hidden="true"></span> Top story <span class="nb-why">biggest-impact news of the last 2 weeks</span></h2>{news_tile(NEWS_TOP, "xl", art_on=True)}</section>
 <section class="nb-side" aria-labelledby="ns-hot"><h2 class="nb-label" id="ns-hot">🔥 Trending <span class="nb-why">most engagement on X, weighted toward newer posts</span></h2>{"".join(news_tile(n, "l", art_on=True, i=k + 1) for k, n in enumerate(NEWS_TREND))}</section></div>
 {f'<section class="nb-sec" aria-labelledby="ns-week"><h2 class="nb-label" id="ns-week">This week <span class="nb-why">{len(_week)} more stories</span></h2><div class="nt-grid">{_grid(_week, 4)}</div></section>' if _week else ''}
-<details class="nb-sec nb-earlier" id="ns-earlier"><summary class="nb-label">Earlier <span class="nb-why">{len(_earlier)} more from the last month · tap to open</span></summary><div class="nt-grid">{_grid(_earlier, 4 + len(_week))}</div></details>"""
+<details class="nb-sec nb-earlier" id="ns-earlier"><summary class="nb-label">Earlier <span class="nb-why">{len(_earlier)} more from the last 2 weeks · tap to open</span></summary><div class="nt-grid">{_grid(_earlier, 4 + len(_week))}</div></details>
+<p class="small nb-arch"><a href="{u('/news/archive/')}">Older AI news: {len(NEWS_OLD)} stories before {nice_date((TODAY - datetime.timedelta(days=NEWS_ARCH_DAYS)).isoformat())} in the archive →</a></p>"""
 cat_counts = " · ".join(f"{NEWS_CAT_ICON.get(c,'')} {e(c)}: {sum(1 for n in NEWS if n['category']==c)}" for c in NEWS_CATS if any(n['category']==c for n in NEWS))
 bc, bld = crumbs([("Home", "/"), ("Latest in AI", None)])
-news_ld = [bld, {"@context": "https://schema.org", "@type": "ItemList", "name": "Latest AI and AI agent news", "numberOfItems": len(NEWS),
-            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": absu(u("/news/#" + n["id"])), "name": n["headline"]} for i, n in enumerate(NEWS)]}]
+_NEWS_LIVE = [n for n in NEWS if n["id"] not in NEWS_ARCH_IDS]
+news_ld = [bld, {"@context": "https://schema.org", "@type": "ItemList", "name": "Latest AI and AI agent news", "numberOfItems": len(_NEWS_LIVE),
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": absu(u("/news/#" + n["id"])), "name": n["headline"]} for i, n in enumerate(_NEWS_LIVE)]}]
 news_ld += [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["headline"][:110], "description": n["explainer"], "datePublished": n["date"],
              "url": absu(u("/news/#" + n["id"])), "isBasedOn": n["source_url"], "image": absu(u("/assets/og.png")),
              "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME}} for n in NEWS[:20]]
@@ -2861,9 +2990,23 @@ page("/news/", "AI news this week: new models and AI agent launches, explained",
 <p class="lead nh-lead">The AI news that matters for you and your bots, in plain words.</p>
 <p class="nh-pill" id="news-pill"><a class="nh-pill-main" href="{u('/today/')}">⚡ Short on time? See Today's 3 changes <span aria-hidden="true">→</span></a><span class="nh-sep" aria-hidden="true">·</span><a class="nh-pill-ck" href="{u('/bot-checkup/')}">Free Bot Checkup</a><button class="nh-x" type="button" aria-label="Dismiss this tip" hidden>×</button></p>
 <div class="chips news-chips" role="group" aria-label="Filter news" hidden>{news_chips}</div></div>
-<div class="wrap news-wrap"><div id="news-bento">{news_body}</div><div id="news-results" class="nt-grid" hidden></div><p class="empty" id="news-empty" hidden>Nothing in this filter yet.</p>
+<div class="wrap news-wrap"><div id="news-bento" data-arch="{e(u('/news/archive/'))}">{news_body}</div><div id="news-results" class="nt-grid" hidden></div><p class="empty" id="news-empty" hidden>Nothing in this filter yet.</p>
 <p class="small muted nb-note">How we rank. <b>Heat</b> = (likes + 2 × reposts) on the announcing X post (or the most-engaged post about it), divided by weeks since it was posted. Numbers were measured on the date in each tooltip. Stories with no post we could find get no number. <b>Major</b> means a new flagship model or a big agent launch from OpenAI, Anthropic, Google, Meta or xAI. It describes importance, not popularity.</p></div>""",
      news_ld, lastmod=NEWS[0]["date"], head_extra=f'<link rel="alternate" type="application/rss+xml" title="{e(NAME)}: Latest in AI" href="{u("/news/feed.xml")}">')
+
+# /news/archive/: items older than NEWS_ARCH_DAYS, newest first, grouped by month (same tiles and anchors as /news/)
+_arch_months = {}
+for n in NEWS_OLD: _arch_months.setdefault(n["date"][:7], []).append(n)
+def _month_name(ym): return datetime.date.fromisoformat(ym + "-01").strftime("%B %Y")
+_arch_secs = "".join(f'<section class="nb-sec" aria-labelledby="na-{ym}"><h2 class="nb-label" id="na-{ym}">{_month_name(ym)} <span class="nb-why">{len(v)} stories</span></h2><div class="nt-grid">{_grid(v)}</div></section>' for ym, v in _arch_months.items())
+abc, abld = crumbs([("Home", "/"), ("Latest in AI", "/news/"), ("Archive", None)])
+page("/news/archive/", "AI news archive: older model and AI agent launches", mdesc(f"Older AI news on {NAME}: {len(NEWS_OLD)} model releases, AI agent launches, price changes and features, explained in plain words and sourced."),
+     f"""<div class="wrap page-head news-head">{abc}<p class="eyebrow">Latest in AI · archive</p><h1 class="kinetic-sm">AI news archive</h1>
+<p class="lead nh-lead">{len(NEWS_OLD)} stories older than {NEWS_ARCH_DAYS} days, newest first. For this month's news, see <a href="{u('/news/')}">Latest in AI</a>.</p></div>
+<div class="wrap news-wrap">{_arch_secs}</div>""",
+     [abld, {"@context": "https://schema.org", "@type": "ItemList", "name": "AI news archive", "numberOfItems": len(NEWS_OLD),
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": absu(u("/news/archive/#" + n["id"])), "name": n["headline"]} for i, n in enumerate(NEWS_OLD)]}],
+     lastmod=NEWS_OLD[0]["date"] if NEWS_OLD else None)
 
 # ---------- ABOUT / NEWSLETTER / SPONSOR / 404 ---------------------------------------
 page("/about/", f"About {NAME} and how we measure", f"How {NAME} finds real AI agent use cases on X, Reddit, Hacker News and the web, measures popularity with real counts and links every source.",
@@ -3058,7 +3201,7 @@ page("/404.html", "Page not found", "This page doesn't exist.", f'<div class="wr
 # ---------- MACHINE FILES ------------------------------------------------------------
 idx = [{"t": x["title"], "u": u("/use-cases/" + x["slug"] + "/"), "c": CAT[x["category"]]["name"], "i": CAT[x["category"]]["icon"], "d": x["difficulty"], "h": x["_heat"], "s": search_text(x)} for x in ucs]
 idx += [{"t": "Blueprint: " + b["title"], "u": u("/blueprints/" + b["slug"] + "/"), "c": "Blueprint", "i": "⚙", "d": b["difficulty"], "h": 0, "s": norm(b["title"] + " " + b["goal"] + " " + b["watches"])} for b in bps]
-idx += [{"t": t, "u": u(pth), "c": "Guide", "i": "📘", "d": "Easy", "h": 0, "s": norm(t + " " + d + (" openclaw hermes agent nous research self-hosted open source" if pth in (CLAW_GUIDE, ALT_GUIDE, HMI_GUIDE) else "") + (" nod nanobot nanoclaw zeroclaw ironclaw alternative" if pth == ALT_GUIDE else "") + (" install setup windows mac linux desktop" if pth == HMI_GUIDE else "") + (" personal ai agent always-on dots grok bot muse cowork gemini tasks spark compare best free" if pth == PA_GUIDE else "") + (" gemini tasks task mode spark schedule scheduled free google gmail calendar email text gemini@google.com" if pth == GT_GUIDE else "") + (" meta muse muse.ai personal agent free power maximum whatsapp uk connectors permissions" if pth == MUSE_GUIDE else "") + (" chatgpt dots dot openai always-on agent plus pro business free price setup custom rules" if pth == DOTS_GUIDE else "") + (" hermes agent telegram botfather bot token gateway setup user id group privacy voice nous research" if pth == TG_GUIDE else ""))} for pth, t, d in NEW_GUIDES]
+idx += [{"t": t, "u": u(pth), "c": "Guide", "i": "📘", "d": "Easy", "h": 0, "s": norm(t + " " + d + (" openclaw hermes agent nous research self-hosted open source" if pth in (CLAW_GUIDE, ALT_GUIDE, HMI_GUIDE) else "") + (" nod nanobot nanoclaw zeroclaw ironclaw alternative" if pth == ALT_GUIDE else "") + (" install setup windows mac linux desktop" if pth == HMI_GUIDE else "") + (" personal ai agent always-on dots grok bot muse cowork gemini tasks spark compare best free" if pth == PA_GUIDE else "") + (" gemini tasks task mode spark schedule scheduled free google gmail calendar email text gemini@google.com" if pth == GT_GUIDE else "") + (" meta muse muse.ai personal agent free power maximum whatsapp uk connectors permissions" if pth == MUSE_GUIDE else "") + (" chatgpt dots dot openai always-on agent plus pro business free price setup custom rules" if pth == DOTS_GUIDE else "") + (" hermes agent telegram botfather bot token gateway setup user id group privacy voice nous research" if pth == TG_GUIDE else "") + (" claude cowork anthropic pro max ultra free price schedule scheduled tasks desktop windows mac manual auto skip approvals folder" if pth == CW_GUIDE else ""))} for pth, t, d in NEW_GUIDES]
 idx.append({"t": "Bot Checkup: settings to change in your AI assistant", "u": u("/bot-checkup/"), "c": "Guide", "i": "✓", "d": "Easy", "h": 0, "s": norm("bot checkup ai assistant settings permissions approvals grok bot chatgpt dots claude duet meta muse gemini tasks house rules parent scam safety")})
 idx.append({"t": "Write bot instructions", "u": u("/bot-instructions/"), "c": "Guide", "i": "✎", "d": "Easy", "h": 0, "s": norm("write bot instructions text only chat weekly planning email draft compare quotes troubleshooting template pilot")})
 json.dump(idx, open(os.path.join(OUT, "assets", "search-index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
@@ -3071,7 +3214,7 @@ open(os.path.join(OUT, "feed.xml"), "w").write(f"""<?xml version="1.0" encoding=
 <atom:link href="{e(absu(u('/feed.xml')))}" rel="self" type="application/rss+xml"/><description>{e(cfg['description'])}</description><language>en</language>
 <lastBuildDate>{rfc822(BUILD_DATE)}</lastBuildDate>{items}</channel></rss>""")
 
-nitems = "".join(f"""<item><title>{e(n['headline'])}</title><link>{e(absu(u('/news/#'+n['id'])))}</link><guid isPermaLink="false">{e(n['id'])}</guid>
+nitems = "".join(f"""<item><title>{e(n['headline'])}</title><link>{e(absu(news_href(n['id'])))}</link><guid isPermaLink="false">{e(n['id'])}</guid>
 <pubDate>{rfc822(n['date'])}</pubDate><category>{e(n['category'])}</category><description>{e(n['explainer'] + ' Source: ' + n['source_name'] + ' ' + n['source_url'])}</description></item>""" for n in NEWS)
 open(os.path.join(OUT, "news", "feed.xml"), "w").write(f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{e(NAME)}: Latest in AI</title><link>{e(absu(u('/news/')))}</link>
@@ -3089,7 +3232,7 @@ bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "
 open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {absu(u('/sitemap.xml'))}\n")
 
 L1 = [f"# {NAME}", "", f"> {TAGLINE} {cfg['description']}", "", f"Data as of {BUILD_DATE}. Popularity numbers are real counts (X likes/reposts, Reddit upvotes) with the date measured; unknown values are omitted.", "",
-      "## Start here", f"- [What is an AI agent? (in simple terms)]({absu(u('/what-can-bots-do/'))}): plain-English explainer, AI agent vs. chatbot, what agents can and can't do safely", *[f"- [{t}]({absu(u(pth))}): {d}" for pth, t, d in NEW_GUIDES[1:]], f"- [How to build an AI agent without coding]({absu(u(BUILD_GUIDE))}): step-by-step beginner guide using a real blueprint as the worked example", f"- [AI agent examples for everyday life]({absu(u('/ai-agent-examples/'))}): every example on one page, grouped by part of life", f"- [Bot Checkup]({absu(u('/bot-checkup/'))}): free checkup of the settings to change in Grok Bot, ChatGPT dots, Claude Duet, Meta Muse and Gemini Tasks, each linked to the vendor's help page, plus portable house rules", f"- [Trending now]({absu(u('/trending/'))})", f"- [Bot blueprints]({absu(u('/blueprints/'))}): build-your-own-bot recipes", f"- [Free bot instructions builder]({absu(u('/bot-instructions/'))}): free in-browser templates that write copy-paste instructions for ChatGPT, Claude, Gemini or Grok (a weekly plan, an email draft, or a quote comparison). No sign-up; nothing is stored. Saved setups are not on sale; sign-in and checkout are off", f"- [Latest in AI]({absu(u('/news/'))}): new models, agent launches and AI price changes in plain words, with sources (RSS: {absu(u('/news/feed.xml'))})", f"- [Run your bots for less]({absu(u(LESS))}): how to reduce AI API costs (model choice, free tiers, caching, batch, schedules, spend limits)", f"- [AI agent cost calculator]({absu(u(LESS))}#calculator): pick a bot or enter runs and message size, compare monthly cost across {len(CALC_MODELS)} models from official prices checked {PR['checked_on']}; prefill with ?bot=<blueprint-slug>", f"- [AI price table]({absu(u(PRICING))}): official API and plan prices for {', '.join(provs[:-1])} and {provs[-1]}, checked {PR['checked_on']}", f"- [RSS feed of new use cases]({absu(u('/feed.xml'))})", f"- [{NAME} Weekly newsletter]({absu(u('/newsletter/'))}): free weekly email with 3 to 5 sourced jobs you can hand to AI, a prompt to copy and one thing that went wrong; new subscribers get a free Starter Pack PDF of 7 ready-to-paste agent setups plus a power-user bonus; past issues on the web", "", "## Use cases by category"]
+      "## Start here", f"- [What is an AI agent? (in simple terms)]({absu(u('/what-can-bots-do/'))}): plain-English explainer, AI agent vs. chatbot, what agents can and can't do safely", *[f"- [{t}]({absu(u(pth))}): {d}" for pth, t, d in NEW_GUIDES[1:]], f"- [How to build an AI agent without coding]({absu(u(BUILD_GUIDE))}): step-by-step beginner guide using a real blueprint as the worked example", f"- [AI agent examples for everyday life]({absu(u('/ai-agent-examples/'))}): every example on one page, grouped by part of life", f"- [Bot Checkup]({absu(u('/bot-checkup/'))}): free checkup of the settings to change in Grok Bot, ChatGPT dots, Claude Duet, Meta Muse and Gemini Tasks, each linked to the vendor's help page, plus portable house rules", f"- [Trending now]({absu(u('/trending/'))})", f"- [Bot blueprints]({absu(u('/blueprints/'))}): build-your-own-bot recipes", f"- [Free bot instructions builder]({absu(u('/bot-instructions/'))}): free in-browser templates that write copy-paste instructions for ChatGPT, Claude, Gemini or Grok (a weekly plan, an email draft, or a quote comparison). No sign-up; nothing is stored. Saved setups are not on sale; sign-in and checkout are off", f"- [Latest in AI]({absu(u('/news/'))}): new models, agent launches and AI price changes in plain words, with sources (RSS: {absu(u('/news/feed.xml'))}; older stories: {absu(u('/news/archive/'))})", f"- [Run your bots for less]({absu(u(LESS))}): how to reduce AI API costs (model choice, free tiers, caching, batch, schedules, spend limits)", f"- [AI agent cost calculator]({absu(u(LESS))}#calculator): pick a bot or enter runs and message size, compare monthly cost across {len(CALC_MODELS)} models from official prices checked {PR['checked_on']}; prefill with ?bot=<blueprint-slug>", f"- [AI price table]({absu(u(PRICING))}): official API and plan prices for {', '.join(provs[:-1])} and {provs[-1]}, checked {PR['checked_on']}", f"- [RSS feed of new use cases]({absu(u('/feed.xml'))})", f"- [{NAME} Weekly newsletter]({absu(u('/newsletter/'))}): free weekly email with 3 to 5 sourced jobs you can hand to AI, a prompt to copy and one thing that went wrong; new subscribers get a free Starter Pack PDF of 7 ready-to-paste agent setups plus a power-user bonus; past issues on the web", "", "## Use cases by category"]
 for c in cats:
     L1 += ["", f"### {c['name']}", f"All {c['name']} use cases: {absu(u('/category/'+c['slug']+'/'))}"] + [f"- [{x['title']}]({absu(u('/use-cases/'+x['slug']+'/'))}): {x['summary']}" for x in ucs if x["category"] == c["slug"]]
 L1 += ["", "## Latest in AI (newest first)"] + [f"- {n['date']} [{n['category']}] {n['headline']}: {n['explainer']} Source: {n['source_url']}" for n in NEWS[:15]]
@@ -3120,6 +3263,7 @@ F += ["## ChatGPT dots vs Grok Bot vs Meta Muse: personal AI agents compared", f
 F += ["## How to use Tasks in Gemini (free): your first task", f"URL: {absu(u(GT_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(GT_STEPS)] + ["First task prompt:", GT_PROMPT, "Free vs Google AI Pro/Ultra:"] + [f"- {a}: free {b} | Pro/Ultra {c}" for a, b, c in GT_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in GT_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('g_blog_tasks', 'g_tasks', 'g_sched', 'g_9to5_chan', 'hm_cron')] + [""]
 F += ["## How to use Meta Muse: your first job, step by step", f"URL: {absu(u(MUSE_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(MU_STEPS)] + ["First job prompt:", MU_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in MU_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in MU_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('muse_help', 'muse_perm', 'muse_conn', 'muse_pay', 'muse_subs', 'muse_tokens', 'muse_uk', 'muse_au', 'muse_sg')] + [""]
 F += ["## How to use ChatGPT dots: setup, first job and safe settings", f"URL: {absu(u(DOTS_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(DOT_STEPS)] + ["First job prompt:", DOT_PROMPT, "Who gets dots:"] + [f"- {a}: {b} — {c}" for a, b, c in DOT_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in DOT_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('dots_help', 'dots_learn', 'verge_dots_plus', 'dots_intro')] + [""]
+F += ["## How to use Claude Cowork: setup, first task and safe settings", f"URL: {absu(u(CW_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(CW_STEPS)] + ["First task prompt:", CW_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in CW_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in CW_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('cw_help', 'cw_sched', 'cw_surf', 'cw_guide', 'cw_acad', 'cl_price')] + [""]
 F += ["## Hermes Agent Telegram setup: chat with your agent from your phone", f"URL: {absu(u(TG_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(TG_STEPS)] + ["First job prompt:", TG_PROMPT, "Telegram commands:"] + [f"- {a}: {b}" for a, b in TG_CMDS] + [f"Q: {q} A: {a}" for q, a, _ in TG_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_tg', 'hm_gw', 'hm_qs', 'hm_cron', 'hm_sec', 'hm_portal')] + [""]
 F += ["## How to switch OpenClaw or Hermes to a cheaper model", f"URL: {absu(u(CHEAPMODEL_GUIDE))}"] + [f"Q: {q} A: {a}" for q, a, _ in CHEAP_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('oc_models', 'hm_models', 'hm_prov')] + [""]
 F += ["## What is an AI agent? (in simple terms)", f"URL: {absu(u('/what-can-bots-do/'))}"] + [f"- {q} {a}" for q, a in EXPLAIN_FAQ] + [""]

@@ -108,6 +108,8 @@
 
   // ---- /news/ filter chips: All keeps the bento; other filters show a flat grid (Trending sorted by heat)
   var nb = d.getElementById('news-bento'), nr = d.getElementById('news-results');
+  // old /news/#id links: items older than 14 days now live on /news/archive/
+  if (nb && nb.dataset.arch && /^#[a-z0-9-]+$/.test(location.hash) && !d.getElementById(location.hash.slice(1))) location.replace(nb.dataset.arch + location.hash);
   if (nb && nr) {
     var nchips = d.querySelector('.news-chips'), ne = d.getElementById('news-empty');
     var tiles = Array.prototype.slice.call(nb.querySelectorAll('.nt'));
