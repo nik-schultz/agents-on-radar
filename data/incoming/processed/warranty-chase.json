@@ -1,0 +1,47 @@
+{
+ "slug": "hand-a-warranty-claim-or-repair-to-a-bot-that-chases-it-to-the-end",
+ "title": "Hand a warranty claim or repair to a bot that chases it to the end",
+ "category": "shopping",
+ "source_date": "2026-12-01",
+ "summary": "Something broke and getting it fixed will take weeks of emails: find the receipt, read the warranty, file the claim, book the repair, chase the replies. Give that one hassle its own bot. It digs out the proof, drafts every message for your OK, checks your email each day for what's next, and nudges the company when nobody answers.",
+ "what_the_bot_does": [
+  "Searches your email for the order confirmation and receipt, even years old, and notes where and when you bought the item.",
+  "Reads the maker's warranty page and tells you which route is still open (store return, maker's warranty, paid repair) and what proof you need.",
+  "Drafts the claim or repair request with photos and order details, and sends or submits it only after you approve.",
+  "Checks your email once a day for replies, shipping labels or repair bookings, and tells you the next step.",
+  "If nobody replies within two business days, it drafts a polite follow-up for you to approve, and keeps a short running log until the item is fixed or replaced."
+ ],
+ "what_you_end_up_with": "One bot that owns the whole claim from receipt to fixed item, with a dated log of every message, instead of a job that sits on your to-do list for months.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "grok-bot", "note": "Make a separate Bot just for this claim, connect Gmail, and add a daily routine that checks for replies"},
+  {"id": "chatgpt-dots", "note": "A dot can work through support sites and forms in its own cloud browser and keep following up"},
+  {"id": "meta-muse", "note": "One user had Muse file a Belkin warranty claim and follow it up in the background"},
+  {"id": "claude-cowork", "note": "Scheduled task for the daily reply check if you use Claude"}
+ ],
+ "prompt": "You're in charge of getting my [item, e.g. suitcase / e-bike wheel / headphones] from [brand] fixed or replaced. The problem: [describe it, when it started]. I think I bought it around [year] from [store].\n1. Search my email for the order confirmation and receipt. Tell me the date, store and order number you found, and quote the email.\n2. Read [brand]'s own warranty page and tell me which routes are still open (store return, maker's warranty, paid repair), with the proof each one needs.\n3. Draft the claim or repair request for the best route. Ask me for photos or anything else you need. Don't send or submit anything until I say yes.\n4. After it's sent, check my email once a day for replies, labels or booking links, and tell me the next step only when something changes.\n5. If no one replies within 2 business days, draft a short polite follow-up for me to approve.\nKeep a dated log of every message in and out. Never pay, accept a paid repair or share my card details without asking me first. Stop and tell me when the item is fixed or replaced.",
+ "setup": [
+  "Create a new bot (or a new dot or chat) just for this claim and name it after the item, so its memory and emails stay in one place.",
+  "Connect your email so it can find the receipt and watch for replies. Read access plus drafting is enough at first; let it send only after you've checked a draft or two.",
+  "Paste the prompt with your item, brand and rough purchase date, and run step 1. Check the receipt it found yourself.",
+  "Approve the claim draft, then set the daily check: a Grok Bot routine, a ChatGPT or Claude scheduled task, or just tell your dot or Muse to follow up until it's done.",
+  "When the item is fixed, ask for the final log, then archive or delete the bot."
+ ],
+ "watch_out": [
+  "Read the maker's own warranty page before you file. Terms differ by brand and by where you bought the item, and the bot may be wrong about what's covered (Artificially Nerdy).",
+  "Check the receipt the bot found yourself. It should quote the email it used, with the date and order number, so you can confirm it's the right purchase.",
+  "Keep 'ask before sending' on. Warranty and repair emails often need a photo, a serial number or a decision only you can make, like whether to accept a paid repair.",
+  "A claim that fails may still be worth a polite ask. One user's bot read the warranty terms, saw the claim was outside the window and suggested asking for a courtesy discount instead (Eric J. Ma).",
+  "Some companies don't want to deal with AI agents. Use your own name in messages, and take over if a company asks to speak with you."
+ ],
+ "sources": [
+  {"label": "Eric J. Ma, 'What persistent agents are, and why they work' (2026-12-01): made a short-lived Grok Bot just to shepherd a multi-month e-bike wheel repair; it read the warranty terms, drafted the warranty request, suggested asking for a courtesy discount when the claim fell outside the window, booked a mobile repair, checked his email daily and drafted follow-ups to the maker and repair shop when there was no reply within two business days", "url": "https://ericmjl.github.io/blog/2026/12/1/what-persistent-agents-are-and-why-they-work/", "kind": "article"},
+  {"label": "Use of Muse, 'Muse vs ChatGPT: 7 real tasks, head to head': Akiyan handed a Belkin warranty claim to Muse; filed November 8, replacement arrived November 14, two days ahead of the 16-day estimate; his only step was sending a photo of the envelope", "url": "https://useofmuse.com/guides/muse-vs-chatgpt-agent/", "kind": "article"},
+  {"label": "Artificially Nerdy (updated 2026-11-10): traveler's Grok Bot dug a 2019 eBay suitcase order out of old emails, worked out that eBay and card disputes were too late, found Samsonite's warranty could still apply, offered to write the request and set a reminder to finish it", "url": "https://artificiallynerdy.com/use-cases/traveler-has-grok-bot-find-a-2019-receipt-and-claim-a-suitcase-warranty/", "kind": "article"},
+  {"label": "ChatGPT Pro Community, 'How experts are using their dots' (2026-10-15): the same pattern for a years-old hassle; a musician's dot went through the third-party distributors and got four old band albums taken down from streaming sites", "url": "https://chatgptpro.substack.com/p/experts-using-dots", "kind": "article"},
+  {"label": "X post by @DevAdventur3s (2026-11-05): suitcase broke, bought on eBay in 2019; Grok Bot found the order and receipt in old emails, said eBay and card disputes were too late, found Samsonite's warranty could still work, offered to write the request and set a reminder for Friday (29 likes / 1 reply / 780 views, measured 2026-12-02)", "url": "https://x.com/DevAdventur3s/status/2118231275341262923", "kind": "x"},
+  {"label": "X post by @techAU (2026-11-01): 'The latest challenge for my Grok bot is to complete the warranty registration for the Heat Pump Hot Water system' (8 likes / 7 replies / 2,578 views, measured 2026-12-02)", "url": "https://x.com/techAU/status/2116831984119054607", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2118231275341262923", "author": "@DevAdventur3s", "url": "https://x.com/DevAdventur3s/status/2118231275341262923", "posted_at": "2026-11-05", "likes": 29, "reposts": 0, "replies": 1, "bookmarks": 0, "views": 780, "measured_at": "2026-12-02"},
+ "tags": ["warranty", "repair", "broken item", "receipt", "follow up", "claim", "errand", "persistent agent", "routine"]
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "have-your-bot-catch-out-of-date-details-about-you-online",
+ "title": "Have your bot catch out-of-date details about you or your business online",
+ "category": "business",
+ "source_date": "2026-12-02",
+ "summary": "Old dates, old wording and wrong opening hours hide in places you never look: a listing on another site, a free download, a directory page. An always-on assistant that knows what you've changed in your email can check those places on a schedule and tell you what's wrong and where to fix it.",
+ "what_the_bot_does": [
+  "Learns the current facts from you and your email: your hours, address, prices, booking link, product names, event dates and any wording you've recently changed.",
+  "Once a week, searches the web for your name, business or product and checks your own website, listings and downloads you send people.",
+  "Compares what it finds with the current facts and lists every mismatch, with the link, the old text and the new text.",
+  "Says who can fix each one (you, a directory, a publisher or a store) and drafts the correction request for your OK.",
+  "Stays quiet when nothing has changed, and never edits a page or emails anyone on its own."
+ ],
+ "what_you_end_up_with": "A short weekly list of out-of-date details about you online, each with where it is and a ready-to-send fix, before a customer finds them first.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "chatgpt-dots", "note": "A dot can connect what you discussed in email with what it finds on the web, without being asked"},
+  {"id": "claude-cowork", "note": "Claude Duet or a Cowork scheduled task can run the weekly check from your connected email, files and calendar"},
+  {"id": "grok-bot", "note": "Routine: 'Mondays at 9 AM, compare our hours, address and booking link across the website and our online listings'"},
+  {"id": "meta-muse"}
+ ],
+ "prompt": "Help me keep what's published about [me / my business / my product: name] up to date.\nFirst, list the current facts as you understand them from my email and from me: [hours, address, phone, prices, booking link, product or book title and description, event or course dates]. Ask me to confirm or correct them before you start.\nThen, every [Monday at 9 AM]:\n1. Search the web for [name] and check [my website, my Google listing, directories I'm on, stores or sites that list my product, downloads or PDFs I send people].\n2. List every place where a detail doesn't match the current facts: the link, the old text, and what it should say. Include listings I may not know about.\n3. Say who can fix each one and draft a short correction request for me to approve.\nIf nothing is wrong, reply with one line. Never edit a page, post, or email anyone without my yes. If you're not sure a listing is about me, say so instead of guessing.",
+ "setup": [
+  "Pick an assistant that can browse the web and read your email or files: a ChatGPT dot, Claude Duet or Cowork, Grok Bot or Meta Muse.",
+  "Paste the prompt and fill in your name and the places to check. Correct its list of current facts before anything else; everything depends on it.",
+  "Run it once and check two or three findings yourself by opening the links.",
+  "Put it on a weekly schedule (a routine or scheduled task), and tell it to stay quiet when nothing changed.",
+  "Whenever you change something (new hours, new title, new date), tell the bot so its list of current facts stays right."
+ ],
+ "watch_out": [
+  "The bot only knows what's current if you tell it. In one review the assistant's own information went stale, and the tester had to work out how to keep it updated (The AI Maker).",
+  "Check that a listing is really about you before asking anyone to change it. Common names and similar products are easy to mix up.",
+  "Keep fixes behind your approval. Other people's sites, publishers and stores need a polite request from you, not an automatic email from a bot.",
+  "Weekly web checks use a fair amount of usage. One Grok Bot recipe rates a weekly listing check as High usage; weekly is usually enough (Franchitti's Fix)."
+ ],
+ "sources": [
+  {"label": "TechRadar, Graham Barlow (2026-12-02): on launch day for ChatGPT dots in the UK and EU, his dot found his book listed for preorder on a German website he didn't know about, still using cover wording he had discussed changing by email, so he could raise both with his publisher", "url": "https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpts-new-dots-feature-launches-in-the-uk-and-eu-today-giving-you-an-ai-personal-assistant-that-works-for-you-24-7-and-mine-has-already-spotted-something-id-completely-missed", "kind": "article"},
+  {"label": "The AI Maker, Wyndo, 'Claude Duet Review: Use Cases, Setup and Limitations' (2026-11-08): Duet nudged Dheeraj Sharma that the free email kit (PDF) he gives away still promoted a cohort date that had already passed; he said he would have kept sending it for months until someone complained. Also notes Duet's own information can go stale", "url": "https://aimaker.substack.com/p/claude-duet-review-and-use-cases", "kind": "article"},
+  {"label": "Smart Content Report, 'Claude Duet first impressions' (2026-11-25): early users agree it notices what you missed; lists spotting outdated dates and details in your published material and topic monitoring as strong uses", "url": "https://smartcontentreport.com/claude-duet-first-impressions/", "kind": "article"},
+  {"label": "Franchitti's Fix, '26 Copy-Ready Grok Bot Routine Recipes' (checked 2026-11-30): weekly 'Listing Accuracy Check' recipe, 'compare our hours, address and booking link across the website and our online listings. Report any mismatch with where to fix it' (rated High usage), plus a monthly old-post refresh", "url": "https://www.franchittisfix.com/blogs/grok-bot/grok-bot-routine-recipes", "kind": "article"},
+  {"label": "OpenAI, 'Bringing dots to more people in ChatGPT' (2026-12-02): dots now on Plus worldwide and in the EEA, UK and Switzerland; they take on ongoing responsibilities and 'find ways to help before you ask'", "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/", "kind": "official"}
+ ],
+ "popularity": null,
+ "tags": ["listings", "outdated", "business hours", "reputation", "proactive", "weekly check", "small business", "authors", "creators"]
+}
