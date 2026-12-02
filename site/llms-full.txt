@@ -6289,6 +6289,9 @@ Sources:
 - Hermes docs: Updating and uninstalling: https://hermes-agent.nousresearch.com/docs/getting-started/updating/
 - Hermes docs: Telegram setup (checked Nov 25, 2026): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram
 - Hermes docs: Messaging gateway: https://hermes-agent.nousresearch.com/docs/user-guide/messaging
+- OpenClaw docs: Pairing: https://docs.openclaw.ai/channels/pairing
+- OpenClaw docs: Telegram: https://docs.openclaw.ai/channels/telegram
+- OpenClaw docs: Uninstall: https://docs.openclaw.ai/install/uninstall
 
 ## Is it safe to give an AI agent your email and calendar?
 URL: https://botsdothat.com/is-it-safe-to-give-an-ai-agent-your-email/
@@ -6344,7 +6347,7 @@ Q: Why is ChatGPT agent mode not showing? A: Because OpenAI removed it. Agent mo
 Q: Is ChatGPT agent mode gone? A: Yes. OpenAI's help page now says: "ChatGPT agent is no longer available. Use ChatGPT Work for longer, multi-step tasks and finished deliverables." Browser tasks moved to the cloud browser in ChatGPT.
 Q: What replaced ChatGPT agent mode? A: ChatGPT Work, introduced in OpenAI's release notes on July 9, 2026. It is an agent for longer tasks: it researches, works across connected apps and files, makes documents, spreadsheets and reports, and asks you to approve important actions. It can also run Scheduled Tasks.
 Q: Why does /agent not work in ChatGPT anymore? A: Because agent mode was retired. Pick Work instead of Chat at the top of the composer (on paid plans) and describe the job.
-Q: Is ChatGPT Work free? A: OpenAI's release notes say Work rolled out on web and mobile to paid plans except Free and Go.
+Q: Is ChatGPT Work free? A: Partly. OpenAI's ChatGPT Work page (checked Dec 2, 2026) says Work is available to all plans in the desktop app, including Free and Go, and to Plus, Pro, Business, Enterprise and Edu on web and mobile.
 Q: When did agent mode stop working? A: OpenAI hasn't published an exact retirement date. Its release notes introduced ChatGPT Work on July 9, 2026, and the agent help page now says agent is no longer available.
 Q: Is there a free alternative to ChatGPT agent mode? A: Tasks in Gemini is free with a personal Google account in the US, Canada, India, Japan, South Korea and Australia (18+, History on). It can browse, work in Gmail and Calendar, and run a task once a day on a schedule. Meta Muse also has a free tier with a usage limit.
 Sources:
@@ -6498,6 +6501,7 @@ Q: Does Gemini keep working when my computer is off? A: Mostly. Google's help sa
 Q: Can Gemini make phone calls and buy things for me? A: In the US, yes. It can call businesses (not yet in Indiana, Louisiana, Minnesota, Montana or Nebraska) and says it's an AI. It can pay with Google Pay; Google says it's designed to ask for your confirmation or pre-approval before clicking Buy, and you can set a spending cap.
 Q: How do I email or text a task to Gemini? A: In the US, open the Channels page (in the Gemini app: Settings, then Channels; on the web: gemini.google.com/channels). Turn on Email with Gemini, then forward or send emails to gemini@google.com; or set up Text with Gemini and verify your phone number. Texts aren't end-to-end encrypted, so don't text anything private.
 Q: Is it safe to let Gemini work in my Gmail? A: Start read-only and keep confirmations on. Google says Gemini is designed to always ask before sending messages, deleting data, buying or submitting forms, but warns that emails and web pages can hide instructions aimed at the agent (prompt injection). Don't schedule sensitive tasks, and never type passwords or card numbers into a task.
+Q: What if my Google account gets locked while Gemini is connected? A: Set up recovery before you hand Gemini real jobs. Google's Account Help says to add a recovery phone and a recovery email (one you use, not the same Gmail) so you can get back in if you're locked out, and you can print a set of backup codes from Security & sign-in, 2-Step Verification. Google also says not to use a Google Voice number as your recovery phone, and that you can't add recovery info once you're already locked out.
 Sources:
 - Google blog (Nov 17, 2026): Put Gemini to work for you (Tasks in Gemini free, calls, Google Pay, email and text): https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/
 - Gemini Apps Help: Manage your tasks & workflows in Gemini Apps: https://support.google.com/gemini/answer/17094507
@@ -6624,6 +6628,75 @@ Sources:
 - Claude: Claude Cowork product guide, getting started: https://claude.com/resources/guides/claude-cowork-product-guide/getting-started
 - Claude Academy: Get started in Claude Cowork in three steps: https://academy.claude.com/tutorials/get-started-in-claude-cowork-in-three-steps
 - Claude pricing: https://claude.com/pricing
+
+## How to set up OpenClaw safely (Mac, Windows, Linux)
+URL: https://botsdothat.com/how-to-set-up-openclaw/
+Steps:
+1. Pick the computer it will live on: OpenClaw runs on macOS, Linux or Windows, and its Gateway keeps running in the background so you can message it all day. Security teams advise a spare computer or a separate virtual machine with its own accounts, not the laptop that holds your bank and work logins.
+2. Have an AI model ready: Onboarding can reuse an existing Claude Code or Codex login, or you can paste an API key from a model provider. You pay that provider (or use the plan you already have); OpenClaw itself is free.
+3. Run the installer: macOS, Linux or WSL2: curl -fsSL https://openclaw.ai/install.sh | bash. Windows PowerShell: iwr -useb https://openclaw.ai/install.ps1 | iex. On Windows the docs recommend the Windows Hub desktop app as the easiest route. The installer adds Node if it's missing and starts onboarding.
+4. Choose Quick start in onboarding: Quick start finds the AI access you already have, checks it with a real reply, saves the settings and opens the dashboard. Say Yes to “Keep OpenClaw running in the background?” if you want it always on. Custom setup walks through every option.
+5. Check it's running: Run openclaw gateway status (it should be listening on port 18789), then openclaw dashboard to open the Control UI in your browser and send one test message.
+6. Run the security audit: Run openclaw security audit. The defaults keep the Gateway on your own machine and make strangers who message your bot wait for a pairing code; the audit tells you if a setting has drifted.
+7. Connect one chat app last: Telegram is the fastest (just a bot token). Unknown senders get an 8-character pairing code; approve yourself with openclaw pairing approve telegram <CODE>, and nobody else.
+Q: How do I set up OpenClaw? A: Install it with the official script (curl -fsSL https://openclaw.ai/install.sh | bash on macOS, Linux or WSL2; iwr -useb https://openclaw.ai/install.ps1 | iex in Windows PowerShell), choose Quick start in onboarding, then check openclaw gateway status and open openclaw dashboard to send a test message. Run openclaw security audit before you connect any chat app.
+Q: Is OpenClaw free? A: The software is free and open source. The OpenClaw Foundation says it has no paid tier, no hosted service and no token. You pay for the AI model you connect, or reuse a plan you already have (onboarding can use an existing Claude Code or Codex login). A local model can keep everything on your own computer.
+Q: How do I install OpenClaw on Windows? A: The docs recommend the native Windows Hub companion app (a signed installer) as the easiest desktop route. For the command line, run iwr -useb https://openclaw.ai/install.ps1 | iex in PowerShell. A WSL2 Gateway with the Linux installer also works.
+Q: How do I set up OpenClaw on a Mac? A: Run curl -fsSL https://openclaw.ai/install.sh | bash in Terminal; it installs Node 26 if you don't have it and starts onboarding. There is also a macOS menu bar app on OpenClaw's GitHub releases page. The background Gateway runs as a LaunchAgent.
+Q: How do I connect OpenClaw to Telegram? A: Create a bot with Telegram's @BotFather, add its token to OpenClaw (onboarding or openclaw channels add), then message your bot. You'll get a pairing code; approve it with openclaw pairing list telegram and openclaw pairing approve telegram <CODE>. Codes expire after an hour.
+Q: Is it safe to set up OpenClaw on my main computer? A: Security teams advise against it. Microsoft's security team recommends a dedicated virtual machine or separate device with its own accounts. OpenClaw's defaults are conservative (Gateway on loopback, pairing for unknown senders), but the agent can run tools with whatever access you give it.
+Q: OpenClaw setup isn't working. What do I do? A: Run openclaw triage: it runs read-only health checks and writes a diagnosis you can read or hand to a coding agent, with secrets left out. openclaw doctor shows the findings directly. If the shell says openclaw isn't found, npm's global folder is usually missing from your PATH.
+Q: How do I uninstall OpenClaw? A: Run openclaw uninstall --dry-run --all to preview what would be removed, then openclaw uninstall (or --all for everything: service, state, workspace and app). Move any workspace you want to keep first.
+Sources:
+- OpenClaw docs: Getting started: https://docs.openclaw.ai/start/getting-started
+- OpenClaw docs: Install: https://docs.openclaw.ai/install
+- OpenClaw docs: Security: https://docs.openclaw.ai/gateway/security
+- OpenClaw docs: Pairing: https://docs.openclaw.ai/channels/pairing
+- OpenClaw docs: Telegram: https://docs.openclaw.ai/channels/telegram
+- OpenClaw FAQ: What is OpenClaw?: https://docs.openclaw.ai/help/faq/what-is-openclaw
+- OpenClaw docs: Prompt injection: https://docs.openclaw.ai/gateway/security/prompt-injection
+- OpenClaw docs: Uninstall: https://docs.openclaw.ai/install/uninstall
+- Microsoft Security Blog (Feb 19, 2026): Running OpenClaw safely: https://www.microsoft.com/en-us/security/blog/2026/02/19/running-openclaw-safely-identity-isolation-runtime-risk/
+
+## How to use ChatGPT Work: your first task, step by step
+URL: https://botsdothat.com/how-to-use-chatgpt-work/
+Steps:
+1. Open ChatGPT and switch to Work: On chatgpt.com or the phone app, select Work instead of Chat (on mobile: tap the message box, then the model name, then Work). In the desktop app, pick ChatGPT from the menu, then Work from the toggle.
+2. Pick where it works: Start a new chat for a one-off job, or open a project to keep files and instructions together. In the desktop app you can also open one local folder; give it only the files the job needs.
+3. Connect only the apps this job needs: Go to Settings, then Plugins, and connect an app such as Gmail or Google Drive. Review the permissions the provider asks for. In a prompt, type @ and the app name to point Work at it.
+4. Describe the finished result: Say what you want to end up with, which sources to use, what it must not do and when to stop for your review. Paste the starter task below. Use Chat instead for quick questions.
+5. Follow along and approve: Work shows its progress. You can answer questions, change direction, and approve or decline important actions, like sending a message or changing data in an app.
+6. Check the result: Open the file or answer it made and compare it with the sources. Ask for changes in the same chat.
+7. Repeat it on a schedule: Once it works, ask “do this every Monday at 8am”, or on the web open Scheduled in the sidebar and choose New task. Check the first few runs.
+First task prompt:
+Job: look through my Gmail from the last 7 days for bills, renewals and appointment emails.
+Make: one table with date, who it's from, what it's about, amount (if any), due date (if any), and what I need to do.
+Use only: @Gmail, read-only. Don't search the web.
+Never: send, reply, delete, archive, unsubscribe or pay anything. Don't open links inside the emails.
+Ask me first: before any step that changes something or contacts anyone.
+If unsure: write "check" instead of guessing.
+Result: the table, then 5 lines on what's due in the next 2 weeks. Stop there for my review.
+Plans:
+- Free and Go: Desktop app only — 3 active scheduled tasks (on Free, at most once a day); no event-triggered tasks
+- Plus: Desktop, web and mobile — 5 active scheduled tasks; event triggers (Gmail, Slack, GitHub)
+- Pro: Desktop, web and mobile — 15 active scheduled tasks; event triggers
+- Business, Enterprise, Edu: Desktop, web and mobile — Your admin controls access; Business and Edu 10, Enterprise 15 active scheduled tasks
+Q: How do I use ChatGPT Work? A: Open ChatGPT, select Work instead of Chat, and describe the finished result you want: the sources to use, what it must not do, and when to stop for your review. Work makes a plan, uses your files and connected apps, and asks before important actions. Once a task works, ask it to repeat on a schedule.
+Q: Is ChatGPT Work free? A: Partly. OpenAI says ChatGPT Work is available to all plans in the desktop app, including Free and Go, within your plan's usage limits. On the web and the phone app it's for Plus, Pro, Business, Enterprise and Edu. Work shares its usage allowance with Codex.
+Q: How do I use ChatGPT Work on my phone? A: On a paid plan, open the ChatGPT app. If you see Explore, start a new chat from Home, tap the message box, tap the model name and choose Work. Cloud Work chats sync between web, phone and desktop, so you can start on one and check on another.
+Q: What's the difference between ChatGPT Chat and Work? A: Chat is for quick answers, explanations and short drafts. Work is an agent for longer, multi-step jobs with a clear outcome: it uses your files, plugins and approved tools, and produces documents, spreadsheets, presentations or recurring updates you review.
+Q: Is ChatGPT Work the same as agent mode? A: It replaced it. OpenAI's help page says ChatGPT agent is no longer available and points to ChatGPT Work for longer, multi-step tasks. Web tasks moved to the cloud browser.
+Q: Can ChatGPT Work run tasks on a schedule? A: Yes. Ask it in the chat or use Scheduled, then New task, on the web. Paid plans can run tasks up to hourly at exact times; Free can run once a day in a general window. Plus and up can also trigger a Work task from a new Gmail message, a Slack message or GitHub activity.
+Q: Can ChatGPT Work use files on my computer? A: Only in the desktop app, in a folder you open and allow. Work on the web and phone can't reach your computer's files. OpenAI notes that messages and task context may be stored in the cloud even when work runs locally.
+Q: Is ChatGPT Work safe? A: It asks before important actions, and a task that needs approval pauses until you review it. But it acts with the access you give it, and emails and web pages can carry hidden instructions. Connect only the apps a job needs, start read-only, and keep approvals on for sending, buying or deleting.
+Sources:
+- OpenAI: ChatGPT Work: https://chatgpt.com/work/
+- ChatGPT Learn: Get started with ChatGPT Work: https://learn.chatgpt.com/docs/get-started-with-work
+- ChatGPT Learn: ChatGPT on the web: https://learn.chatgpt.com/docs/web
+- OpenAI Help: ChatGPT Work and Codex: https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex
+- OpenAI Help: Scheduled tasks in ChatGPT: https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt
+- OpenAI Help: Connecting and managing app accounts in ChatGPT: https://help.openai.com/en/articles/20001494
+- OpenAI Help: ChatGPT agent: https://help.openai.com/en/articles/11752874-chatgpt-agent
 
 ## Hermes Agent Telegram setup: chat with your agent from your phone
 URL: https://botsdothat.com/hermes-agent-telegram-setup/

@@ -21,6 +21,7 @@ GT_GUIDE = "/how-to-use-tasks-in-gemini/"  # added 2026-11-18 (weekly SEO run: T
 MUSE_GUIDE = "/how-to-use-meta-muse/"  # added 2026-11-24 (weekly SEO run: Meta Muse how-to)
 DOTS_GUIDE = "/how-to-use-chatgpt-dots/"; TG_GUIDE = "/hermes-agent-telegram-setup/"  # added 2026-11-25 (weekly SEO run)
 CW_GUIDE = "/how-to-use-claude-cowork/"  # added 2026-12-01 (weekly SEO run: Claude Cowork how-to)
+OCSETUP_GUIDE = "/how-to-set-up-openclaw/"; WORK_GUIDE = "/how-to-use-chatgpt-work/"  # added 2026-12-02 (weekly SEO run)
 PHONE_UCS = {"call-and-book-by-phone", "make-a-customer-service-call", "let-a-bot-answer-and-screen-your-calls", "restaurant-reservations-by-agent"}
 CAT = {c["slug"]: c for c in cats}
 UC = {x["slug"]: x for x in ucs}
@@ -83,6 +84,11 @@ TODAY = datetime.date.fromisoformat(BUILD_DATE)
 e = lambda s: html.escape(str(s), quote=True)
 VERIFY_META = (f'<meta name="google-site-verification" content="{e(_vg)}">' if _vg else "") + (f'<meta name="msvalidate.01" content="{e(_vb)}">' if _vb else "") + '<meta name="saashub-verification" content="0dnznot6vtkl" />'
 def u(p): return BP + p
+GOOGLE_TOOLS = {"gemini-spark", "gemini-opentable", "google-ask-maps", "google-universal-cart"}  # agents that act inside your Google account (2026-12-02)
+G_RECOVERY_URL = "https://support.google.com/accounts/answer/183723"; G_BACKUP_URL = "https://support.google.com/accounts/answer/1187538"
+GOOGLE_RECOVERY_NOTE = ('<p class="small"><b>Watch out:</b> before you connect a bot to your Google account, check you can get back in if it\'s ever locked: '
+    f'add a recovery phone and a recovery email you use (not the same Gmail), and save a set of backup codes (<a href="{G_RECOVERY_URL}" rel="noopener">Google: set up recovery options</a>; '
+    f'<a href="{G_BACKUP_URL}" rel="noopener">backup codes</a>). Google says not to use a Google Voice number as your recovery phone.</p>')
 def absu(p): return BASE + p
 SITEMAP = []
 IMG_DIR = os.path.join(ROOT, "static", "img")
@@ -295,7 +301,7 @@ def featured_slot(slot, cat=None):
 <a class="btn" rel="sponsored noopener" href="{e(s['url'])}">{e(s.get('cta','Learn more'))}</a><p class="small">Paid placement by {e(s['name'])}. It doesn't change our rankings.</p></aside>"""
     return newsletter_box(f"nl-{slot}", "card")  # no sponsor booked: show a newsletter signup instead of an empty ad box
 
-SHARE_PATHS = {CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", LESS, "/bot-instructions/", "/bot-checkup/", "/services/"}
+SHARE_PATHS = {OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", LESS, "/bot-instructions/", "/bot-checkup/", "/services/"}
 def share_bar(title, url):
     """Share on X / Copy link / Email a friend. Plain links + one button; no third-party scripts."""
     q = urllib.parse.quote
@@ -310,7 +316,7 @@ def share_bar(title, url):
 <label class="share-nojs"><span class="sr">Link to this page</span><input type="text" readonly value="{e(url)}" size="34"></label>
 <a class="share-btn" href="{e(mh)}" aria-label="Email this page to a friend">{msvg}<span>Email a friend</span></a>
 </div><p class="share-status small" role="status" aria-live="polite"></p></section>"""
-NL_END_PATHS = {"/trending/", "/news/", CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", "/use-cases/", "/blueprints/", "/bot-instructions/", PRICING, LESS, "/about/"}
+NL_END_PATHS = {"/trending/", "/news/", OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", "/use-cases/", "/blueprints/", "/bot-instructions/", PRICING, LESS, "/about/"}
 # Long guides also get a signup after their 3rd top-level section (mid-article), not only at the end.
 NL_MID_PATHS = {BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/"}
 def _insert_mid(body, snippet, after=3):
@@ -794,6 +800,12 @@ for x in ucs:
         phone_note += f'<p class="small">Using a ChatGPT dot? <a href="{u(DOTS_GUIDE)}">How to use ChatGPT dots</a>: who gets them, the Custom rules to set first, and a safe first job.</p>'
     if any(t.get("id") == "claude-cowork" for t in x.get("tools", [])):  # 2026-12-01: link the Claude Cowork how-to
         phone_note += f'<p class="small">Using Claude Cowork? <a href="{u(CW_GUIDE)}">How to use Claude Cowork</a>: which plans include it, the approval mode to pick, and how to schedule a task.</p>'
+    if any(t.get("id") == "chatgpt-work" for t in x.get("tools", [])):  # 2026-12-02: link the ChatGPT Work how-to
+        phone_note += f'<p class="small">Using ChatGPT Work? <a href="{u(WORK_GUIDE)}">How to use ChatGPT Work</a>: which plans get it, a safe first task and how to schedule it.</p>'
+    if any(t.get("id") == "openclaw" for t in x.get("tools", [])):  # 2026-12-02: link the OpenClaw setup guide
+        phone_note += f'<p class="small">Running OpenClaw? <a href="{u(OCSETUP_GUIDE)}">How to set up OpenClaw safely</a>: the installer, the security audit and Telegram pairing.</p>'
+    if any(t.get("id") in GOOGLE_TOOLS for t in x.get("tools", [])):  # 2026-12-02: Google account-lockout watch-out (calendar, week of Nov 30)
+        phone_note += GOOGLE_RECOVERY_NOTE
     if any(t.get("id") == "hermes-agent" for t in x.get("tools", [])):  # 2026-11-25: link the Hermes Telegram guide
         phone_note += f'<p class="small">Running Hermes Agent? <a href="{u(TG_GUIDE)}">Connect it to Telegram</a> so results reach your phone, with the safety settings to keep.</p>'
     _mod = x.get("last_checked") or x["date_added"]  # same value as the HowTo dateModified below
@@ -1101,7 +1113,9 @@ GUIDE_GROUPS = [
         (AGENTMODE_GUIDE, "ChatGPT agent mode is gone. What now?", "Where the features went."),
         (CLAW_GUIDE, "OpenClaw vs Hermes Agent", "Two self-hosted agents for tinkerers, compared."),
         (ALT_GUIDE, "OpenClaw alternatives for beginners", "Easier options that don't need a server."),
+        (WORK_GUIDE, "How to use ChatGPT Work", "Every plan on desktop, Plus and up on web and phone: a first task and how to schedule it."),
         (HMI_GUIDE, "How to install Hermes Agent", "For people comfortable with a terminal."),
+        (OCSETUP_GUIDE, "How to set up OpenClaw", "Installer, Quick start, security audit and Telegram pairing, step by step."),
         (TG_GUIDE, "Hermes Agent Telegram setup", "Chat with your Hermes agent from your phone, safely.")]),
     ("Costs", "What it costs, and how to pay less", [
         (COST_GUIDE, "How much does it cost to run an AI agent?", "Worked examples with official prices."),
@@ -1262,7 +1276,7 @@ explainer = f"""<article class="wrap narrow explainer">{EXPLAIN_BC[0]}
 <li><b>Get in everywhere.</b> Some sites block agents. One user says Amazon blocked his ({S('X post', 'https://x.com/NickADobos/status/2110749518518235276')}).</li>
 <li><b>Replace a professional.</b> Use bots to organize and draft. Medical, legal and money decisions stay with you and a qualified person. Be wary of anyone promising AI miracles; the U.S. FTC has acted against deceptive AI claims ({S('FTC Operation AI Comply', 'https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes')}).</li></ul></section>
 
-<p class="small">Go deeper: <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini (free)</a> · <a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a> · <a href="{u(DOTS_GUIDE)}">how to use ChatGPT dots</a> · <a href="{u(CW_GUIDE)}">how to use Claude Cowork</a> · <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> · <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a> · <a href="{u(INSTR_GUIDE)}">how to write instructions for an AI agent</a> · <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> · <a href="{u(COST_GUIDE)}">how much an AI agent costs</a> · <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent for beginners</a> · <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a> · <a href="{u(ALT_GUIDE)}">OpenClaw alternatives</a> · <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> · <a href="{u(AGENTMODE_GUIDE)}">ChatGPT agent mode is gone</a></p>
+<p class="small">Go deeper: <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini (free)</a> · <a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a> · <a href="{u(DOTS_GUIDE)}">how to use ChatGPT dots</a> · <a href="{u(CW_GUIDE)}">how to use Claude Cowork</a> · <a href="{u(WORK_GUIDE)}">how to use ChatGPT Work</a> · <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> · <a href="{u(OCSETUP_GUIDE)}">how to set up OpenClaw</a> · <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a> · <a href="{u(INSTR_GUIDE)}">how to write instructions for an AI agent</a> · <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> · <a href="{u(COST_GUIDE)}">how much an AI agent costs</a> · <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent for beginners</a> · <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a> · <a href="{u(ALT_GUIDE)}">OpenClaw alternatives</a> · <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> · <a href="{u(AGENTMODE_GUIDE)}">ChatGPT agent mode is gone</a></p>
 <section class="reveal"><h2>7 rules that keep you safe</h2><ol class="rules">
 <li>Start <b>read-only</b>. Let it look before it does anything.</li>
 <li>Make it <b>ask before</b> it sends, buys, books, cancels or deletes.</li>
@@ -1300,17 +1314,27 @@ ex_faq = [
     ("What are examples of AI agents for personal use?", "Popular personal uses: a morning inbox summary, a bot that adds calendar events and reminders when you ask, a weekly meal plan with the grocery list, a watcher that pings you when a price or web page changes, and a bot that phones a business to book or cancel something for you. Every example on this page links to a how-to with a prompt to copy."),
     ("What is an example of an AI agent in everyday life?", "A common one is an inbox agent that reads your new email each morning and sends you a short summary of what needs a reply, without sending anything itself. Others watch a web page and ping you when it changes, plan a week of meals and build the grocery list, or make a customer-service phone call for you."),
     ("What's the difference between an AI agent and a chatbot?", "A chatbot answers when you ask, and you do the clicking. An agent can take steps for you, like reading your inbox on a schedule, filling a form or watching a page, and it should ask before it sends, buys or deletes anything."),
-    ("What's the best AI agent for everyday use?", "The one that works with apps you already use. If you live in Gmail and Google Calendar, try tasks in Gemini (free in the US, Canada, India, Japan, South Korea and Australia). If you want to text your bot, try Meta Muse or Instinct. For routines on a schedule, try Grok Bot, Claude Cowork scheduled tasks or ChatGPT dots (Pro, and rolling out to some Plus users). If you run your own agent, Hermes Agent can message you on Telegram. No agent yet? Paste a prompt from this page into ChatGPT, Claude, Gemini or Grok."),
+    ("What's the best AI agent for everyday use?", "The one that works with apps you already use. If you live in Gmail and Google Calendar, try tasks in Gemini (free in the US, Canada, India, Japan, South Korea and Australia). If you want to text your bot, try Meta Muse or Instinct. For routines on a schedule, try Grok Bot, Claude Cowork scheduled tasks, ChatGPT Work scheduled tasks or ChatGPT dots (Pro and Business, rolling out to some Plus users). If you run your own agent, Hermes Agent or OpenClaw can message you on Telegram. No agent yet? Paste a prompt from this page into ChatGPT, Claude, Gemini or Grok."),
+    ("What are good AI agent examples for beginners?", "Start with jobs that only read and report: a morning inbox summary, a Sunday family-calendar check, a watcher that pings you when a web page changes, or a weekly meal plan with the grocery list. Have the agent ask before it sends, buys or deletes anything, and add one job at a time."),
     ("Are AI agents safe to use?", "They're good at reading, watching, sorting and drafting. Don't trust them yet with your money, your address or anything you can't undo. Start with read-only jobs and have the agent ask before it sends or buys."),
 ]
+# 2026-12-02: answer-first quick list (BACKLOG Dec 1: page fell out of the top 5 for "AI agent examples for everyday life")
+_EX_QUICK = [("monday-inbox-recap-and-todo", "Inbox"), ("flag-only-emails-that-need-a-reply", "Inbox"), ("make-a-customer-service-call", "Calls"),
+             ("watch-a-web-page-for-changes", "Shopping"), ("check-on-every-package-and-chase-the-late-ones", "Shopping"), ("sunday-family-calendar-check", "Family"),
+             ("family-meal-plan-and-grocery-order", "Shopping"), ("catch-airline-schedule-changes", "Travel"), ("prescription-ready-and-time-to-leave", "Health"),
+             ("small-business-receipt-matching", "Work")]
+EX_QUICK = ('<section class="glass explain-card" id="top-10"><h2>10 AI agent examples to try first</h2><ol class="big-list">' + "".join(
+    f'<li><b>{e(lab)}:</b> <a href="{u("/use-cases/"+sl+"/")}">{e(UC[sl]["title"])}</a>. <span class="small">{e(UC[sl]["what_you_end_up_with"])}</span></li>' for sl, lab in _EX_QUICK if sl in UC)
+    + '</ol><p class="small">Each one reads and reports first, and asks you before it sends, buys or deletes anything.</p></section>')
 ex_body = f"""<article class="wrap narrow explainer">{crumbs([("Home", "/"), ("AI agent examples", None)])[0]}
 <p class="eyebrow">Examples</p><h1 class="kinetic-sm">{len(ex_items)} AI agent examples for personal use and everyday life</h1>
 <p class="lead">{len(ex_items)} everyday examples, grouped by part of life. Each links to a how-to with a copy-paste prompt. An AI agent does a job for you instead of only answering questions.</p>
-<p class="small muted">Updated <time datetime="{MOD_ISO}">{MOD_NICE}</time> · New to agents? <a href="{u('/what-can-bots-do/')}">What is an AI agent?</a> · Search and filter in <a href="{u('/use-cases/')}">Jobs to try</a> · {CHAT_BADGE} = one-off chat prompt</p>
-<p class="small">This page is the overview. To search, filter by category or sort by what's trending, use <a href="{u('/use-cases/')}">all {len(ucs)} AI agent use cases</a>; each one has steps, sources and a prompt to copy. Need the agent itself? <a href="{u(DOTS_GUIDE)}">How to use ChatGPT dots</a>, <a href="{u(MUSE_GUIDE)}">Meta Muse</a>, <a href="{u(GT_GUIDE)}">Tasks in Gemini (free)</a> or <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a>.</p>
+<p class="small muted">Updated and checked <time datetime="{MOD_ISO}">{MOD_NICE}</time> · New to agents? <a href="{u('/what-can-bots-do/')}">What is an AI agent?</a> · Search and filter in <a href="{u('/use-cases/')}">Jobs to try</a> · {CHAT_BADGE} = one-off chat prompt</p>
+{EX_QUICK}
+<p class="small">This page is the overview. To search, filter by category or sort by what's trending, use <a href="{u('/use-cases/')}">all {len(ucs)} AI agent use cases</a>; each one has steps, sources and a prompt to copy. Need the agent itself? <a href="{u(GT_GUIDE)}">Tasks in Gemini (free)</a>, <a href="{u(WORK_GUIDE)}">ChatGPT Work</a>, <a href="{u(DOTS_GUIDE)}">ChatGPT dots</a>, <a href="{u(CW_GUIDE)}">Claude Cowork</a>, <a href="{u(MUSE_GUIDE)}">Meta Muse</a>, <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> or <a href="{u(OCSETUP_GUIDE)}">OpenClaw</a>.</p>
 {ex_groups}
 <section><h2>Questions people ask</h2>{''.join(f'<details class="faq glass"><summary>{e(q)}</summary><p>{e(a)}{_faq_more(q)}</p></details>' for q, a in ex_faq)}</section>
-<section class="glass explain-card"><h2>Want it on autopilot?</h2><p>Turn any of these into a bot that runs on a schedule with a <a href="{u('/blueprints/')}">build-your-own-bot blueprint</a>. Never built one? Follow <a href="{u(BUILD_GUIDE)}">how to build an AI agent without coding</a>. Use Gmail and Google Calendar? <a href="{u(GT_GUIDE)}">Tasks in Gemini</a> is free in six countries. Then write your bot's rules in the free <a href="{u('/bot-instructions/')}">instruction builder</a>.</p></section>
+<section class="glass explain-card"><h2>Want it on autopilot?</h2><p>Turn any of these into a bot that runs on a schedule with a <a href="{u('/blueprints/')}">build-your-own-bot blueprint</a>. Never built one? Follow <a href="{u(BUILD_GUIDE)}">how to build an AI agent without coding</a>. Use Gmail and Google Calendar? <a href="{u(GT_GUIDE)}">Tasks in Gemini</a> is free in six countries (first, make sure you can get back into your Google account if it's ever locked: <a href="{G_RECOVERY_URL}" rel="noopener">Google's recovery options</a>). Then write your bot's rules in the free <a href="{u('/bot-instructions/')}">instruction builder</a>.</p></section>
 </article>"""
 page("/ai-agent-examples/", f"{len(ex_items)} AI agent examples for personal use and everyday life", mdesc(f"{len(ex_items)} AI agent examples for personal use on one page, grouped by inbox, calls, shopping, travel, family, health and work. Each links to a how-to."), ex_body,
      [crumbs([("Home", "/"), ("AI agent examples", None)])[1],
@@ -1478,7 +1502,7 @@ _g_faq_html = "".join(f'<details class="faq glass"><summary>{e(q)}</summary><p>{
 _g_uc = [sl for sl in ["clean-up-your-email-inbox", "flag-only-emails-that-need-a-reply", "monday-inbox-recap-and-todo"] if sl in UC]
 _MS_AGENT = "https://support.microsoft.com/en-us/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot"; _OAI_SDK_QS = "https://developers.openai.com/api/docs/guides/agents/quickstart"  # 2026-12-01 weekly SEO
 _APP_ROWS = [  # 2026-12-01: "how to build an AI agent in ChatGPT / Claude / Gemini / Copilot" (Google autocomplete)
- ("ChatGPT", "Open chatgpt.com/dots for an always-on agent, or ask any chat to do a job on a schedule (“every weekday at 8am…”)", "Dots: Pro, rolling out to some Plus users, Business. Scheduled tasks: every plan, 3 active on Free", f'<a href="{u(DOTS_GUIDE)}">ChatGPT dots guide</a> · <a href="{u('/use-cases/set-up-chatgpt-scheduled-tasks/')}">scheduled tasks</a>'),
+ ("ChatGPT", "Open chatgpt.com/dots for an always-on agent, or ask any chat to do a job on a schedule (“every weekday at 8am…”)", "Dots: Pro, rolling out to some Plus users, Business. Scheduled tasks: every plan, 3 active on Free", f'<a href="{u(DOTS_GUIDE)}">ChatGPT dots guide</a> · <a href="{u(WORK_GUIDE)}">ChatGPT Work guide</a> · <a href="{u('/use-cases/set-up-chatgpt-scheduled-tasks/')}">scheduled tasks</a>'),
  ("Claude", "Select Cowork in the message box, describe the result, then type /schedule to repeat it", "Paid Claude plans (Pro, Max, Ultra, Team, Enterprise)", f'<a href="{u(CW_GUIDE)}">Claude Cowork guide</a>'),
  ("Gemini", "In the Gemini app or gemini.google.com, flip the toggle by the text box from Chat to Task", "Free in the US, Canada, India, Japan, South Korea and Australia; Google AI Pro or Ultra elsewhere", f'<a href="{u(GT_GUIDE)}">Tasks in Gemini guide</a>'),
  ("Microsoft Copilot", "In the Copilot app, under Agents select New Agent, then describe the agent or pick a template; Configure, then Create", "Depends on your account type and licence (Microsoft)", f'<a href="{_MS_AGENT}" rel="noopener">Microsoft\'s steps</a>'),
@@ -1779,7 +1803,7 @@ claw_body = f"""<article class="wrap narrow explainer">{wbc}
 <li><b>Use a reader for email.</b> OpenClaw's docs suggest sending untrusted mail to a read-only reader agent first ({C('oc_pi')}); Hermes' docs show how to give the agent its own mailbox ({C('hm_mail')}).</li></ol>
 <p>The full beginner version: <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> For files: how to {_ua('keep-an-ai-agent-from-deleting-your-files')}, with the exact OpenClaw and Hermes settings.</p></section>
 
-<section class="reveal"><h2>Jobs people use them for</h2><p>Any of our {len(bps)} <a href="{u('/blueprints/')}">blueprints</a> works as instructions for either agent. Good first ones: {_ba('morning-inbox-briefing')}, {_ba('web-page-watcher')} and {_ba('scam-checker')}. Related: {_ua('team-of-agents-with-roles')}, {_ua('give-your-agent-its-own-email-address')}, {_ua('run-open-models-on-your-own-computer')}.</p></section>
+<section class="reveal"><h2>Jobs people use them for</h2><p>Setting one up? <a href="{u(OCSETUP_GUIDE)}">How to set up OpenClaw safely</a> or <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a>. Any of our {len(bps)} <a href="{u('/blueprints/')}">blueprints</a> works as instructions for either agent. Good first ones: {_ba('morning-inbox-briefing')}, {_ba('web-page-watcher')} and {_ba('scam-checker')}. Related: {_ua('team-of-agents-with-roles')}, {_ua('give-your-agent-its-own-email-address')}, {_ua('run-open-models-on-your-own-computer')}.</p></section>
 
 <section class="reveal" id="faq"><h2>Questions people ask</h2>{_faq_html(CLAW_FAQ)}</section>
 <section class="reveal"><h2>Sources</h2>{_src_list(['oc_readme','oc_install','oc_what','oc_host','oc_qs','oc_sec','oc_secfaq','oc_pi','oc_sandbox','oc_auto','oc_mig','oc_workshop','hm_readme','hm_site','hm_sec','hm_ollama','hm_cron','hm_mig','hm_mail','hm_tips','hm_vs'])}</section>
@@ -1837,10 +1861,11 @@ safe_body = f"""<article class="wrap narrow explainer">{sbc}
 <li>{_ba('family-calendar-guardian')}: flags calendar clashes and never adds, moves or deletes events.</li>
 <li>{_ba('scam-checker')}: read-only verdict on suspicious messages before you click.</li></ul>
 <p>Related: {_ua('flag-only-emails-that-need-a-reply')}, {_ua('email-scam-filter')}, {_ua('give-your-agent-its-own-email-address')}, {_ua('sunday-family-calendar-check')}, {_ua('add-events-and-reminders-by-asking-your-bot')}.</p>
+{GOOGLE_RECOVERY_NOTE}
 <p>Letting an agent work on files too? Read how to {_ua('keep-an-ai-agent-from-deleting-your-files')} (one working folder of copies, a backup it can't reach, sandbox and approvals on).</p></section>
 
 <section class="reveal" id="self-hosted"><h2>Using OpenClaw or Hermes Agent?</h2>
-<p>Self-hosted agents give you more control and more responsibility. OpenClaw suggests routing untrusted mail to a read-only reader agent and warns that sandboxing is off by default ({C('oc_pi', 'prompt injection')}, {C('oc_sandbox', 'sandboxing')}). Hermes asks before dangerous commands by default, and its email channel ignores unknown senders unless you change that ({C('hm_sec', 'Hermes security')}). Side-by-side: <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a>. More on OpenClaw: <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a></p></section>
+<p>Self-hosted agents give you more control and more responsibility. OpenClaw suggests routing untrusted mail to a read-only reader agent and warns that sandboxing is off by default ({C('oc_pi', 'prompt injection')}, {C('oc_sandbox', 'sandboxing')}). Hermes asks before dangerous commands by default, and its email channel ignores unknown senders unless you change that ({C('hm_sec', 'Hermes security')}). Side-by-side: <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a>. More on OpenClaw: <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a> and <a href="{u(OCSETUP_GUIDE)}">how to set up OpenClaw safely</a>.</p></section>
 
 <section class="reveal" id="faq"><h2>Questions people ask</h2>{_faq_html(SAFE_FAQ)}</section>
 <section class="glass explain-card"><h2>Next step</h2><p>Set up one read-only bot with <a href="{u(BUILD_GUIDE)}">how to build an AI agent without coding</a>, and check <a href="{u(COST_GUIDE)}">what it will cost</a>. More on what agents can and can't do safely: <a href="{u('/what-can-bots-do/')}">what is an AI agent?</a></p></section>
@@ -1921,6 +1946,11 @@ SRC.update({
  "oai_agent_gone": ("OpenAI Help: ChatGPT agent", "https://help.openai.com/en/articles/11752874-chatgpt-agent"),
  "oai_rn": ("OpenAI: ChatGPT release notes (July 9, 2026: Introducing ChatGPT Work)", "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"),
  "oai_work": ("OpenAI Help: ChatGPT Work and Codex", "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"),
+ "work_learn": ("ChatGPT Learn: Get started with ChatGPT Work", "https://learn.chatgpt.com/docs/get-started-with-work"),
+ "work_web": ("ChatGPT Learn: ChatGPT on the web", "https://learn.chatgpt.com/docs/web"),
+ "work_page": ("OpenAI: ChatGPT Work", "https://chatgpt.com/work/"),
+ "oai_sched": ("OpenAI Help: Scheduled tasks in ChatGPT", "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt"),
+ "oai_apps": ("OpenAI Help: Connecting and managing app accounts in ChatGPT", "https://help.openai.com/en/articles/20001494"),
  "oc_models": ("OpenClaw docs: Models", "https://docs.openclaw.ai/concepts/models"),
  "hm_models": ("Hermes docs: Configuring models", "https://hermes-agent.nousresearch.com/docs/user-guide/configuring-models"),
  "hm_prov": ("Hermes docs: LLM and model providers", "https://hermes-agent.nousresearch.com/docs/integrations/providers"),
@@ -1964,7 +1994,7 @@ ocsafe_body = f"""<article class="wrap narrow explainer">{ocb}
 <section class="reveal" id="who"><h2>Who should (and shouldn't) use it</h2>
 <p>If you're comfortable with a spare computer or a small server, separate accounts and reading config files, OpenClaw is a powerful free agent. If you'd rather not manage any of that, a hosted agent app with built-in approvals is the simpler choice: see <a href="{u('/what-can-bots-do/')}">what an AI agent is</a> and <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> Also useful: {_ua('keep-an-ai-agent-from-deleting-your-files')} and {_ua('set-ai-spend-limits-and-alerts')}.</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(OCSAFE_FAQ)}</section>
-<section class="glass explain-card"><h2>Next step</h2><p>Choosing between the two big open-source agents? Read <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a>, or compare others in <a href="{u(ALT_GUIDE)}">OpenClaw alternatives for beginners</a>. Worried about the bill? <a href="{u(CHEAPMODEL_GUIDE)}">Switch OpenClaw or Hermes to a cheaper model</a>.</p></section>
+<section class="glass explain-card"><h2>Next step</h2><p>Ready to install it carefully? Follow <a href="{u(OCSETUP_GUIDE)}">how to set up OpenClaw safely</a>. Choosing between the two big open-source agents? Read <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a>, or compare others in <a href="{u(ALT_GUIDE)}">OpenClaw alternatives for beginners</a>. Worried about the bill? <a href="{u(CHEAPMODEL_GUIDE)}">Switch OpenClaw or Hermes to a cheaper model</a>.</p></section>
 <section class="reveal"><h2>Sources</h2>{_src_list(['ms_oc','sl_oc','df_cve','oc_secfaq','oc_sec','oc_pi','oc_sandbox','hm_sec'])}</section>
 </article>"""
 page(OCSAFE_GUIDE, "Is OpenClaw safe? Real risks and 6 rules to run it safely", _ocs_desc, ocsafe_body, _g_ld(OCSAFE_GUIDE, "Is OpenClaw safe?", _ocs_desc, OCSAFE_FAQ, ocld), og_type="article")
@@ -1979,7 +2009,8 @@ AGENTMODE_FAQ = [
  ("Why does /agent not work in ChatGPT anymore?",
   "Because agent mode was retired. Pick Work instead of Chat at the top of the composer (on paid plans) and describe the job.", None),
  ("Is ChatGPT Work free?",
-  "OpenAI's release notes say Work rolled out on web and mobile to paid plans except Free and Go.", None),
+  "Partly. OpenAI's ChatGPT Work page (checked Dec 2, 2026) says Work is available to all plans in the desktop app, including Free and Go, and to Plus, Pro, Business, Enterprise and Edu on web and mobile.",
+  f"Partly. OpenAI's ChatGPT Work page (checked Dec 2, 2026) says Work is available to all plans in the desktop app, including Free and Go, and to Plus, Pro, Business, Enterprise and Edu on web and mobile ({C('work_page', 'OpenAI')}). Step by step: <a href=\"{u(WORK_GUIDE)}\">how to use ChatGPT Work</a>."),
  ("When did agent mode stop working?",
   "OpenAI hasn't published an exact retirement date. Its release notes introduced ChatGPT Work on July 9, 2026, and the agent help page now says agent is no longer available.", None),
  ("Is there a free alternative to ChatGPT agent mode?",
@@ -1987,16 +2018,17 @@ AGENTMODE_FAQ = [
   f"Tasks in Gemini is free with a personal Google account in the US, Canada, India, Japan, South Korea and Australia (18+, History on). It can browse, work in Gmail and Calendar, and run a task once a day on a schedule: <a href=\"{u(GT_GUIDE)}\">how to use Tasks in Gemini</a>. Meta Muse also has a free tier with a usage limit; see <a href=\"{u(PA_GUIDE)}\">personal AI agents compared</a>."),
 ]
 amb, amld = crumbs([("Home", "/"), ("What is an AI agent?", "/what-can-bots-do/"), ("ChatGPT agent mode is gone", None)])
-_am_desc = mdesc("ChatGPT agent mode not showing? OpenAI removed it; /agent no longer works. Use ChatGPT Work on paid plans instead. How to switch, plus a free alternative.")
+_am_desc = mdesc("ChatGPT agent mode not showing? OpenAI removed it; /agent no longer works. Use ChatGPT Work instead (every plan on desktop). How to switch, plus a free option.")
 agentmode_body = f"""<article class="wrap narrow explainer">{amb}
 <header class="page-head"><p class="eyebrow">ChatGPT, in plain English</p><h1 class="kinetic-sm">ChatGPT agent mode is gone. Here's what replaced it</h1>
-<p class="lead"><b>Short answer: agent mode isn't hidden, it's been removed.</b> OpenAI's help page now says "ChatGPT agent is no longer available" and points to <b>ChatGPT Work</b> for longer, multi-step jobs, plus the cloud browser for web tasks ({C('oai_agent_gone', 'OpenAI Help')}). On a paid plan, switch from Chat to Work and paste the same instructions. No paid plan? <a href="{u(GT_GUIDE)}">Tasks in Gemini</a> is a free alternative in six countries.</p>
+<p class="lead"><b>Short answer: agent mode isn't hidden, it's been removed.</b> OpenAI's help page now says "ChatGPT agent is no longer available" and points to <b>ChatGPT Work</b> for longer, multi-step jobs, plus the cloud browser for web tasks ({C('oai_agent_gone', 'OpenAI Help')}). Switch from Chat to Work and paste the same instructions (on the web and phone that needs a paid plan; the desktop app has Work on every plan). Free alternative in six countries: <a href="{u(GT_GUIDE)}">Tasks in Gemini</a>.</p>
 {_byline()}</header>
 <section class="glass explain-card reveal" id="what-is-work"><h2>What ChatGPT Work is</h2><ul class="big-list">
 <li><b>An agent for longer tasks.</b> It researches, works across your connected apps and files, and makes documents, spreadsheets, presentations and reports. You can follow along, change direction and approve important actions ({C('oai_rn', 'release notes, July 9, 2026')}).</li>
 <li><b>Chat vs Work.</b> ChatGPT now has two modes: Chat for quick questions, Work for multi-step jobs. Codex stays for coding ({C('oai_work', 'OpenAI Help')}).</li>
 <li><b>Scheduled Tasks.</b> Work can run a task once, on a schedule, on a trigger, or watch for changes. How-to: {_ua('set-up-chatgpt-scheduled-tasks')}.</li>
-<li><b>Paid plans.</b> Work rolled out on web and mobile to paid plans except Free and Go ({C('oai_rn', 'release notes')}).</li></ul></section>
+<li><b>Which plans.</b> Work first rolled out on web and mobile to paid plans ({C('oai_rn', 'release notes')}); OpenAI now lists it on every plan in the desktop app, including Free and Go, and on Plus, Pro, Business, Enterprise and Edu on web and mobile ({C('work_page', 'OpenAI')}).</li></ul>
+<p>Step by step, with a safe first task: <a href="{u(WORK_GUIDE)}">how to use ChatGPT Work</a>.</p></section>
 <section class="reveal" id="move"><h2>How to move your old agent tasks</h2><ol class="big-list">
 <li>Open ChatGPT, switch from Chat to Work, and paste the same instructions you gave agent mode.</li>
 <li>Re-create anything that ran on a schedule as a Scheduled Task, and check the first run yourself.</li>
@@ -2005,7 +2037,7 @@ agentmode_body = f"""<article class="wrap narrow explainer">{amb}
 <p>Other agents that can do these jobs: <a href="{u('/ai-agent-examples/')}">AI agent examples</a> and <a href="{u(PA_GUIDE)}">personal AI agents compared</a>. Free option: <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini</a>. Prefer something you run yourself? <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a> or <a href="{u(HMI_GUIDE)}">install Hermes Agent</a>.</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(AGENTMODE_FAQ)}</section>
 <section class="glass explain-card"><h2>Next step</h2><p>Your old agent prompts work better with clear rules. Rewrite one in the free <a href="{u('/bot-instructions/')}">instruction builder</a> (no sign-up), or use the <a href="{u(INSTR_GUIDE)}">6-part instructions template</a>, then paste it into Work.</p></section>
-<section class="reveal"><h2>Sources</h2>{_src_list(['oai_agent_gone','oai_rn','oai_work','oai_agent'])}</section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['oai_agent_gone','oai_rn','oai_work','work_page','oai_agent'])}</section>
 </article>"""
 page(AGENTMODE_GUIDE, "ChatGPT agent mode not showing? It's gone: use Work instead", _am_desc, agentmode_body, _g_ld(AGENTMODE_GUIDE, "ChatGPT agent mode is gone. Here's what replaced it", _am_desc, AGENTMODE_FAQ, amld), og_type="article")
 
@@ -2252,7 +2284,7 @@ hmi_body = f"""<article class="wrap narrow explainer">{hib}
 <p class="small">From {C('hm_install', 'install docs')} and {C('hm_qs', 'quickstart')}. The installer writes a log to <code>logs/install.log</code> in the Hermes data folder.</p></section>
 <section class="reveal" id="update"><h2>Updating and uninstalling</h2>
 <p>Command-line installs update with <code>hermes update</code>; the desktop app updates from its own Update control. To remove it, run <code>hermes uninstall --dry-run</code> first to see what would go, and <code>hermes backup</code> if you might come back ({C('hm_update', 'updating docs')}).</p></section>
-<section class="reveal" id="next"><h2>What to hand it first</h2><p>Any of our {len(bps)} <a href="{u('/blueprints/')}">blueprints</a> works as instructions for Hermes. Good first ones: {_ba('morning-inbox-briefing')} and {_ba('web-page-watcher')}. Write your own with the <a href="{u(INSTR_GUIDE)}">6-part instructions template</a>. Still choosing? <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a> or <a href="{u(ALT_GUIDE)}">OpenClaw alternatives for beginners</a>.</p></section>
+<section class="reveal" id="next"><h2>What to hand it first</h2><p>Any of our {len(bps)} <a href="{u('/blueprints/')}">blueprints</a> works as instructions for Hermes. Good first ones: {_ba('morning-inbox-briefing')} and {_ba('web-page-watcher')}. Write your own with the <a href="{u(INSTR_GUIDE)}">6-part instructions template</a>. Still choosing? <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a>, <a href="{u(OCSETUP_GUIDE)}">how to set up OpenClaw</a> or <a href="{u(ALT_GUIDE)}">OpenClaw alternatives for beginners</a>.</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(HMI_FAQ)}</section>
 <section class="reveal"><h2>Sources</h2>{_src_list(['hm_install','hm_qs','hm_sec','hm_update','hm_mig','hm_vs'])}</section>
 </article>"""
@@ -2315,7 +2347,7 @@ alt_body = f"""<article class="wrap narrow explainer">{alb}
 <li><b>Approval-first by default, low resources:</b> ZeroClaw.</li>
 <li><b>OpenClaw already works for you?</b> Staying is fine. Harden it with the 6 rules in <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a></li></ul></section>
 <section class="glass explain-card reveal" id="no-server"><h2>No install at all</h2>
-<p>If you don't want to run software or keep a computer on, a hosted agent does the same kind of jobs from an app or website. Two examples with official sources: <b>Hermes Cloud</b>, an always-on hosted Hermes included with paid Nous Portal plans ({C('hm_vs', 'Hermes')}), and <b>ChatGPT Work</b>, OpenAI's agent for longer tasks on paid plans (<a href="{u(AGENTMODE_GUIDE)}">what replaced ChatGPT agent mode</a>). Comparing hosted personal agents? See <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a>. For more, browse <a href="{u('/ai-agent-examples/')}">AI agent examples</a> and our <a href="{u(BUILD_GUIDE)}">no-code guide</a>.</p></section>
+<p>If you don't want to run software or keep a computer on, a hosted agent does the same kind of jobs from an app or website. Two examples with official sources: <b>Hermes Cloud</b>, an always-on hosted Hermes included with paid Nous Portal plans ({C('hm_vs', 'Hermes')}), and <b>ChatGPT Work</b>, OpenAI's agent for longer tasks (<a href="{u(WORK_GUIDE)}">how to use ChatGPT Work</a>). Sticking with OpenClaw? <a href="{u(OCSETUP_GUIDE)}">Set it up safely</a>. Comparing hosted personal agents? See <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a>. For more, browse <a href="{u('/ai-agent-examples/')}">AI agent examples</a> and our <a href="{u(BUILD_GUIDE)}">no-code guide</a>.</p></section>
 <section class="reveal warn glass" id="safety"><h2>Whichever you choose</h2><ol class="rules">
 <li>Start with one read-only job and copies of your files.</li>
 <li>Keep approvals on for anything that sends, buys or deletes.</li>
@@ -2447,6 +2479,9 @@ page(PA_GUIDE, "ChatGPT dots vs Grok Bot vs Meta Muse: which personal agent?", _
 SRC.update({
  "g_sched": ("Gemini Apps Help: Create & manage schedules for tasks in Gemini", "https://support.google.com/gemini/answer/17094710"),
  "g_9to5_chan": ("9to5Google (Nov 17, 2026): You can now email and text Gemini", "https://9to5google.com/2026/11/17/email-text-with-gemini/"),
+ "g_cu_mac": ("Google blog (Nov 19, 2026): Let Gemini tackle repetitive chores on your Mac (computer use)", "https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/"),
+ "g_recovery": ("Google Account Help: Set up recovery options", G_RECOVERY_URL),
+ "g_backup": ("Google Account Help: Sign in with backup codes", G_BACKUP_URL),
 })
 GT_STEPS = [
  ("Check you can use it", "You need to be 18 or over, signed in with a personal Google account (not a work or school one), with Gemini History on. It's free in the US, Canada, India, Japan, South Korea and Australia; elsewhere it needs Google AI Pro or Ultra, and it isn't offered in the EEA, UK, Switzerland or Nigeria."),
@@ -2489,6 +2524,8 @@ GT_FAQ = [
   "In the US, open the Channels page (in the Gemini app: Settings, then Channels; on the web: gemini.google.com/channels). Turn on Email with Gemini, then forward or send emails to gemini@google.com; or set up Text with Gemini and verify your phone number. Texts aren't end-to-end encrypted, so don't text anything private.", None),
  ("Is it safe to let Gemini work in my Gmail?",
   "Start read-only and keep confirmations on. Google says Gemini is designed to always ask before sending messages, deleting data, buying or submitting forms, but warns that emails and web pages can hide instructions aimed at the agent (prompt injection). Don't schedule sensitive tasks, and never type passwords or card numbers into a task.", None),
+ ("What if my Google account gets locked while Gemini is connected?",
+  "Set up recovery before you hand Gemini real jobs. Google's Account Help says to add a recovery phone and a recovery email (one you use, not the same Gmail) so you can get back in if you're locked out, and you can print a set of backup codes from Security & sign-in, 2-Step Verification. Google also says not to use a Google Voice number as your recovery phone, and that you can't add recovery info once you're already locked out.", None),
 ]
 _gt_tbl = "".join(f'<tr><th scope="row">{e(a)}</th><td class="small">{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in GT_PLANS)
 gtb, gtld = crumbs([("Home", "/"), ("What is an AI agent?", "/what-can-bots-do/"), ("How to use Tasks in Gemini", None)])
@@ -2501,7 +2538,8 @@ gt_body = f"""<article class="wrap narrow explainer">{gtb}
 <li><b>Chat answers; Task does.</b> In Task mode Gemini works on a job in the background, using your Connected Apps, websites you're signed into, your files and more, and shows its plan and progress as it goes ({C('g_tasks', 'Gemini Help')}).</li>
 <li><b>Three building blocks.</b> A <b>task</b> is the goal, a <b>schedule</b> says when it runs (a time, or an event like a new email), and a <b>skill</b> is reusable instructions for how to do it ({C('g_sched', 'Gemini Help')}).</li>
 <li><b>It can use a browser.</b> Either your own Chrome on a computer (which must stay awake) or a separate remote browser in the cloud. Some steps, like signing in, pause until you take over.</li>
-<li><b>New in the US:</b> it can phone businesses, pay with Google Pay after you approve, and take jobs by email or text ({C('g_blog_tasks', 'Google')}).</li></ul>
+<li><b>New in the US:</b> it can phone businesses, pay with Google Pay after you approve, and take jobs by email or text ({C('g_blog_tasks', 'Google')}).</li>
+<li><b>On a Mac, it can also use your apps (paid plans).</b> Since Nov 19, 2026, computer use in the Gemini app for Mac clicks and types through desktop apps in a separate window, and you approve key actions. It's rolling out in English in the US for Google AI Plus, Pro and Ultra, on Apple silicon Macs with macOS 15 or later ({C('g_cu_mac', 'Google')}).</li></ul>
 <p class="small">New to agents? Read <a href="{u('/what-can-bots-do/')}">what an AI agent is, in simple terms</a>.</p></section>
 <section class="reveal" id="steps"><h2>How to set up your first task: {len(GT_STEPS)} steps</h2><ol class="rules">{''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for t, d in GT_STEPS)}</ol>
 <p>Paste this as your first task. It only reads, so it's a safe test:</p>
@@ -2526,12 +2564,13 @@ gt_body = f"""<article class="wrap narrow explainer">{gtb}
 <li><b>Keep confirmations on.</b> Google says Gemini is designed to always ask before sending messages, deleting data, buying, paying or submitting forms, even if you chose “Always allow” for routine steps.</li>
 <li><b>Watch Google Tasks.</b> Google's help says Gemini can add, change and delete many reminders in Google Tasks at once without asking, so word those requests carefully.</li>
 <li><b>Treat what it reads as untrusted.</b> Emails and web pages can hide instructions meant for the agent (prompt injection). See <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email?</a></li>
-<li><b>Clean up after sensitive jobs.</b> Settings, then Browser, then Delete remote browser data. To stop everything: Settings, then Task settings, then Turn off. Schedules pause and your tasks and files are kept; remote browser data is deleted.</li></ol></section>
+<li><b>Clean up after sensitive jobs.</b> Settings, then Browser, then Delete remote browser data. To stop everything: Settings, then Task settings, then Turn off. Schedules pause and your tasks and files are kept; remote browser data is deleted.</li></ol>
+{GOOGLE_RECOVERY_NOTE}</section>
 <section class="reveal" id="compare"><h2>Tasks in Gemini vs other agents</h2>
-<p>On ChatGPT, the same kind of job now runs in ChatGPT Work on paid plans (<a href="{u(AGENTMODE_GUIDE)}">what replaced ChatGPT agent mode</a>). To compare plans and approvals across ChatGPT dots, Grok Bot, Meta Muse, Claude Cowork and Gemini, see <a href="{u(PA_GUIDE)}">personal AI agents compared</a>. Want an agent you run yourself, with your own model and cron schedules? Hermes Agent is free and open source: <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> ({C('hm_cron', 'Hermes scheduled tasks')}).</p></section>
+<p>On ChatGPT, the same kind of job runs in ChatGPT Work: every plan in the desktop app, Plus and up on the web and phone (<a href="{u(WORK_GUIDE)}">how to use ChatGPT Work</a>). On Claude it's <a href="{u(CW_GUIDE)}">Claude Cowork</a> (paid plans). To compare plans and approvals across ChatGPT dots, Grok Bot, Meta Muse, Claude Cowork and Gemini, see <a href="{u(PA_GUIDE)}">personal AI agents compared</a>. Want an agent you run yourself, with your own model and cron schedules? Hermes Agent is free and open source: <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> ({C('hm_cron', 'Hermes scheduled tasks')}).</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(GT_FAQ)}</section>
 <section class="glass explain-card"><h2>Next step</h2><p>Before you connect Gmail or Google Pay, run the free <a href="{u('/bot-checkup/')}">Bot Checkup</a> for the Gemini settings worth changing. Then write your first task's rules in the free <a href="{u('/bot-instructions/')}">bot instruction builder</a> (no sign-up, nothing stored), then paste them into Gemini's Task box. Or follow a <a href="{u('/blueprints/')}">blueprint</a> step by step.</p></section>
-<section class="reveal"><h2>Sources</h2>{_src_list(['g_blog_tasks','g_tasks','g_sched','g_9to5_chan','hm_cron'])}</section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['g_blog_tasks','g_tasks','g_sched','g_9to5_chan','g_cu_mac','g_recovery','g_backup','hm_cron'])}</section>
 </article>"""
 page(GT_GUIDE, "How to use Gemini Tasks (free): set up your first task", _gt_desc, gt_body,
      [gtld, _art_ld(GT_GUIDE, "How to use Tasks in Gemini (now free): your first task, step by step", _gt_desc, published="2026-11-18"), _faq_ld(GT_FAQ),
@@ -2728,7 +2767,7 @@ dot_body = f"""<article class="wrap narrow explainer">{dotb}
 <li><b>Know that Pause isn't everything.</b> Stop scheduled and delegated tasks separately, and remember stopping doesn't undo what's already done.</li></ol>
 <p class="small">More: <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email?</a> · free <a href="{u('/bot-checkup/')}">Bot Checkup</a> for the dots settings worth changing.</p></section>
 <section class="reveal" id="compare"><h2>ChatGPT dots vs other agents</h2>
-<p>No dot yet? Free options: <a href="{u(GT_GUIDE)}">Tasks in Gemini</a> (free in six countries) and <a href="{u(MUSE_GUIDE)}">Meta Muse</a> (free with a usage limit). For one-off tasks inside ChatGPT, use ChatGPT Work (<a href="{u(AGENTMODE_GUIDE)}">what replaced agent mode</a>). Prefer an agent you run yourself and chat with on your phone? <a href="{u(TG_GUIDE)}">Connect Hermes Agent to Telegram</a>. Side by side: <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a>.</p></section>
+<p>No dot yet? Free options: <a href="{u(GT_GUIDE)}">Tasks in Gemini</a> (free in six countries) and <a href="{u(MUSE_GUIDE)}">Meta Muse</a> (free with a usage limit). For one-off tasks inside ChatGPT, use ChatGPT Work (<a href="{u(WORK_GUIDE)}">how to use ChatGPT Work</a>). Prefer an agent you run yourself and chat with on your phone? <a href="{u(TG_GUIDE)}">Connect Hermes Agent to Telegram</a>. Side by side: <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a>.</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(DOT_FAQ)}</section>
 <section class="glass explain-card"><h2>Next step</h2><p>Write your dot's first job in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored), or follow a <a href="{u('/blueprints/')}">blueprint</a> step by step.</p></section>
 <section class="reveal"><h2>Sources</h2>{_src_list(['dots_help','dots_learn','verge_dots_plus','dots_intro'])}</section>
@@ -2925,7 +2964,7 @@ cw_body = f"""<article class="wrap narrow explainer">{cwb}
 <li><b>Know how to clean up.</b> Delete a task from its ⋮ menu: it leaves your history at once and Anthropic's storage within 30 days. Pause scheduled tasks you no longer need.</li></ol>
 <p class="small">More: <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email?</a> · free <a href="{u('/bot-checkup/')}">Bot Checkup</a> for settings worth changing in your assistant.</p></section>
 <section class="reveal" id="compare"><h2>Claude Cowork vs other agents</h2>
-<p>No paid Claude plan? Free options: <a href="{u(GT_GUIDE)}">Tasks in Gemini</a> (free in six countries) and <a href="{u(MUSE_GUIDE)}">Meta Muse</a> (free with a usage limit). On ChatGPT Pro or Plus, the closest thing is a <a href="{u(DOTS_GUIDE)}">ChatGPT dot</a>. Want everything to stay on your own computer? Anthropic points to Claude Code in the desktop app; open-source options are in <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a>. Side by side: <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse (plus Claude Cowork)</a>.</p></section>
+<p>No paid Claude plan? Free options: <a href="{u(GT_GUIDE)}">Tasks in Gemini</a> (free in six countries) and <a href="{u(MUSE_GUIDE)}">Meta Muse</a> (free with a usage limit). On ChatGPT Pro or Plus, the closest thing is a <a href="{u(DOTS_GUIDE)}">ChatGPT dot</a>, or <a href="{u(WORK_GUIDE)}">ChatGPT Work</a> for one-off jobs. Want everything to stay on your own computer? Anthropic points to Claude Code in the desktop app; open-source options are in <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a>. Side by side: <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse (plus Claude Cowork)</a>.</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(CW_FAQ)}</section>
 <section class="glass explain-card"><h2>Next step</h2><p>Write your first task in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored), or follow a <a href="{u('/blueprints/')}">blueprint</a> step by step.</p></section>
 <section class="reveal"><h2>Sources</h2>{_src_list(['cw_help','cw_sched','cw_surf','cw_guide','cw_acad','cl_price'])}</section>
@@ -2934,6 +2973,181 @@ page(CW_GUIDE, "How to use Claude Cowork: plans, setup, first task", _cw_desc, c
      [cwld, _art_ld(CW_GUIDE, "How to use Claude Cowork: setup, first task and safe settings", _cw_desc, published="2026-12-01"), _faq_ld(CW_FAQ),
       {"@context": "https://schema.org", "@type": "HowTo", "name": "How to start a task in Claude Cowork", "description": _cw_desc,
        "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(CW_STEPS)]}], og_type="article")
+
+# ----- 17. How to set up OpenClaw (2026-12-02, weekly SEO run) -----
+SRC.update({
+ "oc_pair": ("OpenClaw docs: Pairing", "https://docs.openclaw.ai/channels/pairing"),
+ "oc_tg": ("OpenClaw docs: Telegram", "https://docs.openclaw.ai/channels/telegram"),
+ "oc_uninst": ("OpenClaw docs: Uninstall", "https://docs.openclaw.ai/install/uninstall"),
+})
+OCS_STEPS = [
+ ("Pick the computer it will live on", "OpenClaw runs on macOS, Linux or Windows, and its Gateway keeps running in the background so you can message it all day. Security teams advise a spare computer or a separate virtual machine with its own accounts, not the laptop that holds your bank and work logins."),
+ ("Have an AI model ready", "Onboarding can reuse an existing Claude Code or Codex login, or you can paste an API key from a model provider. You pay that provider (or use the plan you already have); OpenClaw itself is free."),
+ ("Run the installer", "macOS, Linux or WSL2: curl -fsSL https://openclaw.ai/install.sh | bash. Windows PowerShell: iwr -useb https://openclaw.ai/install.ps1 | iex. On Windows the docs recommend the Windows Hub desktop app as the easiest route. The installer adds Node if it's missing and starts onboarding."),
+ ("Choose Quick start in onboarding", "Quick start finds the AI access you already have, checks it with a real reply, saves the settings and opens the dashboard. Say Yes to “Keep OpenClaw running in the background?” if you want it always on. Custom setup walks through every option."),
+ ("Check it's running", "Run openclaw gateway status (it should be listening on port 18789), then openclaw dashboard to open the Control UI in your browser and send one test message."),
+ ("Run the security audit", "Run openclaw security audit. The defaults keep the Gateway on your own machine and make strangers who message your bot wait for a pairing code; the audit tells you if a setting has drifted."),
+ ("Connect one chat app last", "Telegram is the fastest (just a bot token). Unknown senders get an 8-character pairing code; approve yourself with openclaw pairing approve telegram <CODE>, and nobody else."),
+]
+OCS_FAQ = [
+ ("How do I set up OpenClaw?",
+  "Install it with the official script (curl -fsSL https://openclaw.ai/install.sh | bash on macOS, Linux or WSL2; iwr -useb https://openclaw.ai/install.ps1 | iex in Windows PowerShell), choose Quick start in onboarding, then check openclaw gateway status and open openclaw dashboard to send a test message. Run openclaw security audit before you connect any chat app.", None),
+ ("Is OpenClaw free?",
+  "The software is free and open source. The OpenClaw Foundation says it has no paid tier, no hosted service and no token. You pay for the AI model you connect, or reuse a plan you already have (onboarding can use an existing Claude Code or Codex login). A local model can keep everything on your own computer.", None),
+ ("How do I install OpenClaw on Windows?",
+  "The docs recommend the native Windows Hub companion app (a signed installer) as the easiest desktop route. For the command line, run iwr -useb https://openclaw.ai/install.ps1 | iex in PowerShell. A WSL2 Gateway with the Linux installer also works.", None),
+ ("How do I set up OpenClaw on a Mac?",
+  "Run curl -fsSL https://openclaw.ai/install.sh | bash in Terminal; it installs Node 26 if you don't have it and starts onboarding. There is also a macOS menu bar app on OpenClaw's GitHub releases page. The background Gateway runs as a LaunchAgent.", None),
+ ("How do I connect OpenClaw to Telegram?",
+  "Create a bot with Telegram's @BotFather, add its token to OpenClaw (onboarding or openclaw channels add), then message your bot. You'll get a pairing code; approve it with openclaw pairing list telegram and openclaw pairing approve telegram <CODE>. Codes expire after an hour.", None),
+ ("Is it safe to set up OpenClaw on my main computer?",
+  "Security teams advise against it. Microsoft's security team recommends a dedicated virtual machine or separate device with its own accounts. OpenClaw's defaults are conservative (Gateway on loopback, pairing for unknown senders), but the agent can run tools with whatever access you give it.", None),
+ ("OpenClaw setup isn't working. What do I do?",
+  "Run openclaw triage: it runs read-only health checks and writes a diagnosis you can read or hand to a coding agent, with secrets left out. openclaw doctor shows the findings directly. If the shell says openclaw isn't found, npm's global folder is usually missing from your PATH.", None),
+ ("How do I uninstall OpenClaw?",
+  "Run openclaw uninstall --dry-run --all to preview what would be removed, then openclaw uninstall (or --all for everything: service, state, workspace and app). Move any workspace you want to keep first.", None),
+]
+_ocs_steps_html = ''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for t, d in OCS_STEPS)
+ocsb, ocsld = crumbs([("Home", "/"), ("OpenClaw vs Hermes Agent", CLAW_GUIDE), ("How to set up OpenClaw", None)])
+_ocs2_desc = mdesc("How to set up OpenClaw safely on Mac, Windows or Linux: the official installer, Quick start onboarding, a test chat, the security audit and Telegram pairing.")
+ocsetup_body = f"""<article class="wrap narrow explainer">{ocsb}
+<header class="page-head"><p class="eyebrow">Beginner guide · OpenClaw</p><h1 class="kinetic-sm">How to set up OpenClaw safely (Mac, Windows, Linux)</h1>
+<p class="lead"><b>Short answer:</b> run the official installer (<code>curl -fsSL https://openclaw.ai/install.sh | bash</code> on a Mac or Linux, or the PowerShell one on Windows), pick <b>Quick start</b>, check <code>openclaw gateway status</code>, open <code>openclaw dashboard</code> and send one test message. Then run <code>openclaw security audit</code> before you connect Telegram or any other app. OpenClaw is free; you pay for the AI model you connect ({C('oc_start', 'OpenClaw docs')}).</p>
+{_byline()}<p class="small muted">Every command is from OpenClaw's official docs, linked inline and checked {MOD_NICE}. OpenClaw updates often; if a step looks different, follow the linked page.</p></header>
+<section class="glass explain-card reveal" id="before"><h2>Before you start</h2><ul class="big-list">
+<li><b>What OpenClaw is.</b> A free, open-source AI assistant you run on your own computer or server. It answers in chat apps you already use (Telegram, WhatsApp, Discord, Slack, iMessage and more) and can browse, handle files and run scheduled jobs ({C('oc_what', 'OpenClaw FAQ')}).</li>
+<li><b>A machine you don't mind giving to an agent.</b> Microsoft's security team advises a dedicated virtual machine or spare device with its own accounts ({C('ms_oc', 'Microsoft Security Blog')}). Why: <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a></li>
+<li><b>An AI model.</b> Onboarding can reuse a Claude Code or Codex login, or an API key. Costs: <a href="{u(CHEAPMODEL_GUIDE)}">switch OpenClaw to a cheaper model</a> and set a cap with {_ua('set-ai-spend-limits-and-alerts')}.</li>
+<li><b>Node.js</b> 24.16+ or 26.1+ (26 recommended). The installer adds it if it's missing ({C('oc_install', 'install docs')}).</li></ul></section>
+<section class="reveal" id="steps"><h2>How to set up OpenClaw: {len(OCS_STEPS)} steps</h2><ol class="rules">{_ocs_steps_html}</ol></section>
+<section class="reveal" id="install"><h2>The install commands</h2>
+<h3>macOS, Linux or WSL2</h3>
+{copybox("curl -fsSL https://openclaw.ai/install.sh | bash", "Terminal (macOS, Linux, WSL2)", "oc-unix")}
+<h3>Windows (PowerShell)</h3>
+{copybox("iwr -useb https://openclaw.ai/install.ps1 | iex", "PowerShell (Windows)", "oc-win")}
+<p>Prefer an app? Windows: the Windows Hub companion app (a signed installer). Mac: the menu bar app from OpenClaw's GitHub releases ({C('oc_install', 'install docs')}). Already manage Node yourself? <code>npm install -g openclaw@latest</code>, then <code>openclaw onboard --install-daemon</code>.</p>
+<p class="small">Piping a web script into your shell means trusting that site. Copy the command only from the official docs page.</p></section>
+<section class="glass explain-card reveal" id="check"><h2>Check it works before you add anything</h2>
+{copybox("openclaw gateway status\nopenclaw dashboard\nopenclaw security audit", "Run these three", "oc-check")}
+<ul class="big-list"><li><b>Status</b> should show the Gateway listening on port 18789.</li>
+<li><b>Dashboard</b> opens the Control UI in your browser. Type a message; you should get an AI reply ({C('oc_start', 'Getting started')}).</li>
+<li><b>Security audit</b> checks your settings against OpenClaw's safe defaults: Gateway bound to your own machine, unknown DMs answered with a pairing code, groups allowlisted ({C('oc_sec', 'OpenClaw security')}).</li></ul></section>
+<section class="reveal" id="telegram"><h2>Connect Telegram (or another chat app)</h2>
+<p>The docs call Telegram the fastest channel to set up: it only needs a bot token from @BotFather. The default DM policy is <b>pairing</b>: a stranger who messages your bot gets a code and nothing happens until you approve it ({C('oc_tg', 'OpenClaw Telegram docs')}).</p>
+{copybox("openclaw pairing list telegram\nopenclaw pairing approve telegram <CODE>", "Approve your own pairing code", "oc-pair")}
+<p class="small">Codes are 8 characters and expire after an hour. Approve only yourself. You can also approve in the dashboard under Settings, then Channels, then DM access requests ({C('oc_pair', 'Pairing docs')}). Running Hermes Agent instead? <a href="{u(TG_GUIDE)}">Hermes Agent Telegram setup</a>.</p></section>
+<section class="reveal warn glass" id="safety"><h2>Before you let it act: 6 rules</h2><ol class="rules">
+<li><b>Use a spare machine and separate accounts.</b> Not your main email or bank logins ({C('ms_oc', 'Microsoft')}).</li>
+<li><b>Keep the Gateway private.</b> Don't expose it to the internet; if you must reach it remotely, read OpenClaw's exposure runbook first ({C('oc_sec', 'OpenClaw security')}).</li>
+<li><b>Keep pairing on.</b> Never set the DM policy to open; approve only people you know.</li>
+<li><b>Treat skills as code.</b> Install only skills from authors you trust and read them first: <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a></li>
+<li><b>Treat what it reads as untrusted.</b> Emails and web pages can hide instructions for the agent ({C('oc_pi', 'OpenClaw prompt injection')}): {_ua('keep-hidden-instructions-in-email-from-steering-your-bot')}.</li>
+<li><b>Start read-only, and back it up.</b> A morning summary before anything that sends, buys or deletes; then {_ua('back-up-your-ai-agent-and-move-it-to-a-new-computer')} and {_ua('keep-an-ai-agent-from-deleting-your-files')}.</li></ol></section>
+<section class="reveal" id="fix"><h2>If setup fails</h2>
+<div class="table-wrap glass"><table class="rank-table"><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><td><code>openclaw</code> not found</td><td class="small">npm's global folder isn't on your PATH. Check <code>node -v</code> and <code>npm prefix -g</code> ({C('oc_install', 'install docs')})</td></tr>
+<tr><td>No reply in the dashboard</td><td class="small">Run <code>openclaw onboard</code> again to re-check the model sign-in or key</td></tr>
+<tr><td>Bot connected, but it ignores you</td><td class="small">Check for a pending pairing code: <code>openclaw pairing list telegram</code></td></tr>
+<tr><td>Anything else</td><td class="small"><code>openclaw triage</code> (read-only checks, secrets left out) or <code>openclaw doctor</code> ({C('oc_start', 'Getting started')})</td></tr></tbody></table></div>
+<p class="small">To remove it: <code>openclaw uninstall --dry-run --all</code> shows what would go, then <code>openclaw uninstall</code>. Move any workspace you want to keep first ({C('oc_uninst', 'Uninstall docs')}).</p></section>
+<section class="reveal" id="next"><h2>What to hand it first</h2><p>Any of our {len(bps)} <a href="{u('/blueprints/')}">blueprints</a> works as instructions for OpenClaw. Good first ones: {_ba('morning-inbox-briefing')} and {_ba('web-page-watcher')}. Still choosing? <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a> (Hermes has a desktop app: <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a>) or <a href="{u(ALT_GUIDE)}">OpenClaw alternatives for beginners</a>. Rather not run a computer at all? <a href="{u(PA_GUIDE)}">Hosted personal agents compared</a>.</p></section>
+<section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(OCS_FAQ)}</section>
+<section class="glass explain-card"><h2>Next step</h2><p>Write your first job's rules in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored) or with the <a href="{u(INSTR_GUIDE)}">6-part AI agent instructions template</a>, then paste them into the dashboard chat.</p></section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['oc_start','oc_install','oc_sec','oc_pair','oc_tg','oc_what','oc_pi','oc_uninst','ms_oc'])}</section>
+</article>"""
+page(OCSETUP_GUIDE, "How to set up OpenClaw safely (Mac, Windows, Linux)", _ocs2_desc, ocsetup_body,
+     [ocsld, _art_ld(OCSETUP_GUIDE, "How to set up OpenClaw safely (Mac, Windows, Linux)", _ocs2_desc, published="2026-12-02"), _faq_ld(OCS_FAQ),
+      {"@context": "https://schema.org", "@type": "HowTo", "name": "How to set up OpenClaw", "description": _ocs2_desc,
+       "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(OCS_STEPS)]}], og_type="article")
+
+# ----- 18. How to use ChatGPT Work (2026-12-02, weekly SEO run) -----
+WORK_STEPS = [
+ ("Open ChatGPT and switch to Work", "On chatgpt.com or the phone app, select Work instead of Chat (on mobile: tap the message box, then the model name, then Work). In the desktop app, pick ChatGPT from the menu, then Work from the toggle."),
+ ("Pick where it works", "Start a new chat for a one-off job, or open a project to keep files and instructions together. In the desktop app you can also open one local folder; give it only the files the job needs."),
+ ("Connect only the apps this job needs", "Go to Settings, then Plugins, and connect an app such as Gmail or Google Drive. Review the permissions the provider asks for. In a prompt, type @ and the app name to point Work at it."),
+ ("Describe the finished result", "Say what you want to end up with, which sources to use, what it must not do and when to stop for your review. Paste the starter task below. Use Chat instead for quick questions."),
+ ("Follow along and approve", "Work shows its progress. You can answer questions, change direction, and approve or decline important actions, like sending a message or changing data in an app."),
+ ("Check the result", "Open the file or answer it made and compare it with the sources. Ask for changes in the same chat."),
+ ("Repeat it on a schedule", "Once it works, ask “do this every Monday at 8am”, or on the web open Scheduled in the sidebar and choose New task. Check the first few runs."),
+]
+WORK_PROMPT = """Job: look through my Gmail from the last 7 days for bills, renewals and appointment emails.
+Make: one table with date, who it's from, what it's about, amount (if any), due date (if any), and what I need to do.
+Use only: @Gmail, read-only. Don't search the web.
+Never: send, reply, delete, archive, unsubscribe or pay anything. Don't open links inside the emails.
+Ask me first: before any step that changes something or contacts anyone.
+If unsure: write "check" instead of guessing.
+Result: the table, then 5 lines on what's due in the next 2 weeks. Stop there for my review."""
+WORK_PLANS = [
+ ("Free and Go", "Desktop app only", "3 active scheduled tasks (on Free, at most once a day); no event-triggered tasks"),
+ ("Plus", "Desktop, web and mobile", "5 active scheduled tasks; event triggers (Gmail, Slack, GitHub)"),
+ ("Pro", "Desktop, web and mobile", "15 active scheduled tasks; event triggers"),
+ ("Business, Enterprise, Edu", "Desktop, web and mobile", "Your admin controls access; Business and Edu 10, Enterprise 15 active scheduled tasks"),
+]
+WORK_FAQ = [
+ ("How do I use ChatGPT Work?",
+  "Open ChatGPT, select Work instead of Chat, and describe the finished result you want: the sources to use, what it must not do, and when to stop for your review. Work makes a plan, uses your files and connected apps, and asks before important actions. Once a task works, ask it to repeat on a schedule.", None),
+ ("Is ChatGPT Work free?",
+  "Partly. OpenAI says ChatGPT Work is available to all plans in the desktop app, including Free and Go, within your plan's usage limits. On the web and the phone app it's for Plus, Pro, Business, Enterprise and Edu. Work shares its usage allowance with Codex.", None),
+ ("How do I use ChatGPT Work on my phone?",
+  "On a paid plan, open the ChatGPT app. If you see Explore, start a new chat from Home, tap the message box, tap the model name and choose Work. Cloud Work chats sync between web, phone and desktop, so you can start on one and check on another.", None),
+ ("What's the difference between ChatGPT Chat and Work?",
+  "Chat is for quick answers, explanations and short drafts. Work is an agent for longer, multi-step jobs with a clear outcome: it uses your files, plugins and approved tools, and produces documents, spreadsheets, presentations or recurring updates you review.", None),
+ ("Is ChatGPT Work the same as agent mode?",
+  "It replaced it. OpenAI's help page says ChatGPT agent is no longer available and points to ChatGPT Work for longer, multi-step tasks. Web tasks moved to the cloud browser.", None),
+ ("Can ChatGPT Work run tasks on a schedule?",
+  "Yes. Ask it in the chat or use Scheduled, then New task, on the web. Paid plans can run tasks up to hourly at exact times; Free can run once a day in a general window. Plus and up can also trigger a Work task from a new Gmail message, a Slack message or GitHub activity.", None),
+ ("Can ChatGPT Work use files on my computer?",
+  "Only in the desktop app, in a folder you open and allow. Work on the web and phone can't reach your computer's files. OpenAI notes that messages and task context may be stored in the cloud even when work runs locally.", None),
+ ("Is ChatGPT Work safe?",
+  "It asks before important actions, and a task that needs approval pauses until you review it. But it acts with the access you give it, and emails and web pages can carry hidden instructions. Connect only the apps a job needs, start read-only, and keep approvals on for sending, buying or deleting.", None),
+]
+_work_tbl = "".join(f'<tr><th scope="row">{e(a)}</th><td class="small">{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in WORK_PLANS)
+wkb, wkld = crumbs([("Home", "/"), ("What is an AI agent?", "/what-can-bots-do/"), ("How to use ChatGPT Work", None)])
+_wk_desc = mdesc("How to use ChatGPT Work: switch from Chat to Work, connect only the apps you need, a safe first task to copy, which plans get it (Free on desktop) and scheduling.")
+work_body = f"""<article class="wrap narrow explainer">{wkb}
+<header class="page-head"><p class="eyebrow">Beginner guide · ChatGPT</p><h1 class="kinetic-sm">How to use ChatGPT Work: your first task, step by step</h1>
+<p class="lead"><b>Short answer:</b> open ChatGPT, select <b>Work</b> instead of Chat, and describe the finished result you want, the sources it may use and when to stop for your review. Work plans the job, uses your files and connected apps, asks before important actions, and hands back a document, spreadsheet or update. It's in the desktop app on every plan, including Free and Go, and on the web and phone for Plus, Pro, Business, Enterprise and Edu ({C('work_page', 'OpenAI')}).</p>
+{_byline()}<p class="small muted">Facts come from OpenAI's help center and ChatGPT Learn, linked inline and checked {MOD_NICE}. OpenAI changes menus often; yours may look different.</p></header>
+<section class="glass explain-card reveal" id="what-it-is"><h2>What ChatGPT Work is</h2><ul class="big-list">
+<li><b>Chat answers; Work does the job.</b> Use Chat for a quick answer or short draft. Use Work when you want a finished result: a brief, a comparison spreadsheet, a deck, or a recurring update you review ({C('work_learn', 'ChatGPT Learn')}).</li>
+<li><b>It replaced agent mode.</b> OpenAI retired ChatGPT agent and points to Work for longer, multi-step tasks: <a href="{u(AGENTMODE_GUIDE)}">ChatGPT agent mode is gone</a>.</li>
+<li><b>It runs in the cloud on web and phone.</b> In the desktop app it can also use a local folder, desktop apps and a browser, with your permission ({C('oai_work', 'OpenAI Help')}).</li>
+<li><b>You stay in the loop.</b> You can follow progress, answer questions, change direction and approve important actions.</li></ul>
+<p class="small">New to agents? Read <a href="{u('/what-can-bots-do/')}">what an AI agent is, in simple terms</a>.</p></section>
+<section class="reveal" id="steps"><h2>How to use ChatGPT Work: {len(WORK_STEPS)} steps</h2><ol class="rules">{''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for t, d in WORK_STEPS)}</ol>
+<p>Paste this as your first task. It only reads your email and writes one table, so it's a safe test:</p>
+{copybox(WORK_PROMPT, "First task for ChatGPT Work (read-only)", "work-prompt")}
+<p class="small">Sources: {C('oai_work', 'ChatGPT Work and Codex')}, {C('work_web', 'ChatGPT on the web')}, {C('oai_apps', 'connecting apps')}. Writing a different job? Use the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> or the <a href="{u(INSTR_GUIDE)}">6-part AI agent instructions template</a>.</p></section>
+<section class="reveal" id="plans"><h2>Which ChatGPT plans include Work</h2>
+<div class="table-wrap glass"><table class="rank-table cmp-table"><thead><tr><th scope="col">Plan</th><th scope="col">Where you get Work</th><th scope="col">Scheduled tasks</th></tr></thead><tbody>{_work_tbl}</tbody></table></div>
+<p class="small">Availability from {C('work_page', 'chatgpt.com/work')} and {C('oai_work', 'OpenAI Help')}; scheduled-task limits from {C('oai_sched', 'Scheduled tasks in ChatGPT')}, checked {MOD_NICE}. Work shares one usage allowance with Codex, and longer tasks use more of it. Plan prices: <a href="{u(PRICING)}">AI price table</a>.</p></section>
+<section class="reveal" id="schedule"><h2>How to schedule a ChatGPT Work task</h2>
+<p>Ask in the chat (“every weekday at 8am, …”) or, on the web, open <b>Scheduled</b> in the sidebar and choose <b>New task</b>. Paid plans can run up to hourly at exact times; Free runs at most once a day in a window like morning or night. On Plus and up, Work can also start when a new Gmail message, Slack message or GitHub pull request arrives (an event-triggered task). If a step needs your approval, the task pauses until you review it ({C('oai_sched', 'OpenAI Help')}).</p>
+<p class="small">Step by step with ideas: {_ua('set-up-chatgpt-scheduled-tasks')}.</p></section>
+<section class="reveal" id="first-jobs"><h2>Good first tasks for ChatGPT Work</h2><ul class="big-list">
+<li><b>Forms and applications:</b> {_ua('hand-a-clunky-web-form-to-an-agent')} or {_ua('fill-out-a-job-application-faster')}.</li>
+<li><b>Research a decision:</b> {_ua('research-a-used-car-from-a-listing')} or {_ua('line-up-contractors-for-a-home-project')}.</li>
+<li><b>Paperwork:</b> {_ua('moving-checklist-and-change-of-address')}.</li>
+<li><b>Travel:</b> {_ua('book-a-flight-with-an-ai-agent')} or {_ua('get-roadside-help-abroad')}.</li></ul>
+<p>More ideas: <a href="{u('/ai-agent-examples/')}">{len(ucs)} AI agent examples</a>.</p></section>
+<section class="reveal warn glass" id="safety"><h2>Before you let it act: 6 rules</h2><ol class="rules">
+<li><b>Connect one app at a time.</b> Only what the job needs, and review the permissions on the provider's screen ({C('oai_apps', 'OpenAI Help')}).</li>
+<li><b>Say where to stop.</b> OpenAI's own tip: set boundaries like “use only these sources” or “stop before sending anything” ({C('work_learn', 'ChatGPT Learn')}).</li>
+<li><b>Approve sends, buys and deletes yourself.</b> Read what it's about to do before you click approve.</li>
+<li><b>Treat what it reads as untrusted.</b> Emails and web pages can hide instructions for the agent: {_ua('keep-hidden-instructions-in-email-from-steering-your-bot')}.</li>
+<li><b>Never paste passwords into the chat.</b> Sign in on the website itself: {_ua('let-your-bot-sign-in-without-seeing-your-passwords')}.</li>
+<li><b>Pause tasks you don't need.</b> Scheduled tasks use your allowance even when they have nothing to report.</li></ol>
+<p class="small">More: <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email?</a> · free <a href="{u('/bot-checkup/')}">Bot Checkup</a>.</p></section>
+<section class="reveal" id="compare"><h2>ChatGPT Work vs other agents</h2>
+<p>Want something always on that messages you first? That's a <a href="{u(DOTS_GUIDE)}">ChatGPT dot</a> (Pro, Business and some Plus users). On Claude, the same kind of job is <a href="{u(CW_GUIDE)}">Claude Cowork</a> (paid plans). Free with a Google account in six countries: <a href="{u(GT_GUIDE)}">Tasks in Gemini</a>. Run your own: <a href="{u(OCSETUP_GUIDE)}">set up OpenClaw</a> or <a href="{u(HMI_GUIDE)}">install Hermes Agent</a>. Side by side: <a href="{u(PA_GUIDE)}">personal AI agents compared</a>.</p></section>
+<section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(WORK_FAQ)}</section>
+<section class="glass explain-card"><h2>Next step</h2><p>Write your first task's rules in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored), then paste them into Work. Or follow a <a href="{u('/blueprints/')}">blueprint</a> step by step.</p></section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['work_page','work_learn','work_web','oai_work','oai_sched','oai_apps','oai_agent_gone'])}</section>
+</article>"""
+page(WORK_GUIDE, "How to use ChatGPT Work: plans, setup, first task", _wk_desc, work_body,
+     [wkld, _art_ld(WORK_GUIDE, "How to use ChatGPT Work: your first task, step by step", _wk_desc, published="2026-12-02"), _faq_ld(WORK_FAQ),
+      {"@context": "https://schema.org", "@type": "HowTo", "name": "How to start a task in ChatGPT Work", "description": _wk_desc,
+       "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(WORK_STEPS)]}], og_type="article")
 
 NEW_GUIDES = [(BUILD_GUIDE, "How to build an AI agent without coding", "Beginner guide: pick one job, write it in four lines, paste instructions into an agent app, test once, schedule it safely."),
               (COST_GUIDE, "How much does it cost to run an AI agent?", f"Monthly estimates for {len(_cost_rows)} everyday bots at official API prices, with the math shown."),
@@ -2951,7 +3165,9 @@ NEW_GUIDES = [(BUILD_GUIDE, "How to build an AI agent without coding", "Beginner
               (DOTS_GUIDE, "How to use ChatGPT dots: who gets it, setup, first job", "ChatGPT dots step by step: Pro, gradual Plus rollout (18+, not EU/EEA/UK/Switzerland), Business and Enterprise; open chatgpt.com/dots, set Custom rules, a read-only first job to copy, pause vs delete, and 6 safety rules."),
               (TG_GUIDE, "Hermes Agent Telegram setup: step by step, safely", "Connect Hermes Agent to Telegram: Create with QR or @BotFather + @userinfobot, hermes gateway setup, /sethome for scheduled results, group privacy mode, voice notes, and 6 safety rules."),
               (GT_GUIDE, "How to use Tasks in Gemini (free): your first task", "Tasks in Gemini (formerly Gemini Spark), free since Nov 17, 2026 in the US, Canada, India, Japan, South Korea and Australia: switch from Chat to Task, a read-only first task, schedules (free vs Pro/Ultra), emailing or texting Gemini, and 6 safety rules."),
-              (CW_GUIDE, "How to use Claude Cowork: plans, setup, first task", "Claude Cowork step by step: paid plans only (Pro from $20, Max, Ultra, Team, Enterprise), select Cowork, Manual vs Auto vs Skip approvals, one folder, a read-only first task, /schedule, and 6 safety rules.")]
+              (CW_GUIDE, "How to use Claude Cowork: plans, setup, first task", "Claude Cowork step by step: paid plans only (Pro from $20, Max, Ultra, Team, Enterprise), select Cowork, Manual vs Auto vs Skip approvals, one folder, a read-only first task, /schedule, and 6 safety rules."),
+              (OCSETUP_GUIDE, "How to set up OpenClaw safely (Mac, Windows, Linux)", "OpenClaw step by step: the official installer or Windows Hub app, Quick start onboarding, gateway status and dashboard test, openclaw security audit, Telegram pairing approval, fixes, uninstall, and 6 safety rules."),
+              (WORK_GUIDE, "How to use ChatGPT Work: plans, setup, first task", "ChatGPT Work step by step: switch from Chat to Work, connect only the apps you need, a read-only first task to copy, which plans get it (every plan on desktop; Plus and up on web and phone), scheduled and event-triggered tasks, and 6 safety rules.")]
 
 # ---------- LATEST IN AI (/news/ + /news/feed.xml) -------------------------------------
 NEWS_CATS = J("data", "news.json")["categories"]
@@ -3201,7 +3417,7 @@ page("/404.html", "Page not found", "This page doesn't exist.", f'<div class="wr
 # ---------- MACHINE FILES ------------------------------------------------------------
 idx = [{"t": x["title"], "u": u("/use-cases/" + x["slug"] + "/"), "c": CAT[x["category"]]["name"], "i": CAT[x["category"]]["icon"], "d": x["difficulty"], "h": x["_heat"], "s": search_text(x)} for x in ucs]
 idx += [{"t": "Blueprint: " + b["title"], "u": u("/blueprints/" + b["slug"] + "/"), "c": "Blueprint", "i": "⚙", "d": b["difficulty"], "h": 0, "s": norm(b["title"] + " " + b["goal"] + " " + b["watches"])} for b in bps]
-idx += [{"t": t, "u": u(pth), "c": "Guide", "i": "📘", "d": "Easy", "h": 0, "s": norm(t + " " + d + (" openclaw hermes agent nous research self-hosted open source" if pth in (CLAW_GUIDE, ALT_GUIDE, HMI_GUIDE) else "") + (" nod nanobot nanoclaw zeroclaw ironclaw alternative" if pth == ALT_GUIDE else "") + (" install setup windows mac linux desktop" if pth == HMI_GUIDE else "") + (" personal ai agent always-on dots grok bot muse cowork gemini tasks spark compare best free" if pth == PA_GUIDE else "") + (" gemini tasks task mode spark schedule scheduled free google gmail calendar email text gemini@google.com" if pth == GT_GUIDE else "") + (" meta muse muse.ai personal agent free power maximum whatsapp uk connectors permissions" if pth == MUSE_GUIDE else "") + (" chatgpt dots dot openai always-on agent plus pro business free price setup custom rules" if pth == DOTS_GUIDE else "") + (" hermes agent telegram botfather bot token gateway setup user id group privacy voice nous research" if pth == TG_GUIDE else "") + (" claude cowork anthropic pro max ultra free price schedule scheduled tasks desktop windows mac manual auto skip approvals folder" if pth == CW_GUIDE else ""))} for pth, t, d in NEW_GUIDES]
+idx += [{"t": t, "u": u(pth), "c": "Guide", "i": "📘", "d": "Easy", "h": 0, "s": norm(t + " " + d + (" openclaw hermes agent nous research self-hosted open source" if pth in (CLAW_GUIDE, ALT_GUIDE, HMI_GUIDE) else "") + (" nod nanobot nanoclaw zeroclaw ironclaw alternative" if pth == ALT_GUIDE else "") + (" install setup windows mac linux desktop" if pth == HMI_GUIDE else "") + (" personal ai agent always-on dots grok bot muse cowork gemini tasks spark compare best free" if pth == PA_GUIDE else "") + (" gemini tasks task mode spark schedule scheduled free google gmail calendar email text gemini@google.com" if pth == GT_GUIDE else "") + (" meta muse muse.ai personal agent free power maximum whatsapp uk connectors permissions" if pth == MUSE_GUIDE else "") + (" chatgpt dots dot openai always-on agent plus pro business free price setup custom rules" if pth == DOTS_GUIDE else "") + (" hermes agent telegram botfather bot token gateway setup user id group privacy voice nous research" if pth == TG_GUIDE else "") + (" claude cowork anthropic pro max ultra free price schedule scheduled tasks desktop windows mac manual auto skip approvals folder" if pth == CW_GUIDE else "") + (" openclaw open claw install setup set up windows mac linux wsl onboarding gateway dashboard telegram pairing security audit uninstall free" if pth == OCSETUP_GUIDE else "") + (" chatgpt work openai agent mode chat vs work free plus pro desktop mobile phone schedule scheduled tasks plugins gmail" if pth == WORK_GUIDE else ""))} for pth, t, d in NEW_GUIDES]
 idx.append({"t": "Bot Checkup: settings to change in your AI assistant", "u": u("/bot-checkup/"), "c": "Guide", "i": "✓", "d": "Easy", "h": 0, "s": norm("bot checkup ai assistant settings permissions approvals grok bot chatgpt dots claude duet meta muse gemini tasks house rules parent scam safety")})
 idx.append({"t": "Write bot instructions", "u": u("/bot-instructions/"), "c": "Guide", "i": "✎", "d": "Easy", "h": 0, "s": norm("write bot instructions text only chat weekly planning email draft compare quotes troubleshooting template pilot")})
 json.dump(idx, open(os.path.join(OUT, "assets", "search-index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
@@ -3264,6 +3480,8 @@ F += ["## How to use Tasks in Gemini (free): your first task", f"URL: {absu(u(GT
 F += ["## How to use Meta Muse: your first job, step by step", f"URL: {absu(u(MUSE_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(MU_STEPS)] + ["First job prompt:", MU_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in MU_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in MU_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('muse_help', 'muse_perm', 'muse_conn', 'muse_pay', 'muse_subs', 'muse_tokens', 'muse_uk', 'muse_au', 'muse_sg')] + [""]
 F += ["## How to use ChatGPT dots: setup, first job and safe settings", f"URL: {absu(u(DOTS_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(DOT_STEPS)] + ["First job prompt:", DOT_PROMPT, "Who gets dots:"] + [f"- {a}: {b} — {c}" for a, b, c in DOT_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in DOT_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('dots_help', 'dots_learn', 'verge_dots_plus', 'dots_intro')] + [""]
 F += ["## How to use Claude Cowork: setup, first task and safe settings", f"URL: {absu(u(CW_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(CW_STEPS)] + ["First task prompt:", CW_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in CW_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in CW_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('cw_help', 'cw_sched', 'cw_surf', 'cw_guide', 'cw_acad', 'cl_price')] + [""]
+F += ["## How to set up OpenClaw safely (Mac, Windows, Linux)", f"URL: {absu(u(OCSETUP_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(OCS_STEPS)] + [f"Q: {q} A: {a}" for q, a, _ in OCS_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('oc_start', 'oc_install', 'oc_sec', 'oc_pair', 'oc_tg', 'oc_what', 'oc_pi', 'oc_uninst', 'ms_oc')] + [""]
+F += ["## How to use ChatGPT Work: your first task, step by step", f"URL: {absu(u(WORK_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(WORK_STEPS)] + ["First task prompt:", WORK_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in WORK_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in WORK_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('work_page', 'work_learn', 'work_web', 'oai_work', 'oai_sched', 'oai_apps', 'oai_agent_gone')] + [""]
 F += ["## Hermes Agent Telegram setup: chat with your agent from your phone", f"URL: {absu(u(TG_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(TG_STEPS)] + ["First job prompt:", TG_PROMPT, "Telegram commands:"] + [f"- {a}: {b}" for a, b in TG_CMDS] + [f"Q: {q} A: {a}" for q, a, _ in TG_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_tg', 'hm_gw', 'hm_qs', 'hm_cron', 'hm_sec', 'hm_portal')] + [""]
 F += ["## How to switch OpenClaw or Hermes to a cheaper model", f"URL: {absu(u(CHEAPMODEL_GUIDE))}"] + [f"Q: {q} A: {a}" for q, a, _ in CHEAP_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('oc_models', 'hm_models', 'hm_prov')] + [""]
 F += ["## What is an AI agent? (in simple terms)", f"URL: {absu(u('/what-can-bots-do/'))}"] + [f"- {q} {a}" for q, a in EXPLAIN_FAQ] + [""]
