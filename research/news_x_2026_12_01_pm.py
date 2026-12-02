@@ -1,4 +1,4 @@
-"""Dec 1 PM news run (covers Tue Dec 1 ~6:40 AM CT through ~2:45 PM CT): add 8 items, refresh X numbers for items dated since Nov 14.
+"""Dec 1 PM news run (covers Tue Dec 1 ~6:40 AM CT through ~2:38 PM CT): add 8 items, refresh X numbers for items dated since Nov 14.
 Raw responses: research/x_news_measure_{b2,b4,b6,b7,r1..r6}_2026_12_01_pm.json.txt (119 existing + 7 new posts), local only.
 (b1, b3, b5 came back redacted/truncated and were re-read as r1..r6 in 10-id calls.)"""
 import json, glob
