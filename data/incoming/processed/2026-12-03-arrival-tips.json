@@ -1,0 +1,46 @@
+{
+ "slug": "get-a-short-tip-from-your-bot-when-you-arrive-somewhere",
+ "title": "Get a short tip from your bot the moment you arrive somewhere",
+ "category": "travel",
+ "source_date": "2026-12-02",
+ "summary": "Your phone already knows when you arrive somewhere. Have it tell your bot, and the bot sends three short lines that fit the place: what locals order at the restaurant you just sat down in, the fastest way into town from the airport, what's on your errands list at this store, or what you promised the client whose office you just walked into. Everywhere else, it stays quiet.",
+ "what_the_bot_does": [
+  "Gets a ping from your phone when you arrive at (or leave) a place, with the place name or rough location.",
+  "Works out what kind of stop it is: a restaurant, a hotel or new neighbourhood, an airport or station, a store, a client's office.",
+  "Looks up only what helps right there: the one or two dishes locals recommend, two or three nearby spots with closing times, transit vs. taxi into town plus your hotel check-in details from email, the items on your errands list for that store, or your notes from the last visit.",
+  "Sends three or four short lines, and nothing at all at home, supermarkets, transfers, repeat stops, or when it finds nothing useful.",
+  "Never calls, books or pays without asking you first."
+ ],
+ "what_you_end_up_with": "A short, useful heads-up at the moment you need it, instead of half an hour scrolling reviews at the table or forgetting the one thing you came into the store for.",
+ "difficulty": "Medium",
+ "tools": [
+  {"id": "grok-bot", "note": "Ask for a webhook-triggered routine; the routine page shows the URL and the Authorization: Bearer key your phone sends"},
+  {"id": "home-assistant", "note": "Can send arrival webhooks too, if you already use it at home"}
+ ],
+ "prompt": "Set up a routine that runs when my phone sends you a webhook with the place I just arrived at (fields: place, event).\nOnly act when I'm more than [50] km from home, or when the place is one of these: [list stores or client offices you care about]. Do nothing at home.\nWhen I arrive:\n1. Restaurant, bar or cafe: check the local subreddit and reviews for the 1-2 dishes people keep naming here, plus any quirk (cash only, paid table bread, what to skip).\n2. Hotel or first stop in a new neighbourhood: 2-3 local spots within a 10-minute walk, with closing or sell-out times. Skip chains and listicles.\n3. Airport or main station: fastest transit vs. taxi into town at this hour, plus my hotel check-in details from my email.\n4. One of my stores: anything on my [errands list] I can get here.\n5. One of my client offices: what I promised last time, what's still open, and the decision needed today, from [client notes].\nKeep replies to 3-4 short lines. Say nothing at pharmacies, supermarkets, transfers, repeat stops, or when you find nothing specific. Never call, book or pay without asking me.\nThen show me where to find this routine's webhook URL and key so I can set up my phone.",
+ "setup": [
+  "Paste the prompt into your bot. It creates a routine with a webhook trigger. Open the routine to copy its URL and its Authorization: Bearer key, and keep both private.",
+  "On an iPhone, open Shortcuts, then Automation, and add an Arrive automation for a place (a store, a client's office). Add Get Contents of URL: paste the URL, set Method to POST, add the header Authorization with Bearer and your key, and a JSON body with place and event = arrive. Set it to run immediately.",
+  "For trips to places you haven't saved, a location-history app that sends arrival webhooks (the Timeline guide below; Home Assistant or OwnTracks also can) fires at every new stop instead of only saved places.",
+  "Tap play on the Shortcut to test it. A 200 reply only means the run started; check the bot's chat for the actual message.",
+  "Try it for a week and count how often the tip was right and how often you used it. Tighten the 'say nothing' rules if it gets chatty."
+ ],
+ "watch_out": [
+  "Keep the webhook URL and key private. Anyone who has both can start your routine.",
+  "Location apps wait a few minutes before counting a stop, so walking past a shop doesn't fire. It's fine at a restaurant table but too slow for a quick coffee, and in narrow streets the phone may pick the place next door (Timeline guide).",
+  "Turning on location in the bot app alone won't do this: in Grok Bot the phone's automation sends the signal and the routine does the work (Bot in Practice write-up of Michael Fenech's guide).",
+  "Small towns have thin Reddit threads. Tell the bot to stay quiet when it finds nothing specific instead of guessing.",
+  "It needs mobile data to send the ping. Check what your phone app sends; the Timeline app says it sends only the resolved stop, not raw GPS."
+ ],
+ "sources": [
+  {"label": "Reddit r/GrokBot, u/marcelmarais (2026-12-02), 'How I stay present while travelling with Grok Bot': a Grok Bot webhook runs in the background whenever he's more than 100 km from home; at a restaurant it checks the local subreddit for the 1-2 dishes people recommend, at a new hotel or neighbourhood it sends 2-3 nearby spots, at an airport or station it sends transit vs. cab plus hotel check-in details from email, and stays silent at pharmacies, supermarkets and repeat stops", "url": "https://www.reddit.com/r/GrokBot/comments/1ybgaaz/how_i_stay_present_while_travelling_with_grok_bot/", "kind": "reddit"},
+  {"label": "Timeline guide by Marcel Marais (updated 2026-12-02), 'Staying present when you travel with Grok Bot': the full routine prompt (only run when more than 50 km from home), setup with arrival webhooks, and caveats (visit detection waits a few minutes; needs mobile data; only resolved stops are sent). The author builds the Timeline app", "url": "https://timeline.place/guides/grok-bot-travel", "kind": "article"},
+  {"label": "X Article by @Michael_Fenech_ (2026-11-28), 'How to put Grok Bot to work when you arrive at or leave a location': iPhone Arrive and Leave automations call a webhook routine; arrival brings up what you promised a client, departure asks 'What did you agree to?' and drafts the follow-up (24 likes / 3 reposts / 63 bookmarks / 5,726 views, measured 2026-12-03)", "url": "https://x.com/Michael_Fenech_/status/2126787483279257940", "kind": "x"},
+  {"label": "Bot in Practice case write-up (read 2026-12-03) of Michael Fenech's guide: step-by-step Shortcuts setup (Arrive, Get Contents of URL, POST, Authorization: Bearer header, JSON body) and the note that Grok Bot location access alone won't start this; labeled a setup tutorial, not a results report", "url": "https://botinpractice.com/cases/x-michael-fenech-location-visits/", "kind": "article"},
+  {"label": "Agent Cookbook recipe (verified 2026-10-18) from Mike P (@mikepat711): a shared Notion errands list tagged by store type; walking into a store fires a Shortcut that tells him what to grab there, and it stays quiet if there's nothing", "url": "https://agentcookbook.dev/r/grok-store-errands-ping", "kind": "article"},
+  {"label": "Grokbot Templates (read 2026-12-03): make your bot location-aware with one Apple Shortcut and a webhook routine, after Stephen Bolger's post; arrive/leave, CarPlay connects or alarm stopped can each send a label", "url": "https://grokbot-templates.com/use-cases/location-aware-bot-shortcuts-webhook", "kind": "article"},
+  {"label": "Grok Bot docs, 'Routine triggers' (read 2026-12-03): ask the Bot for a webhook trigger; the routine shows the URL and the full Authorization: Bearer header; a 200 response means a run started, not that it finished", "url": "https://docs.grok.com/grok-bot/routine-triggers", "kind": "official"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2126787483279257940", "author": "@Michael_Fenech_", "url": "https://x.com/Michael_Fenech_/status/2126787483279257940", "posted_at": "2026-11-28", "likes": 24, "reposts": 3, "replies": 2, "bookmarks": 63, "views": 5726, "measured_at": "2026-12-03"},
+ "tags": ["location", "arrive", "travel", "restaurant", "local tips", "webhook", "iphone shortcuts", "errands", "client visit", "trigger"]
+}

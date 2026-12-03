@@ -1,0 +1,112 @@
+{
+ "slug": "have-your-bot-switch-its-routines-to-start-when-something-happens",
+ "title": "Have your bot switch its routines to start when something happens",
+ "category": "work",
+ "source_date": "2026-12-02",
+ "summary": "Most bot routines run on a timer: every hour the bot wakes up, checks your inbox, finds nothing and goes back to sleep. Now a routine can start the moment something happens instead, like a reply landing or a message in Slack. Ask your bot to go through its own routines, sort which ones should react to an event and which should stay on a clock, and change nothing until you pick.",
+ "what_the_bot_does": [
+  "Lists every routine it runs: which bot, how often, and what it does.",
+  "Sorts each one into Switch (it reacts to something, like an email or a message), Keep (the time is the point, like a morning brief) or Slow down (nothing to react to, but it runs too often).",
+  "Shows you the list first, with what each switch would lose, such as a daily summary or mail that falls outside the filter.",
+  "For the ones you pick, sets a narrow trigger (a sender, a subject word, one channel) and adds a light daily or weekly backup check where a missed event would matter.",
+  "Stays quiet when nothing needs you, and gives a rough before-and-after count of runs, labeled as an estimate."
+ ],
+ "what_you_end_up_with": "Routines that react within minutes when something real arrives, instead of dozens of empty check-ins a day, and a short list showing what changed and what stayed on a schedule.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "grok-bot",
+   "note": "Since Grok Bot 1.4.0 (Nov 30, 2026) a routine can start from Gmail, the Bot's own email, Slack, Teams, GitHub, a webhook or a watched app or web page. Tell the Bot what should start it and it picks the trigger"
+  },
+  {
+   "id": "zapier",
+   "note": "Zaps already start on a trigger (like a new email). Zapier's agent-built Zaps beta (Dec 1, 2026) lets the chatbot you use set one up for you"
+  },
+  {
+   "id": "n8n",
+   "note": "If you build your own workflows, start them from a trigger node instead of a schedule"
+  }
+ ],
+ "prompt": "Review all my routines and suggest which ones should start when something happens instead of on a timer.\n1. List every routine: which bot, its schedule, and what it does.\n2. Sort each one into:\n- Switch: it reacts to something (an email, a message, a page change). Use a trigger with a tight filter, like [the senders or subject words that matter, e.g. my landlord, 'invoice', 'school'].\n- Keep: the time itself is the point (morning brief, weekly report).\n- Slow down: nothing to react to, but it runs more often than it needs to.\n3. Before changing anything, show me the list with what each switch would lose (daily summaries, mail outside the filter, side checks it also did). Let me pick.\n4. For each one I pick: read the routine first, add a light daily or weekly backup check if something could be missed, and stay quiet unless there's something worth telling me.\n5. Give me a rough count of runs per day before and after, labeled as an estimate.\nChange nothing until I choose. Then tell me how to send a test (like an email to myself) to check each new trigger fires.",
+ "setup": [
+  "Check your assistant can start a routine from an event. In Grok Bot, update the app and look for a routine's When to run setting; the docs list Gmail, the Bot's own email, Slack, Teams, GitHub, webhooks and watched apps or pages.",
+  "Paste the prompt into the bot that knows your other bots (a Chief of Staff bot, if you have one), or into each bot one at a time.",
+  "Pick only two or three switches to start with, usually the inbox ones.",
+  "Send yourself a test email or message that matches the filter and check the routine woke up. One user's test email woke her bot in under three minutes.",
+  "After a week, look at the routine's run history and ask the bot what it caught and what it missed."
+ ],
+ "watch_out": [
+  "Keep filters narrow. A trigger that fires on every message in a busy channel runs often and spends usage on messages that don't need the bot (Grok Bot docs).",
+  "Triggers only fire for new activity, not anything from before you set them up, and in Grok Bot a Gmail trigger has to be the routine's only trigger (Grok Bot docs).",
+  "Slack triggers can't hear direct messages, and need the app invited to the channel; for DMs the bot still checks on an interval (Grok Bot docs).",
+  "Savings numbers people post are their own setups. One user counted 288 runs a day becoming 21 after switching three routines; your numbers will differ.",
+  "Keep anything time-based on a schedule: a morning brief or a Friday report has no event to wait for."
+ ],
+ "sources": [
+  {
+   "label": "X post by @Kevin_Logan (2026-12-02): switched his Grok Bot team to event-based triggers ('90 fewer wakes a week') and shared a Switch / Keep / Slow down prompt for a Chief of Staff bot that changes nothing until you choose (72 likes / 6 reposts / 14 replies / 11,705 views, measured 2026-12-03)",
+   "url": "https://x.com/Kevin_Logan/status/2127960974300696942",
+   "kind": "x"
+  },
+  {
+   "label": "Grok Bot docs, 'Routine triggers' (read 2026-12-03): a trigger decides when a routine runs, at a set time or when something happens in an app; tell the Bot what should start it; triggers for Slack, GitHub, Teams, Linear, Gmail, the Bot's email, webhooks and watched apps or pages; keep triggers narrow",
+   "url": "https://docs.grok.com/grok-bot/routine-triggers",
+   "kind": "official"
+  },
+  {
+   "label": "Grok Bot changelog, 1.4.0 (2026-11-30): routines can start the moment an event comes in (Gmail, a Bot's own inbox, Slack, Teams, GitHub, webhooks); filters make a routine start only when conditions are met, and event routines don't use credits on scheduled checks",
+   "url": "https://grok.com/product/bot/changelog",
+   "kind": "official"
+  },
+  {
+   "label": "TeslaNorth (2026-12-01): 'Grok Bot Can Now Act When an Email or Slack Message Arrives'; the release slides said event triggers started rolling out to 10% of users, so the option may not be on your account yet",
+   "url": "https://teslanorth.com/2026/12/01/grok-bot-event-triggers-routines/",
+   "kind": "article"
+  },
+  {
+   "label": "Grok Bot Consultant news (2026-12-01): Grok Bot 1.4.0 event triggers explained; team members suggest asking your bot to 'update my routines' or convert them to event-based ones so it only wakes when it needs to",
+   "url": "https://grokbotconsultant.com/news/grok-bot-routines-can-now-start-the-moment-an-email-slack-message-or/",
+   "kind": "article"
+  },
+  {
+   "label": "Bot in Practice case write-up (2026-12-02): @mistm1st switched 3 routines and counted one day: inbox triage 96 runs to 7, pull-request check 48 to 3, Slack mentions 144 to 11 (288 to 21); author's own count, not reproduced",
+   "url": "https://botinpractice.com/cases/x-mistm1st-event-trigger-switch/",
+   "kind": "article"
+  },
+  {
+   "label": "X post by @mistm1st (2026-12-02): the same before-and-after count, plus 'Ask your bot: Move my routines from timers to triggers and show me the run count before and after' (21 likes / 1 repost / 320 views, measured 2026-12-03)",
+   "url": "https://x.com/mistm1st/status/2128226926187995395",
+   "kind": "x"
+  },
+  {
+   "label": "X post by @MarsHomestead (2026-12-01): a test email to Gmail woke her Grok Bot on its own in under 3 minutes (11 likes / 670 views, measured 2026-12-02)",
+   "url": "https://x.com/MarsHomestead/status/2127893321079234820",
+   "kind": "x"
+  }
+ ],
+ "popularity": {
+  "platform": "x",
+  "post_id": "2127960974300696942",
+  "author": "@Kevin_Logan",
+  "url": "https://x.com/Kevin_Logan/status/2127960974300696942",
+  "posted_at": "2026-12-02",
+  "likes": 72,
+  "reposts": 6,
+  "replies": 14,
+  "bookmarks": 81,
+  "views": 11705,
+  "measured_at": "2026-12-03"
+ },
+ "tags": [
+  "event trigger",
+  "routine",
+  "automation",
+  "when something happens",
+  "webhook",
+  "gmail trigger",
+  "slack",
+  "fewer runs",
+  "usage",
+  "chief of staff"
+ ]
+}

@@ -1653,3 +1653,4 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - Checks: validate 156 use cases / 12 blueprints 0 errors; build 243 indexed pages; check_links 22,576 links, 0 broken internal; test_today, test_bot_builder, test_bot_checkup OK; check_today --site site OK (Thursday, Dec 3).
 - 2026-12-03: newsletter issue ready, waiting on Nik's send approval. Web URL https://botsdothat.com/newsletter/2026-12-03/; Kit draft ID pending.
 - Send needs only Nik's yes in chat; one yes covers this issue only.
+- Deployed (~9:35 AM CT, no other deploy running, remote main was de5aec6d): main 97830b7d / publish f8ea7a28 (`de5aec6d..f8ea7a28`) / Actions 47138202919 (success). Live: /newsletter/2026-12-03/, /newsletter/, /newsletter/feed.xml all 200 with issue #7 (subject, house ad with FIRST2, Today line, Cowork guide); header image 200; live check_today OK.
