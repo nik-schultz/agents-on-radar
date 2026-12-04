@@ -1,0 +1,46 @@
+{
+ "slug": "set-up-a-help-bot-that-answers-your-groups-questions-and-gets-better-every-day",
+ "title": "Set up a help bot that answers your group's questions and gets better every day",
+ "category": "work",
+ "source_date": "2026-12-02",
+ "summary": "If you're the person everyone asks (about the club, the shared booking system, your small team's way of doing things), put a bot in one chat channel and send all those questions there. It answers from a help page you write together, tags you when it doesn't know, and once a day reads what actually fixed each problem and suggests an update to its own help page. One of SpaceXSI's most-used internal bots works exactly this way.",
+ "what_the_bot_does": [
+  "Watches one channel (Slack or Teams) where people post questions about one thing.",
+  "Answers each new question in a few short bullets, using a help page of your most common questions and answers.",
+  "When the help page doesn't cover it, says so and tags you instead of guessing.",
+  "Once a day, reads that day's threads and proposes additions or fixes to its help page based on what actually solved each problem. Nothing changes until you say yes.",
+  "Once a week, tells you how many questions it answered, how many it passed to you, and the top topics."
+ ],
+ "what_you_end_up_with": "Fewer repeat questions landing on you, a help page that grows from real questions instead of guesses, and a bot that handles the same problem on its own the second time it comes up.",
+ "difficulty": "Medium",
+ "tools": [
+  {"id": "grok-bot", "note": "Make a Team Bot, invite it to the channel and give it a routine that starts on each new message there (Routine triggers). Keep the help page as a skill the Bot can update when you approve"},
+  {"id": "chatgpt-dots", "note": "A dot can act when something happens in a connected source, such as a new message in a Slack channel; ask it to confirm what it set up"}
+ ],
+ "prompt": "Be the help desk for [what people ask about, e.g. our soccer club / our shop's ordering process / the team's shared calendar] in the [channel name] channel.\n1. First, help me write a help page from the questions I get most. Here they are with my usual answers: [paste 5-10 questions and answers]. Save it as a skill or notes file you read before every answer.\n2. When a new message arrives in that channel, answer from the help page in 3-5 short bullets. If the help page doesn't cover it or you're not sure, say so and tag me ([your name]). Don't guess.\n3. Only answer and point people to the right person. Never change accounts, settings, bookings or money, and never message anyone outside the channel.\n4. Every day at [5 PM], read that day's threads. For each one where the fix came from me or someone else, propose a short addition or correction to the help page. Show me the list and change nothing until I say yes.\n5. Every [Friday], tell me how many questions you answered, how many you passed to me, and the top 3 topics.\nBefore you start, tell me how to test it.",
+ "setup": [
+  "Pick one thing people keep asking you about and make one channel for it in Slack or Teams. Tell everyone to ask there instead of messaging you directly.",
+  "In Grok Bot, create a Team Bot, invite it to the channel and ask it for a routine that starts when a new message is posted there. In ChatGPT dots, connect Slack and ask your dot to act on new messages in that channel.",
+  "Paste the prompt and write the first help page together: your 5-10 most common questions with your usual answers.",
+  "Test it: ask one question the help page covers and one it doesn't. The second should get a tag to you, not a made-up answer.",
+  "Turn on the daily review and approve its first suggested help-page changes by hand. After a couple of weeks, check its weekly count of answered versus passed-on questions."
+ ],
+ "watch_out": [
+  "Approve every help-page change yourself. A wrong fix that goes into the help page gets repeated to everyone. In SpaceXSI's setup the daily routine proposes updates; it doesn't just make them (Grok Bot Guides, Dec 3, 2026).",
+  "Keep the trigger to one channel. A trigger that fires on every message in a busy channel spends usage on chatter that doesn't need the bot (Grok Bot docs).",
+  "Slack triggers need the app invited to the channel and don't hear direct messages, so ask people to post in the channel (Grok Bot docs).",
+  "Don't let a help bot do things (refunds, account changes) just because the instructions say to be careful. The builder of SpaceXSI's bot puts hard limits and approval steps in the tool itself.",
+  "The results are SpaceXSI's own report. They haven't published how many questions the bot answers without help (Bot in Practice)."
+ ],
+ "sources": [
+  {"label": "X Article by @ericzakariasson (2026-12-02), five lessons from building SpaceXSI's most popular team Bot: wrap the tool, add onboarding, write behavior as skills, dogfood it, and set up a support channel where one routine answers each question from a /help skill and pings him when it can't, while a daily routine proposes /help updates from what solved each problem (797 likes / 46 reposts / 1,601 bookmarks / 127,938 views, measured 2026-12-04)", "url": "https://x.com/ericzakariasson/status/2128207123431797100", "kind": "x"},
+  {"label": "Grok Bot Guides, 'Best practices for building team Bots' (2026-12-03, Eric Zakariasson): step 5, 'Set up a support channel (and flywheel)': after the VPN-error fix went into the /help skill, the bot diagnosed the same error in the thread without him stepping in", "url": "https://grok.com/guides/bot/best-practices-for-building-team-bots", "kind": "official"},
+  {"label": "Bot in Practice (2026-12-03): 'An internal SpaceXSI bot that answers Slack questions and updates its /help skill daily'; notes the source gives no count of questions answered or pings avoided", "url": "https://botinpractice.com/cases/x-alexmichael-help-docs-daily/", "kind": "article"},
+  {"label": "Bot in Practice (2026-12-03): the same provisioning bot's full playbook, including hard limits and approval flows built into the tool and a log of every action the bot can read", "url": "https://botinpractice.com/cases/x-ericzakariasson-team-bot-practices/", "kind": "article"},
+  {"label": "X post by @alexmichael (2026-12-02): 'SpaceXSI's most popular internal Grok Bot now rewrites its own help docs every day': answers every question in its Slack channel, pings Eric when it can't, and a daily routine adds what fixed the problem to its /help skill (25 likes / 27 bookmarks / 1,670 views, measured 2026-12-04)", "url": "https://x.com/alexmichael/status/2128231584901840898", "kind": "x"},
+  {"label": "Grok Bot docs, 'Routine triggers' (read 2026-12-04): a routine can start when a message arrives in Slack or Teams; keep triggers narrow", "url": "https://docs.grok.com/grok-bot/routine-triggers", "kind": "official"},
+  {"label": "ChatGPT Learn, 'Get started with your dot' (read 2026-12-04): where a connected source supports it, a dot can act when an event occurs, 'such as when a new bug report appears in a Slack channel'", "url": "https://learn.chatgpt.com/docs/dots/getting-started", "kind": "official"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2128207123431797100", "author": "@ericzakariasson", "url": "https://x.com/ericzakariasson/status/2128207123431797100", "posted_at": "2026-12-02", "likes": 797, "reposts": 46, "replies": 73, "bookmarks": 1601, "views": 127938, "measured_at": "2026-12-04"},
+ "tags": ["help desk", "slack", "teams", "faq", "team bot", "trigger", "skill", "club", "small business", "self-improving"]
+}

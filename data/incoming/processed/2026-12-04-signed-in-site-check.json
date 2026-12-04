@@ -1,0 +1,47 @@
+{
+ "slug": "have-your-bot-sign-in-to-a-site-you-check-every-week-and-tell-you-whats-new",
+ "title": "Have your bot sign in to a site you check every week and tell you what's new",
+ "category": "family",
+ "source_date": "2026-12-03",
+ "summary": "A lot of what you need to know sits behind a login: your kid's school portal, a patient portal, your building's resident site, the library. Since Dec 3, a Grok Bot routine can sign in with a login you saved in its Vault, so it can check one of those sites on a schedule and send you only what's new. It reads and reports; it never changes your saved login.",
+ "what_the_bot_does": [
+  "Signs in to the one site you name with the login you saved, without ever seeing the password.",
+  "Looks only at the pages you name, like messages, grades and missing work, notices or due dates.",
+  "Compares with what it found last time and sends you a short note of what's new, with links, or one line if nothing changed.",
+  "Puts anything due in the next week at the top.",
+  "Stops and asks you if the site wants a code, a new password or anything else it can't finish, and never clicks submit, pay, reply or delete."
+ ],
+ "what_you_end_up_with": "One short message a week (or a day) with what's new behind that login, instead of remembering to sign in and dig through it yourself.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "grok-bot", "note": "Since Grok Bot 1.7.0 (Dec 3, 2026) a routine on your own unshared Bot can fill a login saved in Vault, only on the site it was saved for. Shared and Team Bots can't use your Vault"},
+  {"id": "chatgpt-dots", "note": "Its cloud browser keeps its own sessions, so you sign in for it (take over its browser, sign in, hand it back). In one test a dot stopped at the sign-in screen of a government form"},
+  {"id": "1password-agents", "note": "Another way to let an agent use a login without seeing it, with approval on your phone"}
+ ],
+ "prompt": "Every [Monday at 7 AM], sign in to [the site, e.g. my son's school portal at https://...] with the login I saved for it, and check [the pages that matter, e.g. Messages, Grades and Missing assignments].\n- Read only. Don't click submit, pay, reply, accept, delete or change any setting.\n- Compare with what you found last time and send me only what's new or changed, in under 6 lines, with a link to each page. If nothing changed, send one line saying so.\n- Put anything due in the next 7 days at the top.\n- If the site asks for a code, a new password, a captcha or anything you can't finish, stop and tell me. Don't try another way in.\nRun it once now while I watch, then set it up as a routine.",
+ "setup": [
+  "Update Grok Bot to 1.7.0 or later and use your own personal Bot that you haven't shared. Routines on shared or Team Bots can't use your saved logins.",
+  "Save the site's login in Settings → Vault: the website, your username or email, and the password. The Bot uses it to sign in but never sees the password.",
+  "Paste the prompt, fill in the site and the pages, and watch the first run to check it looked in the right places.",
+  "Ask it to turn that into a routine. Open the routine to see when it runs next, and pause or edit it from there.",
+  "If the site emails you a sign-in code, either connect that inbox to the Bot or expect it to stop and ask you each time."
+ ],
+ "watch_out": [
+  "A saved login is available to every Bot on your account; you can't limit it to one Bot (Grok Bot docs). One user found 4 of his bots could open his bank account after he saved one login. Only save logins for sites you're happy any of your Bots can open.",
+  "Start with sites where reading is the whole job (school portal, patient portal messages, resident notices). Keep bank, shopping and payment sites out of routines.",
+  "Grok hasn't said what a routine does when a site asks for a fresh verification code (TeslaNorth, Dec 3). Expect it to stop and ask you.",
+  "Personal and medical details will show up in the bot's messages. Send the summary to a private chat, not a shared family or work channel."
+ ],
+ "sources": [
+  {"label": "Grok Bot changelog, 1.7.0 (2026-12-03): 'A routine on your own unshared Bot can fill your saved logins on the sites they are saved for, and it never changes what is saved'; before filling, the Bot opens the site's sign-in page, and a fill that stalls stops after two minutes", "url": "https://grok.com/product/bot/changelog", "kind": "official"},
+  {"label": "Grok Bot docs, 'Vault and secure sign-in' (read 2026-12-04): a Bot never sees a saved password; everything you save is available to every Bot on your account and can't be limited to one Bot; Team Bots can't use your Vault", "url": "https://docs.grok.com/grok-bot/vault", "kind": "official"},
+  {"label": "TeslaNorth (2026-12-03), 'Grok Bot Routines Can Now Sign In With Your Saved Logins': a routine no longer has to stop at a sign-in page; only personal bots you haven't shared; Grok doesn't say what happens if a site asks for a fresh verification code", "url": "https://teslanorth.com/2026/12/03/grok-bot-routines-saved-logins/", "kind": "article"},
+  {"label": "Swarm School, 'Grok Bot Updates: new features explained' (Dec 3 entry): 'Routines Sign in With Your Saved Logins'; what to do: save a login in Vault for a site your routine uses", "url": "https://swarm.school/grok-bot-updates/", "kind": "article"},
+  {"label": "01net (2026-12-02), hands-on test of ChatGPT dots: asked to start an online government form, the dot found the official form and stopped at the sign-in screen, unable to use the tester's login; its cloud browser needs you to sign in for it", "url": "https://www.01net.com/actualites/test-chatgpt-dots-nouvel-assistant-personnel-ia.html", "kind": "article"},
+  {"label": "X post by @ashleyschendel (2026-12-03): Grok Bot 1.7.0 lets a routine fill your saved logins 'without changing what's saved. Handy for any routine that checks a site behind a sign in.' (10 likes / 5 replies / 787 views, measured 2026-12-04)", "url": "https://x.com/ashleyschendel/status/2128634365999509621", "kind": "x"},
+  {"label": "X post by @LuisBolinao (2026-12-04): 'Set one to check a portal you log into every week and summarize what changed. Which portal eats your time?' (12 views, measured 2026-12-04)", "url": "https://x.com/LuisBolinao/status/2128889463942041957", "kind": "x"},
+  {"label": "X post by @0xSoural (2026-12-03): had his bot read the 24 Grok Bot guides and found '4 of my bots could open my Chase account', because one saved login opens that site to every bot on the account (8 likes / 7 bookmarks / 468 views, measured 2026-12-04)", "url": "https://x.com/0xSoural/status/2128489756967194666", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2128634365999509621", "author": "@ashleyschendel", "url": "https://x.com/ashleyschendel/status/2128634365999509621", "posted_at": "2026-12-03", "likes": 10, "reposts": 1, "replies": 5, "bookmarks": 1, "views": 787, "measured_at": "2026-12-04"},
+ "tags": ["login", "portal", "school portal", "patient portal", "vault", "routine", "weekly check", "read only", "saved logins"]
+}
