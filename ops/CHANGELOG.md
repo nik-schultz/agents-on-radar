@@ -1673,3 +1673,4 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - Today page: data/today.json days["2026-12-03"].picks left as set on the AM run (zapier-agent-built-zaps-beta, mistral-output-marking-detection, ai-labs-post-quantum-joint-statement): no item was wrong and no MAJOR item arrived. The 11 new Dec 3 items show under "Also today". /news/ header unchanged.
 - 3 BACKLOG notes + skips under "PM news 2026-12-03".
 - Validate 0 errors; build 245 pages; check_links 22,838 links, 0 broken internal; test_today, test_bot_checkup, test_bot_builder OK; check_today --site site OK (Thursday, Dec 3).
+- Deployed (~2:45 PM CT, no other run in progress, remote main was 3eb1ef8e): local main `8ab108db`, publish `9f504a01` (`3eb1ef8e..9f504a01`), Actions run 47198285079 succeeded; live scripts/check_today.py OK (Thursday, Dec 3) on the first check; live /news/ and /today/ show the new items (Today picks unchanged, new items under "Also today").
