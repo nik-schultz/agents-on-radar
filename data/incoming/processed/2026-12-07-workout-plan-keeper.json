@@ -1,0 +1,48 @@
+{
+ "slug": "have-your-bot-move-your-workouts-when-life-gets-in-the-way",
+ "title": "Have your bot move your workouts when life gets in the way",
+ "category": "health",
+ "source_date": "2026-12-06",
+ "summary": "Most workout plans fall apart the first time work runs late or the kids get sick. Tell a bot your weekly plan and it puts the sessions on your calendar, checks each evening whether you trained, and if you didn't, moves, shortens or swaps the next sessions so the week still adds up. It only messages you when the plan changes.",
+ "what_the_bot_does": [
+  "Takes your weekly plan (for example 3 runs and 2 strength sessions) and your rules, like no hard days back to back.",
+  "On Sunday, looks at when you're free next week and proposes a time for each session, then adds them to your calendar once you say yes.",
+  "Each evening, asks whether you did today's session, or reads it from your fitness app if you've connected one.",
+  "If you missed one, moves it to the next free slot, makes it shorter, or swaps it, so the week's plan still holds instead of quietly slipping.",
+  "Stays quiet when nothing changes, and stops to tell you to rest and check with a professional if you mention pain or illness."
+ ],
+ "what_you_end_up_with": "A workout week that adjusts itself around your real calendar, with one short message when something moves instead of a Monday spent rescheduling.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "gemini-spark", "note": "Now called Task in the Gemini app. A How-To Geek writer had it put a five-day split into Google Tasks and Calendar and check every night at 9 PM, carrying missed sessions forward"},
+  {"id": "grok-bot", "note": "Since Dec 4, 2026 Grok Bot on iPhone can read the Apple Health categories you allow. The 'Chief Health' template on the Bot marketplace checks in daily and reshuffles the week after a miss"},
+  {"id": "chatgpt-dots", "note": "ChatGPT Health (US) can connect Android Health Connect, and OpenAI says your dot can suggest another time for a workout when a meeting gets in the way"},
+  {"id": "hermes-agent", "note": "One user's Hermes coach logs weights and reps in Notion and plans the next session from what actually happened"}
+ ],
+ "prompt": "Be my workout planner. My plan: [e.g. 3 runs and 2 strength sessions a week, 30-45 minutes each]. Rules: [e.g. no hard days back to back, weekends can be longer]. Best times: [e.g. before 8 AM or after 6 PM].\n- Every Sunday at [6 PM], look at when I'm free next week (just free and busy, not meeting details) and propose a time for each session in a short table. Add them to my calendar only after I say yes.\n- Every evening at [9 PM], ask me if I did today's session [or check my workouts in Apple Health].\n- If I missed it, move it to the next free slot, shorten it or swap it so the week still adds up. Never stack two hard sessions to catch up, and drop one rather than overbook me.\n- Message me only when the plan changes, in 3 lines or less.\n- Never move, decline or create anything with other people in it, and don't buy, book or sign up for anything.\n- This isn't medical advice. If I mention pain, illness or a bad night, suggest an easy day or rest and tell me to check with a professional if it keeps up.\nStart by setting up next week with me now.",
+ "setup": [
+  "Write down your weekly plan and rules, or paste the plan you already have (one person kept theirs in a Google Keep note).",
+  "Connect your calendar. If you want it to see what you actually did, connect a fitness app too (Apple Health in Grok Bot on iPhone, Health Connect in ChatGPT Health on Android, or a training app with a connector).",
+  "Paste the prompt with your own plan and times, and approve the first week's sessions yourself.",
+  "Check the routines or Scheduled list: you should see a Sunday plan and an evening check.",
+  "After a week, tell it what didn't work, like sessions landing at bad times, and let it update the rules."
+ ],
+ "watch_out": [
+  "Health data you connect is sent to the AI to answer you. In Grok Bot you choose which Apple Health categories it can read, and it never changes your Health data (9to5Mac, Dec 4, 2026). Allow only what you need, like workouts and sleep.",
+  "Have it show the exact change before it writes to your calendar, at least at first. TrainingDojo's coach setup makes the AI show the change and only write after you say yes.",
+  "Moving everything to the weekend isn't catching up. Tell it to drop a session rather than stack hard days, as in the prompt.",
+  "It's a scheduler, not a doctor. The Chief Health Officer template says it never diagnoses; if something hurts, ask a professional."
+ ],
+ "sources": [
+  {"label": "How-To Geek (2026-12-06), 'My morning routine now runs on one Gemini prompt instead of five apps': the writer told Gemini Task his five-day workout split, it created Google Tasks entries and Calendar events for each workout from 7 to 8 AM, and an Apps Script checks every night at 9 PM whether that day's workout was done, carrying a missed session forward and adjusting the next day; the routine is listed under Scheduled, where he can stop or edit it", "url": "https://www.howtogeek.com/morning-routine-now-runs-on-one-gemini-prompt-instead-of-five-apps/", "kind": "article"},
+  {"label": "X post by @AxelWyart (2026-12-06): a new dad built 'Pulse' on Grok Bot when Health landed: on Sundays it plans workouts around the weather and the gaps in his calendar (it only sees when he's free), every morning it checks sleep, recovery, HRV and steps from his ring, and it moves, lightens or swaps a session when the plan no longer fits, pinging him only when the plan changes (2 likes / 115 views, measured 2026-12-07)", "url": "https://x.com/AxelWyart/status/2129577189565702397", "kind": "x"},
+  {"label": "X post by @sergey_kaplich (2026-12-01): built a Hermes agent fitness coach, 'Sporty', because his gym plan doesn't survive work, family stuff and a sick toddler; it writes the next program into Notion, he logs weights and reps, and it uses what actually happened to plan the next session (2 likes / 4 replies / 1,609 views, measured 2026-12-07)", "url": "https://x.com/sergey_kaplich/status/2127768681971126782", "kind": "x"},
+  {"label": "grokbot.dev, 'Chief Health' Grok Bot template shared by @AJA_Cortes: once a day it asks whether the workout got done; a yes is logged and a no reshuffles everything still to come so the week's volume is redistributed; runs on a schedule rather than waiting to be asked", "url": "https://grokbot.dev/marketplace/chief-health/", "kind": "article"},
+  {"label": "USE CASy, 'Workout Coach (Chief Health Officer)': two scheduled jobs, a daily train check and a Sunday health review at 5 PM; 'Every day, ask if training happened. If it did not, rewrite the next session so the week still holds'; it never diagnoses", "url": "https://usecasy.com/grok-bots/workout-coach/", "kind": "article"},
+  {"label": "TrainingDojo blog (2026-11-10), 'An AI Coach That's Always On: TrainingDojo With Grok Bot and Muse': connected to your training calendar, sleep and HRV, the coach proposes a change when work runs late or it's pouring (an easy 30 tonight, tempo moved to Thursday) and only writes once you say yes", "url": "https://trainingdojo.app/blog/always-on-ai-coach-grok-bot-muse", "kind": "article"},
+  {"label": "9to5Mac (2026-12-04): Grok Bot on iPhone adds Apple Health, reading only the categories you allow (heart rate, activity, sleep, workouts) and never changing your Health data", "url": "https://9to5mac.com/2026/12/04/grok-bot-adding-apple-health-integration-in-latest-update/", "kind": "article"},
+  {"label": "ChatGPT release notes (2026-11-19): ChatGPT Health comes to Android, desktop and dots with Android Health Connect; 'Get proactive suggestions from your dot, like another time for a workout when a meeting gets in the way' (US)", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "kind": "official"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2127768681971126782", "author": "@sergey_kaplich", "url": "https://x.com/sergey_kaplich/status/2127768681971126782", "posted_at": "2026-12-01", "likes": 2, "reposts": 0, "replies": 4, "bookmarks": 2, "views": 1609, "measured_at": "2026-12-07"},
+ "tags": ["workout", "exercise", "fitness", "training plan", "missed workout", "reschedule", "calendar", "apple health", "health connect", "routine", "coach"]
+}

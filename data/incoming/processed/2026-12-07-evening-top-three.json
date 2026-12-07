@@ -1,0 +1,47 @@
+{
+ "slug": "have-your-bot-ask-for-tomorrows-top-three-every-evening",
+ "title": "Have your bot ask for tomorrow's top three every evening and build your day",
+ "category": "work",
+ "source_date": "2026-12-06",
+ "summary": "Instead of deciding what to work on each morning, your bot messages you around 8 PM with a short look at tomorrow and a few options. You tap your three priorities in order, and it puts them on your calendar with time estimates. A midday check-in lets you say what went wrong, and it moves the rest of the day around.",
+ "what_the_bot_does": [
+  "Every evening at the time you pick, reads tomorrow's calendar, your to-do list and today's email, and sends a short list of options, including anything that needs a reply.",
+  "Waits for you to pick three, in order. The first one goes in your best-energy slot.",
+  "Adds a calendar block for each pick with a time estimate, plus a task with any links you'll need.",
+  "Checks in once around midday. If you say the day went sideways, it moves the unfinished picks later or to tomorrow, without touching meetings with other people.",
+  "Keeps a log of what you finished and what you keep pushing back, and suggests a stuck item when it has rolled over for a while."
+ ],
+ "what_you_end_up_with": "You start each morning with three priorities you chose the night before already on your calendar, and a quick way to replan when the day gets thrown off.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "grok-bot", "note": "What Jerad Hill uses: an executive-assistant Bot with his calendar, email and task list connected, an 8 PM routine and a midday check-in"},
+  {"id": "chatgpt-dots", "note": "Ask for a scheduled check-in every weekday evening; manage it under Scheduled"},
+  {"id": "gemini-spark", "note": "Now called Task in the Gemini app; schedules live under Scheduled"},
+  {"id": "claude", "note": "Peter Walters' free 'Tomorrow's three' guide works in ChatGPT, Claude or Gemini and only writes the note"}
+ ],
+ "prompt": "Every weekday at [8 PM], send me a short look at tomorrow.\n- Read tomorrow's calendar, my to-do list in [app or doc] and today's email for anything that needs me tomorrow.\n- Tell me in one line what's left over from today, then give me up to 6 options (A, B, C...), each with a time estimate. Mark anything with a real deadline.\n- Wait for me to pick three, in order. Put the first one in my best slot, [first thing in the morning], and the others in free gaps. Make each a calendar block with links to what I'll need.\n- At [11 AM], ask how it's going. If I say I'm off track, move my unfinished picks later today or to tomorrow, and tell me what moved.\n- Never move, decline or create a meeting with other people, and don't send any email. Ask me first.\n- If the same item has rolled over 3 days in a row, suggest a smaller first step or ask whether to drop it.\nRun it once now so I can check the options, then set it up as a routine.",
+ "setup": [
+  "Connect your calendar, email and the app your to-do list lives in, so the bot knows what's fixed and what's waiting on you.",
+  "Paste the prompt with your own times. Jerad Hill's comes at around 8 PM, with a check-in around midday.",
+  "The first evening, check the options it gives you. If it misses things or picks things that only look urgent, tell it who and what never makes the list.",
+  "Tap or type your three in order. Check that the blocks landed in your real calendar the way you expected.",
+  "After a week, move any check-in that lands at a bad time, and add a five-minute Sunday-evening session to block out the bigger things for the week if you want one."
+ ],
+ "watch_out": [
+  "It starts out knowing only your calendar and email. Jerad Hill says the suggestions got better because he talked to it every day, checking things off and moving things, so give it a couple of weeks (Dec 6, 2026).",
+  "Don't let it move meetings with other people. The Grok Bot Guide's version of this setup adds 'ask before deleting or moving any meeting with other people' as a safety rule.",
+  "If you'd rather choose yourself, keep it to a note. Peter Walters' guide deliberately doesn't let the AI reshuffle your calendar or rewrite your list, so you keep doing the choosing.",
+  "A scheduled run starts fresh and can't see your setup chat. Put your priority rules in the routine's own instructions, or the evening note comes out generic (Peter Walters)."
+ ],
+ "sources": [
+  {"label": "Jerad Hill (2026-12-06), 'My AI Executive Assistant Plans My Day Every Night': a Grok Bot named Iris pings him around 8 PM with options for tomorrow, he taps three in priority order, and it adds Google Calendar blocks with time estimates, tasks and links; a midday check-in reschedules the rest when a client call or a sick kid throws the day off, and it now suggests things he's been putting off", "url": "https://jeradhill.com/ai-executive-assistant-plans-my-day/", "kind": "article"},
+  {"label": "YouTube: 'How I Use Grok Bot on My iPhone to Run My Life' by Tech with Jerad (2026-11-05), showing the 8 PM priority pick and his other check-ins (6,131 views / 56 likes, measured 2026-12-07)", "url": "https://www.youtube.com/watch?v=V-5MHw0nOr4", "kind": "youtube", "stats": {"views": 6131}, "measured_at": "2026-12-07"},
+  {"label": "The Grok Bot Guide (2026-11-06), 'Five phone check-ins that run your day': from Tech with Jerad's video, an 8pm pick of tomorrow's priorities that updates the calendar and to-do list, a 10pm log, a 5am rundown, a 10:45 check-in that moves the schedule if he's off track, and a Sunday review; common mistake: too many check-ins at first", "url": "https://thegrokbotguide.com/tips/five-phone-check-ins-daily-rhythm/", "kind": "article"},
+  {"label": "Peter Walters, free guide 'Tomorrow's three': an evening note with the three things that matter tomorrow, in ChatGPT, Claude or Gemini; it interviews you for priority rules, checks the three fit between meetings, adds a 30-second evening check-in and a rule for items that keep rolling over, and does not reshuffle your calendar", "url": "https://www.peterwalters.app/guides/tomorrows-three", "kind": "article"},
+  {"label": "Unbury, 'The calendar that replans your day for you': at check-in times you pick, it calls, asks what changed, saves the new plan to Google Calendar and hangs up", "url": "https://unbury.ai/", "kind": "official"},
+  {"label": "X post by @jeradhill (2026-12-06): 'My AI executive assistant pings me around 8 PM and has me choose three priorities for the next day, then adds them to my calendar' (0 likes / 27 views, measured 2026-12-07)", "url": "https://x.com/jeradhill/status/2129618971900948620", "kind": "x"},
+  {"label": "X Article by @EitanFireberg (2026-12-03), 'How to make your Grok Bot start the conversation': a nightly note on what happened, his top 3 on Sunday and drafts for people he forgot to answer; three ingredients are a notes folder, a trigger and one rule: the bot drafts, you send (1 reply / 236 views, measured 2026-12-07)", "url": "https://x.com/EitanFireberg/status/2128478655684690067", "kind": "x"}
+ ],
+ "popularity": null,
+ "tags": ["evening planning", "priorities", "top three", "calendar", "time blocking", "check-in", "routine", "executive assistant", "replan", "to-do list"]
+}
