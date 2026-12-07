@@ -9,30 +9,211 @@
  ],
  "items": [
   {
+   "id": "interoperable-context-agent-standards",
+   "date": "2026-12-07",
+   "category": "industry",
+   "company": "OpenAI",
+   "impact": "notable",
+   "headline": "OpenAI, Microsoft, Nvidia and Notion pledge shared standards so your AI agents can swap skills, instructions and documents",
+   "explainer": "Over time this should make it easier to switch AI assistants without setting everything up again: the companies say your saved instructions, skills, plugins and shared documents should carry over to whichever agent you pick. It's a public commitment, not a product: they'll adopt and extend existing standards like MCP, AGENTS.md and Agent Skills and build new ones together, while chat histories and memories can stay private to each app.",
+   "source_url": "https://interoperable-context.org/letter",
+   "source_name": "Interoperable Context (open letter)",
+   "more_sources": [
+    {
+     "label": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+    },
+    {
+     "label": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful"
+    }
+   ],
+   "x": {
+    "url": "https://x.com/NotionHQ/status/2130002384978141426",
+    "author": "@NotionHQ",
+    "kind": "official",
+    "likes": 167,
+    "reposts": 12,
+    "views": 13511,
+    "posted_at": "2026-12-07",
+    "measured_at": "2026-12-07T20:33:00Z"
+   }
+  },
+  {
+   "id": "cohere-transcribe-2-open-weights",
+   "date": "2026-12-07",
+   "category": "model release",
+   "company": "Cohere",
+   "impact": "notable",
+   "headline": "Cohere releases Transcribe 2, a free open speech-to-text model, plus a Nano version small enough for laptops and phones",
+   "explainer": "If you dictate or transcribe meetings, you may soon get cleaner transcripts in apps like Superwhisper, Handy and Spokenly, and the small Nano model can run on your own laptop so the audio never leaves it. Cohere says Transcribe 2 makes 30% fewer English errors than its first version, covers 14 languages, detects the language by itself, adds word-by-word timestamps, can strip out 'ums' and repeats, and doesn't invent text during silence; both models are free to download under Apache 2.0.",
+   "source_url": "https://cohere.com/blog/transcribe-2",
+   "source_name": "Cohere",
+   "more_sources": [
+    {
+     "label": "Cohere docs changelog",
+     "url": "https://docs.cohere.com/changelog/transcribe-2"
+    },
+    {
+     "label": "Hugging Face: Transcribe 2 Nano model card",
+     "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+    },
+    {
+     "label": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+    }
+   ],
+   "x": {
+    "url": "https://x.com/cohere/status/2129946885452615697",
+    "author": "@cohere",
+    "kind": "official",
+    "likes": 3945,
+    "reposts": 276,
+    "views": 251596,
+    "posted_at": "2026-12-07",
+    "measured_at": "2026-12-07T20:33:00Z"
+   }
+  },
+  {
+   "id": "meta-muse-carplay",
+   "date": "2026-12-07",
+   "category": "feature",
+   "company": "Meta",
+   "impact": "notable",
+   "headline": "Meta's Muse agent now works in Apple CarPlay, so you can talk to it while you drive",
+   "explainer": "If you use Muse on an iPhone, you can now open it on your car's CarPlay screen and chat with it by voice to hand off to-dos on the road. Meta's chief AI officer Alexandr Wang said it went live on Dec 7, the same day Muse launched in the EU and Switzerland; Claude, Gemini Live and Perplexity already offer CarPlay voice.",
+   "source_url": "https://x.com/Muse/status/2129999261874246006",
+   "source_name": "@Muse on X",
+   "x": {
+    "url": "https://x.com/alexandr_wang/status/2129997830320509378",
+    "author": "@alexandr_wang",
+    "kind": "official",
+    "likes": 2402,
+    "reposts": 103,
+    "views": 142499,
+    "posted_at": "2026-12-07",
+    "measured_at": "2026-12-07T20:33:00Z"
+   }
+  },
+  {
+   "id": "grok-build-multiplayer-agents",
+   "date": "2026-12-07",
+   "category": "feature",
+   "company": "xAI",
+   "impact": "notable",
+   "headline": "Grok Build's cloud agents go multiplayer: teammates can steer the same agent from Slack, Teams, Linear, Jira or GitHub",
+   "explainer": "If your team uses Grok Build, anyone can now tag @Build in a Slack or Teams thread, a Linear or Jira ticket or a GitHub pull request and add context or redirect the agent while it works, instead of waiting for whoever started it. Each person's turn uses their own logins, approvals and billing, and the agent asks the right person in the thread for permission; agents started there run under a team account, so they no longer load anyone's personal secrets, files or skills (a team admin may need to turn on Team Followups).",
+   "source_url": "https://cursor.com/changelog/multiplayer-slack",
+   "source_name": "Grok Build changelog",
+   "more_sources": [
+    {
+     "label": "Grok Build docs: Slack integration",
+     "url": "https://docs.grok.com/build/agents-window/integrations/slack"
+    }
+   ],
+   "x": {
+    "url": "https://x.com/build/status/2130018821020987417",
+    "author": "@build",
+    "kind": "official",
+    "likes": 1012,
+    "reposts": 59,
+    "views": 60858,
+    "posted_at": "2026-12-07",
+    "measured_at": "2026-12-07T20:33:00Z"
+   }
+  },
+  {
+   "id": "alibaba-happywan-video-model",
+   "date": "2026-12-07",
+   "category": "model release",
+   "company": "Alibaba",
+   "impact": "notable",
+   "headline": "Alibaba's HappyWan video model makes clips up to 45 seconds long in one go",
+   "explainer": "If you make AI videos, you can get up to 45 seconds in a single generation instead of stitching short clips together; creator apps such as Lovart and Newtake say it's coming to them. Alibaba Cloud lists it (plus a faster 'prime' version) for text-to-video, image-to-video, video from reference images and extending a video, at up to 1080p; for now its API is listed in the China (Beijing) region.",
+   "source_url": "https://help.aliyun.com/en/model-studio/newly-released-models",
+   "source_name": "Alibaba Cloud Model Studio",
+   "more_sources": [
+    {
+     "label": "GitHub: AlibabaCloud-Official/HappyWan",
+     "url": "https://github.com/AlibabaCloud-Official/HappyWan"
+    }
+   ],
+   "x": {
+    "url": "https://x.com/testingcatalog/status/2129994457323872469",
+    "author": "@testingcatalog",
+    "kind": "coverage",
+    "likes": 172,
+    "reposts": 11,
+    "views": 8748,
+    "posted_at": "2026-12-07",
+    "measured_at": "2026-12-07T20:33:00Z"
+   }
+  },
+  {
+   "id": "google-pomelli-promo-videos",
+   "date": "2026-12-07",
+   "category": "feature",
+   "company": "Google",
+   "impact": "notable",
+   "headline": "Google's free Pomelli tool now turns a few photos or phone clips into short promo videos for small businesses",
+   "explainer": "If you run a small business, you can give Pomelli a few shop or product photos and get back a vertical promo video with music and text in your brand's colors and fonts, or hand it raw phone clips and get a highlight reel. It can also animate a still image into a short loop; the features are free and experimental, in English, for adults 18+ in the countries where Pomelli works.",
+   "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/",
+   "source_name": "Google blog"
+  },
+  {
+   "id": "codex-capture-plugin",
+   "date": "2026-12-07",
+   "category": "feature",
+   "company": "OpenAI",
+   "impact": "minor",
+   "headline": "Codex's new Capture plugin records a short demo video of what it changed in your app",
+   "explainer": "If you build software with the Codex desktop app, you can install Capture and ask for a short video or screenshots showing a change, ready to attach to a pull request. OpenAI says to check the video for anything private before you share it.",
+   "source_url": "https://developers.openai.com/codex/code-review?surface=app#app-show-a-visual-change-with-capture",
+   "source_name": "OpenAI Codex docs",
+   "x": {
+    "url": "https://x.com/OpenAIDevs/status/2130036423755780118",
+    "author": "@OpenAIDevs",
+    "kind": "official",
+    "likes": 53,
+    "reposts": 1,
+    "views": 3863,
+    "posted_at": "2026-12-07",
+    "measured_at": "2026-12-07T20:33:00Z"
+   }
+  },
+  {
    "id": "meta-muse-eu",
    "date": "2026-12-07",
    "category": "agent launch",
    "company": "Meta",
    "impact": "notable",
    "headline": "Meta's Muse personal agent arrives in the EU",
-   "explainer": "If you live in the EU, you can now download Meta's Muse app and hand it chores like comparing prices, chasing a refund or keeping a family calendar, and it asks before it sends an email or buys anything. MacRumors and TestingCatalog spotted it in EU app stores on Dec 7, a week after the European Commission said Meta had told it about the launch; the $299 Muse Charm gadget is still US-only.",
-   "source_url": "https://www.macrumors.com/2026/12/07/meta-muse-ai-agent-ios-app-eu/",
-   "source_name": "MacRumors",
+   "explainer": "If you live in the EU, you can now use Meta's Muse agent (free for most tasks) in its app or inside WhatsApp and hand it chores like comparing prices, chasing a refund or keeping a family calendar, and it asks before it sends an email or buys anything. Meta says it's for adults 18+ on iOS, Android and muse.ai with paid plans for heavier use and local shopping and travel connectors, and @Muse says Switzerland got it the same day; the $299 Muse Charm gadget is still US-only.",
+   "source_url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+   "source_name": "Meta Newsroom",
    "more_sources": [
+    {
+     "label": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/07/meta-muse-ai-agent-ios-app-eu/"
+    },
+    {
+     "label": "@Muse: now in Switzerland",
+     "url": "https://x.com/Muse/status/2129985640980746473"
+    },
     {
      "label": "Meta: how Muse keeps you in control (EMEA newsroom, updated Dec 7)",
      "url": "https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/"
     }
    ],
    "x": {
-    "url": "https://x.com/testingcatalog/status/2129849096051601865",
-    "author": "@testingcatalog",
-    "kind": "coverage",
-    "likes": 475,
-    "reposts": 26,
-    "views": 47105,
+    "url": "https://x.com/Muse/status/2129940740986098044",
+    "author": "@Muse",
+    "kind": "official",
+    "likes": 5090,
+    "reposts": 368,
+    "views": 367673,
     "posted_at": "2026-12-07",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -49,11 +230,11 @@
     "url": "https://x.com/TechCrunch/status/2129693141112377670",
     "author": "@TechCrunch",
     "kind": "coverage",
-    "likes": 177,
-    "reposts": 27,
-    "views": 98972,
+    "likes": 206,
+    "reposts": 31,
+    "views": 125719,
     "posted_at": "2026-12-06",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -84,12 +265,23 @@
     "url": "https://x.com/AnthropicAI/status/2129264898932899987",
     "author": "@AnthropicAI",
     "kind": "official",
-    "likes": 23731,
-    "reposts": 4282,
-    "views": 9825743,
+    "likes": 23805,
+    "reposts": 4291,
+    "views": 9930638,
     "posted_at": "2026-12-05",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
+  },
+  {
+   "id": "chatgpt-composer-predictions-pro",
+   "date": "2026-12-04",
+   "category": "feature",
+   "company": "OpenAI",
+   "impact": "minor",
+   "headline": "ChatGPT Pro's suggested next message is out of beta",
+   "explainer": "If you pay for personal ChatGPT Pro, you may see a suggested next message after a reply; press Tab (Space on mobile) to put it in the box and edit it before sending. Generating suggestions is free and doesn't count toward your limits; it's in Codex desktop threads first and rolling out to Codex cloud and ChatGPT Work.",
+   "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "source_name": "ChatGPT release notes"
   },
   {
    "id": "grok-bot-apple-health",
@@ -105,11 +297,11 @@
     "url": "https://x.com/bot/status/2128962106926243931",
     "author": "@bot",
     "kind": "official",
-    "likes": 10046,
-    "reposts": 578,
-    "views": 1596005,
+    "likes": 10093,
+    "reposts": 579,
+    "views": 1666001,
     "posted_at": "2026-12-04",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -147,11 +339,11 @@
     "url": "https://x.com/antigravity/status/2129018695574077667",
     "author": "@antigravity",
     "kind": "official",
-    "likes": 4053,
-    "reposts": 190,
-    "views": 311925,
+    "likes": 4059,
+    "reposts": 191,
+    "views": 314775,
     "posted_at": "2026-12-04",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -189,11 +381,11 @@
     "url": "https://x.com/build/status/2129007832523792545",
     "author": "@build",
     "kind": "official",
-    "likes": 7792,
-    "reposts": 940,
-    "views": 2921386,
+    "likes": 7794,
+    "reposts": 938,
+    "views": 2933660,
     "posted_at": "2026-12-04",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -220,11 +412,11 @@
     "url": "https://x.com/bot/status/2128928386970255681",
     "author": "@bot",
     "kind": "official",
-    "likes": 13787,
-    "reposts": 880,
-    "views": 5618658,
+    "likes": 13806,
+    "reposts": 881,
+    "views": 5832039,
     "posted_at": "2026-12-04",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -260,9 +452,9 @@
     "kind": "coverage",
     "likes": 19,
     "reposts": 3,
-    "views": 1980,
+    "views": 2001,
     "posted_at": "2026-12-04",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -296,11 +488,11 @@
     "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
     "author": "@Alibaba_Qwen",
     "kind": "official",
-    "likes": 23872,
-    "reposts": 3277,
-    "views": 3675409,
+    "likes": 23897,
+    "reposts": 3280,
+    "views": 3693689,
     "posted_at": "2026-12-04",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -327,11 +519,11 @@
     "url": "https://x.com/Muse/status/2128463006073794792",
     "author": "@Muse",
     "kind": "official",
-    "likes": 3306,
+    "likes": 3323,
     "reposts": 201,
-    "views": 1190538,
+    "views": 1192519,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -358,11 +550,11 @@
     "url": "https://x.com/Polymarket/status/2128623815705907664",
     "author": "@Polymarket",
     "kind": "coverage",
-    "likes": 7293,
+    "likes": 7296,
     "reposts": 852,
-    "views": 1122507,
+    "views": 1123857,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -402,11 +594,11 @@
     "url": "https://x.com/Google/status/2128672364518887798",
     "author": "@Google",
     "kind": "official",
-    "likes": 2934,
-    "reposts": 180,
-    "views": 356582,
+    "likes": 2946,
+    "reposts": 183,
+    "views": 358602,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -431,9 +623,9 @@
     "kind": "official",
     "likes": 428,
     "reposts": 36,
-    "views": 40582,
+    "views": 40680,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -464,11 +656,11 @@
     "url": "https://x.com/MiniMax_AI/status/2128508504067436763",
     "author": "@MiniMax_AI",
     "kind": "official",
-    "likes": 11417,
-    "reposts": 1101,
-    "views": 1478187,
+    "likes": 11434,
+    "reposts": 1102,
+    "views": 1782880,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -516,11 +708,11 @@
     "url": "https://x.com/sundarpichai/status/2128536733155479702",
     "author": "@sundarpichai",
     "kind": "official",
-    "likes": 6937,
+    "likes": 6945,
     "reposts": 698,
-    "views": 517778,
+    "views": 520522,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -539,9 +731,9 @@
     "kind": "coverage",
     "likes": 867,
     "reposts": 41,
-    "views": 75402,
+    "views": 75567,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -564,11 +756,11 @@
     "url": "https://x.com/claudeai/status/2128554320027066723",
     "author": "@claudeai",
     "kind": "official",
-    "likes": 10457,
+    "likes": 10466,
     "reposts": 509,
-    "views": 1168661,
+    "views": 1177231,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -597,9 +789,9 @@
     "kind": "official",
     "likes": 444,
     "reposts": 117,
-    "views": 86760,
+    "views": 86939,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -622,11 +814,11 @@
     "url": "https://x.com/GoogleLabs/status/2128554301614420249",
     "author": "@GoogleLabs",
     "kind": "official",
-    "likes": 9637,
+    "likes": 9644,
     "reposts": 1068,
-    "views": 1208126,
+    "views": 1218260,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -655,9 +847,9 @@
     "kind": "official",
     "likes": 539,
     "reposts": 50,
-    "views": 41049,
+    "views": 41257,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -674,11 +866,11 @@
     "url": "https://x.com/perplexity_ai/status/2128580620104475061",
     "author": "@perplexity_ai",
     "kind": "official",
-    "likes": 279,
+    "likes": 280,
     "reposts": 27,
-    "views": 54180,
+    "views": 54683,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -701,11 +893,11 @@
     "url": "https://x.com/MistralAI/status/2128490064321679480",
     "author": "@MistralAI",
     "kind": "official",
-    "likes": 3781,
+    "likes": 3785,
     "reposts": 437,
-    "views": 490605,
+    "views": 491544,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -724,9 +916,9 @@
     "kind": "official",
     "likes": 254,
     "reposts": 24,
-    "views": 53359,
+    "views": 53608,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -757,11 +949,11 @@
     "url": "https://x.com/OpenAI/status/2128275305320399293",
     "author": "@OpenAI",
     "kind": "official",
-    "likes": 24341,
+    "likes": 24342,
     "reposts": 1516,
-    "views": 3091302,
+    "views": 3094709,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -788,11 +980,11 @@
     "url": "https://x.com/AnthropicAI/status/2128328091781226844",
     "author": "@AnthropicAI",
     "kind": "official",
-    "likes": 88516,
-    "reposts": 16784,
-    "views": 50613660,
+    "likes": 88538,
+    "reposts": 16783,
+    "views": 50681814,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -821,9 +1013,9 @@
     "kind": "official",
     "likes": 528,
     "reposts": 54,
-    "views": 38953,
+    "views": 39121,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -848,9 +1040,9 @@
     "kind": "official",
     "likes": 2371,
     "reposts": 200,
-    "views": 409779,
+    "views": 411940,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -881,11 +1073,11 @@
     "url": "https://x.com/OpenAI/status/2128136924430991456",
     "author": "@OpenAI",
     "kind": "official",
-    "likes": 16473,
+    "likes": 16489,
     "reposts": 1440,
-    "views": 4457673,
+    "views": 4503867,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -908,11 +1100,11 @@
     "url": "https://x.com/GeminiApp/status/2128202754875441383",
     "author": "@GeminiApp",
     "kind": "official",
-    "likes": 3015,
-    "reposts": 222,
-    "views": 1216428,
+    "likes": 3014,
+    "reposts": 223,
+    "views": 1281342,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -947,11 +1139,11 @@
     "url": "https://x.com/sundarpichai/status/2128176058906399018",
     "author": "@sundarpichai",
     "kind": "official",
-    "likes": 11738,
-    "reposts": 899,
-    "views": 749979,
+    "likes": 11745,
+    "reposts": 902,
+    "views": 751669,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -968,11 +1160,11 @@
     "url": "https://x.com/AnthropicAI/status/2128191064435802542",
     "author": "@AnthropicAI",
     "kind": "official",
-    "likes": 2124,
+    "likes": 2127,
     "reposts": 195,
-    "views": 451109,
+    "views": 454186,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1002,9 +1194,9 @@
     "kind": "official",
     "likes": 346,
     "reposts": 50,
-    "views": 43831,
+    "views": 43918,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1029,9 +1221,9 @@
     "kind": "official",
     "likes": 4292,
     "reposts": 286,
-    "views": 854654,
+    "views": 856016,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1054,11 +1246,11 @@
     "url": "https://x.com/zapier/status/2127830721934889095",
     "author": "@zapier",
     "kind": "official",
-    "likes": 209,
-    "reposts": 35,
-    "views": 204481,
+    "likes": 208,
+    "reposts": 36,
+    "views": 204700,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1077,9 +1269,9 @@
     "kind": "coverage",
     "likes": 260,
     "reposts": 11,
-    "views": 31141,
+    "views": 31183,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1106,11 +1298,11 @@
     "url": "https://x.com/OpenAI/status/2127923202923860274",
     "author": "@OpenAI",
     "kind": "official",
-    "likes": 5284,
+    "likes": 5282,
     "reposts": 523,
-    "views": 1291368,
+    "views": 1293619,
     "posted_at": "2026-12-02",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1139,9 +1331,9 @@
     "kind": "official",
     "likes": 576,
     "reposts": 87,
-    "views": 131243,
+    "views": 131405,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1170,9 +1362,9 @@
     "kind": "official",
     "likes": 29,
     "reposts": 9,
-    "views": 2601,
+    "views": 2622,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1231,11 +1423,11 @@
     "url": "https://x.com/ajassy/status/2127848356768837910",
     "author": "@ajassy",
     "kind": "official",
-    "likes": 2337,
-    "reposts": 286,
-    "views": 180464,
+    "likes": 2336,
+    "reposts": 287,
+    "views": 180819,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1272,9 +1464,9 @@
     "kind": "official",
     "likes": 458,
     "reposts": 20,
-    "views": 45229,
+    "views": 45351,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1303,9 +1495,9 @@
     "kind": "official",
     "likes": 1903,
     "reposts": 101,
-    "views": 243252,
+    "views": 243463,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1322,11 +1514,11 @@
     "url": "https://x.com/claudeai/status/2128507514912407674",
     "author": "@claudeai",
     "kind": "official",
-    "likes": 24043,
-    "reposts": 1330,
-    "views": 3031749,
+    "likes": 24061,
+    "reposts": 1333,
+    "views": 3045813,
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1349,11 +1541,11 @@
     "url": "https://x.com/GoogleDeepMind/status/2127810443485851867",
     "author": "@GoogleDeepMind",
     "kind": "official",
-    "likes": 20244,
-    "reposts": 2584,
-    "views": 1543155,
+    "likes": 20278,
+    "reposts": 2588,
+    "views": 1562362,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1378,9 +1570,9 @@
     "kind": "official",
     "likes": 8,
     "reposts": 1,
-    "views": 2722,
+    "views": 2724,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1405,9 +1597,9 @@
     "kind": "official",
     "likes": 4,
     "reposts": 2,
-    "views": 1418,
+    "views": 1419,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1432,9 +1624,9 @@
     "kind": "official",
     "likes": 746,
     "reposts": 55,
-    "views": 88940,
+    "views": 89005,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1457,11 +1649,11 @@
     "url": "https://x.com/bot/status/2127825509849743636",
     "author": "@bot",
     "kind": "official",
-    "likes": 12796,
+    "likes": 12798,
     "reposts": 774,
-    "views": 13326290,
+    "views": 13556064,
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1492,11 +1684,11 @@
     "url": "https://x.com/AnthropicAI/status/2127538548119339339",
     "author": "@AnthropicAI",
     "kind": "official",
-    "likes": 45008,
+    "likes": 45007,
     "reposts": 7189,
-    "views": 10622698,
+    "views": 10631327,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1520,10 +1712,10 @@
     "author": "@claudeai",
     "kind": "official",
     "likes": 9583,
-    "reposts": 493,
-    "views": 1409776,
+    "reposts": 495,
+    "views": 1412377,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1548,9 +1740,9 @@
     "kind": "coverage",
     "likes": 537,
     "reposts": 21,
-    "views": 51609,
+    "views": 51623,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1567,11 +1759,11 @@
     "url": "https://x.com/OpenAIDevs/status/2127535412822659537",
     "author": "@OpenAIDevs",
     "kind": "official",
-    "likes": 3639,
-    "reposts": 273,
-    "views": 1522334,
+    "likes": 3638,
+    "reposts": 272,
+    "views": 1526780,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1624,11 +1816,11 @@
     "url": "https://x.com/build/status/2127470300136964424",
     "author": "@build",
     "kind": "official",
-    "likes": 38288,
-    "reposts": 3565,
-    "views": 11082019,
+    "likes": 38300,
+    "reposts": 3566,
+    "views": 11189093,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1655,11 +1847,11 @@
     "url": "https://x.com/OpenAI/status/2127474840118702200",
     "author": "@OpenAI",
     "kind": "official",
-    "likes": 5616,
+    "likes": 5614,
     "reposts": 595,
-    "views": 1660396,
+    "views": 1662038,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1687,10 +1879,10 @@
     "author": "@capcutapp",
     "kind": "official",
     "likes": 4763,
-    "reposts": 441,
-    "views": 1572214,
+    "reposts": 439,
+    "views": 1573401,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1721,11 +1913,11 @@
     "url": "https://x.com/DarioAmodei/status/2127395811915145423",
     "author": "@DarioAmodei",
     "kind": "official",
-    "likes": 17277,
-    "reposts": 2400,
-    "views": 7261288,
+    "likes": 17365,
+    "reposts": 2408,
+    "views": 7380437,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1774,11 +1966,11 @@
     "url": "https://x.com/MistralAI/status/2127405079850271079",
     "author": "@MistralAI",
     "kind": "official",
-    "likes": 2689,
-    "reposts": 289,
-    "views": 205955,
+    "likes": 2690,
+    "reposts": 288,
+    "views": 206312,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1805,7 +1997,7 @@
     "reposts": 0,
     "views": 2385,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1830,9 +2022,9 @@
     "kind": "coverage",
     "likes": 598,
     "reposts": 58,
-    "views": 140005,
+    "views": 140052,
     "posted_at": "2026-11-30",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1863,11 +2055,11 @@
     "url": "https://x.com/NewsFromGoogle/status/2127222026578563134",
     "author": "@NewsFromGoogle",
     "kind": "official",
-    "likes": 15544,
+    "likes": 15539,
     "reposts": 1682,
-    "views": 3842213,
+    "views": 3844737,
     "posted_at": "2026-11-29",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1896,9 +2088,9 @@
     "kind": "official",
     "likes": 567,
     "reposts": 97,
-    "views": 292971,
+    "views": 293309,
     "posted_at": "2026-11-28",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1946,11 +2138,11 @@
     "url": "https://x.com/edwinarbus/status/2126507795642187855",
     "author": "@edwinarbus",
     "kind": "official",
-    "likes": 3182,
+    "likes": 3180,
     "reposts": 279,
-    "views": 2382227,
+    "views": 2382930,
     "posted_at": "2026-11-27",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -1994,11 +2186,11 @@
     "url": "https://x.com/SamSokolin/status/2126027973568466949",
     "author": "@SamSokolin",
     "kind": "official",
-    "likes": 3295,
+    "likes": 3293,
     "reposts": 233,
-    "views": 739190,
+    "views": 739491,
     "posted_at": "2026-11-26",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2029,7 +2221,7 @@
     "reposts": 3,
     "views": 1585,
     "posted_at": "2026-11-26",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2056,11 +2248,11 @@
     "url": "https://x.com/thsottiaux/status/2125784147889393806",
     "author": "@thsottiaux",
     "kind": "official",
-    "likes": 19838,
-    "reposts": 1008,
-    "views": 8031580,
+    "likes": 19830,
+    "reposts": 1006,
+    "views": 8035455,
     "posted_at": "2026-11-26",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2091,11 +2283,11 @@
     "url": "https://x.com/obsdmd/status/2125700941156651151",
     "author": "@obsdmd",
     "kind": "official",
-    "likes": 19400,
-    "reposts": 1643,
-    "views": 1679795,
+    "likes": 19407,
+    "reposts": 1645,
+    "views": 1681773,
     "posted_at": "2026-11-25",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2128,9 +2320,9 @@
     "kind": "official",
     "likes": 382,
     "reposts": 33,
-    "views": 41202,
+    "views": 41208,
     "posted_at": "2026-11-25",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2159,9 +2351,9 @@
     "kind": "coverage",
     "likes": 5,
     "reposts": 0,
-    "views": 5231,
+    "views": 5232,
     "posted_at": "2026-11-26",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2186,9 +2378,9 @@
     "kind": "coverage",
     "likes": 41,
     "reposts": 1,
-    "views": 6508,
+    "views": 6509,
     "posted_at": "2026-11-25",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2215,11 +2407,11 @@
     "url": "https://x.com/thsottiaux/status/2125284868414394550",
     "author": "@thsottiaux",
     "kind": "official",
-    "likes": 7789,
+    "likes": 7785,
     "reposts": 260,
-    "views": 1702074,
+    "views": 1703776,
     "posted_at": "2026-11-24",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2242,11 +2434,11 @@
     "url": "https://x.com/GeminiApp/status/2125685936344236471",
     "author": "@GeminiApp",
     "kind": "official",
-    "likes": 1272,
+    "likes": 1271,
     "reposts": 80,
-    "views": 176706,
+    "views": 176927,
     "posted_at": "2026-11-25",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2269,11 +2461,11 @@
     "url": "https://x.com/sama/status/2125638790593274259",
     "author": "@sama",
     "kind": "official",
-    "likes": 10368,
+    "likes": 10370,
     "reposts": 552,
-    "views": 1709748,
+    "views": 1710635,
     "posted_at": "2026-11-25",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2292,9 +2484,9 @@
     "kind": "official",
     "likes": 149,
     "reposts": 13,
-    "views": 44176,
+    "views": 44183,
     "posted_at": "2026-11-25",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2311,11 +2503,11 @@
     "url": "https://x.com/elonmusk/status/2125464682580623467",
     "author": "@elonmusk",
     "kind": "official",
-    "likes": 11686,
-    "reposts": 1396,
-    "views": 2226438,
+    "likes": 11683,
+    "reposts": 1392,
+    "views": 2226938,
     "posted_at": "2026-11-25",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2361,9 +2553,9 @@
     "kind": "official",
     "likes": 3391,
     "reposts": 281,
-    "views": 1332520,
+    "views": 1333414,
     "posted_at": "2026-11-24",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2403,9 +2595,9 @@
     "kind": "official",
     "likes": 501,
     "reposts": 45,
-    "views": 156018,
+    "views": 156058,
     "posted_at": "2026-11-24",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2443,11 +2635,11 @@
     "url": "https://x.com/OpenAI/status/2125334383490105601",
     "author": "@OpenAI",
     "kind": "official",
-    "likes": 12300,
+    "likes": 12295,
     "reposts": 1447,
-    "views": 2367332,
+    "views": 2368493,
     "posted_at": "2026-11-24",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2512,11 +2704,11 @@
     "url": "https://x.com/ClaudeDevs/status/2125315491522650299",
     "author": "@ClaudeDevs",
     "kind": "official",
-    "likes": 72628,
+    "likes": 72626,
     "reposts": 4999,
-    "views": 10377458,
+    "views": 10381012,
     "posted_at": "2026-11-24",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2547,11 +2739,11 @@
     "url": "https://x.com/Muse/status/2125284171417637002",
     "author": "@Muse",
     "kind": "official",
-    "likes": 1304,
+    "likes": 1303,
     "reposts": 88,
-    "views": 106391,
+    "views": 106610,
     "posted_at": "2026-11-24",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2570,9 +2762,9 @@
     "kind": "official",
     "likes": 11453,
     "reposts": 766,
-    "views": 1521139,
+    "views": 1522503,
     "posted_at": "2026-11-24",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    },
    "more_sources": [
     {
@@ -2631,9 +2823,9 @@
     "kind": "official",
     "likes": 1360,
     "reposts": 110,
-    "views": 162739,
+    "views": 162772,
     "posted_at": "2026-11-24",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2664,11 +2856,11 @@
     "url": "https://x.com/Muse/status/2125111851654815995",
     "author": "@Muse",
     "kind": "official",
-    "likes": 1869,
+    "likes": 1867,
     "reposts": 157,
-    "views": 146121,
+    "views": 146365,
     "posted_at": "2026-11-24",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2718,9 +2910,9 @@
     "kind": "official",
     "likes": 2301,
     "reposts": 227,
-    "views": 972913,
+    "views": 973047,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2737,11 +2929,11 @@
     "url": "https://x.com/_mohansolo/status/2124960419429458207",
     "author": "@_mohansolo",
     "kind": "official",
-    "likes": 20262,
+    "likes": 20259,
     "reposts": 1114,
-    "views": 1703540,
+    "views": 1703982,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2764,11 +2956,11 @@
     "url": "https://x.com/claudeai/status/2124970294523945328",
     "author": "@claudeai",
     "kind": "official",
-    "likes": 10082,
+    "likes": 10079,
     "reposts": 615,
-    "views": 1379034,
+    "views": 1380078,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2791,11 +2983,11 @@
     "url": "https://x.com/ChatGPT/status/2124981905380569283",
     "author": "@ChatGPT",
     "kind": "official",
-    "likes": 16459,
+    "likes": 16455,
     "reposts": 733,
-    "views": 2576586,
+    "views": 2578266,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2822,11 +3014,11 @@
     "url": "https://x.com/OpenAI/status/2124980590717911527",
     "author": "@OpenAI",
     "kind": "official",
-    "likes": 21601,
-    "reposts": 2710,
-    "views": 3283711,
+    "likes": 21596,
+    "reposts": 2709,
+    "views": 3285528,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2851,9 +3043,9 @@
     "kind": "official",
     "likes": 3539,
     "reposts": 101,
-    "views": 235972,
+    "views": 236617,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2880,11 +3072,11 @@
     "url": "https://x.com/ChatGPT/status/2124942186425069836",
     "author": "@ChatGPT",
     "kind": "official",
-    "likes": 8212,
+    "likes": 8211,
     "reposts": 582,
-    "views": 1641496,
+    "views": 1642794,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2911,11 +3103,11 @@
     "url": "https://x.com/verge/status/2124821529750032710",
     "author": "@verge",
     "kind": "coverage",
-    "likes": 281,
+    "likes": 282,
     "reposts": 21,
-    "views": 79397,
+    "views": 79417,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2942,11 +3134,11 @@
     "url": "https://x.com/ClaudeDevs/status/2124959436640858475",
     "author": "@ClaudeDevs",
     "kind": "official",
-    "likes": 26686,
-    "reposts": 1619,
-    "views": 4049885,
+    "likes": 26679,
+    "reposts": 1618,
+    "views": 4051128,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2963,11 +3155,11 @@
     "url": "https://x.com/Google/status/2124981145922146739",
     "author": "@Google",
     "kind": "official",
-    "likes": 917,
+    "likes": 919,
     "reposts": 85,
-    "views": 166760,
+    "views": 166889,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -2990,11 +3182,11 @@
     "url": "https://x.com/OpenAI/status/2124922133545714160",
     "author": "@OpenAI",
     "kind": "official",
-    "likes": 8042,
+    "likes": 8043,
     "reposts": 582,
-    "views": 1903936,
+    "views": 1904476,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3027,9 +3219,9 @@
     "kind": "coverage",
     "likes": 81,
     "reposts": 13,
-    "views": 37366,
+    "views": 37387,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3052,11 +3244,11 @@
     "url": "https://x.com/MistralAI/status/2124905610386780451",
     "author": "@MistralAI",
     "kind": "official",
-    "likes": 3155,
+    "likes": 3153,
     "reposts": 336,
-    "views": 232344,
+    "views": 232458,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3073,11 +3265,11 @@
     "url": "https://x.com/claudeai/status/2124929944530587712",
     "author": "@claudeai",
     "kind": "official",
-    "likes": 6296,
+    "likes": 6294,
     "reposts": 366,
-    "views": 1123286,
+    "views": 1123855,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3096,9 +3288,9 @@
     "kind": "official",
     "likes": 1143,
     "reposts": 85,
-    "views": 104100,
+    "views": 104216,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3121,11 +3313,11 @@
     "url": "https://x.com/Zai_org/status/2124811995912286352",
     "author": "@Zai_org",
     "kind": "official",
-    "likes": 12255,
+    "likes": 12256,
     "reposts": 1144,
-    "views": 1209429,
+    "views": 1209916,
     "posted_at": "2026-11-23",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3156,11 +3348,11 @@
     "url": "https://x.com/OpenRouter/status/2124315081899200715",
     "author": "@OpenRouter",
     "kind": "official",
-    "likes": 744,
+    "likes": 749,
     "reposts": 110,
-    "views": 220306,
+    "views": 224942,
     "posted_at": "2026-11-22",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3187,11 +3379,11 @@
     "url": "https://x.com/merettm/status/2124549218995949967",
     "author": "@merettm",
     "kind": "official",
-    "likes": 14324,
-    "reposts": 1596,
-    "views": 10686017,
+    "likes": 14328,
+    "reposts": 1597,
+    "views": 10689278,
     "posted_at": "2026-11-22",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3214,11 +3406,11 @@
     "url": "https://x.com/alexandr_wang/status/2124636606959345776",
     "author": "@alexandr_wang",
     "kind": "official",
-    "likes": 64087,
-    "reposts": 11587,
-    "views": 23795936,
+    "likes": 64093,
+    "reposts": 11588,
+    "views": 23804433,
     "posted_at": "2026-11-22",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3241,11 +3433,11 @@
     "url": "https://x.com/leanprover/status/2124159121645801562",
     "author": "@leanprover",
     "kind": "official",
-    "likes": 29550,
+    "likes": 29554,
     "reposts": 5471,
-    "views": 3847965,
+    "views": 3848952,
     "posted_at": "2026-11-21",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3283,7 +3475,7 @@
     "reposts": 13,
     "views": 11617,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3306,11 +3498,11 @@
     "url": "https://x.com/Muse/status/2123885256596193297",
     "author": "@Muse",
     "kind": "official",
-    "likes": 899,
+    "likes": 898,
     "reposts": 46,
-    "views": 197970,
+    "views": 198120,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3329,9 +3521,9 @@
     "kind": "official",
     "likes": 305,
     "reposts": 33,
-    "views": 169496,
+    "views": 169569,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3358,11 +3550,11 @@
     "url": "https://x.com/daniel__designs/status/2123860186951516287",
     "author": "@daniel__designs",
     "kind": "official",
-    "likes": 4239,
+    "likes": 4238,
     "reposts": 184,
-    "views": 488033,
+    "views": 488149,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3402,9 +3594,9 @@
     "kind": "official",
     "likes": 3605,
     "reposts": 208,
-    "views": 299346,
+    "views": 299648,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3433,9 +3625,9 @@
     "kind": "official",
     "likes": 3300,
     "reposts": 232,
-    "views": 478399,
+    "views": 478630,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3464,9 +3656,9 @@
     "kind": "coverage",
     "likes": 163,
     "reposts": 54,
-    "views": 53857,
+    "views": 53859,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3495,9 +3687,9 @@
     "kind": "official",
     "likes": 136,
     "reposts": 15,
-    "views": 24949,
+    "views": 24961,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3524,11 +3716,11 @@
     "url": "https://x.com/GeminiApp/status/2123813017855103449",
     "author": "@GeminiApp",
     "kind": "official",
-    "likes": 3228,
+    "likes": 3226,
     "reposts": 274,
-    "views": 2330901,
+    "views": 2331135,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3555,11 +3747,11 @@
     "url": "https://x.com/thinkymachines/status/2123871643797995872",
     "author": "@thinkymachines",
     "kind": "official",
-    "likes": 20219,
+    "likes": 20217,
     "reposts": 1856,
-    "views": 4228061,
+    "views": 4229933,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3590,7 +3782,7 @@
     "reposts": 9,
     "views": 15347,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3615,9 +3807,9 @@
     "kind": "official",
     "likes": 1806,
     "reposts": 195,
-    "views": 143341,
+    "views": 143376,
     "posted_at": "2026-11-20",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3642,9 +3834,9 @@
     "kind": "official",
     "likes": 5982,
     "reposts": 333,
-    "views": 341880,
+    "views": 342040,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3663,9 +3855,9 @@
     "kind": "official",
     "likes": 1934,
     "reposts": 144,
-    "views": 192030,
+    "views": 192162,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3688,11 +3880,11 @@
     "url": "https://x.com/thsottiaux/status/2123556256392847657",
     "author": "@thsottiaux",
     "kind": "official",
-    "likes": 10752,
+    "likes": 10748,
     "reposts": 696,
-    "views": 2040029,
+    "views": 2040865,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3717,9 +3909,9 @@
     "kind": "official",
     "likes": 1828,
     "reposts": 96,
-    "views": 181103,
+    "views": 181263,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3742,11 +3934,11 @@
     "url": "https://x.com/Muse/status/2123602791356883032",
     "author": "@Muse",
     "kind": "official",
-    "likes": 3642,
+    "likes": 3640,
     "reposts": 310,
-    "views": 543001,
+    "views": 543299,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3771,9 +3963,9 @@
     "kind": "coverage",
     "likes": 32,
     "reposts": 5,
-    "views": 7460,
+    "views": 7461,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3798,9 +3990,9 @@
     "kind": "official",
     "likes": 5440,
     "reposts": 412,
-    "views": 629030,
+    "views": 629158,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3825,9 +4017,9 @@
     "kind": "official",
     "likes": 1087,
     "reposts": 114,
-    "views": 230143,
+    "views": 230271,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3852,9 +4044,9 @@
     "kind": "official",
     "likes": 119,
     "reposts": 20,
-    "views": 11908,
+    "views": 11923,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3879,9 +4071,9 @@
     "kind": "coverage",
     "likes": 51,
     "reposts": 8,
-    "views": 13032,
+    "views": 13033,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3900,9 +4092,9 @@
     "kind": "official",
     "likes": 758,
     "reposts": 64,
-    "views": 63972,
+    "views": 64043,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3925,11 +4117,11 @@
     "url": "https://x.com/GeminiApp/status/2123513203745538423",
     "author": "@GeminiApp",
     "kind": "official",
-    "likes": 2632,
+    "likes": 2630,
     "reposts": 233,
-    "views": 933341,
+    "views": 933550,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3948,9 +4140,9 @@
     "kind": "coverage",
     "likes": 147,
     "reposts": 20,
-    "views": 45681,
+    "views": 45683,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3969,9 +4161,9 @@
     "kind": "official",
     "likes": 74,
     "reposts": 6,
-    "views": 7349,
+    "views": 7352,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -3990,9 +4182,9 @@
     "kind": "official",
     "likes": 738,
     "reposts": 56,
-    "views": 57590,
+    "views": 57626,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4015,11 +4207,11 @@
     "url": "https://x.com/NousResearch/status/2123535954946257096",
     "author": "@NousResearch",
     "kind": "official",
-    "likes": 8872,
+    "likes": 8871,
     "reposts": 826,
-    "views": 887566,
+    "views": 887742,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4046,11 +4238,11 @@
     "url": "https://x.com/perplexity_ai/status/2123449395882701224",
     "author": "@perplexity_ai",
     "kind": "official",
-    "likes": 440,
+    "likes": 442,
     "reposts": 28,
-    "views": 60733,
+    "views": 60767,
     "posted_at": "2026-11-19",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4077,11 +4269,11 @@
     "url": "https://x.com/sundarpichai/status/2123167780988125621",
     "author": "@sundarpichai",
     "kind": "official",
-    "likes": 18859,
-    "reposts": 1492,
-    "views": 2259987,
+    "likes": 18858,
+    "reposts": 1491,
+    "views": 2260442,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4104,11 +4296,11 @@
     "url": "https://x.com/ChatGPT/status/2123114715257946334",
     "author": "@ChatGPT",
     "kind": "official",
-    "likes": 5026,
+    "likes": 5025,
     "reposts": 270,
-    "views": 667974,
+    "views": 668294,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4135,11 +4327,11 @@
     "url": "https://x.com/ChatGPT/status/2123159134963196357",
     "author": "@ChatGPT",
     "kind": "official",
-    "likes": 20985,
+    "likes": 20981,
     "reposts": 2019,
-    "views": 9244065,
+    "views": 9245120,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4162,11 +4354,11 @@
     "url": "https://x.com/AnthropicAI/status/2123196808675405860",
     "author": "@AnthropicAI",
     "kind": "official",
-    "likes": 16980,
+    "likes": 16975,
     "reposts": 2186,
-    "views": 3585826,
+    "views": 3586565,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4189,11 +4381,11 @@
     "url": "https://x.com/bot/status/2123121401762918718",
     "author": "@bot",
     "kind": "official",
-    "likes": 3838,
-    "reposts": 374,
-    "views": 633729,
+    "likes": 3835,
+    "reposts": 373,
+    "views": 634047,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4242,7 +4434,7 @@
     "reposts": 10,
     "views": 20370,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4259,11 +4451,11 @@
     "url": "https://x.com/GoogleDeepMind/status/2123117733709586849",
     "author": "@GoogleDeepMind",
     "kind": "official",
-    "likes": 2556,
+    "likes": 2555,
     "reposts": 248,
-    "views": 267937,
+    "views": 268053,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4280,11 +4472,11 @@
     "url": "https://x.com/GeminiApp/status/2123100943604707606",
     "author": "@GeminiApp",
     "kind": "official",
-    "likes": 1179,
+    "likes": 1177,
     "reposts": 67,
-    "views": 114734,
+    "views": 114794,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4301,11 +4493,11 @@
     "url": "https://x.com/Google/status/2123101724047200432",
     "author": "@Google",
     "kind": "official",
-    "likes": 1710,
+    "likes": 1708,
     "reposts": 123,
-    "views": 230792,
+    "views": 230823,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4322,11 +4514,11 @@
     "url": "https://x.com/MistralAI/status/2123073168659141119",
     "author": "@MistralAI",
     "kind": "official",
-    "likes": 2635,
+    "likes": 2634,
     "reposts": 227,
-    "views": 271075,
+    "views": 271921,
     "posted_at": "2026-11-18",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4357,7 +4549,7 @@
     "reposts": 2,
     "views": 4375,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4382,9 +4574,9 @@
     "kind": "coverage",
     "likes": 51,
     "reposts": 24,
-    "views": 6514,
+    "views": 6515,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4407,11 +4599,11 @@
     "url": "https://x.com/elonmusk/status/2122758986483269956",
     "author": "@elonmusk",
     "kind": "official",
-    "likes": 4753,
+    "likes": 4752,
     "reposts": 196,
-    "views": 257512,
+    "views": 257559,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4434,11 +4626,11 @@
     "url": "https://x.com/perplexity_ai/status/2122785177135096053",
     "author": "@perplexity_ai",
     "kind": "official",
-    "likes": 412,
+    "likes": 415,
     "reposts": 39,
-    "views": 365982,
+    "views": 366830,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4461,11 +4653,11 @@
     "url": "https://x.com/satyanadella/status/2122793040058442116",
     "author": "@satyanadella",
     "kind": "official",
-    "likes": 5445,
+    "likes": 5444,
     "reposts": 351,
-    "views": 1084715,
+    "views": 1084849,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4488,11 +4680,11 @@
     "url": "https://x.com/MicrosoftAI/status/2122762037927322044",
     "author": "@MicrosoftAI",
     "kind": "official",
-    "likes": 1339,
+    "likes": 1338,
     "reposts": 111,
-    "views": 150335,
+    "views": 150371,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4515,11 +4707,11 @@
     "url": "https://x.com/bot/status/2122771386456551516",
     "author": "@bot",
     "kind": "official",
-    "likes": 11258,
-    "reposts": 821,
-    "views": 4314803,
+    "likes": 11250,
+    "reposts": 820,
+    "views": 4315755,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4548,9 +4740,9 @@
     "kind": "coverage",
     "likes": 71,
     "reposts": 14,
-    "views": 16371,
+    "views": 16373,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4569,9 +4761,9 @@
     "kind": "official",
     "likes": 737,
     "reposts": 44,
-    "views": 39708,
+    "views": 39770,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4590,9 +4782,9 @@
     "kind": "coverage",
     "likes": 21,
     "reposts": 4,
-    "views": 17849,
+    "views": 17851,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4630,11 +4822,11 @@
     "url": "https://x.com/OpenAI/status/2122750124543926515",
     "author": "@OpenAI",
     "kind": "official",
-    "likes": 36238,
-    "reposts": 3614,
-    "views": 24583638,
+    "likes": 36233,
+    "reposts": 3613,
+    "views": 24585831,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4665,11 +4857,11 @@
     "url": "https://x.com/sundarpichai/status/2122741728247738688",
     "author": "@sundarpichai",
     "kind": "official",
-    "likes": 5550,
-    "reposts": 435,
-    "views": 414429,
+    "likes": 5548,
+    "reposts": 434,
+    "views": 414541,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4692,11 +4884,11 @@
     "url": "https://x.com/cognition/status/2122737511684587551",
     "author": "@cognition",
     "kind": "official",
-    "likes": 3774,
+    "likes": 3773,
     "reposts": 379,
-    "views": 1767429,
+    "views": 1768343,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4719,11 +4911,11 @@
     "url": "https://x.com/ClaudeDevs/status/2122751844455956760",
     "author": "@ClaudeDevs",
     "kind": "official",
-    "likes": 2628,
+    "likes": 2627,
     "reposts": 93,
-    "views": 387616,
+    "views": 387673,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4740,11 +4932,11 @@
     "url": "https://x.com/alexandr_wang/status/2122762964419870792",
     "author": "@alexandr_wang",
     "kind": "official",
-    "likes": 3859,
+    "likes": 3858,
     "reposts": 186,
-    "views": 305687,
+    "views": 305803,
     "posted_at": "2026-11-17",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4767,11 +4959,11 @@
     "url": "https://x.com/GeminiApp/status/2125629066006950339",
     "author": "@GeminiApp",
     "kind": "official",
-    "likes": 2552,
+    "likes": 2554,
     "reposts": 167,
-    "views": 1178519,
+    "views": 1257351,
     "posted_at": "2026-11-25",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4798,7 +4990,7 @@
     "reposts": 3,
     "views": 1024,
     "posted_at": "2026-11-16",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4831,9 +5023,9 @@
     "kind": "coverage",
     "likes": 69,
     "reposts": 15,
-    "views": 37489,
+    "views": 37496,
     "posted_at": "2026-11-16",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4862,9 +5054,9 @@
     "kind": "official",
     "likes": 2803,
     "reposts": 250,
-    "views": 852489,
+    "views": 852604,
     "posted_at": "2026-11-16",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4891,11 +5083,11 @@
     "url": "https://x.com/Google/status/2122449668613579018",
     "author": "@Google",
     "kind": "official",
-    "likes": 1879,
+    "likes": 1877,
     "reposts": 224,
-    "views": 317859,
+    "views": 317900,
     "posted_at": "2026-11-16",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4914,9 +5106,9 @@
     "kind": "coverage",
     "likes": 223,
     "reposts": 74,
-    "views": 24243,
+    "views": 24244,
     "posted_at": "2026-11-16",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4943,11 +5135,11 @@
     "url": "https://x.com/Alibaba_Qwen/status/2122148127520289151",
     "author": "@Alibaba_Qwen",
     "kind": "official",
-    "likes": 15119,
+    "likes": 15121,
     "reposts": 1633,
-    "views": 2789689,
+    "views": 2791618,
     "posted_at": "2026-11-16",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4964,11 +5156,11 @@
     "url": "https://x.com/OpenAI/status/2122465625109090646",
     "author": "@OpenAI",
     "kind": "official",
-    "likes": 2989,
+    "likes": 2987,
     "reposts": 232,
-    "views": 515213,
+    "views": 515313,
     "posted_at": "2026-11-16",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
@@ -4993,9 +5185,9 @@
     "kind": "official",
     "likes": 383,
     "reposts": 44,
-    "views": 31621,
+    "views": 31671,
     "posted_at": "2026-11-16",
-    "measured_at": "2026-12-07T12:35:00Z"
+    "measured_at": "2026-12-07T20:33:00Z"
    }
   },
   {
