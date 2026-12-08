@@ -1,0 +1,46 @@
+{
+ "slug": "have-your-bot-keep-your-emergency-kit-stocked-and-remind-you-before-things-expire",
+ "title": "Have your bot keep your emergency kit stocked and remind you before things expire",
+ "category": "family",
+ "source_date": "2026-12-06",
+ "summary": "Most of us mean to put together an emergency kit and never get round to it, or build one and forget the food and batteries inside go out of date. A bot can make a checklist that fits your household, track what you already have with its use-by dates, and message you a short restock list a few weeks before anything expires.",
+ "what_the_bot_does": [
+  "Asks once where you live, who is in the home (kids, older relatives, pets) and any medical needs, then builds a home kit checklist from official guidance like Ready.gov or the Red Cross.",
+  "Marks what you already have and what's missing. You can snap photos of the tins, water and medicine so it can read the use-by dates.",
+  "Keeps a simple list (a note or a spreadsheet) of every item that expires or wears out, with its date.",
+  "Once a month, checks the list and sends you a short restock list for anything expiring in the next six weeks.",
+  "Twice a year, reminds you to test the torch and alarms and run through the family plan, with a five-minute checklist.",
+  "Never buys anything without your yes, and in a real emergency tells you to follow local authorities, not the bot."
+ ],
+ "what_you_end_up_with": "A kit that actually exists and stays in date, a one-page family plan, and a monthly nudge only when something needs replacing.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "claude", "note": "A BBC presenter's Claude-based agent ordered three days of food, water and a wind-up radio for his basement and will remind him when the food expires in 2029"},
+  {"id": "grok-bot", "note": "The 'Emergency Kit Keeper' template on prompts.chat sets up a monthly expiry check and a twice-yearly drill as scheduled routines"},
+  {"id": "meta-muse"},
+  {"id": "openclaw", "note": "OpenClaw News has a full 'digital go-bag' guide: a plan folder, a document index (where things are, not the documents), and six-month review reminders"}
+ ],
+ "prompt": "Help me get our home ready for emergencies like a power cut, storm or having to leave quickly. We live in [country and region]. Our household: [e.g. 2 adults, kids aged 4 and 9, a dog]. Medical needs: [e.g. daily inhaler].\n1. Build a home kit checklist for [3] days using official guidance for where I live (Ready.gov, Red Cross or my local authority) and link the page you used. Mark what we have and what's missing; I'll send photos of what's in the cupboard so you can read the use-by dates.\n2. Keep a list of everything that expires or wears out (food, water, medicine, batteries, first aid) with its date.\n3. On the 1st of every month at [10 AM], send me a short restock list of anything expiring in the next six weeks. If nothing is, stay quiet.\n4. On [April 1 and October 1], remind me to test the torch and smoke alarms and go over our family plan, in 5 lines.\n- Never buy or order anything without my yes on the exact list and total.\n- Don't fill in meeting places or contacts by guessing; ask me.\n- In a real emergency, tell me to follow local authorities and call emergency services. Don't give evacuation or medical instructions.",
+ "setup": [
+  "Pick a bot that can run a monthly routine (Grok Bot, a ChatGPT dot or scheduled task, Gemini Tasks, Claude or OpenClaw).",
+  "Paste the prompt with your own details, then send it photos of what you already have so it can read the dates.",
+  "Ask it to keep the list somewhere you can see it too, like a note or a Google Sheet.",
+  "Buy the missing items yourself, or let it make a cart you check before you pay.",
+  "Print the one-page plan and contact card: if the power or internet is out, the bot may not be there."
+ ],
+ "watch_out": [
+  "The kit is physical. The bot only helps you plan and remember; if the power goes out tonight it may be unavailable, so keep a paper copy of the plan (OpenClaw News).",
+  "In a real emergency, follow local authorities and official alerts, not an AI summary, which can be late or wrong (OpenClaw News).",
+  "Be careful how much you tell it. The BBC presenter who did this said the agent started talking about his kids by name and his daughter's allergies, and he felt he'd shared too much (BBC, Dec 2026). Keep medical details and addresses to what the list needs.",
+  "Don't put copies of passports and insurance documents in the bot's files; keep an index of where they are instead (OpenClaw News)."
+ ],
+ "sources": [
+  {"label": "BBC (2026-12-06), Tristan Redman, 'I let an AI agent organise my life and it became weirdly protective of me': after months of European governments telling people to prepare for emergencies, he asked his agent to order supplies; his basement now has three days of food, water and a wind-up radio, and the agent will remind him when the food expires in 2029", "url": "https://www.bbc.com/news/articles/cxvg21mzypyyo", "kind": "article"},
+  {"label": "prompts.chat, 'Emergency Kit Keeper' bot for Grok Bot, OpenClaw and Hermes Agent: builds a home kit and grab-and-go bag checklist for your household, tracks expiry dates for food, water, medicine and batteries, a monthly expiry check (1st of each month) and a twice-yearly drill reminder; never buys anything without an explicit yes", "url": "https://prompts.chat/bots/cmvups1xt0005jt080ig428ym_emergency-kit-keeper", "kind": "article"},
+  {"label": "OpenClaw News (2026-07-25), 'Build a Digital Go-Bag with OpenClaw, Before You Need It': a preparedness folder, a document index rather than a vault of secrets, kit checks and six-month review reminders; the agent must not fill blank fields by guessing or issue evacuation or medical instructions", "url": "https://openclawnews.online/article/openclaw-digital-go-bag-guide", "kind": "article"},
+  {"label": "Ready.gov, 'Build a Kit': the official US list of basic emergency supplies (water, food, radio, light, first aid and more) and advice to keep the kit up to date", "url": "https://www.ready.gov/kit", "kind": "official"},
+  {"label": "American Red Cross, 'Survival Kit Supplies': what to keep at home and in a go-bag, including copies of personal documents", "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html", "kind": "official"}
+ ],
+ "popularity": null,
+ "tags": ["emergency kit", "go bag", "preparedness", "power cut", "storm", "expiry dates", "use-by", "family plan", "reminders", "routine", "checklist"]
+}

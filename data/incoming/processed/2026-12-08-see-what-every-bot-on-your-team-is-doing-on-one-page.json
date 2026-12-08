@@ -1,0 +1,115 @@
+{
+ "slug": "see-what-every-bot-on-your-team-is-doing-on-one-page",
+ "title": "See what every bot on your team is doing on one page",
+ "category": "work",
+ "source_date": "2026-12-06",
+ "summary": "Once you have more than a few bots, you spend your day opening chats to find out which one is stuck or waiting on you. One prompt can have your main bot build a single live page that shows every bot, what it's doing right now, what's waiting for your OK, and what runs next.",
+ "what_the_bot_does": [
+  "Your main bot (a 'chief of staff' or manager bot) gets the list of your other bots and adds one short rule to each: report status in a single line.",
+  "It builds one page (a dashboard, or a playful 'office' where each bot has a desk) and keeps it updated from those status lines.",
+  "Anything waiting on you, like a question or an approval, is highlighted at the top with a link straight into that bot's chat.",
+  "It shows what just finished, which routines run next, and how much of your usage each bot is using.",
+  "New bots appear on the page by themselves, and the status rule can be removed from any bot with one message."
+ ],
+ "what_you_end_up_with": "One page to check instead of fifteen chats: who's working, who's stuck, what needs your yes, and which bot is eating your usage.",
+ "difficulty": "Medium",
+ "tools": [
+  {
+   "id": "grok-bot",
+   "note": "Pages can show live data and be edited by commenting on any part of the page (Grok Bot 1.7.0, Dec 2026). The viral 'live office' prompts and the DoNow dashboard are built on Grok Bot"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "No live page needed: ask your dot for one daily status table of your other bots and routines instead"
+  },
+  {
+   "id": "openclaw",
+   "note": "Some OpenClaw users run their bots from one Discord server with a channel per bot; a status channel does the same job"
+  }
+ ],
+ "prompt": "Be the manager of my bot team. My bots: [list each bot's name and what it does].\n1. Add one rule to each bot: after every task, post one status line (working on / done / stuck / waiting on me) to a private place only I can see. Tell me exactly what you changed in each bot, and remove the rule from any bot when I ask.\n2. Build me one page that shows: each bot and its last status, anything waiting on my answer or approval at the top with a link to that bot's chat, what finished today, what each bot's next scheduled run is, and roughly how much of my usage each one used this week.\n3. Keep the page up to date, and add new bots to it on their own.\n- Don't approve anything on my behalf. Approvals stay with me.\n- Don't change any bot's other instructions, schedules or connected apps.\n- Tell me how much usage the page itself costs to keep updated.",
+ "setup": [
+  "Start with your main bot, the one you already use to set up the others.",
+  "Paste the prompt and list your bots. Check the change it makes to each bot before you say yes.",
+  "Open the page link it gives you and pin it or add it to your phone's home screen.",
+  "Pick only the numbers you look at every day for the stat cards (orders, usage, views), as the DoNow guide suggests.",
+  "After a few days, ask it to drop anything on the page you never look at."
+ ],
+ "watch_out": [
+  "A status page is only as true as what the bots report. One Grok Bot owner had three false alarms in two days relayed by his chief of staff bot (a 'lost' key, a sale 'not booked' that was booked), and now has it double-check every alarm before passing it on (@rhanley, Dec 6, 2026).",
+  "Keeping a page live uses your plan. One person said building his office took about 2% of his Grok Bot usage and another said 17 bots run on about 8% of his weekly usage; ask your bot what the refresh costs before you leave it running.",
+  "Keep it private. The viral prompts set up a private channel only you can read; don't share the page link if it shows customer names or orders.",
+  "The cute office is optional. A plain list with 'waiting on me' at the top does the useful part."
+ ],
+ "sources": [
+  {
+   "label": "X post by @maestrooth (2026-12-06): one prompt turned his Grok Bot team into a live office; each bot shows what it's doing in a speech bubble, anything waiting on him lights up orange, new bots appear automatically with how much usage they eat; it adds one status rule to every bot, removable with one message, and took about 2% of his usage (402 likes / 27 reposts / 53 replies / 824 bookmarks / 60,648 views, measured 2026-12-08)",
+   "url": "https://x.com/maestrooth/status/2129676881108820381",
+   "kind": "x"
+  },
+  {
+   "label": "X post by @mintzdev (2026-12-07): 'I don't open 17 Grok Bot chats anymore': one bot runs the office, every bot reports in a single line, four floors (content, research, sales, ops), a weekly usage panel shows which bot burns the limit, and approval cards pop up over a bot's desk; all 17 bots run on about 8% of his weekly usage (171 likes / 12 reposts / 23 replies / 229 bookmarks / 24,687 views, measured 2026-12-08)",
+   "url": "https://x.com/mintzdev/status/2129983778298757241",
+   "kind": "x"
+  },
+  {
+   "label": "DoNow newsletter (2026-11-04), 'How to Build a Dashboard with Grok Bot' by Silvia: one Page as mission control for her AI team, with a 'Waiting on me' list linking into each bot's chat, an activity timeline, upcoming routines and a few stat cards; five beginner steps",
+   "url": "https://donow.beehiiv.com/p/how-to-build-a-dashboard-with-grok-bot",
+   "kind": "article"
+  },
+  {
+   "label": "YouTube: 'How to Build a Dashboard with Grok Bot (LIVE)' by Automate with Silvia (2026-11-03), building the bots dashboard from one prompt (114 views, measured 2026-12-08)",
+   "url": "https://www.youtube.com/watch?v=BtSD3HwntuU",
+   "kind": "youtube",
+   "stats": {
+    "views": 114
+   },
+   "measured_at": "2026-12-08"
+  },
+  {
+   "label": "GitHub: remorses/grokhouse, an open-source isometric office that shows each Grok Bot in its own room, asleep, working or waving when it waits for you, with its last message as a speech bubble you can reply in (9 stars, measured 2026-12-08)",
+   "url": "https://github.com/remorses/grokhouse",
+   "kind": "github",
+   "stats": {
+    "stars": 9
+   },
+   "posted_at": "2026-11-07",
+   "measured_at": "2026-12-08"
+  },
+  {
+   "label": "LinkedIn post by Hazwan Hassan (2026-11-08), sharing the one-prompt live office: see at once when a bot is stuck or needs you instead of opening 15 chats; each team gets its own floor",
+   "url": "https://www.linkedin.com/posts/hazwanhassan_grokbot-aiagents-activity-7525077316516028416-DGzk",
+   "kind": "article"
+  },
+  {
+   "label": "Grok Bot changelog (1.7.0): Pages show live data from your connected apps each time you open them, and you can comment on any part of a Page to have the Bot change just that spot",
+   "url": "https://grok.com/product/bot/changelog",
+   "kind": "official"
+  }
+ ],
+ "popularity": {
+  "platform": "x",
+  "post_id": "2129676881108820381",
+  "author": "@maestrooth",
+  "url": "https://x.com/maestrooth/status/2129676881108820381",
+  "posted_at": "2026-12-06",
+  "likes": 402,
+  "reposts": 27,
+  "replies": 53,
+  "bookmarks": 824,
+  "views": 60648,
+  "measured_at": "2026-12-08"
+ },
+ "tags": [
+  "dashboard",
+  "bot team",
+  "multi-agent",
+  "status",
+  "approvals",
+  "chief of staff",
+  "pages",
+  "usage",
+  "office",
+  "mission control"
+ ]
+}
