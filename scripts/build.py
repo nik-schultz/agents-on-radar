@@ -22,6 +22,7 @@ MUSE_GUIDE = "/how-to-use-meta-muse/"  # added 2026-11-24 (weekly SEO run: Meta 
 DOTS_GUIDE = "/how-to-use-chatgpt-dots/"; TG_GUIDE = "/hermes-agent-telegram-setup/"  # added 2026-11-25 (weekly SEO run)
 CW_GUIDE = "/how-to-use-claude-cowork/"  # added 2026-12-01 (weekly SEO run: Claude Cowork how-to)
 OCSETUP_GUIDE = "/how-to-set-up-openclaw/"; WORK_GUIDE = "/how-to-use-chatgpt-work/"  # added 2026-12-02 (weekly SEO run)
+GB_GUIDE = "/how-to-use-grok-bot/"  # added 2026-12-08 (weekly SEO run: Grok Bot how-to)
 PHONE_UCS = {"call-and-book-by-phone", "make-a-customer-service-call", "let-a-bot-answer-and-screen-your-calls", "restaurant-reservations-by-agent"}
 CAT = {c["slug"]: c for c in cats}
 UC = {x["slug"]: x for x in ucs}
@@ -301,7 +302,7 @@ def featured_slot(slot, cat=None):
 <a class="btn" rel="sponsored noopener" href="{e(s['url'])}">{e(s.get('cta','Learn more'))}</a><p class="small">Paid placement by {e(s['name'])}. It doesn't change our rankings.</p></aside>"""
     return newsletter_box(f"nl-{slot}", "card")  # no sponsor booked: show a newsletter signup instead of an empty ad box
 
-SHARE_PATHS = {OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", LESS, "/bot-instructions/", "/bot-checkup/", "/services/"}
+SHARE_PATHS = {GB_GUIDE, OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", LESS, "/bot-instructions/", "/bot-checkup/", "/services/"}
 def share_bar(title, url):
     """Share on X / Copy link / Email a friend. Plain links + one button; no third-party scripts."""
     q = urllib.parse.quote
@@ -316,7 +317,7 @@ def share_bar(title, url):
 <label class="share-nojs"><span class="sr">Link to this page</span><input type="text" readonly value="{e(url)}" size="34"></label>
 <a class="share-btn" href="{e(mh)}" aria-label="Email this page to a friend">{msvg}<span>Email a friend</span></a>
 </div><p class="share-status small" role="status" aria-live="polite"></p></section>"""
-NL_END_PATHS = {"/trending/", "/news/", OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", "/use-cases/", "/blueprints/", "/bot-instructions/", PRICING, LESS, "/about/"}
+NL_END_PATHS = {"/trending/", "/news/", GB_GUIDE, OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", "/use-cases/", "/blueprints/", "/bot-instructions/", PRICING, LESS, "/about/"}
 # Long guides also get a signup after their 3rd top-level section (mid-article), not only at the end.
 NL_MID_PATHS = {BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/"}
 def _insert_mid(body, snippet, after=3):
@@ -464,7 +465,11 @@ NEWS_RANK = {n["id"]: i + 1 for i, n in enumerate(NEWS_HOT)}
 NEWS_ARCH_DAYS = 14
 NEWS_OLD = [n for n in NEWS if (TODAY - datetime.date.fromisoformat(n["date"])).days > NEWS_ARCH_DAYS and n is not NEWS_TOP and n not in NEWS_TREND]
 NEWS_ARCH_IDS = {n["id"] for n in NEWS_OLD}
-def news_href(nid): return u(("/news/archive/#" if nid in NEWS_ARCH_IDS else "/news/#") + nid)
+# 2026-12-08 (weekly SEO, page weight): the archive passed 400 KB, so each month now has its own page
+# (/news/archive/2026-11/); /news/archive/ is a light index whose headline list keeps the old #id anchors.
+NEWS_ARCH_MONTH = {n["id"]: n["date"][:7] for n in NEWS_OLD}
+def news_arch_url(nid): return "/news/archive/" + NEWS_ARCH_MONTH[nid] + "/"
+def news_href(nid): return u((news_arch_url(nid) + "#" if nid in NEWS_ARCH_IDS else "/news/#") + nid)
 def kfmt(v):
     if v >= 1_000_000: return f"{v/1_000_000:.1f}M".replace(".0M", "M")
     if v >= 1000: return f"{v/1000:.1f}K".replace(".0K", "K")
@@ -802,6 +807,8 @@ for x in ucs:
         phone_note += f'<p class="small">Using Claude Cowork? <a href="{u(CW_GUIDE)}">How to use Claude Cowork</a>: which plans include it, the approval mode to pick, and how to schedule a task.</p>'
     if any(t.get("id") == "chatgpt-work" for t in x.get("tools", [])):  # 2026-12-02: link the ChatGPT Work how-to
         phone_note += f'<p class="small">Using ChatGPT Work? <a href="{u(WORK_GUIDE)}">How to use ChatGPT Work</a>: which plans get it, a safe first task and how to schedule it.</p>'
+    if any(t.get("id") == "grok-bot" for t in x.get("tools", [])):  # 2026-12-08: link the Grok Bot how-to
+        phone_note += f'<p class="small">Using Grok Bot? <a href="{u(GB_GUIDE)}">How to use Grok Bot</a>: which plans include it, the Ask first rules to set, and how to make a routine.</p>'
     if any(t.get("id") == "openclaw" for t in x.get("tools", [])):  # 2026-12-02: link the OpenClaw setup guide
         phone_note += f'<p class="small">Running OpenClaw? <a href="{u(OCSETUP_GUIDE)}">How to set up OpenClaw safely</a>: the installer, the security audit and Telegram pairing.</p>'
     if any(t.get("id") in GOOGLE_TOOLS for t in x.get("tools", [])):  # 2026-12-02: Google account-lockout watch-out (calendar, week of Nov 30)
@@ -868,11 +875,13 @@ def cost_html(b):
         m = PRICE_ROW[name]
         v = ti / 1e6 * m["input"] + to / 1e6 * m["output"]
         rows += f'<tr><td>{e(m["provider"])} {e(m["model"])}</td><td class="num">{ptok(m["input"])} / {ptok(m["output"])}</td><td class="num"><b>{usd(v)}</b></td></tr>'
+    _f38 = PRICE_ROW.get("gemini-3.8-flash")
+    _bp_price_next = (" Gemini 3.8 Flash's price doubles to $1.50 / $7.50 per 1M tokens on Jan 1, 2027 (Google's pricing page), so its monthly figure here doubles too." if _f38 and "gemini-3.8-flash" in PR["blueprint_models"] and "Jan 1, 2027" in (_f38.get("note") or "") else "")
     calc_link = f'<p><a class="btn btn-sm" href="{u(LESS)}?bot={e(b["slug"])}#calculator">Try other models and numbers in the cost calculator →</a> <a class="small" href="{u(COST_GUIDE)}">How AI agent costs work</a></p>'
     return f"""<section class="glass endup" id="cost"><h2>What this costs to run</h2>
 <p>If you run this bot yourself on an AI API: our assumption is {r} runs a month, each reading about {i:,} tokens and writing about {o:,} ({e(c['assumption'])}). That's about {ti:,} tokens in and {to:,} out a month.</p>
 <div class="table-wrap"><table class="rank-table"><thead><tr><th scope="col">Model</th><th scope="col">Price per 1M tokens (in / out)</th><th scope="col">About per month</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="small muted">Token counts are our editor's estimates, not measurements. Real use can be several times higher if the agent browses the web or uses tools: Anthropic says its browser toolset alone adds about 6,600 input tokens per request.</p>{calc_link}{tail}</section>"""
+<p class="small muted">Token counts are our editor's estimates, not measurements. Real use can be several times higher if the agent browses the web or uses tools: Anthropic says its browser toolset alone adds about 6,600 input tokens per request.{_bp_price_next}</p>{calc_link}{tail}</section>"""
 
 # ---------- BLUEPRINTS ---------------------------------------------------------------
 HOWTO_STEPS = [
@@ -1109,6 +1118,7 @@ GUIDE_GROUPS = [
         (MUSE_GUIDE, "How to use Meta Muse", "Free with a usage limit: safe settings and a first job to copy."),
         (DOTS_GUIDE, "How to use ChatGPT dots", "Who gets dots (Plus, Pro, Business), setup and the rules to set first."),
         (CW_GUIDE, "How to use Claude Cowork", "Paid Claude plans: start a task, pick Manual approvals, schedule it."),
+        (GB_GUIDE, "How to use Grok Bot", "Which plans include it, one job per Bot, Ask first rules and a routine."),
         (PHONE_GUIDE, "Can AI make phone calls for you?", "Which assistants can call a business, and how."),
         (AGENTMODE_GUIDE, "ChatGPT agent mode is gone. What now?", "Where the features went."),
         (CLAW_GUIDE, "OpenClaw vs Hermes Agent", "Two self-hosted agents for tinkerers, compared."),
@@ -1276,7 +1286,7 @@ explainer = f"""<article class="wrap narrow explainer">{EXPLAIN_BC[0]}
 <li><b>Get in everywhere.</b> Some sites block agents. One user says Amazon blocked his ({S('X post', 'https://x.com/NickADobos/status/2110749518518235276')}).</li>
 <li><b>Replace a professional.</b> Use bots to organize and draft. Medical, legal and money decisions stay with you and a qualified person. Be wary of anyone promising AI miracles; the U.S. FTC has acted against deceptive AI claims ({S('FTC Operation AI Comply', 'https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes')}).</li></ul></section>
 
-<p class="small">Go deeper: <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini (free)</a> · <a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a> · <a href="{u(DOTS_GUIDE)}">how to use ChatGPT dots</a> · <a href="{u(CW_GUIDE)}">how to use Claude Cowork</a> · <a href="{u(WORK_GUIDE)}">how to use ChatGPT Work</a> · <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> · <a href="{u(OCSETUP_GUIDE)}">how to set up OpenClaw</a> · <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a> · <a href="{u(INSTR_GUIDE)}">how to write instructions for an AI agent</a> · <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> · <a href="{u(COST_GUIDE)}">how much an AI agent costs</a> · <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent for beginners</a> · <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a> · <a href="{u(ALT_GUIDE)}">OpenClaw alternatives</a> · <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> · <a href="{u(AGENTMODE_GUIDE)}">ChatGPT agent mode is gone</a></p>
+<p class="small">Go deeper: <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini (free)</a> · <a href="{u(GB_GUIDE)}">how to use Grok Bot</a> · <a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a> · <a href="{u(DOTS_GUIDE)}">how to use ChatGPT dots</a> · <a href="{u(CW_GUIDE)}">how to use Claude Cowork</a> · <a href="{u(WORK_GUIDE)}">how to use ChatGPT Work</a> · <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> · <a href="{u(OCSETUP_GUIDE)}">how to set up OpenClaw</a> · <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a> · <a href="{u(INSTR_GUIDE)}">how to write instructions for an AI agent</a> · <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> · <a href="{u(COST_GUIDE)}">how much an AI agent costs</a> · <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent for beginners</a> · <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a> · <a href="{u(ALT_GUIDE)}">OpenClaw alternatives</a> · <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> · <a href="{u(AGENTMODE_GUIDE)}">ChatGPT agent mode is gone</a></p>
 <section class="reveal"><h2>7 rules that keep you safe</h2><ol class="rules">
 <li>Start <b>read-only</b>. Let it look before it does anything.</li>
 <li>Make it <b>ask before</b> it sends, buys, books, cancels or deletes.</li>
@@ -1331,7 +1341,7 @@ ex_body = f"""<article class="wrap narrow explainer">{crumbs([("Home", "/"), ("A
 <p class="lead">{len(ex_items)} everyday examples, grouped by part of life. Each links to a how-to with a copy-paste prompt. An AI agent does a job for you instead of only answering questions.</p>
 <p class="small muted">Updated and checked <time datetime="{MOD_ISO}">{MOD_NICE}</time> · New to agents? <a href="{u('/what-can-bots-do/')}">What is an AI agent?</a> · Search and filter in <a href="{u('/use-cases/')}">Jobs to try</a> · {CHAT_BADGE} = one-off chat prompt</p>
 {EX_QUICK}
-<p class="small">This page is the overview. To search, filter by category or sort by what's trending, use <a href="{u('/use-cases/')}">all {len(ucs)} AI agent use cases</a>; each one has steps, sources and a prompt to copy. Need the agent itself? <a href="{u(GT_GUIDE)}">Tasks in Gemini (free)</a>, <a href="{u(WORK_GUIDE)}">ChatGPT Work</a>, <a href="{u(DOTS_GUIDE)}">ChatGPT dots</a>, <a href="{u(CW_GUIDE)}">Claude Cowork</a>, <a href="{u(MUSE_GUIDE)}">Meta Muse</a>, <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> or <a href="{u(OCSETUP_GUIDE)}">OpenClaw</a>.</p>
+<p class="small">This page is the overview. To search, filter by category or sort by what's trending, use <a href="{u('/use-cases/')}">all {len(ucs)} AI agent use cases</a>; each one has steps, sources and a prompt to copy. Need the agent itself? <a href="{u(GT_GUIDE)}">Tasks in Gemini (free)</a>, <a href="{u(WORK_GUIDE)}">ChatGPT Work</a>, <a href="{u(GB_GUIDE)}">Grok Bot</a>, <a href="{u(DOTS_GUIDE)}">ChatGPT dots</a>, <a href="{u(CW_GUIDE)}">Claude Cowork</a>, <a href="{u(MUSE_GUIDE)}">Meta Muse</a>, <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> or <a href="{u(OCSETUP_GUIDE)}">OpenClaw</a>.</p>
 {ex_groups}
 <section><h2>Questions people ask</h2>{''.join(f'<details class="faq glass"><summary>{e(q)}</summary><p>{e(a)}{_faq_more(q)}</p></details>' for q, a in ex_faq)}</section>
 <section class="glass explain-card"><h2>Want it on autopilot?</h2><p>Turn any of these into a bot that runs on a schedule with a <a href="{u('/blueprints/')}">build-your-own-bot blueprint</a>. Never built one? Follow <a href="{u(BUILD_GUIDE)}">how to build an AI agent without coding</a>. Use Gmail and Google Calendar? <a href="{u(GT_GUIDE)}">Tasks in Gemini</a> is free in six countries (first, make sure you can get back into your Google account if it's ever locked: <a href="{G_RECOVERY_URL}" rel="noopener">Google's recovery options</a>). Then write your bot's rules in the free <a href="{u('/bot-instructions/')}">instruction builder</a>.</p></section>
@@ -1505,6 +1515,7 @@ _APP_ROWS = [  # 2026-12-01: "how to build an AI agent in ChatGPT / Claude / Gem
  ("ChatGPT", "Open chatgpt.com/dots for an always-on agent, or ask any chat to do a job on a schedule (“every weekday at 8am…”)", "Dots: Plus (rolling out since Dec 2, 2026), Pro, Business. Scheduled tasks: every plan, 3 active on Free", f'<a href="{u(DOTS_GUIDE)}">ChatGPT dots guide</a> · <a href="{u(WORK_GUIDE)}">ChatGPT Work guide</a> · <a href="{u('/use-cases/set-up-chatgpt-scheduled-tasks/')}">scheduled tasks</a>'),
  ("Claude", "Select Cowork in the message box, describe the result, then type /schedule to repeat it", "Paid Claude plans (Pro, Max, Ultra, Team, Enterprise)", f'<a href="{u(CW_GUIDE)}">Claude Cowork guide</a>'),
  ("Gemini", "In the Gemini app or gemini.google.com, flip the toggle by the text box from Chat to Task", "Free in the US, Canada, India, Japan, South Korea and Australia; Google AI Pro or Ultra elsewhere", f'<a href="{u(GT_GUIDE)}">Tasks in Gemini guide</a>'),
+ ("Grok Bot", "Install the Grok Bot app, give your first Bot one job and its limits, then ask it to repeat the task on a schedule (a routine)", "The X Subscription Premium, Super or Ultra, or a linked SuperGrok / X Premium+ plan", f'<a href="{u(GB_GUIDE)}">Grok Bot guide</a>'),
  ("Microsoft Copilot", "In the Copilot app, under Agents select New Agent, then describe the agent or pick a template; Configure, then Create", "Depends on your account type and licence (Microsoft)", f'<a href="{_MS_AGENT}" rel="noopener">Microsoft\'s steps</a>'),
 ]
 _app_tbl = "".join(f'<tr><th scope="row">{e(a)}</th><td class="small">{e(b)}</td><td class="small">{e(c)}</td><td class="small">{d}</td></tr>' for a, b, c, d in _APP_ROWS)
@@ -1649,6 +1660,7 @@ def _usd(s):
     m = _re.search(r"\$([0-9]+(?:\.[0-9]+)?)", s or ""); return float(m.group(1)) if m else None
 _paid = sorted(v for v in (_usd(r["price"]) for r in PR["consumer"]) if v)
 _plan_span = f"free, or {money(_paid[0])} to {money(_paid[-1])}" if _paid else "free or paid"
+def _plan_px(prov, plan): return next((c["price"] for c in PR["consumer"] if c["provider"] == prov and c["plan"] == plan), "?")  # 2026-12-08 weekly SEO: plan prices in the cost guide
 COST_FAQ = [
  ("How much does it cost to run an AI agent?",
   f"Inside an app plan, a bot runs within your plan's usage limits. On a pay-per-use AI API, our {len(_cost_rows)} blueprint estimates range from {money(_lo_all)} to {money(_hi_all)} a month depending on the bot and the model, at standard API prices checked {nice_date(PR['checked_on'])}. Agents that browse the web or use many tools can use several times more tokens than these estimates.", None),
@@ -1683,11 +1695,11 @@ cost_body = f"""<article class="wrap narrow explainer">{cbc}
 {_byline()}</header>
 
 <section class="glass explain-card reveal" id="at-a-glance"><h2>AI agent cost at a glance</h2><ul class="big-list">
-<li><b>The agent software:</b> often free. OpenClaw and Hermes Agent are free and open source; agent apps like Claude Cowork, ChatGPT dots and Grok Bot run inside a plan, Meta Muse is free with a usage limit (<a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a>), and tasks in Gemini is free in six countries (<a href="#plans">plan prices</a>; <a href="{u(PA_GUIDE)}">which plan includes which agent</a>).</li>
+<li><b>The agent software:</b> often free. OpenClaw and Hermes Agent are free and open source; agent apps like Claude Cowork (Claude Pro, {_plan_px("Anthropic", "Claude Pro")} a month), ChatGPT dots and Grok Bot (from The X Subscription Premium, {_plan_px("xAI", "The X Subscription Premium")} a month) run inside a plan, Meta Muse is free with a usage limit (<a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a>), and tasks in Gemini is free in six countries (<a href="#plans">plan prices</a>; <a href="{u(PA_GUIDE)}">which plan includes which agent</a>).</li>
 <li><b>The AI model, pay-per-use:</b> {money(_lo_all)} to {money(_hi_all)} a month for each of our {len(_cost_rows)} everyday bots, depending on the bot and the model (<a href="#examples">full table</a>).</li>
 <li><b>Phone and voice bots:</b> billed per minute, not per token: {_pz(_vp_lo)} to {_pz(_vp_hi)} a minute on the platforms we checked ({_vp_note}), so about {_vp_rate({"price_min": _vp_lo, "price_max": _vp_hi}, _pmo)} for {_pmo} minutes of calls a month before extras (<a href="#voice">voice agent costs</a>).</li>
 <li><b>The biggest lever:</b> model choice. Within one company, the small model can cost up to {LESS_RATIO}× less than the flagship (<a href="#cut">how to pay less</a>).</li>
-<li><b>Recent price changes:</b> on Dec 1, 2026 Google doubled Gemini 4 Carbon and Argon from $2 / $10 to $4 / $20 per 1M input / output tokens, and retired Gemini 2.5 Pro and 2.5 Flash in the API: calls to them are now billed as Gemini 3.8 Flash and Gemini 3.5 Flash-Lite. Groq's hosted gpt-oss-120b went from $0.15 / $0.60 to $0.33 / $0.71. Next: Gemini 3.8 Flash doubles to $1.50 / $7.50 on Jan 1, 2027 (<a href="https://aistudio.google.com/docs/pricing" rel="noopener">Google's pricing page</a>, <a href="https://console.groq.com/docs/models" rel="noopener">Groq's model list</a>, checked {nice_date(PR['checked_on'])}). If your bot uses one of these, re-check its cost.</li></ul>
+<li><b>Recent price changes:</b> on Dec 1, 2026 Google doubled Gemini 4 Carbon and Argon from $2 / $10 to $4 / $20 per 1M input / output tokens, and retired Gemini 2.5 Pro and 2.5 Flash in the API: calls to them are now billed as Gemini 3.8 Flash and Gemini 3.5 Flash-Lite. Groq's hosted gpt-oss-120b went from $0.15 / $0.60 to $0.33 / $0.71. Amazon's new Ergo model costs $1 / $3 on Amazon Bedrock. Next: from Dec 15, 2026 calls to Gemini 4 Argon go to Gemini 4 Carbon (same $4 / $20 price), and Gemini 3.8 Flash doubles to $1.50 / $7.50 on Jan 1, 2027 (<a href="https://aistudio.google.com/docs/pricing" rel="noopener">Google's pricing page</a>, <a href="https://ai.google.dev/gemini-api/docs/deprecations" rel="noopener">Google's deprecations page</a>, <a href="https://console.groq.com/docs/models" rel="noopener">Groq's model list</a>, <a href="https://aws.amazon.com/products/ergo/pricing/" rel="noopener">Amazon Ergo pricing</a>, checked {nice_date(PR['checked_on'])}). If your bot uses one of these, re-check its cost.</li></ul>
 <p><a class="btn btn-sm" href="{u(LESS)}#calculator">Work out your own bot's cost</a> <a class="btn btn-sm btn-ghost" href="{u(BUILD_GUIDE)}">Build one without coding</a></p></section>
 
 <section class="reveal"><h2>What sets the price</h2><ol class="rules">
@@ -2364,9 +2376,9 @@ page(ALT_GUIDE, "OpenClaw alternatives for beginners: Hermes Agent, Nod and more
 # ----- 12. Personal AI agents compared: ChatGPT dots vs Grok Bot vs Meta Muse (+ Claude Cowork, tasks in Gemini) (2026-11-17, weekly SEO run) -----
 SRC.update({
  "dots_intro": ("OpenAI: Introducing dots (Sep 29, 2026; updated Nov 3, 2026)", "https://openai.com/index/introducing-dots/"),
- "gb_over": ("Grok Bot docs: Overview", "https://docs.x.ai/grok-bot/overview"),
- "gb_start": ("Grok Bot docs: Get started (which plans include Grok Bot)", "https://docs.x.ai/grok-bot/get-started"),
- "gb_faq": ("Grok Bot docs: FAQ", "https://docs.x.ai/grok-bot/faq"),
+ "gb_over": ("Grok Bot docs: Overview", "https://docs.grok.com/grok-bot/overview"),
+ "gb_start": ("Grok Bot docs: Get started (which plans include Grok Bot)", "https://docs.grok.com/grok-bot/get-started"),
+ "gb_faq": ("Grok Bot docs: FAQ", "https://docs.grok.com/grok-bot/faq"),
  "muse_help": ("Meta Help Center: How to get started with Muse", "https://www.meta.com/help/superintelligence/1331373868832401/"),
  "muse_subs": ("Meta Help Center: About Muse subscriptions (Power and Maximum plans)", "https://www.meta.com/help/subscriptions/1021145227643680/"),
  "muse_uk": ("Meta (Nov 24, 2026): Introducing Muse in the UK", "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/"),
@@ -2388,7 +2400,7 @@ PA_ROWS = [
   "ChatGPT on desktop, web and mobile (set up on desktop first), Slack, Teams, voice calls",
   "Yes. Each dot has its own cloud computer and browser and works 24/7",
   "Built-in rules plus your Custom Rules (allow, ask, block); auto-review checks risky actions; changing a password always stays with you"),
- ("Grok Bot", f"SpaceXSI · included with Premium, Super and Ultra on The X Subscription, or a linked SuperGrok / X Premium+ plan ({C('gb_start', 'docs')})",
+ ("Grok Bot", f"SpaceXSI · included with Premium, Super and Ultra on The X Subscription, or a linked SuperGrok / X Premium+ plan ({C('gb_start', 'docs')}; <a href=\"{u(GB_GUIDE)}\">how to use Grok Bot</a>)",
   "Desktop app (Mac, Windows, Linux), iPhone and Android app, X Chat, @bot on X, Slack, Teams",
   "Yes. Bots share one cloud computer; closing your laptop doesn't stop a routine",
   "Approval cards and narrow “Ask first” rules; signs in from Vault without seeing your passwords"),
@@ -3149,6 +3161,121 @@ page(WORK_GUIDE, "How to use ChatGPT Work: plans, setup, first task", _wk_desc, 
       {"@context": "https://schema.org", "@type": "HowTo", "name": "How to start a task in ChatGPT Work", "description": _wk_desc,
        "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(WORK_STEPS)]}], og_type="article")
 
+# ----- 19. How to use Grok Bot (2026-12-08, weekly SEO run) -----
+SRC.update({
+ "gb_bots": ("Grok Bot docs: Create and manage Bots", "https://docs.grok.com/grok-bot/bots"),
+ "gb_apps": ("Grok Bot docs: Use the computer and apps", "https://docs.grok.com/grok-bot/computer-and-apps"),
+ "gb_skills": ("Grok Bot docs: Skills and routines", "https://docs.grok.com/grok-bot/skills-routines-and-automations"),
+ "gb_appr": ("Grok Bot docs: Approvals, security, and privacy", "https://docs.grok.com/grok-bot/approvals-security-and-privacy"),
+ "gb_vault": ("Grok Bot docs: Vault", "https://docs.grok.com/grok-bot/vault"),
+ "gb_mobile": ("Grok Bot docs: Grok Bot on mobile", "https://docs.grok.com/grok-bot/mobile"),
+ "gb_xsub": ("Grok docs: Grok Bot on The X Subscription", "https://docs.grok.com/x-subscription/grok-bot"),
+ "x_pricing": ("x.ai: Pricing (The X Subscription plans)", "https://x.ai/pricing"),
+})
+_gb_prem = _cp("xAI", "The X Subscription Premium") or "$30 per month"
+GB_STEPS = [
+ ("Check that your plan includes it", f"On The X Subscription, Grok Bot comes with Premium ({_gb_prem}), Super and Ultra; Free and Plus don't include it. Existing SuperGrok, SuperGrok Plus, SuperGrok Heavy and X Premium+ subscribers can link their plan, and a Grok Business seat or a paid legacy Cursor plan also works. Some accounts get a trial."),
+ ("Install the app and sign in", "Download Grok Bot from x.ai/bot (Mac, Windows or Linux), choose Sign in and finish in your browser. If your access comes from SuperGrok or X Premium+, choose Link Grok Account. The phone app (iPhone with iOS 18+, Android 9+) reaches the same Bots."),
+ ("Give your first Bot one job and its limits", "The app creates a first Bot called Grok Bot. In your first message, say what its job is, which sources it may use and when it must ask you, and end with “Remember this.” A Bot with one job works better than a catch-all helper."),
+ ("Connect only the apps this job needs", "Open Connect apps in the sidebar (on the phone: tap your avatar, then Connect apps), add the app, and finish the Authorize step in your browser. Or type “Connect my email” in the chat and approve the card. Never paste a password into the chat."),
+ ("Hand it a read-only first task", "Paste the starter task below. Ask the way you'd ask a coworker: what you want back, which sources, what it must not do, and when to check with you. When an action needs your OK, it shows an approval card and waits."),
+ ("Fix the result, then save it as a skill", "Tell it what to change and which preferences to keep. When the result is right, ask it to save the process as a skill, so it does the job the same way next time."),
+ ("Make it a routine and test it", "Ask for a schedule in plain words (“every weekday at 8:00 AM”). Open the routine and check When to run and your time zone, use Test once, and check the first real runs."),
+]
+GB_RULE = """From now on: never send, post, reply, buy, delete, accept invites or change settings without asking me first. Draft instead and show me. Remember this."""
+GB_PROMPT = """Job: look through my email from the last 7 days and my calendar for the next 7 days.
+Make: one short list of what needs me: replies I owe, bills or forms with a due date, and calendar clashes.
+Use only: my connected email and calendar, read-only. Don't search the web.
+Never: send, reply, delete, archive, accept invites, buy or pay anything. Don't open links inside the emails.
+Ask me first: before any step that changes something or contacts anyone.
+If unsure: write "check" instead of guessing.
+Result: the list, most urgent first, with a link to each email or event. Stop there for my review."""
+GB_PLANS = [
+ ("The X Subscription Free or Plus", "No", "Plus ($8 a month) covers Grok chat and the Grok API, not Grok Bot"),
+ ("The X Subscription Premium", "Yes", f"{_gb_prem}; usage comes from one weekly pool shared with Grok and Cursor"),
+ ("The X Subscription Super or Ultra", "Yes", f"{_cp('xAI', 'The X Subscription Super') or '$100 per month'} or {_cp('xAI', 'The X Subscription Ultra') or '$200 per month'}; larger weekly pools"),
+ ("SuperGrok, SuperGrok Plus, SuperGrok Heavy, X Premium+", "Yes, by linking", "Existing plans; link with Link Grok Account. SuperGrok Lite and Grok Enterprise can't link"),
+ ("Grok Business seat, legacy paid Cursor plans, Cursor Teams", "Yes", "Business seats choose Sign in with Grok"),
+]
+GB_FAQ = [
+ ("How do I use Grok Bot?",
+  "Install the Grok Bot app from x.ai/bot, sign in, and give your first Bot one job with its limits (“ask before you send or post anything; remember this”). Connect only the apps the job needs, hand it a read-only first task, check the result, then ask it to repeat the task on a schedule, which makes it a routine.", None),
+ ("Is Grok Bot free?",
+  f"No. There's no free Grok Bot plan: on The X Subscription it's included with Premium ({_gb_prem}), Super and Ultra, and Free and Plus don't include it. Some accounts can start a trial, which is a usage credit with a 7-day window that never turns into a paid plan. A trial started in the iPhone App Store is different: Apple runs it, and it becomes a paid subscription unless you cancel.",
+  f"No. There's no free Grok Bot plan: on The X Subscription it's included with Premium ({e(_gb_prem)}), Super and Ultra, and Free and Plus don't include it ({C('gb_xsub', 'Grok docs')}). Some accounts can start a trial, which is a usage credit with a 7-day window that never turns into a paid plan. A trial started in the iPhone App Store is different: Apple runs it, and it becomes a paid subscription unless you cancel ({C('gb_faq', 'Grok Bot FAQ')})."),
+ ("How much does Grok Bot cost?",
+  f"The cheapest plan that includes it is The X Subscription Premium at {_gb_prem}; Super is {_cp('xAI', 'The X Subscription Super')} and Ultra {_cp('xAI', 'The X Subscription Ultra')}, with larger weekly usage. Grok Bot has no separate price: it uses the same weekly usage pool as Grok and Cursor, and prepaid credit covers usage past the pool. Routines that run often use more.",
+  f"The cheapest plan that includes it is The X Subscription Premium at {e(_gb_prem)}; Super is {e(_cp('xAI', 'The X Subscription Super'))} and Ultra {e(_cp('xAI', 'The X Subscription Ultra'))}, with larger weekly usage ({C('x_pricing', 'x.ai pricing')}). Grok Bot has no separate price: it uses the same weekly usage pool as Grok and Cursor, and prepaid credit covers usage past the pool ({C('gb_faq', 'Grok Bot FAQ')}). Routines that run often use more. All plan prices: <a href=\"{u(PRICING)}\">AI price table</a>."),
+ ("Is Grok Bot the same as the Grok app?",
+  "No. Grok, the chat app, and Grok Bot are two different apps. Grok Bot signs in with your Cursor account, and a Weekly SuperGrok Limit in the Grok app isn't about Grok Bot.", None),
+ ("Can I use Grok Bot on a Mac, Windows or my phone?",
+  "Yes. The desktop app runs on macOS (Apple silicon and Intel), Windows (x64 and Arm64) and Linux. The phone app needs iOS 18 or later or Android 9 or later and reaches the same Bots, chats, routines and cloud computer; from the phone you can message Bots, approve actions and pause routines. You can also chat with your Bots in X Chat.", None),
+ ("Does Grok Bot keep working when my laptop is closed?",
+  "Yes. Bots work on a cloud computer, so closing the app, laptop or phone doesn't stop a task or a routine. A Bot runs a command on your own computer only if you allow it in Settings, and by default it asks each time.", None),
+ ("Can I choose the model, like Claude, in Grok Bot?",
+  "No. There's no model picker. Grok Bot picks the model for each task, which can be a SpaceXSI model or a third-party one, and it doesn't show which. The docs give Opus 5.5 as an example and say the model it picks doesn't change what you pay per token.", None),
+ ("What's the difference between a skill and a routine?",
+  "A skill is saved instructions for how to do a task. A routine tells one Bot when to run it: on a schedule, or when something happens in a connected app. Test the skill on a real one-time task before you turn it into a routine.", None),
+ ("Is Grok Bot safe to use with my email?",
+  "It's built to ask first: Auto Review checks actions before they run and shows an approval card when one needs you, and Ask first rules always stop the actions you name. But all your Bots share one cloud computer and its logins, so separate Bots aren't a security wall. Connect only what a job needs, start read-only, and keep sending, buying and deleting behind approval.", None),
+]
+_gb_tbl = "".join(f'<tr><th scope="row">{e(a)}</th><td class="small">{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in GB_PLANS)
+gbb, gbbld = crumbs([("Home", "/"), ("What is an AI agent?", "/what-can-bots-do/"), ("How to use Grok Bot", None)])
+_gbg_desc = mdesc(f"How to use Grok Bot: which plans include it (from {_gb_prem.split(' per ')[0]} a month), setup, one job per Bot, Ask first rules, a safe first task and routines.")
+gbguide_body = f"""<article class="wrap narrow explainer">{gbb}
+<header class="page-head"><p class="eyebrow">Beginner guide · Grok Bot</p><h1 class="kinetic-sm">How to use Grok Bot: plans, setup and your first task</h1>
+<p class="lead"><b>Short answer:</b> install the Grok Bot app from x.ai/bot, sign in, and give your first Bot <b>one job and its limits</b> (“ask before you send or post anything; remember this”). Connect only the apps that job needs, hand it a read-only first task, check the result, then ask it to repeat the task on a schedule. Grok Bot isn't free: it comes with The X Subscription Premium ({e(_gb_prem)}), Super and Ultra, or a linked SuperGrok or X Premium+ plan ({C('gb_start', 'Grok Bot docs')}).</p>
+{_byline()}<p class="small muted">Every step is from the official Grok Bot docs and x.ai's pricing page, linked inline and checked {MOD_NICE}. Menus change often; if yours looks different, follow the linked page.</p></header>
+<section class="glass explain-card reveal" id="what-it-is"><h2>What Grok Bot is</h2><ul class="big-list">
+<li><b>A team of agents, not one chat.</b> Each Bot has a name, a job, its own conversation and a memory that grows over time. Your <b>primary Bot</b> checks in with you and coordinates the others ({C('gb_bots', 'docs')}).</li>
+<li><b>It works on a cloud computer.</b> Your Bots share one computer with a browser, files and logins, so they keep working after you close your laptop ({C('gb_faq', 'FAQ')}).</li>
+<li><b>It uses your apps.</b> Gmail, Google Calendar, Drive, Slack, Notion and more through Connect apps, and websites without an app through its browser ({C('gb_apps', 'docs')}).</li>
+<li><b>It's a different app from Grok.</b> The Grok chat app and Grok Bot are separate; Grok Bot signs in with your Cursor account ({C('gb_faq', 'FAQ')}).</li></ul>
+<p class="small">New to agents? Read <a href="{u('/what-can-bots-do/')}">what an AI agent is, in simple terms</a>.</p></section>
+<section class="reveal" id="steps"><h2>How to use Grok Bot: {len(GB_STEPS)} steps</h2><ol class="rules">{''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for t, d in GB_STEPS)}</ol>
+<p>Send this first, so the rule sticks for every task the Bot does later:</p>
+{copybox(GB_RULE, "Lasting rule for your Bot (send first)", "gb-rule")}
+<p>Then paste this as your first task. It only reads your email and calendar and writes one list, so it's a safe test:</p>
+{copybox(GB_PROMPT, "First task for Grok Bot (read-only)", "gb-prompt")}
+<p class="small">Sources: {C('gb_start', 'Get started')}, {C('gb_bots', 'Create and manage Bots')}, {C('gb_apps', 'Connect an app')}, {C('gb_skills', 'Skills and routines')}. Writing a different job? Use the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> or the <a href="{u(INSTR_GUIDE)}">6-part AI agent instructions template</a>.</p></section>
+<section class="reveal" id="plans"><h2>Which plans include Grok Bot</h2>
+<div class="table-wrap glass"><table class="rank-table cmp-table"><thead><tr><th scope="col">Plan</th><th scope="col">Grok Bot?</th><th scope="col">Notes</th></tr></thead><tbody>{_gb_tbl}</tbody></table></div>
+<p class="small">Plans from {C('gb_xsub', 'Grok Bot on The X Subscription')} and {C('gb_faq', 'the Grok Bot FAQ')}; prices from {C('x_pricing', 'x.ai/pricing')} (before tax), checked {MOD_NICE}. New customers start on The X Subscription; existing SuperGrok and Cursor plans continue. Compare every plan: <a href="{u(PRICING)}">AI price table</a>.</p></section>
+<section class="reveal" id="approvals"><h2>Set it to ask first</h2>
+<p>Auto Review is on by default: it checks each action before the Bot takes it, and shows you an <b>approval card</b> when one needs your OK. You choose <b>Allow once</b>, <b>Always allow</b> (saves a rule, so similar actions run on their own) or <b>Deny</b>. Text from an email or web page doesn't count as your request ({C('gb_appr', 'docs')}).</p>
+<ul class="big-list"><li><b>Add narrow Ask first rules</b> in Settings → General → Custom rules: under “When Grok Bot wants to:” describe one action, like “send an email to anyone outside my family”, and pick <b>Ask first</b>. Ask first rules always stop the action, and they win over Allow rules (up to 20 of each).</li>
+<li><b>Be careful with Always allow.</b> It saves a rule. Keep it for harmless, repeated actions, not for sending or paying.</li>
+<li><b>Background approvals expire.</b> A card raised by a routine or another Bot expires after about 30 minutes; email a routine writes waits as a draft until you press Send.</li>
+<li><b>A saved card pays without asking.</b> A payment card saved in Vault fills in at checkout without a separate approval; if you want to approve every payment, don't save the card ({C('gb_appr', 'docs')}).</li></ul></section>
+<section class="reveal" id="routines"><h2>How to set up a Grok Bot routine</h2>
+<p>Ask the Bot that should own the job, in plain words: “Every weekday at 8:00 AM, …”. Say the input, the result you want, what it must not do and what to do if a source is missing. Then open the routine and check <b>When to run</b> and the time zone in Settings. A new routine waits for its next scheduled time; use <b>Test</b> to try it now (a test does real work). A routine can also start when something happens, like a message in a Slack channel ({C('gb_skills', 'docs')}).</p>
+<p><b>Watch your usage:</b> each run spends usage, and the docs warn an hourly schedule or a busy Slack trigger can use a week of usage in a day. Pause routines you don't need, and set a spending cap: on The X Subscription, leave Auto Top-up off or set a monthly limit for additional usage ({C('gb_faq', 'FAQ')}). Ideas: {_ua('schedule-bots-without-burning-tokens')}.</p></section>
+<section class="reveal" id="first-jobs"><h2>Good first jobs for Grok Bot</h2><ul class="big-list">
+<li><b>Mornings:</b> {_ua('get-a-meeting-prep-brief-every-morning')} or {_ua('have-your-bot-ask-for-tomorrows-top-three-every-evening')}.</li>
+<li><b>Email and calendar:</b> {_ua('catch-calendar-clashes-hiding-in-your-email')} or {_ua('check-on-every-package-and-chase-the-late-ones')}.</li>
+<li><b>Family:</b> {_ua('watch-your-kids-team-apps-for-schedule-changes')} or {_ua('share-a-scam-check-bot-with-an-older-parent')}.</li>
+<li><b>Errands:</b> {_ua('have-your-bot-grab-an-earlier-appointment-when-one-opens')} or {_ua('hand-a-warranty-claim-or-repair-to-a-bot-that-chases-it-to-the-end')}.</li>
+<li><b>Several Bots:</b> {_ua('team-of-agents-with-roles')}.</li></ul>
+<p>More ideas: <a href="{u('/ai-agent-examples/')}">{len(ucs)} AI agent examples</a>, many with Grok Bot steps.</p></section>
+<section class="reveal warn glass" id="safety"><h2>Before you let it act: 6 rules</h2><ol class="rules">
+<li><b>One job per Bot, one app at a time.</b> Connect only what the job needs; remove apps you stop using ({C('gb_appr', 'docs')}).</li>
+<li><b>Say where to stop.</b> Put boundaries in the request (“draft, don't send”) and as a lasting rule the Bot remembers.</li>
+<li><b>Never paste passwords or codes into the chat.</b> Bots sign in from Vault, a password manager or a Secure Form without seeing the values: {_ua('let-your-bot-sign-in-without-seeing-your-passwords')} ({C('gb_vault', 'Vault docs')}).</li>
+<li><b>Separate Bots aren't a security wall.</b> All your Bots share one computer, its files and its logins. Sign out of services a job no longer needs.</li>
+<li><b>Treat what it reads as untrusted.</b> Emails and web pages can hide instructions: {_ua('keep-hidden-instructions-in-email-from-steering-your-bot')}.</li>
+<li><b>Pause routines you don't need.</b> They spend usage even when there's nothing to report.</li></ol>
+<p class="small">The exact settings to change: free <a href="{u('/bot-checkup/')}">Bot Checkup</a> · <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email?</a></p></section>
+<section class="reveal" id="compare"><h2>Grok Bot vs other agents</h2>
+<p>Grok Bot is the one to pick if you want <b>several agents with separate jobs</b> that hand work to each other. One always-on agent inside ChatGPT: <a href="{u(DOTS_GUIDE)}">ChatGPT dots</a> or <a href="{u(WORK_GUIDE)}">ChatGPT Work</a>. On Claude: <a href="{u(CW_GUIDE)}">Claude Cowork</a>. Free with a Google account in some countries: <a href="{u(GT_GUIDE)}">Tasks in Gemini</a>. Free with a usage limit: <a href="{u(MUSE_GUIDE)}">Meta Muse</a>. Side by side: <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a>.</p></section>
+<section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(GB_FAQ)}</section>
+<section class="glass explain-card"><h2>Next step</h2><p>Write your first job's rules in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored), then paste them into your Bot. Or follow a <a href="{u('/blueprints/')}">blueprint</a> step by step.</p></section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['gb_over','gb_start','gb_bots','gb_apps','gb_skills','gb_appr','gb_vault','gb_mobile','gb_faq','gb_xsub','x_pricing'])}</section>
+</article>"""
+page(GB_GUIDE, "How to use Grok Bot: plans, setup, first task", _gbg_desc, gbguide_body,
+     [gbbld, _art_ld(GB_GUIDE, "How to use Grok Bot: plans, setup and your first task", _gbg_desc, published="2026-12-08"), _faq_ld(GB_FAQ),
+      {"@context": "https://schema.org", "@type": "HowTo", "name": "How to set up Grok Bot and run a first task", "description": _gbg_desc,
+       "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(GB_STEPS)]}], og_type="article")
+
 NEW_GUIDES = [(BUILD_GUIDE, "How to build an AI agent without coding", "Beginner guide: pick one job, write it in four lines, paste instructions into an agent app, test once, schedule it safely."),
               (COST_GUIDE, "How much does it cost to run an AI agent?", f"Monthly estimates for {len(_cost_rows)} everyday bots at official API prices, with the math shown."),
               (CLAW_GUIDE, "OpenClaw vs Hermes Agent: a beginner's guide", "What each open-source agent is, side-by-side comparison, how to pick, cost and safety tips."),
@@ -3167,7 +3294,8 @@ NEW_GUIDES = [(BUILD_GUIDE, "How to build an AI agent without coding", "Beginner
               (GT_GUIDE, "How to use Tasks in Gemini (free): your first task", "Tasks in Gemini (formerly Gemini Spark), free since Nov 17, 2026 in the US, Canada, India, Japan, South Korea and Australia: switch from Chat to Task, a read-only first task, schedules (free vs Pro/Ultra), emailing or texting Gemini, and 6 safety rules."),
               (CW_GUIDE, "How to use Claude Cowork: plans, setup, first task", "Claude Cowork step by step: paid plans only (Pro from $20, Max, Ultra, Team, Enterprise), select Cowork, Manual vs Auto vs Skip approvals, one folder, a read-only first task, /schedule, and 6 safety rules."),
               (OCSETUP_GUIDE, "How to set up OpenClaw safely (Mac, Windows, Linux)", "OpenClaw step by step: the official installer or Windows Hub app, Quick start onboarding, gateway status and dashboard test, openclaw security audit, Telegram pairing approval, fixes, uninstall, and 6 safety rules."),
-              (WORK_GUIDE, "How to use ChatGPT Work: plans, setup, first task", "ChatGPT Work step by step: switch from Chat to Work, connect only the apps you need, a read-only first task to copy, which plans get it (every plan on desktop; Plus and up on web and phone), scheduled and event-triggered tasks, and 6 safety rules.")]
+              (WORK_GUIDE, "How to use ChatGPT Work: plans, setup, first task", "ChatGPT Work step by step: switch from Chat to Work, connect only the apps you need, a read-only first task to copy, which plans get it (every plan on desktop; Plus and up on web and phone), scheduled and event-triggered tasks, and 6 safety rules."),
+              (GB_GUIDE, "How to use Grok Bot: plans, setup, first task", "Grok Bot step by step: which plans include it (The X Subscription Premium, Super, Ultra or a linked SuperGrok plan; not free), install and sign in, one job per Bot, Ask first rules and approval cards, a read-only first task to copy, routines and usage, and 6 safety rules.")]
 
 # ---------- LATEST IN AI (/news/ + /news/feed.xml) -------------------------------------
 NEWS_CATS = J("data", "news.json")["categories"]
@@ -3214,14 +3342,33 @@ page("/news/", "AI news this week: new models and AI agent launches, explained",
 _arch_months = {}
 for n in NEWS_OLD: _arch_months.setdefault(n["date"][:7], []).append(n)
 def _month_name(ym): return datetime.date.fromisoformat(ym + "-01").strftime("%B %Y")
-_arch_secs = "".join(f'<section class="nb-sec" aria-labelledby="na-{ym}"><h2 class="nb-label" id="na-{ym}">{_month_name(ym)} <span class="nb-why">{len(v)} stories</span></h2><div class="nt-grid">{_grid(v)}</div></section>' for ym, v in _arch_months.items())
+_arch_yms = list(_arch_months)
+for _ai, (ym, v) in enumerate(_arch_months.items()):
+    _newer = _arch_yms[_ai - 1] if _ai > 0 else None
+    _older = _arch_yms[_ai + 1] if _ai + 1 < len(_arch_yms) else None
+    _mnav = " · ".join(x for x in [
+        f'<a href="{u("/news/archive/" + _newer + "/")}">← {_month_name(_newer)}</a>' if _newer else f'<a href="{u("/news/")}">← Latest in AI</a>',
+        f'<a href="{u("/news/archive/")}">All months</a>',
+        f'<a href="{u("/news/archive/" + _older + "/")}">{_month_name(_older)} →</a>' if _older else ""] if x)
+    mbc, mbld = crumbs([("Home", "/"), ("Latest in AI", "/news/"), ("Archive", "/news/archive/"), (_month_name(ym), None)])
+    page(f"/news/archive/{ym}/", f"AI news, {_month_name(ym)}: models and AI agent launches", mdesc(f"AI news from {_month_name(ym)} on {NAME}: {len(v)} model releases, AI agent launches, price changes and features, explained in plain words and sourced."),
+         f"""<div class="wrap page-head news-head">{mbc}<p class="eyebrow">Latest in AI · archive</p><h1 class="kinetic-sm">AI news: {_month_name(ym)}</h1>
+<p class="lead nh-lead">{len(v)} stories from {_month_name(ym)}, newest first. For the last two weeks, see <a href="{u('/news/')}">Latest in AI</a>.</p><p class="small">{_mnav}</p></div>
+<div class="wrap news-wrap"><section class="nb-sec" aria-labelledby="na-{ym}"><h2 class="nb-label" id="na-{ym}">{_month_name(ym)} <span class="nb-why">{len(v)} stories</span></h2><div class="nt-grid">{_grid(v)}</div></section>
+<p class="small">{_mnav}</p></div>""",
+         [mbld, {"@context": "https://schema.org", "@type": "ItemList", "name": f"AI news, {_month_name(ym)}", "numberOfItems": len(v),
+                 "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": absu(u(f"/news/archive/{ym}/#" + n["id"])), "name": n["headline"]} for i, n in enumerate(v)]}],
+         lastmod=v[0]["date"])
+_arch_secs = "".join(f'''<section class="nb-sec" aria-labelledby="na-{ym}"><h2 class="nb-label" id="na-{ym}"><a href="{u("/news/archive/" + ym + "/")}">{_month_name(ym)}</a> <span class="nb-why">{len(v)} stories</span></h2>
+<p><a class="btn btn-sm" href="{u("/news/archive/" + ym + "/")}">Read {_month_name(ym)} with full summaries →</a></p>
+<ul class="arch-list">{"".join(f'<li id="{e(n["id"])}"><time datetime="{e(n["date"])}">{e(nice_date(n["date"]))}</time> · <span class="nt-co">{e(n.get("company", ""))}</span> <a href="{u("/news/archive/" + ym + "/#" + n["id"])}">{e(n["headline"])}</a></li>' for n in v)}</ul></section>''' for ym, v in _arch_months.items())
 abc, abld = crumbs([("Home", "/"), ("Latest in AI", "/news/"), ("Archive", None)])
-page("/news/archive/", "AI news archive: older model and AI agent launches", mdesc(f"Older AI news on {NAME}: {len(NEWS_OLD)} model releases, AI agent launches, price changes and features, explained in plain words and sourced."),
+page("/news/archive/", "AI news archive: older model and AI agent launches", mdesc(f"Older AI news on {NAME}: {len(NEWS_OLD)} model releases, AI agent launches, price changes and features, by month, explained in plain words and sourced."),
      f"""<div class="wrap page-head news-head">{abc}<p class="eyebrow">Latest in AI · archive</p><h1 class="kinetic-sm">AI news archive</h1>
-<p class="lead nh-lead">{len(NEWS_OLD)} stories older than {NEWS_ARCH_DAYS} days, newest first. For this month's news, see <a href="{u('/news/')}">Latest in AI</a>.</p></div>
+<p class="lead nh-lead">{len(NEWS_OLD)} stories older than {NEWS_ARCH_DAYS} days, newest first, one page per month: {" · ".join(f'<a href="{u("/news/archive/" + ym + "/")}">{_month_name(ym)}</a> ({len(v)})' for ym, v in _arch_months.items())}. For the last two weeks, see <a href="{u('/news/')}">Latest in AI</a>.</p></div>
 <div class="wrap news-wrap">{_arch_secs}</div>""",
-     [abld, {"@context": "https://schema.org", "@type": "ItemList", "name": "AI news archive", "numberOfItems": len(NEWS_OLD),
-             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": absu(u("/news/archive/#" + n["id"])), "name": n["headline"]} for i, n in enumerate(NEWS_OLD)]}],
+     [abld, {"@context": "https://schema.org", "@type": "ItemList", "name": "AI news archive by month", "numberOfItems": len(_arch_months),
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": absu(u("/news/archive/" + ym + "/")), "name": f"AI news, {_month_name(ym)} ({len(v)} stories)"} for i, (ym, v) in enumerate(_arch_months.items())]}],
      lastmod=NEWS_OLD[0]["date"] if NEWS_OLD else None)
 
 # ---------- ABOUT / NEWSLETTER / SPONSOR / 404 ---------------------------------------
@@ -3417,7 +3564,7 @@ page("/404.html", "Page not found", "This page doesn't exist.", f'<div class="wr
 # ---------- MACHINE FILES ------------------------------------------------------------
 idx = [{"t": x["title"], "u": u("/use-cases/" + x["slug"] + "/"), "c": CAT[x["category"]]["name"], "i": CAT[x["category"]]["icon"], "d": x["difficulty"], "h": x["_heat"], "s": search_text(x)} for x in ucs]
 idx += [{"t": "Blueprint: " + b["title"], "u": u("/blueprints/" + b["slug"] + "/"), "c": "Blueprint", "i": "⚙", "d": b["difficulty"], "h": 0, "s": norm(b["title"] + " " + b["goal"] + " " + b["watches"])} for b in bps]
-idx += [{"t": t, "u": u(pth), "c": "Guide", "i": "📘", "d": "Easy", "h": 0, "s": norm(t + " " + d + (" openclaw hermes agent nous research self-hosted open source" if pth in (CLAW_GUIDE, ALT_GUIDE, HMI_GUIDE) else "") + (" nod nanobot nanoclaw zeroclaw ironclaw alternative" if pth == ALT_GUIDE else "") + (" install setup windows mac linux desktop" if pth == HMI_GUIDE else "") + (" personal ai agent always-on dots grok bot muse cowork gemini tasks spark compare best free" if pth == PA_GUIDE else "") + (" gemini tasks task mode spark schedule scheduled free google gmail calendar email text gemini@google.com" if pth == GT_GUIDE else "") + (" meta muse muse.ai personal agent free power maximum whatsapp uk connectors permissions" if pth == MUSE_GUIDE else "") + (" chatgpt dots dot openai always-on agent plus pro business free price setup custom rules" if pth == DOTS_GUIDE else "") + (" hermes agent telegram botfather bot token gateway setup user id group privacy voice nous research" if pth == TG_GUIDE else "") + (" claude cowork anthropic pro max ultra free price schedule scheduled tasks desktop windows mac manual auto skip approvals folder" if pth == CW_GUIDE else "") + (" openclaw open claw install setup set up windows mac linux wsl onboarding gateway dashboard telegram pairing security audit uninstall free" if pth == OCSETUP_GUIDE else "") + (" chatgpt work openai agent mode chat vs work free plus pro desktop mobile phone schedule scheduled tasks plugins gmail" if pth == WORK_GUIDE else ""))} for pth, t, d in NEW_GUIDES]
+idx += [{"t": t, "u": u(pth), "c": "Guide", "i": "📘", "d": "Easy", "h": 0, "s": norm(t + " " + d + (" openclaw hermes agent nous research self-hosted open source" if pth in (CLAW_GUIDE, ALT_GUIDE, HMI_GUIDE) else "") + (" nod nanobot nanoclaw zeroclaw ironclaw alternative" if pth == ALT_GUIDE else "") + (" install setup windows mac linux desktop" if pth == HMI_GUIDE else "") + (" personal ai agent always-on dots grok bot muse cowork gemini tasks spark compare best free" if pth == PA_GUIDE else "") + (" gemini tasks task mode spark schedule scheduled free google gmail calendar email text gemini@google.com" if pth == GT_GUIDE else "") + (" meta muse muse.ai personal agent free power maximum whatsapp uk connectors permissions" if pth == MUSE_GUIDE else "") + (" chatgpt dots dot openai always-on agent plus pro business free price setup custom rules" if pth == DOTS_GUIDE else "") + (" hermes agent telegram botfather bot token gateway setup user id group privacy voice nous research" if pth == TG_GUIDE else "") + (" claude cowork anthropic pro max ultra free price schedule scheduled tasks desktop windows mac manual auto skip approvals folder" if pth == CW_GUIDE else "") + (" openclaw open claw install setup set up windows mac linux wsl onboarding gateway dashboard telegram pairing security audit uninstall free" if pth == OCSETUP_GUIDE else "") + (" chatgpt work openai agent mode chat vs work free plus pro desktop mobile phone schedule scheduled tasks plugins gmail" if pth == WORK_GUIDE else "") + (" grok bot grokbot xai spacexsi x subscription supergrok premium free trial price cost setup mac windows phone routine routines skill ask first approval primary bot" if pth == GB_GUIDE else ""))} for pth, t, d in NEW_GUIDES]
 idx.append({"t": "Bot Checkup: settings to change in your AI assistant", "u": u("/bot-checkup/"), "c": "Guide", "i": "✓", "d": "Easy", "h": 0, "s": norm("bot checkup ai assistant settings permissions approvals grok bot chatgpt dots claude duet meta muse gemini tasks house rules parent scam safety")})
 idx.append({"t": "Write bot instructions", "u": u("/bot-instructions/"), "c": "Guide", "i": "✎", "d": "Easy", "h": 0, "s": norm("write bot instructions text only chat weekly planning email draft compare quotes troubleshooting template pilot")})
 json.dump(idx, open(os.path.join(OUT, "assets", "search-index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
@@ -3482,6 +3629,7 @@ F += ["## How to use ChatGPT dots: setup, first job and safe settings", f"URL: {
 F += ["## How to use Claude Cowork: setup, first task and safe settings", f"URL: {absu(u(CW_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(CW_STEPS)] + ["First task prompt:", CW_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in CW_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in CW_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('cw_help', 'cw_sched', 'cw_surf', 'cw_guide', 'cw_acad', 'cl_price')] + [""]
 F += ["## How to set up OpenClaw safely (Mac, Windows, Linux)", f"URL: {absu(u(OCSETUP_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(OCS_STEPS)] + [f"Q: {q} A: {a}" for q, a, _ in OCS_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('oc_start', 'oc_install', 'oc_sec', 'oc_pair', 'oc_tg', 'oc_what', 'oc_pi', 'oc_uninst', 'ms_oc')] + [""]
 F += ["## How to use ChatGPT Work: your first task, step by step", f"URL: {absu(u(WORK_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(WORK_STEPS)] + ["First task prompt:", WORK_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in WORK_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in WORK_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('work_page', 'work_learn', 'work_web', 'oai_work', 'oai_sched', 'oai_apps', 'oai_agent_gone')] + [""]
+F += ["## How to use Grok Bot: plans, setup and your first task", f"URL: {absu(u(GB_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(GB_STEPS)] + ["Lasting rule:", GB_RULE, "First task prompt:", GB_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in GB_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in GB_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('gb_over', 'gb_start', 'gb_bots', 'gb_apps', 'gb_skills', 'gb_appr', 'gb_vault', 'gb_mobile', 'gb_faq', 'gb_xsub', 'x_pricing')] + [""]
 F += ["## Hermes Agent Telegram setup: chat with your agent from your phone", f"URL: {absu(u(TG_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(TG_STEPS)] + ["First job prompt:", TG_PROMPT, "Telegram commands:"] + [f"- {a}: {b}" for a, b in TG_CMDS] + [f"Q: {q} A: {a}" for q, a, _ in TG_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_tg', 'hm_gw', 'hm_qs', 'hm_cron', 'hm_sec', 'hm_portal')] + [""]
 F += ["## How to switch OpenClaw or Hermes to a cheaper model", f"URL: {absu(u(CHEAPMODEL_GUIDE))}"] + [f"Q: {q} A: {a}" for q, a, _ in CHEAP_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('oc_models', 'hm_models', 'hm_prov')] + [""]
 F += ["## What is an AI agent? (in simple terms)", f"URL: {absu(u('/what-can-bots-do/'))}"] + [f"- {q} {a}" for q, a in EXPLAIN_FAQ] + [""]
