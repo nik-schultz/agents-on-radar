@@ -2419,7 +2419,7 @@ PA_ROWS = [
 ]
 PA_STEPS = [
  ("Pick one boring, repeating job", "Choose something you do every week that only needs reading, like an inbox check or a calendar clash check. Read-only first; sending and buying later."),
- ("Use the agent your plan already includes", "Check the table: if you already pay for ChatGPT Pro, Claude, Google AI Pro or an X subscription, start there. If you pay for none, try tasks in Gemini (free in six countries) or Meta Muse's free tier."),
+ ("Use the agent your plan already includes", "Check the table: if you already pay for ChatGPT Plus or Pro, Claude, Google AI Pro or an X subscription, start there. If you pay for none, try tasks in Gemini (free in six countries) or Meta Muse's free tier."),
  ("Connect only the apps that job needs", "One job, one or two apps. Don't connect banking, health or work accounts on day one."),
  ("Paste a short first-job prompt", "Say the job, what it may use, what it must never do, when to ask you, and what the result looks like. Copy the prompt below."),
  ("Keep approvals on", "Make sure sending, buying, deleting and posting need your OK. Every agent on this page has a setting or rule for that."),
@@ -2463,7 +2463,7 @@ pa_body = f"""<article class="wrap narrow explainer">{pab}
 <p class="small">Sources: {C('dots_intro', 'OpenAI')}, {C('gb_over', 'Grok Bot docs')} and {C('gb_faq', 'FAQ')}, {C('muse_help', 'Meta Help Center')}, {C('cw_help', 'Claude Help Center')}, {C('g_tasks', 'Gemini Apps Help')}. Plan prices: <a href="{u(PRICING)}">AI price table</a>.</p></section>
 <section class="reveal" id="pick"><h2>Which one should you pick?</h2><ul class="big-list">
 <li><b>You pay for nothing yet:</b> tasks in Gemini if you're in the US, Canada, India, Japan, South Korea or Australia (<a href="{u(GT_GUIDE)}">how to use Tasks in Gemini</a>), or Meta Muse (free with a usage limit). Good first jobs: {_ua('make-a-customer-service-call')} or {_ua('add-an-ai-to-your-friends-group-chat-to-make-plans')}.</li>
-<li><b>You already pay for ChatGPT Pro:</b> a dot. Try {_ua('catch-calendar-clashes-hiding-in-your-email')} or {_ua('let-chatgpt-run-your-icloud-mail-and-calendar')}.</li>
+<li><b>You already pay for ChatGPT Plus or Pro:</b> a dot. Try {_ua('catch-calendar-clashes-hiding-in-your-email')} or {_ua('let-chatgpt-run-your-icloud-mail-and-calendar')}.</li>
 <li><b>You want several agents with separate jobs that hand work to each other:</b> Grok Bot. Try {_ua('share-a-scam-check-bot-with-an-older-parent')} or {_ua('let-your-bot-sign-in-without-seeing-your-passwords')}.</li>
 <li><b>Your work lives in files and documents:</b> Claude Cowork. Try {_ua('turn-your-booking-emails-into-one-trip-sheet')} or {_ua('put-together-an-insurance-claim-with-an-ai-agent')}, and read {_ua('keep-an-ai-agent-from-deleting-your-files')} first.</li>
 <li><b>You live in Gmail and Google Calendar:</b> tasks in Gemini (<a href="{u(GT_GUIDE)}">step-by-step setup</a>). Try {_ua('family-meal-plan-and-grocery-order')} or {_ua('catch-airline-schedule-changes')}.</li>
