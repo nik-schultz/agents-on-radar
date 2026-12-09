@@ -6847,6 +6847,7 @@ Sources:
 - Hermes docs: Discord setup (checked Dec 9, 2026): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/discord
 - Hermes docs: WhatsApp setup (Baileys bridge, checked Dec 9, 2026): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp
 - Hermes docs: WhatsApp Business (Cloud API): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp-cloud
+- Hermes Agent GitHub issue #43070: Discord bot gets DMs but never server-channel messages (open, checked Dec 9, 2026): https://github.com/NousResearch/hermes-agent/issues/43070
 - OpenClaw docs: Pairing: https://docs.openclaw.ai/channels/pairing
 - OpenClaw docs: Telegram: https://docs.openclaw.ai/channels/telegram
 - OpenClaw docs: Uninstall: https://docs.openclaw.ai/install/uninstall
@@ -7371,6 +7372,7 @@ Fixes:
 - Bot can't see one channel: Channel settings → Permissions → add the bot's role with View Channel and Read Message History.
 - 403 Forbidden errors: The bot is missing permissions. Re-invite it with the link from hermes gateway setup, or fix its role under Server Settings → Roles.
 - Bot was online, now offline: Check hermes gateway is still running and that DISCORD_BOT_TOKEN matches the token (after a reset, the old one stops working).
+- Works in DMs, silent in every server channel (intents on, allowlisted, @mentioned): Some users report exactly this on Hermes v0.20 in an open GitHub issue (#43070, still open on Dec 9, 2026). Use DMs for now, run hermes update, and watch that issue.
 Q: How do I connect Hermes Agent to Discord? A: Create an application in the Discord Developer Portal, turn on Message Content Intent and Server Members Intent on the Bot page, reset and copy the bot token, then run hermes gateway setup, choose Discord and paste the token. The wizard prints an invite link and allowlists you. Run hermes gateway and message the bot.
 Q: Why is my Hermes Discord bot offline? A: Usually Message Content Intent is off: Hermes always asks Discord for message content, and Discord rejects the connection if that intent isn't enabled. Turn it on under Bot → Privileged Gateway Intents, save, and restart the gateway. Otherwise check that hermes gateway is running and the token is current.
 Q: Why is my Hermes Discord bot online but not replying? A: Most often no one is allowlisted. Since Hermes 0.18, a Discord bot with no DISCORD_ALLOWED_USERS, DISCORD_ALLOWED_ROLES or DISCORD_ALLOWED_CHANNELS connects but denies every message. Add your numeric user ID and restart. In a server channel, also remember to @mention it.
@@ -7385,6 +7387,7 @@ Sources:
 - Hermes docs: Security: https://hermes-agent.nousresearch.com/docs/user-guide/security/
 - Hermes docs: Quickstart: https://hermes-agent.nousresearch.com/docs/getting-started/quickstart/
 - Hermes docs: Scheduled tasks: https://hermes-agent.nousresearch.com/docs/user-guide/features/cron/
+- Hermes Agent GitHub issue #43070: Discord bot gets DMs but never server-channel messages (open, checked Dec 9, 2026): https://github.com/NousResearch/hermes-agent/issues/43070
 
 ## Hermes Agent WhatsApp setup: safe steps and the ban risk
 URL: https://botsdothat.com/hermes-agent-whatsapp-setup/

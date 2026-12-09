@@ -2891,6 +2891,7 @@ SRC.update({
  "hm_dc": ("Hermes docs: Discord setup (checked Dec 9, 2026)", "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/discord"),
  "hm_wa": ("Hermes docs: WhatsApp setup (Baileys bridge, checked Dec 9, 2026)", "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp"),
  "hm_wac": ("Hermes docs: WhatsApp Business (Cloud API)", "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp-cloud"),
+ "hm_dc_bug": ("Hermes Agent GitHub issue #43070: Discord bot gets DMs but never server-channel messages (open, checked Dec 9, 2026)", "https://github.com/NousResearch/hermes-agent/issues/43070"),
  "wa_unoff": ("WhatsApp Help Center: About unofficial WhatsApp apps", "https://faq.whatsapp.com/1217634902127718"),
  "wa_tban": ("WhatsApp Help Center: About temporarily banned accounts", "https://faq.whatsapp.com/1848531392146538"),
 })
@@ -2918,6 +2919,7 @@ DC_FIX = [
  ("Bot can't see one channel", "Channel settings → Permissions → add the bot's role with View Channel and Read Message History."),
  ("403 Forbidden errors", "The bot is missing permissions. Re-invite it with the link from hermes gateway setup, or fix its role under Server Settings → Roles."),
  ("Bot was online, now offline", "Check hermes gateway is still running and that DISCORD_BOT_TOKEN matches the token (after a reset, the old one stops working)."),
+ ("Works in DMs, silent in every server channel (intents on, allowlisted, @mentioned)", "Some users report exactly this on Hermes v0.20 in an open GitHub issue (#43070, still open on Dec 9, 2026). Use DMs for now, run hermes update, and watch that issue."),
 ]
 DC_FAQ = [
  ("How do I connect Hermes Agent to Discord?",
@@ -2968,7 +2970,7 @@ dc_body = f"""<article class="wrap narrow explainer">{dcb}
 <p class="small">From {C('hm_dc', 'Hermes docs: Discord')}. Commands like <code>/new</code>, <code>/stop</code> and <code>/model</code> are the same as on <a href="{u(TG_GUIDE)}">Telegram</a> ({C('hm_gw', 'messaging gateway')}).</p></section>
 <section class="reveal" id="fix"><h2>Bot offline or not replying? Fixes</h2>
 <div class="table-wrap glass"><table class="rank-table"><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody>{_dc_fix}</tbody></table></div>
-<p class="small">From the troubleshooting section of {C('hm_dc', 'Hermes docs: Discord')}.</p></section>
+<p class="small">From the troubleshooting section of {C('hm_dc', 'Hermes docs: Discord')}; the last row is from {C('hm_dc_bug', 'Hermes GitHub issue #43070')}.</p></section>
 <section class="reveal" id="first-jobs"><h2>Good first jobs to run from Discord</h2><ul class="big-list">
 <li><b>A shared help channel:</b> {_ua('set-up-a-help-bot-that-answers-your-groups-questions-and-gets-better-every-day')}.</li>
 <li><b>Several bots, one view:</b> {_ua('see-what-every-bot-on-your-team-is-doing-on-one-page')}.</li>
@@ -2987,7 +2989,7 @@ dc_body = f"""<article class="wrap narrow explainer">{dcb}
 <p><a href="{u(TG_GUIDE)}">Telegram</a> is the quickest to set up. <a href="{u(WA_GUIDE)}">WhatsApp</a> works but uses an unofficial bridge with a ban risk. Discord takes a few more clicks and suits a private server with a channel per job. One Hermes gateway can run all three. Hermes is free, but you pay for the AI model (<a href="{u(CHEAPMODEL_GUIDE)}">switch Hermes to a cheaper model</a>, <a href="{u(COST_GUIDE)}">what agents cost</a>). Don't want to run anything? Try a hosted agent such as <a href="{u(GB_GUIDE)}">Grok Bot</a>, <a href="{u(DOTS_GUIDE)}">ChatGPT dots</a> or <a href="{u(GT_GUIDE)}">Tasks in Gemini</a>. Comparing self-hosted agents: <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a>.</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(DC_FAQ)}</section>
 <section class="glass explain-card"><h2>Next step</h2><p>Write your agent's standing rules in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> and send them as your first message, or copy a <a href="{u('/blueprints/')}">blueprint</a>.</p></section>
-<section class="reveal"><h2>Sources</h2>{_src_list(['hm_dc','hm_gw','hm_sec','hm_qs','hm_cron'])}</section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['hm_dc','hm_gw','hm_sec','hm_qs','hm_cron','hm_dc_bug'])}</section>
 </article>"""
 page(DC_GUIDE, "Hermes Agent Discord setup: step by step, safely", _dc_desc, dc_body,
      [dcld, _art_ld(DC_GUIDE, "Hermes Agent Discord setup: the intent, the allowlist and the safety settings", _dc_desc, published="2026-12-09"), _faq_ld(DC_FAQ),
@@ -3831,7 +3833,7 @@ F += ["## How to set up OpenClaw safely (Mac, Windows, Linux)", f"URL: {absu(u(O
 F += ["## How to use ChatGPT Work: your first task, step by step", f"URL: {absu(u(WORK_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(WORK_STEPS)] + ["First task prompt:", WORK_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in WORK_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in WORK_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('work_page', 'work_learn', 'work_web', 'oai_work', 'oai_sched', 'oai_apps', 'oai_agent_gone')] + [""]
 F += ["## How to use Grok Bot: plans, setup and your first task", f"URL: {absu(u(GB_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(GB_STEPS)] + ["Lasting rule:", GB_RULE, "First task prompt:", GB_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in GB_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in GB_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('gb_over', 'gb_start', 'gb_bots', 'gb_apps', 'gb_skills', 'gb_appr', 'gb_vault', 'gb_mobile', 'gb_faq', 'gb_xsub', 'x_pricing')] + [""]
 F += ["## Hermes Agent Telegram setup: chat with your agent from your phone", f"URL: {absu(u(TG_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(TG_STEPS)] + ["First job prompt:", TG_PROMPT, "Telegram commands:"] + [f"- {a}: {b}" for a, b in TG_CMDS] + [f"Q: {q} A: {a}" for q, a, _ in TG_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_tg', 'hm_gw', 'hm_qs', 'hm_cron', 'hm_sec', 'hm_portal')] + [""]
-F += ["## Hermes Agent Discord setup: the intent, the allowlist and the safety settings", f"URL: {absu(u(DC_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(DC_STEPS)] + ["First job prompt:", DC_PROMPT, "Fixes:"] + [f"- {a}: {b}" for a, b in DC_FIX] + [f"Q: {q} A: {a}" for q, a, _ in DC_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_dc', 'hm_gw', 'hm_sec', 'hm_qs', 'hm_cron')] + [""]
+F += ["## Hermes Agent Discord setup: the intent, the allowlist and the safety settings", f"URL: {absu(u(DC_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(DC_STEPS)] + ["First job prompt:", DC_PROMPT, "Fixes:"] + [f"- {a}: {b}" for a, b in DC_FIX] + [f"Q: {q} A: {a}" for q, a, _ in DC_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_dc', 'hm_gw', 'hm_sec', 'hm_qs', 'hm_cron', 'hm_dc_bug')] + [""]
 F += ["## Hermes Agent WhatsApp setup: safe steps and the ban risk", f"URL: {absu(u(WA_GUIDE))}", "Ban risk: the standard Hermes WhatsApp connection is an unofficial WhatsApp Web bridge (Baileys); WhatsApp's Help Center says linking an account to unofficial versions violates its Terms of Service and can lead to a temporary or permanent ban. Use a dedicated number, no bulk or cold messages; for a business use the official WhatsApp Business Cloud API (hermes whatsapp-cloud).", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(WA_STEPS)] + ["First job prompt:", WA_PROMPT] + [f"Q: {q} A: {a}" for q, a, _ in WA_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_wa', 'hm_wac', 'wa_unoff', 'wa_tban', 'hm_gw', 'hm_sec')] + [""]
 F += ["## How to switch OpenClaw or Hermes to a cheaper model", f"URL: {absu(u(CHEAPMODEL_GUIDE))}"] + [f"Q: {q} A: {a}" for q, a, _ in CHEAP_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('oc_models', 'hm_models', 'hm_prov')] + [""]
 F += ["## What is an AI agent? (in simple terms)", f"URL: {absu(u('/what-can-bots-do/'))}"] + [f"- {q} {a}" for q, a in EXPLAIN_FAQ] + [""]
