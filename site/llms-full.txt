@@ -1882,6 +1882,7 @@ Watch out:
 - Never paste your Social Security number, bank or account numbers, or full forms with your name and address into a chatbot.
 - AI can sound sure while using old or wrong rules. You're responsible for what's on your return, so check every rule on IRS.gov or with a professional.
 - If you pay someone to prepare your return, the IRS says to use a preparer with a PTIN who signs the return, and never sign a blank form.
+- Don't let an agent sign in to a tax website as you. A BBC presenter who handed his admin to an agent found it filling in his name on an official government tax site ("as far as the tax office is concerned, the robot is me") and stopped it there. Use AI to explain the form; you do the signing in and filling in.
 
 Questions:
 - Can ChatGPT do my taxes? Not reliably. Tests by The New York Times and NerdWallet found chatbots got calculations and some rules wrong. Use AI to understand forms and get organized, then file with tax software or a tax professional.
@@ -1893,6 +1894,7 @@ Sources:
 - CBS News: Should you use AI to file your taxes?: https://www.cbsnews.com/news/can-you-use-ai-for-taxes-chatgpt-claude-irs/
 - Taxpayer Advocate Service (IRS): Is AI generated tax advice making the grade?: https://www.taxpayeradvocate.irs.gov/news/tax-tips/is-ai-generated-tax-advice-making-the-grade/2024/06/
 - IRS Topic no. 254: How to choose a tax return preparer: https://www.irs.gov/taxtopics/tc254
+- BBC (2026-12-06), Tristan Redman, 'I let an AI agent organise my life and it became weirdly protective of me': told to attack his admin, the agent began filling in his name on an official government tax website; he called it a red flag and slammed on the brakes: https://www.bbc.com/news/articles/cxvg21mzypyyo
 
 ## Keep a visa application on track with an AI agent
 URL: https://botsdothat.com/use-cases/keep-a-visa-application-on-track/
@@ -6842,6 +6844,9 @@ Sources:
 - Hermes docs: Updating and uninstalling: https://hermes-agent.nousresearch.com/docs/getting-started/updating/
 - Hermes docs: Telegram setup (checked Nov 25, 2026): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram
 - Hermes docs: Messaging gateway: https://hermes-agent.nousresearch.com/docs/user-guide/messaging
+- Hermes docs: Discord setup (checked Dec 9, 2026): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/discord
+- Hermes docs: WhatsApp setup (Baileys bridge, checked Dec 9, 2026): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp
+- Hermes docs: WhatsApp Business (Cloud API): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp-cloud
 - OpenClaw docs: Pairing: https://docs.openclaw.ai/channels/pairing
 - OpenClaw docs: Telegram: https://docs.openclaw.ai/channels/telegram
 - OpenClaw docs: Uninstall: https://docs.openclaw.ai/install/uninstall
@@ -7339,6 +7344,82 @@ Sources:
 - Hermes docs: Scheduled tasks: https://hermes-agent.nousresearch.com/docs/user-guide/features/cron/
 - Hermes docs: Security: https://hermes-agent.nousresearch.com/docs/user-guide/security/
 - Hermes docs: Nous Portal: https://hermes-agent.nousresearch.com/docs/integrations/nous-portal/
+
+## Hermes Agent Discord setup: the intent, the allowlist and the safety settings
+URL: https://botsdothat.com/hermes-agent-discord-setup/
+Steps:
+1. Make sure Hermes works first: Install Hermes and get one normal chat working on your computer before you add Discord. New to it? Start with how to install Hermes Agent.
+2. Create a Discord application: Go to the Discord Developer Portal, sign in, click New Application, give it a name (like Hermes Agent), accept the terms and click Create.
+3. Set up the bot user: Click Bot in the left menu. Turn Public Bot on (needed for Discord's own invite link) and leave Require OAuth2 Code Grant off.
+4. Turn on Message Content Intent: Still on the Bot page, under Privileged Gateway Intents, turn on Message Content Intent and Server Members Intent, then click Save Changes. This is the step people miss: without Message Content Intent, Discord refuses the connection and the bot never comes online.
+5. Copy the bot token: Under Token, click Reset Token and copy it right away; Discord shows it only once. Anyone with the token controls your bot, so keep it in a password manager.
+6. Run hermes gateway setup: In a terminal, run hermes gateway setup and choose Discord. Paste the token. The wizard checks the token with Discord, warns you if Message Content Intent is still off, prints an invite link and offers to allowlist you as the owner.
+7. Invite the bot to your server: Open the invite link, pick your server, click Continue, then Authorize. You need the Manage Server permission on that server, so use a small private server you own.
+8. Start the gateway and say hi: Run hermes gateway. The bot should come online within a few seconds. Send it a DM, or @mention it in a channel. Then send /sethome in the channel where scheduled results should land.
+First job prompt:
+Job: every weekday at 8:00 AM [your time zone], post a short brief in this channel.
+Include: 1) today's weather for [city], 2) the 3 most important items in [file or note name], 3) anything I asked you to remind me about.
+Use only: the web for weather and the file or note I named. Read-only.
+Never: ping @everyone or roles, message anyone else, run commands that change or delete files, buy or sign up for anything.
+Ask me first: before any step that changes something or contacts anyone.
+If unsure: say what you're unsure about instead of guessing.
+Result: at most 8 short lines. Schedule it, then show me the schedule so I can confirm.
+Fixes:
+- Bot stays offline; gateway.log mentions privileged Gateway Intents: Developer Portal → your app → Bot → turn on Message Content Intent (and Server Members Intent if you allowlist by username or role) → Save Changes, then hermes gateway restart.
+- Bot is online but ignores every message: No allowlist is set, so Hermes denies everyone (it fails closed). Add your user ID to DISCORD_ALLOWED_USERS and run hermes gateway restart. gateway.log says “No Discord access policy configured”.
+- Bot ignores you in a server channel: In channels it only answers when you @mention it. DMs need no mention. For a mention-free channel, add its ID to DISCORD_FREE_RESPONSE_CHANNELS.
+- Bot can't see one channel: Channel settings → Permissions → add the bot's role with View Channel and Read Message History.
+- 403 Forbidden errors: The bot is missing permissions. Re-invite it with the link from hermes gateway setup, or fix its role under Server Settings → Roles.
+- Bot was online, now offline: Check hermes gateway is still running and that DISCORD_BOT_TOKEN matches the token (after a reset, the old one stops working).
+Q: How do I connect Hermes Agent to Discord? A: Create an application in the Discord Developer Portal, turn on Message Content Intent and Server Members Intent on the Bot page, reset and copy the bot token, then run hermes gateway setup, choose Discord and paste the token. The wizard prints an invite link and allowlists you. Run hermes gateway and message the bot.
+Q: Why is my Hermes Discord bot offline? A: Usually Message Content Intent is off: Hermes always asks Discord for message content, and Discord rejects the connection if that intent isn't enabled. Turn it on under Bot → Privileged Gateway Intents, save, and restart the gateway. Otherwise check that hermes gateway is running and the token is current.
+Q: Why is my Hermes Discord bot online but not replying? A: Most often no one is allowlisted. Since Hermes 0.18, a Discord bot with no DISCORD_ALLOWED_USERS, DISCORD_ALLOWED_ROLES or DISCORD_ALLOWED_CHANNELS connects but denies every message. Add your numeric user ID and restart. In a server channel, also remember to @mention it.
+Q: How do I find my Discord user ID? A: Discord Settings → Advanced → turn on Developer Mode. Then right-click your own name and choose Copy User ID. It's a long number. hermes gateway setup can also allowlist you as the owner, so you may not need it.
+Q: Is it safe to put Hermes Agent in a Discord server? A: Only with people you trust. The Hermes docs warn that everyone you authorize gets full access to the agent, including its tools and system access. Allow only your own user ID, keep approvals on, keep the bot from pinging @everyone (that's the default), and never share the token.
+Q: Hermes on Discord or Telegram: which is easier? A: Telegram is quicker: a bot from @BotFather (or the Create with QR option) and your user ID. Discord takes a few more steps (an application, the intents toggles and an invite link) but suits a private server with separate channels for different jobs. Both run through the same Hermes gateway, so you can use both.
+Q: Can other people in my server talk to the bot? A: Only people you allow, by user ID (DISCORD_ALLOWED_USERS) or by role (DISCORD_ALLOWED_ROLES). Display names and nicknames are never matched, because anyone can change them. In a shared channel each person gets a separate conversation by default.
+Q: Do I need to keep my computer on? A: Yes. Hermes answers only while the gateway runs on your computer or server. hermes gateway install keeps it running in the background.
+Sources:
+- Hermes docs: Discord setup (checked Dec 9, 2026): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/discord
+- Hermes docs: Messaging gateway: https://hermes-agent.nousresearch.com/docs/user-guide/messaging
+- Hermes docs: Security: https://hermes-agent.nousresearch.com/docs/user-guide/security/
+- Hermes docs: Quickstart: https://hermes-agent.nousresearch.com/docs/getting-started/quickstart/
+- Hermes docs: Scheduled tasks: https://hermes-agent.nousresearch.com/docs/user-guide/features/cron/
+
+## Hermes Agent WhatsApp setup: safe steps and the ban risk
+URL: https://botsdothat.com/hermes-agent-whatsapp-setup/
+Ban risk: the standard Hermes WhatsApp connection is an unofficial WhatsApp Web bridge (Baileys); WhatsApp's Help Center says linking an account to unofficial versions violates its Terms of Service and can lead to a temporary or permanent ban. Use a dedicated number, no bulk or cold messages; for a business use the official WhatsApp Business Cloud API (hermes whatsapp-cloud).
+Steps:
+1. Make sure Hermes works first: Install Hermes and get one normal chat working before you add WhatsApp. You also need Node.js 20 or newer and npm, because the WhatsApp bridge runs on Node.
+2. Get a second number for the bot: The docs recommend bot mode: a phone number that isn't your personal one. Options they list: a free Google Voice number (US only), a prepaid SIM ($5-15 one time; make a call every 90 days to keep it active) or a VoIP number (some are blocked). Register WhatsApp on that number.
+3. Run hermes whatsapp: In a terminal, run hermes whatsapp. Pick bot mode (or self-chat if you only want to message yourself). The wizard installs the bridge and shows a QR code.
+4. Scan the QR code: On the phone with the bot's WhatsApp: Settings → Linked Devices → Link a Device, then scan the code in your terminal. Codes refresh about every 20 seconds; if it times out, run hermes whatsapp again.
+5. Allow only your own number: In ~/.hermes/.env set WHATSAPP_ENABLED=true, WHATSAPP_MODE=bot and WHATSAPP_ALLOWED_USERS to your own number with country code and no + (like 15551234567). Never use * on a bot that can run commands.
+6. Tell it to ignore strangers: By default an unknown sender gets a pairing code reply. In ~/.hermes/config.yaml set whatsapp: unauthorized_dm_behavior: ignore so the bot stays silent to anyone not on your list.
+7. Start the gateway and say hi: Run hermes gateway (or hermes gateway install to keep it running in the background). Message the bot's number from your own phone. Then send /sethome in that chat so scheduled results land there.
+First job prompt:
+Job: every morning at 7:30 AM [your time zone], send me a short brief in this chat.
+Include: 1) today's weather for [city], 2) the 3 most important items in [file or note name], 3) one reminder I set yesterday.
+Use only: the web for weather and the file or note I named. Read-only.
+Never: message anyone but me, add the bot to groups, run commands that change or delete files, buy or sign up for anything.
+Ask me first: before any step that changes something or contacts anyone.
+If unsure: say what you're unsure about instead of guessing.
+Result: at most 8 short lines. Schedule it, then show me the schedule so I can confirm.
+Q: How do I connect Hermes Agent to WhatsApp? A: Run hermes whatsapp, pick bot mode, and scan the QR code from WhatsApp → Settings → Linked Devices → Link a Device on the bot's phone. Then set WHATSAPP_ENABLED=true, WHATSAPP_MODE=bot and WHATSAPP_ALLOWED_USERS (your number, country code, no +) in ~/.hermes/.env, and run hermes gateway.
+Q: Can WhatsApp ban my number for using Hermes Agent? A: It can. Hermes's standard WhatsApp connection is a bridge that pretends to be WhatsApp Web, not the official Business API, and the Hermes docs warn of a small risk of account restrictions. WhatsApp's own help page says linking your account to unofficial versions of WhatsApp violates its Terms of Service and can lead to a temporary or permanent ban, or losing the ability to link devices. Use a separate number, not your personal one.
+Q: Is there a way to use Hermes on WhatsApp without the ban risk? A: Yes, the WhatsApp Business Cloud API (hermes whatsapp-cloud). The Hermes docs call it the production path with no account-ban risk, but you need a Meta Business account, a dedicated business number and a public HTTPS address for the webhook, and replies more than 24 hours after a person's last message need a pre-approved template.
+Q: Should I use my own WhatsApp number? A: Not for anything beyond a quick test. Self-chat mode uses your own WhatsApp and you message yourself, but the Hermes docs recommend a dedicated number for the bot to keep any risk away from your personal account.
+Q: Can Hermes read my WhatsApp group chats? A: Not by default. Groups are off (the default group policy forwards nothing from groups) until you allowlist specific group IDs. If you do, set require_mention: true so it answers only when someone @mentions it, and remember every allowed member can steer an agent that can act on your computer.
+Q: Why did my Hermes WhatsApp bot stop working? A: Common causes from the docs: the gateway isn't running; the phone was offline so long that WhatsApp unlinked the device (re-pair with hermes whatsapp); or WhatsApp changed its web version (a 405 loop). For a 405, run hermes update rather than re-pairing.
+Q: Is Hermes Agent free on WhatsApp? A: Hermes and the WhatsApp bridge are free, but you pay for the AI model unless you run a local one, and you may need a second number (Google Voice is free in the US; a prepaid SIM is $5-15 one time, per the Hermes docs).
+Q: Do I need to keep my computer and phone on? A: Your computer, yes: Hermes answers only while the gateway runs. The phone holding the bot's WhatsApp should stay on and connected too, because WhatsApp unlinks devices after long inactivity.
+Sources:
+- Hermes docs: WhatsApp setup (Baileys bridge, checked Dec 9, 2026): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp
+- Hermes docs: WhatsApp Business (Cloud API): https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp-cloud
+- WhatsApp Help Center: About unofficial WhatsApp apps: https://faq.whatsapp.com/1217634902127718
+- WhatsApp Help Center: About temporarily banned accounts: https://faq.whatsapp.com/1848531392146538
+- Hermes docs: Messaging gateway: https://hermes-agent.nousresearch.com/docs/user-guide/messaging
+- Hermes docs: Security: https://hermes-agent.nousresearch.com/docs/user-guide/security/
 
 ## How to switch OpenClaw or Hermes to a cheaper model
 URL: https://botsdothat.com/switch-openclaw-or-hermes-to-a-cheaper-model/
