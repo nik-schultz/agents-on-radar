@@ -1,0 +1,49 @@
+{
+ "slug": "have-your-bot-make-a-party-invite-or-flyer-and-fix-one-thing-at-a-time",
+ "title": "Have your bot make a party invite or flyer, then fix one thing at a time",
+ "category": "family",
+ "source_date": "2026-12-08",
+ "summary": "Give an AI the party details and a photo or logo, and it makes an invite or flyer for you. New image tools now let you tap one thing (a wrong date, a stranger in the background, the colour of a balloon) and change only that, instead of the whole picture changing every time you ask for a fix.",
+ "what_the_bot_does": [
+  "Asks for the details: what, when, where, RSVP by, who it's for, and the look you want.",
+  "Makes a few versions side by side so you can pick one (Gemini makes up to four at once, or 10 on Google AI Pro and Ultra).",
+  "Cuts out a logo or photo on a transparent background so it sits cleanly on the design.",
+  "Fixes one thing at a time when you tap it or name it: the date, a colour, a word, a person you want removed, leaving the rest alone.",
+  "Gives you a phone-sized version for messages and a printable one, and with Canva's Cora can make matching versions (a story post, a slide) in the same chat.",
+  "Never sends the invite to anyone; you check it and share it yourself."
+ ],
+ "what_you_end_up_with": "A finished invite or flyer with the right date, time and spelling, in the sizes you need, without starting over every time one detail is wrong.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "gemini", "note": "Nano Banana 3 in the Gemini app (Dec 8, 2026): tap Select on an image to edit one object, Erase to brush something out, transparent backgrounds, saved styles you can @mention; free for users 18+, limits depend on your plan"},
+  {"id": "canva-cora", "note": "Canva's new assistant (Dec 8, 2026) builds whole editable designs such as event flyers from one idea, can keep working in the background, and can match your Brand Kit"}
+ ],
+ "prompt": "Make an invite for [event, e.g. Maya's 8th birthday party].\nDetails: [date], [start and end time], [address], RSVP to [name and phone or email] by [date]. Extra info: [e.g. bring a swimsuit, no gifts please].\nLook: [e.g. bright and fun, ocean theme, colours #1E90FF and white]. Use the attached [photo or logo]; cut it out on a transparent background.\n1. Make 3 different versions so I can pick one.\n2. Spell every word, date and number exactly as I typed them. After you make it, list all the text on the invite so I can check it.\n3. When I ask for a fix, change only that one thing and keep everything else the same.\n4. Give me a square version for messaging and a printable [5x7 inch] version.\nDon't send or share it with anyone; I'll do that myself.",
+ "setup": [
+  "Open the Gemini app or gemini.google.com (Nano Banana 3 is for users 18 and over), or Canva and look for Cora.",
+  "Paste the prompt with your details and attach the photo or logo.",
+  "Pick a version, then tap the image to open the editor. Use Select to change one object, or Erase to brush something out.",
+  "Check every word, date, time and phone number yourself before you share it.",
+  "Download the full-size image (on the web, Download full size; on a phone, touch and hold, then Save) and keep the original."
+ ],
+ "watch_out": [
+  "Read every word. AI images can still misspell names, dates and phone numbers, so check the text before you send it.",
+  "Even with Select, the edit can change things near the area you picked. Zoom in on faces, text and edges, and use Undo and a smaller selection if something moved (itigic, Dec 9, 2026).",
+  "Images made or edited in Gemini carry an invisible SynthID watermark and C2PA Content Credentials that show AI was used (Google, Dec 8, 2026).",
+  "Only edit photos of people with their OK, and don't use someone else's logo or characters for anything you sell.",
+  "Don't put your full home address on an invite you post publicly; share it only with the people you're inviting."
+ ],
+ "sources": [
+  {"label": "Google Blog (2026-12-08), 'Introducing Nano Banana 3 and a fresh new image experience in Gemini': people use Gemini for event invites and flyers; the new editor identifies individual objects so you can edit one and keep the rest, transparent backgrounds out of the box, up to four images at once (10 on AI Pro and Ultra), custom styles you @mention; all Gemini users 18+ have access, limits vary by plan; outputs carry SynthID and C2PA", "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/", "kind": "official"},
+  {"label": "Google Blog (2026-12-08), 'Introducing Nano Banana 3': isolate any object with a tap, doodle or prompt and edit it while the rest of the scene stays untouched; recolor with a hex code or restyle text by naming a font", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/", "kind": "official"},
+  {"label": "Hacker News: 'Nano Banana 3' (1,248 points / 571 comments, measured 2026-12-09)", "url": "https://news.ycombinator.com/item?id=50810966", "kind": "hn", "stats": {"points": 1248, "comments": 571}, "posted_at": "2026-12-08", "measured_at": "2026-12-09"},
+  {"label": "YouTube: 'Introducing Nano Banana 3 and a fresh new image experience in Gemini' by Google Gemini (2026-12-08) (114,554 views, measured 2026-12-09)", "url": "https://www.youtube.com/watch?v=Yi4oCQBBYg4", "kind": "youtube", "stats": {"views": 114554}, "measured_at": "2026-12-09"},
+  {"label": "Gemini Apps Help, 'Generate & edit images with Gemini Apps': the editor offers Describe, Restyle, Select (pick an object or person), Resize and Erase, with Undo and Redo; editing images and Nano Banana 3 need you to be 18 or over", "url": "https://support.google.com/gemini/answer/14286560", "kind": "docs"},
+  {"label": "itigic (2026-12-09), Matt Mills, 'How Do You Edit One Part of a Photo With Gemini's Nano Banana 3?': open the image, choose Select, tap the object, describe one change and name what should stay; Gemini can change details outside the area you picked, so zoom in and use Undo with a smaller selection", "url": "https://itigic.com/edit-part-of-photo-gemini/", "kind": "article"},
+  {"label": "Canva Newsroom (2026-12-08), Melanie Perkins, 'Meet Cora': one agent takes on whole projects in the editor, keeps working in the background, uses your Brand Kit; everything it makes is editable; available on Canva Free and Pro", "url": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/", "kind": "official"},
+  {"label": "X post by @GeminiApp (2026-12-08) introducing Nano Banana 3 and the new image experience in Gemini: precision editing, new styles and templates, free for all users (3,263 likes / 278 reposts / 174 replies / 440 bookmarks / 284,362 views, measured 2026-12-09)", "url": "https://x.com/GeminiApp/status/2130354931924148633", "kind": "x"},
+  {"label": "X post by @canva (2026-12-08), 'Meet Cora': one idea becomes a landing page, customer email, pitch deck, event flyers and a month of social content in one conversation (1,354 likes / 235 reposts / 201 replies / 954 bookmarks / 1,495,710 views, measured 2026-12-09)", "url": "https://x.com/canva/status/2130361856879624651", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2130354931924148633", "author": "@GeminiApp", "url": "https://x.com/GeminiApp/status/2130354931924148633", "posted_at": "2026-12-08", "likes": 3263, "reposts": 278, "replies": 174, "bookmarks": 440, "views": 284362, "measured_at": "2026-12-09"},
+ "tags": ["invite", "flyer", "party", "birthday", "photo editing", "Nano Banana 3", "Gemini", "Canva", "Cora", "transparent background", "remove object"]
+}

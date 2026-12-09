@@ -1,0 +1,44 @@
+{
+ "slug": "make-a-roblox-game-with-your-kid-by-describing-it",
+ "title": "Make a Roblox game with your kid just by describing it",
+ "category": "family",
+ "source_date": "2026-12-08",
+ "summary": "Roblox's new Build tab lets a child (9 or older, age-checked) describe a game in plain words, and a team of AI agents builds the world, 3D objects, music and game rules so they can play it, change it by chatting, and share it. It's rolling out in the US now, and it's a fun first taste of building something with AI agents together.",
+ "what_the_bot_does": [
+  "A lead agent reads the game idea, plans it and hands the work to specialist agents for the code, the 3D world and the screens, which work at the same time.",
+  "Builds a playable game, and sends a notification when it's done if you leave the app.",
+  "Changes what you ask for in the same chat ('make the coins bigger', 'slow it down') as many times as the weekly free usage allows.",
+  "Lets you invite up to 10 friends to test the game privately before anyone else sees it.",
+  "Runs a safety check before publishing, and shows an approval card before adding anything players could buy."
+ ],
+ "what_you_end_up_with": "A game your kid designed and can play with family and friends, plus a first lesson in giving clear instructions to an AI and checking what it made.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "roblox-build", "note": "Build tab in the Roblox app on phones and desktop; ages 9+ with an age check; rolling out in the US from Dec 8, 2026, worldwide in 2027"}
+ ],
+ "prompt": "Make a [2D or 3D] game called [name] where [what the player does, e.g. you're a beaver who collects sticks to build a dam before the river rises].\nHow it plays: [e.g. three levels that get faster; a timer; a score at the top].\nLook and sound: [e.g. cosy forest, bright colours, happy music].\nKeep it friendly for kids aged [9-12]: no scary or violent content, and no characters or brands from other games or movies.\nDon't add anything players can buy.",
+ "setup": [
+  "Sit down together. Open the Roblox app and tap the Build tab (if it isn't there, check the account is age-checked as 9 or older and you're in the US; it's still rolling out).",
+  "Before the first game, set a monthly spending limit and purchase notifications in Roblox parental controls.",
+  "Paste the prompt with your kid's own idea, tap Send, then tap Playtest to try it.",
+  "Make changes by chatting, one at a time. If it stops before finishing, type 'please continue'.",
+  "Share the private test link with family first (Share > Get Early Test Link, up to 10 friends) before you decide whether to publish."
+ ],
+ "watch_out": [
+  "It costs real money past the free amount. Each week there's a free AI allowance; after that, more usage is bought with Robux, and the Advanced model uses it about three times faster (Roblox Support). Roblox's monthly spending limit only applies until a child turns 13, so agree a budget with older kids (Techdator, Dec 9, 2026).",
+  "Build can add things to sell in a game. The approval card goes to whoever is using Build, which may be your child, not you (Techdator). The prompt above says not to add any.",
+  "Published Build games start out visible only to age-checked players 16 and older, and reach younger players only after they're popular enough and get a full content rating (Roblox Support).",
+  "Not everyone is a fan: many Roblox players say AI-made games skip the skills of learning to script and build (Dexerto, Dec 9, 2026). Use it as a starting point and let your kid learn how the game works, too.",
+  "If Build makes something inappropriate, use the Report Issue button in Build."
+ ],
+ "sources": [
+  {"label": "Roblox Newsroom (2026-12-08), 'Scaling Build for the U.S. and Beyond': players describe their idea and a team of agents builds the world, 3D assets, music, sound effects, animations and game logic; a lead agent plans and hands off to specialist agents for scripting, 3D scenes and UI working in parallel; 1.3 million players in five countries published over 300,000 games since July; rolling out to eligible US players now, global in 2027", "url": "https://about.roblox.com/newsroom/2026/12/scaling-build-for-the-us-and-beyond", "kind": "official"},
+  {"label": "Roblox Support, 'Creating with Build': ages 9+ with an age check; describe, Send, Playtest, refine in chat, early test link for up to 10 friends, Publish after a safety check; free weekly AI usage, more with Robux and optional auto top-ups with a spend limit; purchases need an approval card; new games shown to 16+ until rated", "url": "https://en.help.roblox.com/hc/en-us/articles/51824773718932-Creating-with-Build", "kind": "docs"},
+  {"label": "The Verge (2026-12-08), Jay Peters, 'Roblox's AI game-making tool is rolling out in the US': players 9 or older who are age-verified are eligible; 1.3 million players have published more than 300,000 games", "url": "https://www.theverge.com/games/1051753/roblox-build-ai-game-making-tool-us", "kind": "article"},
+  {"label": "Techdator (2026-12-09), Harsh Sharma, parents' guide to Roblox Build: what parents can and can't control; the monthly spending limit stops at 13 while Build's protections run to 16; the paid-item approval card goes to the child; sit in on the first game", "url": "https://techdator.com/roblox-build-ai-game-maker-age-9-parents-guide/", "kind": "article"},
+  {"label": "Dexerto (2026-12-09), Joe Pring, 'Roblox faces backlash over AI tool that lets players create games with text prompts': replies on X were overwhelmingly critical, saying AI building skips learning to script and build", "url": "https://www.dexerto.com/roblox/roblox-faces-backlash-over-ai-tool-that-lets-players-create-games-with-text-prompts-3435204/", "kind": "article"},
+  {"label": "X post by @Roblox (2026-12-08): 'Everyone has a game in them. Create yours with Build and instantly publish it to millions of players.' Rolling out to eligible US users this week (2,331 likes / 139 reposts / 396 replies / 771 bookmarks / 409,752 views, measured 2026-12-09)", "url": "https://x.com/Roblox/status/2130301635045773691", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2130301635045773691", "author": "@Roblox", "url": "https://x.com/Roblox/status/2130301635045773691", "posted_at": "2026-12-08", "likes": 2331, "reposts": 139, "replies": 396, "bookmarks": 771, "views": 409752, "measured_at": "2026-12-09"},
+ "tags": ["Roblox", "Build", "kids", "game", "family", "make a game", "AI agents", "parents", "beginner"]
+}
