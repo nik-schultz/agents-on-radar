@@ -1,0 +1,101 @@
+{
+ "slug": "have-your-bot-track-your-lab-results-and-get-questions-ready-for-your-doctor",
+ "title": "Have your bot track your lab results over time and get questions ready for your doctor",
+ "category": "health",
+ "source_date": "2026-12-09",
+ "summary": "Blood test results usually arrive as a page of numbers you look at once and forget. In the US you can now connect your Labcorp or Quest results to Health in ChatGPT, so it can show how each number has changed since last time, explain it in plain words, and turn it into a short list of questions for your next appointment.",
+ "what_the_bot_does": [
+  "Connects to your lab account (MyLabcorp or MyQuest) once, with your permission, and pulls in the results it can see.",
+  "Shows each number next to your earlier results, so you can see what went up, what went down and what stayed the same.",
+  "Explains in plain words what each test measures and which results are outside the lab's usual range, without guessing at a diagnosis.",
+  "Writes a short list of questions to ask your doctor about anything that changed or that you don't understand.",
+  "When a new result arrives, tells you what's new and adds it to the list for your next visit.",
+  "If you need a blood draw, finds open lab appointment times near you; you finish the booking on the lab's site."
+ ],
+ "what_you_end_up_with": "One place where you can see how your results have changed over the years, plus a one-page list of questions to take to your next appointment.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "chatgpt",
+   "note": "Health in ChatGPT (US, Free, Go, Plus and Pro): Health > Accounts > Add account, then search Labcorp or Quest. Function Health, Apple Health, Health Connect, One Medical and supported provider portals can be connected too"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "Health also works in your dot if you have access to both Health and dots"
+  }
+ ],
+ "prompt": "@Health Look at my connected lab results.\n1. Make a simple table of every test that has more than one result: test name, each date and value, and whether it went up, down or stayed about the same. Mark any result the lab flagged as outside its usual range.\n2. In plain words (one or two lines each), explain what each flagged or changed test measures. Don't diagnose me or tell me to change any medicine.\n3. Write the [5] most useful questions to ask my doctor at my next appointment on [date], most important first.\n4. Tell me which results you couldn't see or that look missing, so I can check with the lab.\n5. When a new result arrives, tell me what's new compared with last time and add it to the question list.\n- Don't book, buy or order anything. If I ask for a lab appointment, show me the open times and let me finish the booking myself.\n- If anything looks urgent, tell me to contact my doctor or emergency services instead of waiting.",
+ "setup": [
+  "Open ChatGPT (US only for now), then open Health from the sidebar or the Explore menu and select Connect Health or Get started.",
+  "Go to Health > Accounts > Add account, search Labcorp or Quest, and sign in with your MyLabcorp or MyQuest account (make one at mylabcorp.com or the MyQuest app first if you don't have one).",
+  "Wait for your results to sync; a long history can take a few minutes or longer.",
+  "Paste the prompt. If ChatGPT doesn't use your results, add '@Health' at the start of your message.",
+  "Print or save the question list and take it to your appointment. You can remove the lab connection at any time from the Health tab."
+ ],
+ "watch_out": [
+  "It's not a doctor. OpenAI says Health supports, but doesn't replace, medical care and isn't meant for diagnosis or treatment; for urgent symptoms, get help straight away (OpenAI Help Center).",
+  "Some results may not come through. Labcorp says what appears depends on your account and the types of record supported, and some older results may be missing, so check anything important with the lab or your doctor.",
+  "ChatGPT can find open doctor and lab appointment times, but you finish the booking on the partner's site (ChatGPT release notes, Dec 9, 2026). Labcorp OnDemand tests you buy through it cost money, so check the price before you pay.",
+  "It's personal medical information. You choose which accounts to connect and can remove them at any time; Labcorp says it can't see what you ask ChatGPT. Parents can turn Health off for a linked teen account."
+ ],
+ "sources": [
+  {
+   "label": "Labcorp press release (2026-12-09), 'Labcorp Integrates with ChatGPT to Help Consumers Access Lab Results and Laboratory Testing Services': connect MyLabcorp results to Health in ChatGPT through a permission-based connection you can remove at any time, understand results and prepare for conversations with your doctor; browse Labcorp OnDemand tests and schedule at more than 2,200 patient service centers",
+   "url": "https://www.labcorp.com/education-events/press-releases/labcorp-integrates-chatgpt-help-consumers-access-lab-results-and",
+   "kind": "official"
+  },
+  {
+   "label": "Quest Diagnostics Newsroom (2026-12-09), 'Quest Diagnostics Expands Access to Lab Results and Patient Scheduling Through ChatGPT': connect Quest lab data to Health in ChatGPT to understand results, see how they changed over time and prepare questions for your doctor, and schedule blood draws at any of Quest's 2,000 US patient service centers; rolling out to Free, Go, Plus and Pro users in the US",
+   "url": "https://newsroom.questdiagnostics.com/Quest-Diagnostics-Expands-Access-to-Lab-Results-and-Patient-Scheduling-Through-ChatGPT",
+   "kind": "official"
+  },
+  {
+   "label": "OpenAI Help Center, 'Health in ChatGPT': connect Apple Health, Health Connect, supported US provider portals, Quest, Labcorp, Function Health and One Medical; compare a new result with prior tests, summarize what changed since your last appointment; proactive updates when new records sync; add '@Health' to a message; not for diagnosis or treatment; parents can turn Health off for linked teens",
+   "url": "https://help.openai.com/en/articles/20001036-health-in-chatgpt",
+   "kind": "docs"
+  },
+  {
+   "label": "ChatGPT release notes (2026-12-09), 'Connect your lab results and find healthcare appointments in ChatGPT': try 'help me find a PCP with available times this week' then follow the link to book on Zocdoc, or 'help me get a lipid panel near me tomorrow' and book on the lab's website; rolling out to Free, Go, Plus and Pro in the US",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "kind": "docs"
+  },
+  {
+   "label": "Labcorp, 'Integrate Your Labcorp Test Results Across Health Apps': step-by-step ChatGPT Health connection (Health > Accounts > Add account, search Labcorp, sign in to MyLabcorp); Labcorp can't see your ChatGPT conversations; no separate Labcorp fee; some records or historical results may not be available",
+   "url": "https://www.labcorp.com/patients/tests/results/integrations",
+   "kind": "docs"
+  },
+  {
+   "label": "The Verge (2026-12-09), Emma Roth, 'ChatGPT Health can now connect to your Quest Diagnostics or Labcorp results': it can also help you book appointments with participating providers and find openings for lab tests",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1053340/chatgpt-health-can-now-connect-to-your-quest-diagnostics-or-labcorp-results",
+   "kind": "article"
+  },
+  {
+   "label": "X post by @ChatGPT (2026-12-09): connect your lab results from Labcorp and Quest Diagnostics, alongside Function, to Health in ChatGPT to see how they've changed over time or prepare questions for your doctor (1,974 likes / 124 reposts / 84 replies / 359 bookmarks / 148,982 views, measured 2026-12-10)",
+   "url": "https://x.com/ChatGPT/status/2130773889240440918",
+   "kind": "x"
+  }
+ ],
+ "popularity": {
+  "platform": "x",
+  "post_id": "2130773889240440918",
+  "author": "@ChatGPT",
+  "url": "https://x.com/ChatGPT/status/2130773889240440918",
+  "posted_at": "2026-12-09",
+  "likes": 1974,
+  "reposts": 124,
+  "replies": 84,
+  "bookmarks": 359,
+  "views": 148982,
+  "measured_at": "2026-12-10"
+ },
+ "tags": [
+  "lab results",
+  "blood test",
+  "Labcorp",
+  "Quest",
+  "ChatGPT Health",
+  "doctor visit",
+  "health records",
+  "beginner"
+ ]
+}

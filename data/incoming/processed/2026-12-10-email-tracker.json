@@ -1,0 +1,51 @@
+{
+ "slug": "turn-a-pile-of-emails-into-a-tracker-that-keeps-itself-up-to-date",
+ "title": "Turn a pile of emails about one thing into a tracker that keeps itself up to date",
+ "category": "work",
+ "source_date": "2026-12-09",
+ "summary": "When one project lives in dozens of emails (job applications, quotes from suppliers, replies from people you invited), it's hard to see where everything stands. An AI agent with access to your email can read them all, build one spreadsheet with a row for each person or item, and keep it updated as new replies come in, asking you before it changes anything.",
+ "what_the_bot_does": [
+  "Searches your email for everything about one topic, even when people replied with different subject lines or in old threads.",
+  "Pulls out the details you ask for (who, what, dates, amounts, what's still missing) into one spreadsheet with a row per person or item.",
+  "Quotes the line from each email it used, so you can check where a status or date came from.",
+  "Lists what's still waiting: who hasn't replied, what's overdue, what needs a decision from you.",
+  "On a schedule (say every weekday morning), checks for new replies and shows you the changes it wants to make before writing them.",
+  "Drafts follow-up emails for the ones that are stuck, but never sends them without your yes."
+ ],
+ "what_you_end_up_with": "One spreadsheet that shows where everything stands, updated each morning, plus a short list of who to chase.",
+ "difficulty": "Medium",
+ "tools": [
+  {"id": "gemini", "note": "Gemini agent in Google Workspace (from Dec 9, 2026, Business plans first): from Gmail's AI Inbox, ask it to pull a month of vendor emails into a Sheets budget tracker; it pauses for your approval before anything goes out. Not on personal Google accounts yet"},
+  {"id": "claude", "note": "Connect Gmail (all plans) plus Google Sheets, Notion or Airtable; Claude's own guide shows 38 speaker replies turned into one tracker. Scheduled tasks on paid plans"},
+  {"id": "chatgpt", "note": "Gmail plus Google Drive (Sheets), Notion or Airtable plugins; ChatGPT's 'Track job applications' guide builds one row per role"},
+  {"id": "grok-bot", "note": "Gmail and Google Sheets apps plus a routine for the daily check"},
+  {"id": "n8n", "note": "For a set-and-forget version: a daily Gmail to Google Sheets workflow that asks you on Telegram before changing a row's status"}
+ ],
+ "prompt": "You keep a tracker for [what it's about, e.g. my job applications / quotes for our kitchen remodel / RSVPs for the March conference].\nTracker: a Google Sheet called [name]. Columns: [e.g. Who, What, Status, Date of last email, Amount or detail, What's missing, Next step and date, Quote from the email].\n1. Search my email from [the last 30 days] for everything about this, including replies with different subject lines. Skip newsletters and automatic alerts.\n2. Make one row per [person / company / item]. For each row, quote the sentence from the email that supports the status or date.\n3. Add a short list at the top: who hasn't replied in [7] days, what's overdue, and what needs a decision from me.\n4. Every weekday at [8 AM], check for new emails about this and show me the changes you want to make in one table. Wait for my yes before writing anything.\n- Never send, reply to, delete, archive or label email. Draft follow-ups for me to check instead.\n- Never delete a row. If two emails disagree, flag it rather than guessing.",
+ "setup": [
+  "Pick one topic with lots of back-and-forth email, like a job hunt, supplier quotes or event RSVPs.",
+  "Connect your email and a spreadsheet app to your bot (Gmail plus Google Sheets in Claude, ChatGPT or Grok Bot; at work, the Gemini agent in Gmail if your Google Workspace plan has it).",
+  "Create an empty sheet with the column names you want, or let the bot make it and then check the columns.",
+  "Run the prompt once by hand and check a few rows against the emails for wrong matches and duplicates.",
+  "Then make the daily check a scheduled task or routine, and keep the 'wait for my yes' line."
+ ],
+ "watch_out": [
+  "Check the first run by hand. Replies with odd subject lines, forwarded threads and automatic emails from job boards or booking systems are easy to mismatch (Tsenta; AI Craftbook).",
+  "Keep your email read-only where you can, and keep 'never send' in the prompt. Claude says Auto mode lets an automated check decide instead of asking you, and that it can miss risky actions (Tsenta, citing Claude's connector docs).",
+  "The Gemini agent in Gmail is only on Google Workspace business plans for now, rolling out gradually; personal Google accounts, Education and Enterprise Starter aren't included yet (Google Workspace blog, Dec 9, 2026).",
+  "If the bot made the totals, check they're real formulas and not typed-in numbers, or they won't update when you add rows (Claude Academy).",
+  "Don't use it to screen or rank job applicants; a tracker of your own applications is fine, but decisions about other people's jobs need a person and a fair process (AI Craftbook)."
+ ],
+ "sources": [
+  {"label": "Google Workspace blog (2026-12-09), 'Welcome to the agentic workspace: introducing the Gemini agent and minis in Google Workspace': from Gmail's AI Inbox, ask Gemini to consolidate a month of vendor email threads into a structured Sheets budget tracker or two weeks of project threads into a Slides summary; you approve external actions before anything goes out; scheduled and recurring workflows keep running after you close your laptop; rolling out to Business plans, not personal Google One accounts yet", "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace", "kind": "official"},
+  {"label": "The Verge (2026-12-09), Jay Peters, 'Google is rolling out its Gemini AI agent for work': the agent runs in the cloud, so you can give it a task on one device and check the results on another; it pulls from your email, documents and calendar; phased global rollout", "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis", "kind": "article"},
+  {"label": "YouTube: 'Meet the Gemini agent in Google Workspace' by Google Workspace (2026-12-09) (20,312 views, measured 2026-12-10)", "url": "https://www.youtube.com/watch?v=PuNNzJUFQGs", "kind": "youtube", "stats": {"views": 20312}, "measured_at": "2026-12-10"},
+  {"label": "Claude Academy, 'Turn emails into an event tracker': connect Gmail, ask Claude to find speaker confirmations that came back under different subject lines and pull out name, session, time preference, A/V needs and whether the bio arrived; its example finds 38 confirmations and lists the 11 still missing bios, then drafts follow-ups for you to review and send; ask for real formulas, not hard-coded totals", "url": "https://academy.claude.com/use-cases/turn-emails-into-an-event-tracker", "kind": "docs"},
+  {"label": "ChatGPT use cases, 'Track job applications': build one row per role with requirements, evidence of fit, gaps, status, deadline and next action; don't submit applications, contact anyone or send anything without approval", "url": "https://learn.chatgpt.com/use-cases/track-job-applications", "kind": "docs"},
+  {"label": "Tsenta blog (2026-11-20, updated 2026-12-07), 'How to Track Job Applications With Claude, ChatGPT and Other AI Assistants' (Tsenta sells a competing tracker): copy-paste prompt that searches 7 days of email, matches each message to a row by company and role, quotes the supporting sentence, proposes 'Ghosted' after 21 days of silence and waits for a yes before writing; setup for Claude, ChatGPT, Meta Muse, Grok Bot and OpenClaw", "url": "https://tsenta.com/blog/track-job-applications-ai-assistants-2026", "kind": "article"},
+  {"label": "AI Craftbook, 'Job Application Tracker: Gmail to Sheets with n8n': every morning it reads two days of mail, drops mailing lists, has Claude pull out employer, role, stage and next-step date, checks the quote really appears in the email, and asks for Approve on Telegram before changing a row's stage", "url": "https://aicraftbook.com/automations/job-application-tracker-n8n", "kind": "article"},
+  {"label": "X post by @sundarpichai (2026-12-09): 'Excited for the interest in Gemini agent for business - we start rolling it out globally today!' (4,185 likes / 276 reposts / 299 replies / 605 bookmarks / 324,400 views, measured 2026-12-10)", "url": "https://x.com/sundarpichai/status/2130707563381694577", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2130707563381694577", "author": "@sundarpichai", "url": "https://x.com/sundarpichai/status/2130707563381694577", "posted_at": "2026-12-09", "likes": 4185, "reposts": 276, "replies": 299, "bookmarks": 605, "views": 324400, "measured_at": "2026-12-10"},
+ "tags": ["email", "tracker", "spreadsheet", "Google Sheets", "Gmail", "Gemini agent", "job applications", "follow-ups", "work"]
+}
