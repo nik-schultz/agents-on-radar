@@ -639,3 +639,29 @@ Top domains: x.com (173), youtube.com (96), news.ycombinator.com (60), reddit.co
 - Extended: ask-your-bot-where-you-put-things (+Google Home release notes 2026-12-09 Gemini for Home saved info, +The Verge 2026-12-10; + gemini tool; + watch-out), prepare-for-a-doctor-visit (+ChatGPT release notes, +OpenAI Help Health in ChatGPT; + watch-out), have-your-bot-make-a-party-invite-or-flyer-and-fix-one-thing-at-a-time (+Product Hunt Dec 9 leaderboard: Cora by Canva #8 133 upvotes / 3 comments, Nano Banana 3 #6 167 upvotes / 4 comments), build-a-second-brain-your-bot-reads (+@aiedge_ Obsidian + Grok Bot 57 likes / 11,520 views). New links this run: 21, of which 3 X (14%).
 - Refreshed: 84 X popularity blocks (82 tracked in three get_posts_by_ids calls of <=28, all returned, + the 2 new popularity posts) + 80 community stats (53 Hacker News via Algolia, 27 GitHub via API). Non-X share of new links + refreshed items: 98/185 = 53%.
 - Mentions/feedback of BotsDoThat: none found. X search Dec 9 18:00 UTC to now (botsdothat / "botsdothat.com" / "bots do that"): 1 post, an unrelated reply ("Do bots do that usually?", @SpicyWasabi200); HN Algolia "botsdothat" and "botsdothat.com": 0 (all time); web search: only our own pages; Reddit returned 403 to the box (web search only).
+
+## After midday trending (measured 2026-12-11)
+
+- Use cases: **170**; source links: **927**
+- X share of source links: **173/927 = 19%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **173/419 = 41%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **116**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 258
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 482 | 141 |
+| X | 173 | 101 |
+| YouTube | 96 | 66 |
+| Hacker News | 60 | 41 |
+| Reddit | 50 | 40 |
+| GitHub | 30 | 22 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 10 | 10 |
+
+Top domains: x.com (173), youtube.com (96), news.ycombinator.com (60), reddit.com (46), support.google.com (30), github.com (30), help.openai.com (27), google.com (26), support.claude.com (20), blog.google (13), producthunt.com (10), theverge.com (10)
+- Added this run: have-a-bot-draft-replies-to-your-customers-common-questions-and-test-it-on-old-emails-first (6 sources, 0 X: Reddit r/AI_Agents 'How to create an Ai agent?' 72 points / 89 comments as shown, 2026-10-13, popularity; Revflows 2026-12-01; AI Lab Australia 2026-11-25; DreplyAI 2026-11-21; n8n workflow template; Cloudverg 2026-11-09); keep-one-to-do-list-that-builds-itself-from-your-email-chats-and-meetings (5 sources, 0 X: Product Hunt leaderboard Dec 10 Bond #1, 524 upvotes / 43 comments; bondapp.io; Hunted dashboard 515 upvotes; Claude Help scheduled tasks 2026-12-10; Claude Duet changelog 2026-12-10; popularity null, no X post measured). All measured 2026-12-11.
+- Extended: give-your-agent-its-own-email-address (+Product Hunt Dotmail by OpenAI 126 upvotes / 6 comments), turn-a-pile-of-emails-into-a-tracker-that-keeps-itself-up-to-date (+Product Hunt Gemini Minis 114 upvotes / 1 comment), monday-inbox-recap-and-todo (+Claude Help scheduled tasks; + watch-out), get-a-meeting-prep-brief-every-morning (+9to5Google Gemini Tasks free in 190 countries). New links this run: 15, of which 0 X (0%).
+- Refreshed: 84 X popularity blocks (all returned) + 80 community stats (53 Hacker News via Algolia, 27 GitHub via API). Non-X share of new links + refreshed items: 95/179 = 53%.
+- Mentions/feedback of BotsDoThat: none found. X search Dec 10 to now (botsdothat / "botsdothat.com" / "bots do that"): 2 posts, both unrelated ("bots do that lately" about spam art accounts; "Can bots do that??"); HN Algolia "botsdothat" and "botsdothat.com": 0 (all time); web search: only our own pages; Reddit via web search only.

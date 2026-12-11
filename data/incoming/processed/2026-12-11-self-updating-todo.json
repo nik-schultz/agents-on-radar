@@ -1,0 +1,46 @@
+{
+ "slug": "keep-one-to-do-list-that-builds-itself-from-your-email-chats-and-meetings",
+ "title": "Keep one to-do list that builds itself from your email, chats and meetings",
+ "category": "work",
+ "source_date": "2026-12-10",
+ "summary": "Promises get lost between inboxes, chat apps and meeting notes. A bot with access to those can pull every request and promise into one short, ranked to-do list, tick things off when it sees them done, and draft follow-ups for you to approve. A new app, Bond, launched on Product Hunt on Dec 10 to do exactly this, and Claude's scheduled tasks can do a do-it-yourself version.",
+ "what_the_bot_does": [
+  "Reads your email, team chat (like Slack) and meeting notes with the access you give it.",
+  "Finds the asks and the promises you made ('I'll send that by Friday') and adds each as one line on a list, with who asked and when it's due.",
+  "Ranks the list so the thing that matters most today is at the top.",
+  "Ticks items off when it sees the work was done (a reply was sent, a file was shared).",
+  "Each morning shows what changed and who is waiting on you, and drafts the follow-ups for you to approve.",
+  "Never sends anything on its own."
+ ],
+ "what_you_end_up_with": "One short list each morning of what to do first, including the promises you'd have forgotten.",
+ "difficulty": "Medium",
+ "tools": [
+  {"id": "claude-cowork", "note": "Do-it-yourself version: a scheduled task that runs daily on paid plans, even when your computer is asleep, using your connected email, calendar and Slack (Claude Help, updated Dec 10, 2026)"},
+  {"id": "claude", "note": "Connect Gmail, Calendar and Slack, then save the prompt below as a scheduled task"},
+  {"id": "grok-bot", "note": "Connect email and calendar and run the prompt as a morning routine"},
+  {"id": "chatgpt-dots", "note": "A Dot can watch your connected apps and tell you what it's working on; check what it can read first"}
+ ],
+ "prompt": "Every weekday at [7:30 AM], build me one to-do list from the last 24 hours of my [email, Slack and calendar / meeting notes].\n1. Find every request made to me and every promise I made ('I'll send...', 'I'll get back to you...'). Skip newsletters and automatic alerts.\n2. Make one line per item: what, who's waiting, due date if there is one, and a link to the message it came from.\n3. Rank them: Today, This week, Later. Put anything someone is waiting on first.\n4. Tick off anything I've clearly already done (a reply sent, a file shared) and tell me which ones you ticked.\n5. Show me what changed since yesterday, then draft a short follow-up for anything stuck for more than [3] days.\n- Never send, reply, delete or schedule anything. Show drafts for me to approve.\n- If you aren't sure something is a real request, put it under 'Maybe' and say why.",
+ "setup": [
+  "Pick the places your promises live: usually email, one chat app and your calendar or meeting notes.",
+  "Connect them to your bot in read-only mode if the app lets you (Gmail, Calendar, Slack in Claude, or try Bond's free 14 days).",
+  "Run the prompt once by hand and check the list against what you remember. Fix wrong or missing items by telling it.",
+  "Save it as a scheduled task or routine for each morning.",
+  "After a week, delete anything on the list that you never needed and ask it to stop adding that kind."
+ ],
+ "watch_out": [
+  "Bond says it drafts follow-ups and hand-offs and that nothing goes out until you approve; keep that rule for any bot you use for this (Bond FAQ).",
+  "You are giving a bot a view of your work email and chats. Choose what it can see, check how the company stores it, and ask your IT team first if it's a work account. Bond says it is encrypted, not used to train AI, and you can delete your data (Bond).",
+  "Claude's scheduled tasks can't use connectors you've set to 'Always ask' without waiting for you, and they use your connected tools, so check each one's permissions (Claude Help).",
+  "Bond's reviews on its own site are testimonials from founders and CEOs, and it's brand new; treat it as a launch, not a proven product."
+ ],
+ "sources": [
+  {"label": "Product Hunt daily leaderboard, Dec 10, 2026: Bond 'The AI manager for your work' #1 Product of the Day (524 upvotes / 43 comments, measured 2026-12-11)", "url": "https://www.producthunt.com/leaderboard/daily/2026/12/10", "kind": "article", "stats": {"upvotes": 524, "comments": 43}, "posted_at": "2026-12-10", "measured_at": "2026-12-11"},
+  {"label": "Bond (bondapp.io), vendor page: pulls email, Slack and meetings into one prioritized to-do list, adds every promise you make, ticks items off when done, hands tasks to your team or to Claude, ChatGPT or Gemini; drafts follow-ups and nothing goes out until you approve; free for 14 days", "url": "https://www.bondapp.io/", "kind": "official"},
+  {"label": "Hunted launch dashboard: Bond, featured Dec 10, 2026, hunted by Garry Tan, Product of the Day 1st (515 upvotes at the time of the snapshot, checked 2026-12-11)", "url": "https://www.hunted.space/dashboard/bond-12", "kind": "article"},
+  {"label": "Claude Help Center, 'Schedule recurring tasks in Claude Cowork' (updated 2026-12-10): daily briefings from Slack, email and calendar, weekly reports, recurring research; tasks run remotely on your schedule even when your computer is asleep; paid plans", "url": "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork", "kind": "official"},
+  {"label": "Claude changelog (2026-12-10), 'Claude Duet is out of research preview': a proactive agent that checks connected tools like your email and calendar and picks up tasks without being asked; checks with you before important actions like sending an email, but may not ask when running a task you scheduled", "url": "https://claude.com/changelog/claude-duet-out-of-research-preview", "kind": "official"}
+ ],
+ "popularity": null,
+ "tags": ["to-do list", "email", "Slack", "meetings", "promises", "daily briefing", "Bond", "scheduled task", "work"]
+}
