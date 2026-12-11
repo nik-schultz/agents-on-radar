@@ -6,14 +6,14 @@
  "api": [
   {
    "provider": "OpenAI",
-   "model": "gpt-6.2-astra",
+   "model": "gpt-6.3-astra",
    "tier": "flagship",
    "input": 8.0,
    "output": 40.0,
    "cached_input": 0.4,
-   "note": "New Nov 17, 2026 (20% below GPT-6 Astra; cached input 60% lower). Short context (≤272K input tokens).",
+   "note": "New Dec 11, 2026, same price as GPT-6.2 Astra (which it replaces in OpenAI's standard price table). Short context (≤272K input tokens).",
    "source_url": "https://developers.openai.com/api/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-11"
   },
   {
    "provider": "OpenAI",
@@ -110,9 +110,9 @@
    "input": 4.0,
    "output": 20.0,
    "cached_input": 0.2,
-   "note": "Google's strongest model, generally available Nov 10, 2026; uses more thinking tokens than Argon. Price doubled on Dec 1, 2026 (was $2.00 / $10.00, cached $0.10). Not on the free tier.",
+   "note": "Google's strongest model, generally available Nov 10, 2026; uses more thinking tokens than Argon. Price doubled on Dec 1, 2026 (was $2.00 / $10.00, cached $0.10). Not on the free tier. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time).",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-11"
   },
   {
    "provider": "Google",
@@ -121,9 +121,9 @@
    "input": 4.0,
    "output": 20.0,
    "cached_input": 0.2,
-   "note": "Price doubled on Dec 1, 2026 (was $2.00 / $10.00, cached $0.10). Being retired: from Dec 15, 2026 Google routes API calls for gemini-4-argon to gemini-4-carbon, billed at Carbon's (same) price. Not on the free tier.",
+   "note": "Price doubled on Dec 1, 2026 (was $2.00 / $10.00, cached $0.10). Being retired: from Dec 15, 2026 Google routes API calls for gemini-4-argon to gemini-4-carbon, billed at Carbon's (same) price. Not on the free tier. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time).",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-11"
   },
   {
    "provider": "Google",
@@ -132,9 +132,9 @@
    "input": 3.0,
    "output": 15.0,
    "cached_input": 0.15,
-   "note": "New Nov 18, 2026; sits between Carbon and Hydrogen. Same price across the full 1M-token context; cached input is implicit caching only. Not on the free tier.",
+   "note": "New Nov 18, 2026; sits between Carbon and Hydrogen. Same price across the full 1M-token context; cached input is implicit caching only. Not on the free tier. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time).",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-11"
   },
   {
    "provider": "Google",
@@ -143,9 +143,9 @@
    "input": 1.5,
    "output": 7.5,
    "cached_input": 0.075,
-   "note": "Fast Gemini 4 model for everyday and agent work, released Nov 12, 2026; same price across the full 1M-token context. Free tier available.",
+   "note": "Fast Gemini 4 model for everyday and agent work, released Nov 12, 2026; same price across the full 1M-token context. Free tier available. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time).",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-11"
   },
   {
    "provider": "Google",
@@ -531,7 +531,7 @@
   "Claude Haiku 5.5",
   "gemini-3.8-flash",
   "Claude Sonnet 5.5",
-  "gpt-6.2-astra"
+  "gpt-6.3-astra"
  ],
  "voice": [
   {
