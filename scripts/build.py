@@ -93,6 +93,7 @@ GOOGLE_RECOVERY_NOTE = ('<p class="small"><b>Watch out:</b> before you connect a
     f'<a href="{G_BACKUP_URL}" rel="noopener">backup codes</a>). Google says not to use a Google Voice number as your recovery phone.</p>')
 def absu(p): return BASE + p
 SITEMAP = []
+PAGE_TITLES = {}
 IMG_DIR = os.path.join(ROOT, "static", "img")
 import hashlib
 def _asset_v(name):  # content hash so browsers fetch fresh CSS/JS after every change
@@ -215,6 +216,7 @@ def _og_for(path):
     return "/assets/og.png"
 def page(path, title, desc, body, ld=None, noindex=False, lastmod=None, kind="page", og_type="website", head_extra="", canonical=None):
     canon = absu(canonical or u(path))
+    PAGE_TITLES[canon] = title
     _ldj = json.dumps(ld or [], ensure_ascii=False, sort_keys=True)
     moddate = None
     if MOD_ISO in body or MOD_NICE in body or MOD_ISO in _ldj:
@@ -240,7 +242,7 @@ def page(path, title, desc, body, ld=None, noindex=False, lastmod=None, kind="pa
 <meta property="og:type" content="{og_type}"><meta property="og:url" content="{e(canon)}"><meta property="og:site_name" content="{e(NAME)}">
 <meta property="og:image" content="{e(og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">{('<meta name="twitter:site" content="@' + e(X_HANDLE) + '">') if X_HANDLE else ""}<meta name="twitter:image" content="{e(og)}">
-{'<meta name="robots" content="noindex">' if noindex else ''}
+{'<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
 {VERIFY_META}{CF_BEACON}<link rel="icon" href="{u('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{e(NAME)}: new use cases" href="{u('/feed.xml')}">
 <link rel="stylesheet" href="{u('/assets/style.css')}?v={ASSET_V['style.css']}">{head_extra}
@@ -259,7 +261,7 @@ def page(path, title, desc, body, ld=None, noindex=False, lastmod=None, kind="pa
 <div><p class="logo"><span class="logo-dot" aria-hidden="true"></span>{wordmark()}</p><p class="foot-tag">{e(TAGLINE)}</p><p class="small">{e(cfg.get('subtagline', ''))}</p>
 <p class="small">General information, not legal, medical or financial advice. Popularity numbers are real counts we measured, with the date. Unknown = not shown. Paid placements are labeled “Sponsored”; affiliate links are labeled “Affiliate link” (<a href="{u(DISCLOSE)}">disclosure</a>).</p></div>
 <div><h2 class="foot-h">Explore</h2><ul class="foot-links"><li><a href="{u('/today/')}">Today in AI assistants</a></li><li><a href="{u('/today/archive/')}">All Today editions</a></li><li><a href="{u('/guides/')}">All guides</a></li><li><a href="{u('/trending/')}">Trending now</a></li><li><a href="{u('/use-cases/')}">Use cases</a></li><li><a href="{u('/blueprints/')}">Build a bot</a></li><li><a href="{u('/bot-checkup/')}">Bot Checkup</a></li><li><a href="{u('/services/')}">Services</a></li><li><a href="{u('/bot-instructions/')}">Write bot instructions</a></li><li><a href="{u(BUILD_GUIDE)}">Build an AI agent without coding</a></li><li><a href="{u(COST_GUIDE)}">What an AI agent costs</a></li><li><a href="{u(SAFE_GUIDE)}">Email and calendar safety</a></li><li><a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a></li><li><a href="{u('/what-can-bots-do/')}">What's an AI agent?</a></li><li><a href="{u('/ai-agent-examples/')}">AI agent examples</a></li><li><a href="{u('/news/')}">Latest in AI</a></li><li><a href="{u(LESS)}">Run your bots for less</a></li><li><a href="{u(PRICING)}">AI price table</a></li></ul></div>
-<div><h2 class="foot-h">Site</h2><ul class="foot-links"><li><a href="{u('/about/')}">About & how we measure</a></li><li><a href="{u('/advertise/')}">Advertise</a></li><li><a href="{u(DISCLOSE)}">Affiliate & sponsor disclosure</a></li><li><a href="{u('/newsletter/')}">Newsletter</a></li><li><a href="{u(PRIVACY)}">Privacy</a></li><li><a href="{u(SPONSOR_TERMS)}">Sponsor terms</a></li><li><a href="{u('/feed.xml')}">RSS feed</a></li>{('<li><a href="' + e(X_URL) + '" rel="me noopener">Follow on X (@' + e(X_HANDLE) + ')</a></li>') if X_URL else ""}<li><a href="{e(CONTACT_HREF)}">Contact{(": " + e(CONTACT)) if CONTACT else ""}</a></li></ul></div>
+<div><h2 class="foot-h">Site</h2><ul class="foot-links"><li><a href="{u('/about/')}">About & how we measure</a></li><li><a href="{u('/advertise/')}">Advertise</a></li><li><a href="{u(DISCLOSE)}">Affiliate & sponsor disclosure</a></li><li><a href="{u('/newsletter/')}">Newsletter</a></li><li><a href="{u('/sitemap/')}">Site map (every page)</a></li><li><a href="{u(PRIVACY)}">Privacy</a></li><li><a href="{u(SPONSOR_TERMS)}">Sponsor terms</a></li><li><a href="{u('/feed.xml')}">RSS feed</a></li>{('<li><a href="' + e(X_URL) + '" rel="me noopener">Follow on X (@' + e(X_HANDLE) + ')</a></li>') if X_URL else ""}<li><a href="{e(CONTACT_HREF)}">Contact{(": " + e(CONTACT)) if CONTACT else ""}</a></li></ul></div>
 </div><div class="wrap small foot-note">Data as of {nice_date(BUILD_DATE)} · {len(ucs)} use cases · {len(bps)} blueprints</div></footer>
 <script src="{u('/assets/app.js')}?v={ASSET_V['app.js']}" defer></script><script src="{u('/assets/today.js')}?v={ASSET_V['today.js']}" defer></script>
 </body></html>"""
@@ -1184,10 +1186,21 @@ HOME_FEATURES = [  # (path, icon, colour, label, meta, title, one-line benefit, 
 ]
 _hf = "".join(f"""<li class="nt hf" style="--co:{col};--i:{k}"><div class="nt-top"><span class="nt-mono" aria-hidden="true">{ico}</span><span class="nt-co">{e(lbl)}</span><span class="hf-meta">{e(meta)}</span></div>
 <h3 class="nt-h"><a href="{u(pth)}">{e(tt)}</a></h3><p class="nt-x">{e(dd)}</p><span class="hf-go">{e(go)} <span aria-hidden="true">→</span></span></li>""" for k, (pth, ico, col, lbl, meta, tt, dd, go) in enumerate(HOME_FEATURES))
-_home_desc = mdesc(f"{NAME} makes AI assistants useful for everyday people: a free Bot Checkup for your assistant's settings, {len(ucs)} everyday jobs to hand to AI with copy-paste prompts, plain-English AI news and guides, and a 3-minute daily Today edition.")
+_home_desc = mdesc(f"Hand {len(ucs)} everyday jobs to AI with copy-paste prompts. Free Bot Checkup, plain-English AI news and a 3-minute daily edition.")
 ld_home = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "alternateName": " ".join(re.findall(r"[A-Z][a-z0-9]*", NAME)) or NAME, "url": absu(u("/")), "description": cfg["description"],
             "publisher": {**ORG, "slogan": TAGLINE, **({"email": CONTACT} if CONTACT else {})},
             "potentialAction": {"@type": "SearchAction", "target": absu(u("/use-cases/")) + "?q={search_term_string}", "query-input": "required name=search_term_string"}}]
+_HOME_GUIDES = [("/what-can-bots-do/", "What is an AI agent?"), ("/ai-agent-examples/", "AI agent examples for everyday life"), ("/how-to-build-an-ai-agent-without-coding/", "Build an AI agent without coding"),
+    ("/is-it-safe-to-give-an-ai-agent-your-email/", "Is it safe to give an AI agent your email?"), ("/how-much-does-it-cost-to-run-an-ai-agent/", "What an AI agent costs to run"), ("/run-your-bots-for-less/", "Run your bots for less"),
+    ("/openclaw-alternatives/", "OpenClaw alternatives for beginners"), ("/can-ai-make-phone-calls-for-you/", "Can AI make phone calls for you?"), ("/ai-pricing/", "AI price table"), ("/blueprints/", "Bot blueprints"), ("/trending/", "Trending jobs")]
+_home_cats = "".join(f'<li><a href="{u("/category/"+c["slug"]+"/")}"><b>{e(c["name"])}</b></a> ({sum(1 for x in ucs if x["category"] == c["slug"])} jobs): {e(c["blurb"])}</li>' for c in cats)
+_home_new = "".join(f'<li><a href="{u("/use-cases/"+x["slug"]+"/")}">{e(x["title"])}</a></li>' for x in NEWEST[:10])
+_home_guides = "".join(f'<li><a href="{u(pp)}">{e(tt)}</a></li>' for pp, tt in _HOME_GUIDES)
+_home_browse = f"""<section class="wrap block hm-browse" aria-labelledby="hb-h"><h2 id="hb-h" class="nb-label">Browse jobs to hand to AI <span class="nb-why">{len(ucs)} jobs in {len(cats)} topics</span></h2>
+<ul class="big-list">{_home_cats}</ul>
+<h3>Newest jobs</h3><ul class="big-list">{_home_new}</ul>
+<h3>Start with a guide</h3><ul class="big-list">{_home_guides}</ul>
+<p class="small"><a href="{u("/use-cases/")}">All {len(ucs)} jobs</a> · <a href="{u("/sitemap/")}">Site map: every page</a></p></section>"""
 page("/", f"{NAME}: AI assistants, made useful for everyday life", _home_desc,
      f"""<section class="wrap page-head hm-hero"><p class="eyebrow">{e(NAME)} · free, plain English, independent</p>
 <h1 class="kinetic-sm hm-h1">Make AI assistants useful in your everyday life.</h1>
@@ -1196,6 +1209,7 @@ page("/", f"{NAME}: AI assistants, made useful for everyday life", _home_desc,
 <section class="wrap hm-search" aria-label="Search jobs">{searchbox(id_="qh", home=True, placeholder="Search jobs: email, calendar, phone call…")}</section>
 <section class="wrap block hm-feat" aria-labelledby="hf-h"><h2 id="hf-h" class="nb-label">Everything on {e(NAME)} <span class="nb-why">Free to use, no account needed</span></h2>
 <ul class="hf-grid">{_hf}</ul></section>
+{_home_browse}
 {featured_slot('featured_home') if spons.get('featured_home') else ''}
 <div class="wrap hm-nl">{newsletter_box('nl', 'inline')}</div>""",
      ld_home, kind="home", lastmod=TODAY_ED.isoformat(), head_extra=_today_head)
@@ -3771,6 +3785,26 @@ idx.append({"t": "Bot Checkup: settings to change in your AI assistant", "u": u(
 idx.append({"t": "Write bot instructions", "u": u("/bot-instructions/"), "c": "Guide", "i": "✎", "d": "Easy", "h": 0, "s": norm("write bot instructions text only chat weekly planning email draft compare quotes troubleshooting template pilot")})
 json.dump(idx, open(os.path.join(OUT, "assets", "search-index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 
+# ---------- HTML SITE MAP (crawlable list of every indexable page) ------------------
+def _smt(url):
+    return PAGE_TITLES.get(url, url).replace(" · " + NAME, "")
+_sm_snap = list(SITEMAP)
+_sm_skip = [absu(u(p)) for p in ("/use-cases/", "/blueprints/", "/today/", "/newsletter/", "/category/", "/news/")]
+_sm_main = [(l, _smt(l)) for l, m in _sm_snap if not any(l.startswith(q) and l != q for q in _sm_skip)]
+_sm_cat = "".join(f'<h3><a href="{u("/category/"+c["slug"]+"/")}">{e(c["name"])}</a></h3><ul class="big-list">' + "".join(f'<li><a href="{u("/use-cases/"+x["slug"]+"/")}">{e(x["title"])}</a></li>' for x in sorted(ucs, key=lambda y: y["title"].lower()) if x["category"] == c["slug"]) + "</ul>" for c in cats)
+_sm_bp = "".join(f'<li><a href="{u("/blueprints/"+b["slug"]+"/")}">{e(b["title"])}</a></li>' for b in bps)
+_sm_td = "".join(f'<li><a href="{u(_ed_path(d)) if d != TODAY_ED else u("/today/")}">{e(_dow(d))}, {d.year}</a></li>' for d in TODAY_EDS)
+_sm_news = "".join(f'<li><a href="{e(l)}">{e(_smt(l))}</a></li>' for l, m in _sm_snap if l.startswith(absu(u("/news/"))) and l != absu(u("/news/")))
+_sm_main_html = "".join(f'<li><a href="{e(l)}">{e(t)}</a></li>' for l, t in _sm_main)
+page("/sitemap/", f"Site map: every page on {NAME}", mdesc(f"A plain list of every page on {NAME}: all {len(ucs)} jobs to hand to AI by topic, bot blueprints, guides, AI news and daily Today editions."),
+     f"""<article class="wrap narrow"><header class="page-head"><h1 class="kinetic-sm">Site map</h1><p class="lead">Every page on {e(NAME)} in one place. Machines can read <a href="{u('/sitemap.xml')}">sitemap.xml</a>.</p></header>
+<section><h2>Guides, tools and hubs</h2><ul class="big-list">{_sm_main_html}</ul></section>
+<section><h2>All {len(ucs)} jobs to hand to AI, by topic</h2>{_sm_cat}</section>
+<section><h2>Bot blueprints</h2><ul class="big-list">{_sm_bp}</ul></section>
+<section><h2>AI news</h2><ul class="big-list"><li><a href="{u('/news/')}">Latest in AI</a></li>{_sm_news}</ul></section>
+<section><h2>Daily Today editions</h2><ul class="big-list">{_sm_td}</ul><p class="small"><a href="{u('/today/archive/')}">All editions</a> · <a href="{u('/newsletter/')}">Weekly newsletter</a></p></section></article>""",
+     [crumbs([("Home", "/"), ("Site map", None)])[1]], kind="page")
+
 def rfc822(d): return datetime.datetime.combine(datetime.date.fromisoformat(d), datetime.time(12)).strftime("%a, %d %b %Y %H:%M:%S +0000")
 items = "".join(f"""<item><title>{e(x['title'])}</title><link>{e(absu(u('/use-cases/'+x['slug']+'/')))}</link><guid isPermaLink="true">{e(absu(u('/use-cases/'+x['slug']+'/')))}</guid>
 <pubDate>{rfc822(x['date_added'])}</pubDate><category>{e(CAT[x['category']]['name'])}</category><description>{e(x['summary'] + ' You end up with: ' + x['what_you_end_up_with'])}</description></item>""" for x in NEWEST[:40])
@@ -3906,7 +3940,6 @@ for _src, _dst, _ttl in (
     ("/watch/", "/services/", "Services"),
     ("/feed/", "/feed.xml", "RSS feed"),
     ("/rss/", "/feed.xml", "RSS feed"),
-    ("/sitemap/", "/sitemap.xml", "Sitemap"),
 ):
     write_redirect(_src, _dst, _ttl)
 
