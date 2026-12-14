@@ -1923,3 +1923,14 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - Today page: automatic picks for Monday Dec 14 (weekend items roll in): grok-bot-finance-dashboard, grok-bot-restaurant-availability, claude-duet-carplay (all Bot Checkup assistants). No override in data/today.json. /news/ header unchanged.
 - 5 BACKLOG notes + skips under "AM news 2026-12-14".
 - Validate 0 errors; build 265 pages; check_links 25,872 links, 0 broken internal; test_today, test_bot_checkup, test_bot_builder OK; check_today --site site OK (Monday, Dec 14).
+- Deployed (~6:40 AM CT; pre-check: no deploy.sh/build.py running, Pages run 48978654916 completed): local main `b613388c`, publish `c7a758d3` (`c1ab3c3e..c7a758d3`), Actions run 49287214504 succeeded. Live check_today OK (Monday, Dec 14) on the first check. This deploy line is committed locally and published with the next deploy.
+
+## 2026-12-14 QA check (~7:20 AM CT)
+- Live site 200, check_today OK (Monday, Dec 14), /today/archive/ 200. Link check re-run; no source changes this run.
+
+## 2026-12-14 (midday trending, ~12:50 PM CT)
+- 2 new use cases: ask-your-agent-what-it-does-on-its-own-and-stop-what-you-didnt-ask-for (Easy; PCWorld Dec 8 + Reddit r/ChatGPT + ChatGPT Learn 'Tasks and memory' + Claude changelog Dec 10 + XDA Dec 13 + @naufaldi) and make-a-small-pixel-art-game-with-an-ai-agent-that-actually-looks-right (Medium; HN 246 points / 168 comments + Mopan guide + GitHub xikhar/pixelcore 2,937 stars + Mopan + AIR Security AI Hulud + @xikhar 1,992 likes / 167,452 views). Both have prompts, setup and watch-outs. Total 172. Tomorrow's job of the day should be the Easy one; today's job unchanged.
+- 5 extended: add-an-ai-to-your-friends-group-chat-to-make-plans (+PH Filament, +PH Instinct app, +TechCrunch Instinct app; WhatsApp watch-out), hand-your-most-hated-chores-to-a-personal-agent (+PH weekly #1 Buffy; ad-supported watch-out), show-ai-your-screen-for-tech-help (+PH Nico, +HN WiFi pucks, +Grok Bot Point and Chat; grok-bot tool), make-a-roblox-game-with-your-kid-by-describing-it (+PH Vibe Kids), team-of-agents-with-roles (+@vibecoderoliver shared-folder reviewer; watch-out). Script research/extend_2026_12_14.py.
+- Refreshed 86 X (raw research/x_trend_measure_b1..b3_2026_12_14.json.txt, local only) + 53 Hacker News + 27 GitHub numbers (research/refresh_community_2026_12_14.py). New links 21, 3 X; X share of all source links 176/948 = 19%; non-X share of new + refreshed items 52%. ops/source-mix.md updated.
+- Mentions/feedback of BotsDoThat: none found. BACKLOG: 1 section (7 open ideas + skips).
+- Validate 0 errors; build 267 pages; check_links 26,100 links, 0 broken internal; test_today, test_bot_checkup, test_bot_builder OK; check_today --site site OK (Monday, Dec 14). The untracked ops/newsletter/issue-7/8-email-body-ascii.html files are kept out of the commit via a temporary .git/info/exclude line, removed after deploy.

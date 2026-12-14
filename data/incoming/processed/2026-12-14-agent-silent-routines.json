@@ -1,0 +1,46 @@
+{
+ "slug": "ask-your-agent-what-it-does-on-its-own-and-stop-what-you-didnt-ask-for",
+ "title": "Ask your agent what it does on its own, and stop what you didn't ask for",
+ "category": "inbox",
+ "source_date": "2026-12-08",
+ "summary": "Always-on agents like ChatGPT dots, Claude Duet and Meta Muse can set up their own checks, reminders and scheduled tasks without telling you. A PCWorld writer found five of the six scheduled tasks in his ChatGPT list were ones his dot had started itself. One short prompt makes your agent list everything it does on its own, so you can keep the useful ones and switch off the rest.",
+ "what_the_bot_does": [
+  "Lists every scheduled task, every thing it watches, and every reminder or suggestion it sends without being asked.",
+  "Says how often each one runs and whether you asked for it or it started it itself.",
+  "Says which apps and accounts each one reads, and whether it can act (send, book, buy) or only tells you.",
+  "Tells you what it can't see about its own routines, instead of guessing.",
+  "Changes nothing until you say which to keep, change or stop, then confirms what it switched off."
+ ],
+ "what_you_end_up_with": "A numbered list of everything your agent does behind the scenes, with the ones you didn't want switched off.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "chatgpt-dots", "note": "Open Scheduled in the ChatGPT sidebar, or ask your dot to list, change or cancel its scheduled tasks; in the desktop app, your dot's profile → Activity shows its tasks (ChatGPT Learn)"},
+  {"id": "claude", "note": "Claude Duet keeps a scheduled list in its right-side pane and suggestions in its Tasks tab (PCWorld; XDA)"},
+  {"id": "meta-muse", "note": "PCWorld found Muse doesn't show its schedules in the app, so asking is the only way to see them"},
+  {"id": "grok-bot", "note": "Ask it to list its routines and anything it checks on its own"}
+ ],
+ "prompt": "Make me a numbered list of everything you do for me without me asking each time:\n1. Scheduled tasks and routines (what, when, how often).\n2. Things you watch or check in the background (which apps, inboxes or sites).\n3. Reminders, nudges or suggestions you send on your own.\nFor each one say: did I ask for it, or did you start it? Which of my apps or accounts does it read? Can it act (send, book, buy, delete) or does it only tell me?\nIf there's anything about your own routines you can't see, say so instead of guessing.\nDon't change, add or delete anything yet. Wait for me to say which to keep, change or stop, then confirm exactly what you switched off.",
+ "setup": [
+  "Open the app where your agent lives (ChatGPT, Claude Duet, Meta Muse, Grok Bot) and paste the prompt.",
+  "Compare its answer with the app's own list: Scheduled in ChatGPT, the scheduled list in Claude Duet's side pane. Anything in the app but missing from the answer, add to your list.",
+  "Reply with the numbers to stop, for example 'stop 2, 5 and 7; keep the rest'.",
+  "Check the app's list again to make sure they're gone.",
+  "Ask it to tell you whenever it adds a new routine from now on, and repeat the check once a month."
+ ],
+ "watch_out": [
+  "The list can be incomplete or wrong. PCWorld's writer warns the agent may give an incomplete list or make things up, so always check the app's own Scheduled or Activity page too (PCWorld, Dec 8, 2026).",
+  "Claude Duet is built to ask before important actions like sending an email or buying something, but Anthropic says it won't always ask first when it runs a task you scheduled. Look hardest at the scheduled ones that can act (Claude changelog, Dec 10, 2026).",
+  "OpenAI says stopping work that's running and cancelling a schedule are separate actions, so ask your dot to do both if you want something gone (ChatGPT Learn).",
+  "Turning off a connector (Gmail, Drive, calendar) stops every routine that reads it. That's the quickest fix if you're not sure what's reading your inbox."
+ ],
+ "sources": [
+  {"label": "PCWorld (Dec 8, 2026, updated Dec 9), 'I asked my ChatGPT agent what it does when I'm not looking. It's been busy!': five of six scheduled tasks were started by his dot without asking; he ran one list-everything prompt on ChatGPT dots, Claude Duet and Meta Muse and found background checks on all three", "url": "https://www.pcworld.com/article/3307821/i-asked-my-chatgpt-agent-what-it-does-when-im-not-looking-its-been-busy.html", "kind": "article", "posted_at": "2026-12-08"},
+  {"label": "Reddit r/ChatGPT, u/midwestblondenerd (2026-07-22), 'My Bot Created its Own Task, Scheduled it, Then Did it While I Was Sleeping': a reminder was read as permission to do the work overnight (3 points / 5 comments as shown in search, checked 2026-12-14)", "url": "https://www.reddit.com/r/ChatGPT/comments/1v3una2/my_bot_created_its_own_task_scheduled_it_then_did/", "kind": "reddit", "posted_at": "2026-07-22"},
+  {"label": "ChatGPT Learn, 'Tasks and memory' (dots): use Scheduled to review recurring work, or ask your dot to list, change or cancel its scheduled tasks; stopping active work and cancelling a schedule are separate actions", "url": "https://learn.chatgpt.com/docs/dots/tasks-and-memory", "kind": "official"},
+  {"label": "Claude changelog (2026-12-10), 'Claude Duet is out of research preview': built to check with you before important actions like sending an email or making a purchase, 'but it won't always ask first, for example when it runs a task you've scheduled'", "url": "https://claude.com/changelog/claude-duet-out-of-research-preview", "kind": "official"},
+  {"label": "XDA Developers (Dec 13, 2026), 'I let Claude Duet manage my life, and the most useful things it did were the ones I never asked for': Duet fills a Tasks tab with things it spotted and suggests turning work into recurring tasks", "url": "https://www.xda-developers.com/let-claude-duet-take-over-my-daily-routine-for-a-week/", "kind": "article", "posted_at": "2026-12-13"},
+  {"label": "X post by @naufaldi (2026-12-13): before connecting Claude Duet he wants three answers, including 'where I can see what it did while I wasn't looking' (3 likes / 7 replies / 492 views, measured 2026-12-14)", "url": "https://x.com/naufaldi/status/2131946467371950340", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2131946467371950340", "author": "@naufaldi", "url": "https://x.com/naufaldi/status/2131946467371950340", "posted_at": "2026-12-13", "likes": 3, "reposts": 0, "replies": 7, "bookmarks": 0, "views": 492, "measured_at": "2026-12-14"},
+ "tags": ["scheduled tasks", "routines", "privacy", "ChatGPT dots", "Claude Duet", "Meta Muse", "check-up", "safety"]
+}

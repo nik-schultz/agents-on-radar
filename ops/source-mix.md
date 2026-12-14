@@ -665,3 +665,29 @@ Top domains: x.com (173), youtube.com (96), news.ycombinator.com (60), reddit.co
 - Extended: give-your-agent-its-own-email-address (+Product Hunt Dotmail by OpenAI 126 upvotes / 6 comments), turn-a-pile-of-emails-into-a-tracker-that-keeps-itself-up-to-date (+Product Hunt Gemini Minis 114 upvotes / 1 comment), monday-inbox-recap-and-todo (+Claude Help scheduled tasks; + watch-out), get-a-meeting-prep-brief-every-morning (+9to5Google Gemini Tasks free in 190 countries). New links this run: 15, of which 0 X (0%).
 - Refreshed: 84 X popularity blocks (all returned) + 80 community stats (53 Hacker News via Algolia, 27 GitHub via API). Non-X share of new links + refreshed items: 95/179 = 53%.
 - Mentions/feedback of BotsDoThat: none found. X search Dec 10 to now (botsdothat / "botsdothat.com" / "bots do that"): 2 posts, both unrelated ("bots do that lately" about spam art accounts; "Can bots do that??"); HN Algolia "botsdothat" and "botsdothat.com": 0 (all time); web search: only our own pages; Reddit via web search only.
+
+## After midday trending (measured 2026-12-14)
+
+- Use cases: **172**; source links: **948**
+- X share of source links: **176/948 = 19%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **176/431 = 41%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **120**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 263
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 491 | 143 |
+| X | 176 | 103 |
+| YouTube | 96 | 66 |
+| Hacker News | 62 | 42 |
+| Reddit | 51 | 41 |
+| GitHub | 31 | 23 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 15 | 13 |
+
+Top domains: x.com (176), youtube.com (96), news.ycombinator.com (62), reddit.com (47), github.com (31), support.google.com (30), help.openai.com (27), google.com (26), support.claude.com (20), producthunt.com (15), blog.google (13), techcrunch.com (11)
+- Added this run: ask-your-agent-what-it-does-on-its-own-and-stop-what-you-didnt-ask-for (6 sources, 1 X: PCWorld 2026-12-08 (updated Dec 9) five of six scheduled tasks started by the dot; Reddit r/ChatGPT 'My Bot Created its Own Task...' 3 points / 5 comments as shown; ChatGPT Learn 'Tasks and memory'; Claude changelog 2026-12-10 'won't always ask first' on scheduled tasks; XDA 2026-12-13 Claude Duet week; @naufaldi 3 likes / 7 replies / 492 views, popularity); make-a-small-pixel-art-game-with-an-ai-agent-that-actually-looks-right (6 sources, 1 X: HN 'How to make real pixel art games with AI' 246 points / 168 comments; Mopan blog 2026-12-11 (vendor); GitHub xikhar/pixelcore 2,937 stars; Mopan; AIR Security 'AI Hulud' 2026-12-10 (safety); @xikhar 1,992 likes / 141 reposts / 167,452 views, popularity). All measured 2026-12-14.
+- Extended: add-an-ai-to-your-friends-group-chat-to-make-plans (+Product Hunt Dec 14 Filament 129 upvotes / 22 comments, +Instinct app 110 / 5, +TechCrunch Dec 10 Instinct app; + WhatsApp watch-out), hand-your-most-hated-chores-to-a-personal-agent (+Product Hunt weekly #1 Buffy by Freebuff 614 upvotes / 206 comments; + ad-supported watch-out), show-ai-your-screen-for-tech-help (+Product Hunt Nico 349 / 48, +HN 'Unbricking six Google WiFi pucks' 214 points / 98 comments, +Grok Bot 1.11.1 Point and Chat; + grok-bot tool), make-a-roblox-game-with-your-kid-by-describing-it (+Product Hunt Vibe Kids 107 / 21), team-of-agents-with-roles (+@vibecoderoliver Grok Bot works / Claude Duet reviews via a shared Drive folder, 30 likes / 27 replies / 823 views; + watch-out). New links this run: 21, of which 3 X (14%).
+- Refreshed: 86 X popularity blocks (84 tracked + the 2 new popularity posts, plus 1 extension post, in three get_posts_by_ids calls of 28/28/31, all returned) + 80 community stats (53 Hacker News via Algolia, 27 GitHub via API). Non-X share of new links + refreshed items: 98/187 = 52%.
+- Mentions/feedback of BotsDoThat: none found. X search Dec 11 18:00 UTC to now (botsdothat / "botsdothat.com" / "bots do that"): 1 post, unrelated (@mehul about home robots: "...navigate like this"; matched only loosely); HN Algolia "botsdothat" and "botsdothat.com": 0 (all time), "bots do that": nothing since Dec 11; web search: only our own pages; Reddit returned 403 to the box (web search only).

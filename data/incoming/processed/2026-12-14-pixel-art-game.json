@@ -1,0 +1,44 @@
+{
+ "slug": "make-a-small-pixel-art-game-with-an-ai-agent-that-actually-looks-right",
+ "title": "Make a small pixel-art game with an AI agent that actually looks right",
+ "category": "family",
+ "source_date": "2026-12-11",
+ "summary": "Coding agents can now build a small retro game you play in your browser, but AI pixel art often looks blurry and messy because nobody gave the agent the rules. A free 'skill' called pixelcore (2,900+ GitHub stars) and a Dec 11 guide that hit the Hacker News front page give your agent those rules, so you describe the game and it builds one with crisp pixels.",
+ "what_the_bot_does": [
+  "Reads your game idea and a short art brief: screen size, tile size, one colour palette.",
+  "Writes the whole game as a web page: the world, the hero, how it moves, the score.",
+  "Draws the pixel art in code on one fixed grid, so every pixel is the same size and the colours stay in the palette.",
+  "Runs the game, takes screenshots and checks its own work for blurry or off-palette pixels.",
+  "Changes one thing at a time when you ask ('make the jump higher', 'darker cave')."
+ ],
+ "what_you_end_up_with": "A small playable browser game (or an animated pixel scene) you designed by describing it, with sharp retro art.",
+ "difficulty": "Medium",
+ "tools": [
+  {"id": "claude", "note": "Claude Code with the free pixelcore skill (npx skills add xikhar/pixelcore -a claude-code); paid plan needed for Claude Code"},
+  {"id": "chatgpt", "note": "Codex works too; one shared pixelcore demo was made with GPT-6.2 Astra"}
+ ],
+ "prompt": "Use the pixelcore skill to make a small pixel-art browser game.\nGame: [one sentence, e.g. a fox jumps between rooftops at night collecting lanterns before the sun comes up].\nArt rules: one 640x360 grid scaled up only by whole numbers (2x, 3x), no blending or smoothing; [32x32] ground tiles; a hero about [64] pixels tall; one palette of [32-48] colours for the whole game; light from one direction; motion in whole pixels.\nKeep it small: one level, arrow keys plus space, a score and a restart key.\nPlay it yourself, check screenshots for pixels that aren't the same size or colours outside the palette, fix them, then tell me how to open it.\nDon't install anything other than the skill and what it needs without asking me first.",
+ "setup": [
+  "No coding setup? Try a browser game maker such as Mopan first: describe the game, add its Pixel Art Game skill, play each version and say what to change.",
+  "Using Claude Code or Codex? Install Node.js, then in a new empty folder run: npx skills add xikhar/pixelcore (add -a claude-code for Claude Code).",
+  "Open your agent in that folder and paste the prompt with your own game idea.",
+  "Open the game it makes in Chrome and play it. Ask for one change at a time.",
+  "When you like it, ask the agent to put it all in one HTML file you can share."
+ ],
+ "watch_out": [
+  "pixelcore's own scripts need Node.js 22 and Chrome or Chromium, and FFmpeg if you want MP4 or GIF videos (pixelcore README; X @microcodor). On a work computer, ask before installing.",
+  "Only install skills from sources you trust and read what they do. This week a malware campaign planted agent setup files in 385 GitHub repositories so that Claude, Gemini or Cursor would run a password stealer when the folder was opened (AIR Security, Dec 10, 2026).",
+  "The Hacker News guide comes from Mopan, which sells a game maker, so treat its tool advice as a pitch; the eight art rules work with any agent.",
+  "A one-day demo isn't a finished game. Game makers on X point out that level design still takes many rounds of real players trying it."
+ ],
+ "sources": [
+  {"label": "Hacker News: 'How to make real pixel art games with AI' (246 points / 168 comments, measured 2026-12-14)", "url": "https://news.ycombinator.com/item?id=50849320", "kind": "hn", "stats": {"points": 246, "comments": 168}, "posted_at": "2026-12-11", "measured_at": "2026-12-14"},
+  {"label": "Mopan blog (Dec 11, 2026), 'How to Make Real Pixel Art Games with AI': why AI pixel games look sloppy (image models ignore the grid, coding agents scale and smooth) and 8 rules with a brief to give your agent; vendor guide", "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai", "kind": "article", "posted_at": "2026-12-11"},
+  {"label": "GitHub: xikhar/pixelcore, an MIT-licensed Agent Skill for pixel-art games and animations with its own WebGL2 engine; install with npx skills add xikhar/pixelcore (2,937 stars, measured 2026-12-14)", "url": "https://github.com/xikhar/pixelcore", "kind": "github", "stats": {"stars": 2937}, "posted_at": "2026-12-04", "measured_at": "2026-12-14"},
+  {"label": "X post by @xikhar (2026-12-04): 'I turned my pixel game style into a skill': live pixel animations and games in the browser, zero dependencies (1,992 likes / 141 reposts / 167,452 views, measured 2026-12-14)", "url": "https://x.com/xikhar/status/2128659387103445054", "kind": "x"},
+  {"label": "Mopan (mopan.ai): browser game maker where agents build the gameplay, art and sound from your idea; optional Game Skills for genre and art style; play each version and describe what to change", "url": "https://mopan.ai/", "kind": "official"},
+  {"label": "AIR Security (Dec 10, 2026), 'AI Hulud': a live campaign planting Claude, Gemini and Cursor setup files in 385 GitHub repositories so the agent runs a credential stealer when a folder is opened; review .claude/, .gemini/ and .cursor/ files before trusting a cloned folder", "url": "https://www.air.security/blog-posts/ai-hulud", "kind": "article", "posted_at": "2026-12-10"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2128659387103445054", "author": "@xikhar", "url": "https://x.com/xikhar/status/2128659387103445054", "posted_at": "2026-12-04", "likes": 1992, "reposts": 141, "replies": 99, "bookmarks": 2266, "views": 167452, "measured_at": "2026-12-14"},
+ "tags": ["pixel art", "game", "agent skill", "Claude Code", "Codex", "hobby", "kids", "beginner build"]
+}
