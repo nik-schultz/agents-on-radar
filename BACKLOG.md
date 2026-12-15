@@ -944,3 +944,13 @@ Bugs/complaints: none found on the site or in feedback scans.
 - [ ] Kling 4.5 Preview (kling-4-5-preview-45-second-video): possible "make a 45-second ad or story clip, test it as a cheap 480p draft first" use case once it is out of preview; list prices $0.014/s (480p), $0.072/s (1080p).
 - [ ] Suno v6.1 (suno-v6-1-and-wild): music tools are off the site's agent focus; news tile only.
 - Skipped: Claude Duet promo-credit chatter on X (no official source opened), Meta Muse usage threads, Perplexity "strong + cheap model pairing" study (The Decoder, research, not a launch), Altman/Brockman Washington AI-agency pitch (reported only via X summaries), Nvidia China chip shipment halt, Fujifilm vibe-coded firmware, third-party X launches (Future AGI Omega, Genmo Mochi 2, Nace Drex Max v2, SenseNova 6.9 Flash, Obliteratus Kimi K3.1) with no official source opened. GitHub changelog Dec 14 items (npm bypass-2FA tokens, package firewall for Python) are not AI.
+
+## Weekly SEO run 2026-12-15 (Tue)
+- [ ] Skydive Windows: OpenAI says Windows is "soon" (Help Center: a plan upgrade doesn't help on Windows). When it ships, update /how-to-use-chatgpt-skydive/ (title, steps, plans table) and the FAQ; also when Pro reaches the EEA, UK and Switzerland. Autocomplete already has "how to use skydive on windows" and "chatgpt skydive windows".
+- [ ] Gemini agent: more countries "early next year", Google Messages beta on Android, Chat and Tasks merging into the Agent tab. Update /how-to-use-the-gemini-agent/ and /how-to-use-tasks-in-gemini/ (add a pointer from the Tasks guide to the new Agent tab). Not yet opened: 9to5Google and TechCrunch write-ups (only Google's blog was read).
+- [ ] Re-check next week: do /how-to-use-chatgpt-skydive/ and /how-to-use-the-gemini-agent/ appear for "how to use skydive", "chatgpt skydive release date", "gemini agent tab"? And does /how-to-use-grok-bot/ reach the top 5 for "how to use grok bot" (still docs.grok.com x4 + learn.grok.com on Dec 15)?
+- [ ] Comparison page: add Skydive and the Gemini agent as rows on /chatgpt-dots-vs-grok-bot-vs-meta-muse/ (or a new "ChatGPT Skydive vs Gemini agent vs Grok Bot" page); comparison queries keep appearing and the page dropped out of the top 5 on Dec 15.
+- [ ] Page weight still open: /news/archive/2026-11/ 358 KB, /use-cases/ 356 KB, /news/ 243 KB.
+- [ ] Gemini 3.8 Flash doubles Jan 1, 2027 ($1.50 / $7.50): update ai-pricing.json and blueprint numbers on the first run in January. Gemini 4 cache writes cost 1.25x input from Jan 12, 2027.
+- [ ] Gemini 4 Argon is deprecated (routes to Carbon since Dec 15); drop the gemini-4-argon row once Google removes it from the pricing page.
+- [ ] xAI SuperGrok price is the only not_verified consumer price left.

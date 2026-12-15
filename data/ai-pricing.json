@@ -1,6 +1,6 @@
 {
  "_help": "Refresh weekly: re-open each source_url, update numbers and checked_on. Only official pricing pages. If a price can't be verified, remove it (don't guess). Prices in USD per 1M tokens, standard (non-batch) tier, short prompts.",
- "checked_on": "2026-12-08",
+ "checked_on": "2026-12-15",
  "currency": "USD",
  "unit": "per 1M tokens",
  "api": [
@@ -11,20 +11,9 @@
    "input": 8.0,
    "output": 40.0,
    "cached_input": 0.4,
-   "note": "New Dec 11, 2026, same price as GPT-6.2 Astra (which it replaces in OpenAI's standard price table). Short context (≤272K input tokens).",
+   "note": "Standard rate, short context (≤272K input tokens). Same price as GPT-6.2 Astra, which OpenAI's standard table no longer lists.",
    "source_url": "https://developers.openai.com/api/docs/pricing",
-   "checked_on": "2026-12-11"
-  },
-  {
-   "provider": "OpenAI",
-   "model": "gpt-6-astra",
-   "tier": "flagship",
-   "input": 10.0,
-   "output": 50.0,
-   "cached_input": 1.0,
-   "note": "Previous flagship; GPT-6.2 Astra is cheaper. Short context (≤272K input tokens).",
-   "source_url": "https://developers.openai.com/api/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "OpenAI",
@@ -35,7 +24,7 @@
    "cached_input": 0.1,
    "note": "New Nov 17, 2026; same prices as GPT-6.1 Sol. Short context (≤272K input tokens).",
    "source_url": "https://developers.openai.com/api/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "OpenAI",
@@ -46,7 +35,7 @@
    "cached_input": 0.05,
    "note": "New Oct 26, 2026. Short context (≤272K input tokens).",
    "source_url": "https://developers.openai.com/api/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "OpenAI",
@@ -57,7 +46,7 @@
    "cached_input": 0.01,
    "note": "Short context (≤272K input tokens).",
    "source_url": "https://developers.openai.com/api/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Anthropic",
@@ -68,7 +57,7 @@
    "cached_input": 0.2,
    "note": "New Nov 9, 2026 (was $10 / $50 on Fable 5.1). Optional fast mode $16 / $80.",
    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Anthropic",
@@ -79,7 +68,7 @@
    "cached_input": 0.2,
    "note": "",
    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Anthropic",
@@ -90,7 +79,7 @@
    "cached_input": 0.1,
    "note": "",
    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Anthropic",
@@ -101,7 +90,7 @@
    "cached_input": 0.01,
    "note": "Prompts up to 100,000 tokens; longer prompts cost $0.50 / $2.50.",
    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -112,7 +101,7 @@
    "cached_input": 0.2,
    "note": "Google's strongest model, generally available Nov 10, 2026; uses more thinking tokens than Argon. Price doubled on Dec 1, 2026 (was $2.00 / $10.00, cached $0.10). Not on the free tier. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time).",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-11"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -121,9 +110,9 @@
    "input": 4.0,
    "output": 20.0,
    "cached_input": 0.2,
-   "note": "Price doubled on Dec 1, 2026 (was $2.00 / $10.00, cached $0.10). Being retired: from Dec 15, 2026 Google routes API calls for gemini-4-argon to gemini-4-carbon, billed at Carbon's (same) price. Not on the free tier. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time).",
+   "note": "Deprecated: since Dec 15, 2026 API requests to gemini-4-argon route automatically to Gemini 4 Carbon at the same $4 / $20.",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-11"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -134,7 +123,7 @@
    "cached_input": 0.15,
    "note": "New Nov 18, 2026; sits between Carbon and Hydrogen. Same price across the full 1M-token context; cached input is implicit caching only. Not on the free tier. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time).",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-11"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -145,7 +134,7 @@
    "cached_input": 0.075,
    "note": "Fast Gemini 4 model for everyday and agent work, released Nov 12, 2026; same price across the full 1M-token context. Free tier available. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time).",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-11"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -156,7 +145,7 @@
    "cached_input": 0.075,
    "note": "Price through Dec 31, 2026; $1.50 / $7.50 (cached $0.15) from Jan 1, 2027. Since Dec 1, 2026, API calls to the retired Gemini 2.5 Pro are routed here and billed at this price. Free tier available.",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -167,7 +156,7 @@
    "cached_input": 0.03,
    "note": "Newer Flash-Lite. Since Dec 1, 2026, API calls to the retired Gemini 2.5 Flash are routed here and billed at this price (Gemini 2.5 Flash-Lite stays available). Free tier available.",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -178,7 +167,7 @@
    "cached_input": 0.025,
    "note": "Text/image/video input. Free tier available.",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "xAI",
@@ -189,7 +178,7 @@
    "cached_input": 0.5,
    "note": "Prompts under 200K tokens; $4.00 / $12.00 above.",
    "source_url": "https://docs.x.ai/docs/models",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "xAI",
@@ -200,7 +189,7 @@
    "cached_input": 0.2,
    "note": "Prompts under 200K tokens; $2.50 / $5.00 above.",
    "source_url": "https://docs.x.ai/docs/models",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Groq",
@@ -211,7 +200,7 @@
    "cached_input": 0.17,
    "note": "Open-weight model hosted by Groq (Developer plan). Price went up: $0.15 / $0.60 when we checked on Nov 24, 2026.",
    "source_url": "https://console.groq.com/docs/models",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Groq",
@@ -222,7 +211,7 @@
    "cached_input": 0.09,
    "note": "Open-weight model hosted by Groq (Developer plan). Price went up: $0.075 / $0.30 when we checked on Nov 24, 2026.",
    "source_url": "https://console.groq.com/docs/models",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Mistral",
@@ -233,7 +222,7 @@
    "cached_input": null,
    "note": "As quoted in the FAQ on Mistral's pricing page.",
    "source_url": "https://mistral.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Mistral",
@@ -244,7 +233,7 @@
    "cached_input": 0.07,
    "note": "Open-weight ('Le Chonk'), weights released Oct 29, 2026. Price from Mistral's launch post; the pricing page FAQ still quotes Mistral Large at $0.50 / $1.50.",
    "source_url": "https://mistral.ai/news/mistral-large-4-oss/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Meta",
@@ -255,7 +244,7 @@
    "cached_input": 0.2,
    "note": "Meta Model API. Price from Meta's launch post (Oct 12, 2026), which now also lists cached input at $0.20.",
    "source_url": "https://dev.meta.ai/resources/blog/build-with-muse-wonder",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Meta",
@@ -264,20 +253,20 @@
    "input": 0.07,
    "output": 0.35,
    "cached_input": 0.002,
-   "note": "Updated Dec 8, 2026 (muse-ember-1.1), 30% below Ember 1.0, same price at every prompt length, cached input $0.002. Free on Meta Model API and Muse Code until 11:59 PM PST Dec 15, 2026. Ember 1.0 was $0.10 / $0.50 (up to 200K tokens).",
+   "note": "muse-ember-1.1 (Dec 8, 2026): 30% below Ember 1.0, same price at every prompt length, cached input $0.002. The free period ended Dec 15, 2026, so this is now the paid rate. Ember 1.0 was $0.10 / $0.50 (up to 200K tokens).",
    "source_url": "https://research.meta.ai/blog/muse-ember-1-1",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "DeepSeek",
-   "model": "deepseek-flash (V4.1-Flash-1017)",
+   "model": "deepseek-flash (V4.1-Flash-1214)",
    "tier": "small",
    "input": 0.3,
    "output": 1.2,
    "cached_input": 0.006,
    "note": "Peak-hour price; off-peak (most hours and weekends) is half.",
    "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "DeepSeek",
@@ -288,7 +277,7 @@
    "cached_input": 0.044,
    "note": "Peak-hour price; off-peak is half.",
    "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Amazon",
@@ -299,7 +288,7 @@
    "cached_input": 0.03,
    "note": "New Dec 1, 2026: open-weight model on Amazon Bedrock (global cross-region price; US cross-region $1.10 / $3.30). Pay per use through an AWS account.",
    "source_url": "https://aws.amazon.com/products/ergo/pricing/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   }
  ],
  "discounts": [
@@ -307,43 +296,43 @@
    "provider": "OpenAI",
    "what": "Batch API: 50% off, results within 24 hours",
    "source_url": "https://platform.openai.com/docs/guides/batch",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "OpenAI",
    "what": "12-hour prompt caching (added Oct 20, 2026): keeps shared instructions cached for hours at the cached-input price; 12-hour cache writes cost 2.5x the input price",
    "source_url": "https://developers.openai.com/api/docs/changelog",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "OpenAI",
-   "what": "Background completion windows (Responses API, public beta, from Nov 17, 2026): 30% below Standard if a result can wait 2 hours, 40% below for 8 hours, on GPT-6.2 Astra and Sol, GPT-6.1 Terra and GPT-6 Luna",
+   "what": "Background completion windows (Responses API, public beta, from Nov 17, 2026): 30% below Standard if a result can wait 2 hours, 40% below for 8 hours, on GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna",
    "source_url": "https://developers.openai.com/api/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Anthropic",
    "what": "Batch API: 50% off input and output. Prompt cache reads cost 0.1x the input price (0.05x on Opus/Sonnet 5.5, 0.025x on Fable 5.2 and 5.1); 5-minute cache writes cost 1.25x.",
    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
-   "what": "Batch API: 50% cost reduction (paid tier). Free tier: free input and output tokens on some models, and your content is used to improve Google's products.",
+   "what": "Batch API: 50% cost reduction (paid tier). Free tier: free input and output tokens on some models, and your content is used to improve Google's products. From Jan 12, 2027, cache writes on all Gemini 4 models cost 1.25x the input rate (cache reads stay at 0.05x).",
    "source_url": "https://aistudio.google.com/docs/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Mistral",
    "what": "Batch processing: 50% off. Cached input tokens: up to 90% off for repeated prompts.",
    "source_url": "https://mistral.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "DeepSeek",
    "what": "Off-peak discount: prices are half outside peak hours (01:00-04:00 and 06:00-10:00 UTC on weekdays). Cache hits are far cheaper than misses.",
    "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   }
  ],
  "consumer": [
@@ -354,25 +343,25 @@
    "period": "",
    "note": "",
    "source_url": "https://claude.com/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Anthropic",
    "plan": "Claude Pro",
    "price": "$20",
    "period": "per month billed monthly ($17/month billed annually, $200 up front)",
-   "note": "Excludes tax. Includes \"Hand off and schedule tasks\". Usage limits apply.",
+   "note": "Excludes tax. Includes \"Hand off and schedule tasks\"; Fable is available with paid usage credits. Usage limits apply.",
    "source_url": "https://claude.com/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Anthropic",
    "plan": "Claude Max",
    "price": "$100",
    "period": "per month",
-   "note": "5x Pro usage every 5 hours and every week; includes $100 a month in API credits.",
+   "note": "5x Pro usage every 5 hours and every week; includes Fable up to half your weekly limit and $100 a month in API credits.",
    "source_url": "https://claude.com/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Anthropic",
@@ -381,7 +370,7 @@
    "period": "per month",
    "note": "Was the Max 20x tier. 10x Pro usage every week, no 5-hour limit; includes $200 a month in API credits.",
    "source_url": "https://claude.com/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Mistral",
@@ -390,16 +379,16 @@
    "period": "",
    "note": "Limited access.",
    "source_url": "https://mistral.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Mistral",
    "plan": "Pro",
    "price": "$14.99",
    "period": "per month",
-   "note": "Excluding taxes. Students: $5.99/month.",
+   "note": "Excluding taxes.",
    "source_url": "https://mistral.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "OpenAI",
@@ -408,7 +397,34 @@
    "period": "",
    "note": "",
    "source_url": "https://chatgpt.com/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
+  },
+  {
+   "provider": "OpenAI",
+   "source_url": "https://chatgpt.com/pricing",
+   "checked_on": "2026-12-15",
+   "plan": "ChatGPT Go",
+   "price": "$8",
+   "period": "per month",
+   "note": "More messages, uploads and image creation than Free; scheduled tasks included; may include ads."
+  },
+  {
+   "provider": "OpenAI",
+   "source_url": "https://chatgpt.com/pricing",
+   "checked_on": "2026-12-15",
+   "plan": "ChatGPT Plus",
+   "price": "$20",
+   "period": "per month",
+   "note": "Adds GPT-6.3 reasoning models, Dots (proactive assistant), expanded scheduled tasks and Codex, and agentic actions across apps and files. Limits apply."
+  },
+  {
+   "provider": "OpenAI",
+   "source_url": "https://chatgpt.com/pricing",
+   "checked_on": "2026-12-15",
+   "plan": "ChatGPT Pro",
+   "price": "from $100",
+   "period": "per month",
+   "note": "Three usage tiers (Pro 100, 200, 500) with $100, $200 or $500 a month in API credits; includes Skydive. Limits apply."
   },
   {
    "provider": "Google",
@@ -417,7 +433,7 @@
    "period": "",
    "note": "With a Google Account.",
    "source_url": "https://gemini.google/subscriptions/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -426,7 +442,7 @@
    "period": "per month",
    "note": "2x the Free usage limits.",
    "source_url": "https://gemini.google/subscriptions/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -435,7 +451,7 @@
    "period": "per month",
    "note": "4x the Free usage limits.",
    "source_url": "https://gemini.google/subscriptions/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Google",
@@ -444,16 +460,16 @@
    "period": "per month",
    "note": "US price. $99.99/month for 5x the AI Pro usage limits, $199.99/month for 20x.",
    "source_url": "https://gemini.google/subscriptions/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Meta",
    "plan": "Muse (free)",
    "price": "$0",
    "period": "",
-   "note": "Free with a usage limit; when you reach it, wait for it to refresh, subscribe, or buy extra Muse tokens.",
+   "note": "Free with a usage limit; when you reach it, wait for it to refresh or subscribe.",
    "source_url": "https://www.meta.com/help/subscriptions/1021145227643680/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Meta",
@@ -462,7 +478,7 @@
    "period": "per month",
    "note": "500M Muse tokens a week and 10 phone calls a day. 18+; benefits can vary by region.",
    "source_url": "https://www.meta.com/help/subscriptions/1021145227643680/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Meta",
@@ -471,7 +487,7 @@
    "period": "per month",
    "note": "3B Muse tokens a week and 20 phone calls a day.",
    "source_url": "https://www.meta.com/help/subscriptions/1021145227643680/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "xAI",
@@ -480,7 +496,7 @@
    "period": "per month ($80 a year)",
    "note": "Grok chat and Grok API access; does not include Grok Bot.",
    "source_url": "https://x.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "xAI",
@@ -489,7 +505,7 @@
    "period": "per month ($300 a year)",
    "note": "Cheapest plan that includes Grok Bot; 4x Plus usage, shared weekly across Grok, Grok Bot and Cursor. Excludes tax.",
    "source_url": "https://x.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "xAI",
@@ -498,7 +514,7 @@
    "period": "per month ($1,000 a year)",
    "note": "Includes Grok Bot; 15x Plus usage.",
    "source_url": "https://x.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "xAI",
@@ -507,15 +523,10 @@
    "period": "per month ($2,000 a year)",
    "note": "Includes Grok Bot; 50x Plus usage.",
    "source_url": "https://x.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   }
  ],
  "not_verified": [
-  {
-   "provider": "OpenAI",
-   "what": "ChatGPT Go, Plus and Pro prices",
-   "why": "Plans are listed on the official pricing page, but their prices are not shown in its text when we checked."
-  },
   {
    "provider": "xAI",
    "what": "SuperGrok price",
@@ -539,21 +550,21 @@
    "what": "Grok Voice speech to speech (grok-voice-3.0)",
    "price_per_min": 0.08,
    "source_url": "https://docs.x.ai/docs/models",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "OpenAI",
    "what": "GPT-Live 1 and 1.1 voice sessions (active talk; idle standby on WebRTC is $0.02 a minute)",
    "price_per_min": 0.05,
    "source_url": "https://developers.openai.com/api/docs/models/gpt-live-1.1",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Mistral",
    "what": "Voxtral 3 voice agent API with Mistral Small 4",
    "price_per_min": 0.04,
    "source_url": "https://mistral.ai/news/voxtral-3/",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   }
  ],
  "voice_platforms": [
@@ -561,11 +572,11 @@
    "provider": "Retell AI",
    "plan": "Pay-as-you-go",
    "price_min": 0.07,
-   "price_max": 0.31,
+   "price_max": 0.44,
    "includes": "Retell's voice engine ($0.055/min) plus the AI model and voice you pick",
-   "extras": "US calls via Twilio $0.015/min; a Retell phone number $2.00/month; $10 in free credits to start",
+   "extras": "US calls via Twilio $0.015/min; a Retell phone number $2.00/month; 20 free concurrent calls",
    "source_url": "https://www.retellai.com/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Bland",
@@ -575,7 +586,7 @@
    "includes": "the AI model, speech-to-text and voices, with a $0 platform fee",
    "extras": "transfer time $0.05/min; phone carrier billed separately at pass-through cost",
    "source_url": "https://www.bland.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   },
   {
    "provider": "Vapi",
@@ -585,7 +596,7 @@
    "includes": "Vapi's hosting fee only; speech-to-text, the AI model and the voice are charged on top at the providers' cost",
    "extras": "1 Vapi phone number included; $5 free credits to start; Vapi's own calculator shows $82–$129 for 1,000 minutes with Deepgram, OpenAI and ElevenLabs",
    "source_url": "https://vapi.ai/pricing",
-   "checked_on": "2026-12-08"
+   "checked_on": "2026-12-15"
   }
  ]
 }

@@ -22,6 +22,8 @@ MUSE_GUIDE = "/how-to-use-meta-muse/"  # added 2026-11-24 (weekly SEO run: Meta 
 DOTS_GUIDE = "/how-to-use-chatgpt-dots/"; TG_GUIDE = "/hermes-agent-telegram-setup/"  # added 2026-11-25 (weekly SEO run)
 CW_GUIDE = "/how-to-use-claude-cowork/"  # added 2026-12-01 (weekly SEO run: Claude Cowork how-to)
 OCSETUP_GUIDE = "/how-to-set-up-openclaw/"; WORK_GUIDE = "/how-to-use-chatgpt-work/"  # added 2026-12-02 (weekly SEO run)
+SKY_GUIDE = "/how-to-use-chatgpt-skydive/"  # added 2026-12-15 (weekly SEO run)
+GA_GUIDE = "/how-to-use-the-gemini-agent/"  # added 2026-12-15 (weekly SEO run)
 GB_GUIDE = "/how-to-use-grok-bot/"  # added 2026-12-08 (weekly SEO run: Grok Bot how-to)
 DC_GUIDE = "/hermes-agent-discord-setup/"; WA_GUIDE = "/hermes-agent-whatsapp-setup/"  # added 2026-12-09 (weekly SEO run)
 PHONE_UCS = {"call-and-book-by-phone", "make-a-customer-service-call", "let-a-bot-answer-and-screen-your-calls", "restaurant-reservations-by-agent"}
@@ -305,7 +307,7 @@ def featured_slot(slot, cat=None):
 <a class="btn" rel="sponsored noopener" href="{e(s['url'])}">{e(s.get('cta','Learn more'))}</a><p class="small">Paid placement by {e(s['name'])}. It doesn't change our rankings.</p></aside>"""
     return newsletter_box(f"nl-{slot}", "card")  # no sponsor booked: show a newsletter signup instead of an empty ad box
 
-SHARE_PATHS = {DC_GUIDE, WA_GUIDE, GB_GUIDE, OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", LESS, "/bot-instructions/", "/bot-checkup/", "/services/"}
+SHARE_PATHS = {SKY_GUIDE, GA_GUIDE, DC_GUIDE, WA_GUIDE, GB_GUIDE, OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", LESS, "/bot-instructions/", "/bot-checkup/", "/services/"}
 def share_bar(title, url):
     """Share on X / Copy link / Email a friend. Plain links + one button; no third-party scripts."""
     q = urllib.parse.quote
@@ -320,7 +322,7 @@ def share_bar(title, url):
 <label class="share-nojs"><span class="sr">Link to this page</span><input type="text" readonly value="{e(url)}" size="34"></label>
 <a class="share-btn" href="{e(mh)}" aria-label="Email this page to a friend">{msvg}<span>Email a friend</span></a>
 </div><p class="share-status small" role="status" aria-live="polite"></p></section>"""
-NL_END_PATHS = {"/trending/", "/news/", DC_GUIDE, WA_GUIDE, GB_GUIDE, OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", "/use-cases/", "/blueprints/", "/bot-instructions/", PRICING, LESS, "/about/"}
+NL_END_PATHS = {"/trending/", "/news/", SKY_GUIDE, GA_GUIDE, DC_GUIDE, WA_GUIDE, GB_GUIDE, OCSETUP_GUIDE, WORK_GUIDE, CW_GUIDE, DOTS_GUIDE, TG_GUIDE, MUSE_GUIDE, GT_GUIDE, PA_GUIDE, HMI_GUIDE, ALT_GUIDE, INSTR_GUIDE, OCSAFE_GUIDE, AGENTMODE_GUIDE, CHEAPMODEL_GUIDE, BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/", "/use-cases/", "/blueprints/", "/bot-instructions/", PRICING, LESS, "/about/"}
 # Long guides also get a signup after their 3rd top-level section (mid-article), not only at the end.
 NL_MID_PATHS = {BUILD_GUIDE, COST_GUIDE, CLAW_GUIDE, SAFE_GUIDE, "/what-can-bots-do/", "/ai-agent-examples/"}
 def _insert_mid(body, snippet, after=3):
@@ -1121,6 +1123,8 @@ GUIDE_GROUPS = [
         (MUSE_GUIDE, "How to use Meta Muse", "Free with a usage limit: safe settings and a first job to copy."),
         (DOTS_GUIDE, "How to use ChatGPT dots", "Who gets dots (Plus, Pro, Business), setup and the rules to set first."),
         (CW_GUIDE, "How to use Claude Cowork", "Paid Claude plans: start a task, pick Manual approvals, schedule it."),
+        (SKY_GUIDE, "How to use ChatGPT Skydive", "Mac-only, ChatGPT Pro and Business Premium: setup, permissions and a safe first task."),
+        (GA_GUIDE, "How to use the Gemini agent", "The free Agent tab: where it works, a read-only first errand and what it asks first."),
         (GB_GUIDE, "How to use Grok Bot", "Which plans include it, one job per Bot, Ask first rules and a routine."),
         (PHONE_GUIDE, "Can AI make phone calls for you?", "Which assistants can call a business, and how."),
         (AGENTMODE_GUIDE, "ChatGPT agent mode is gone. What now?", "Where the features went."),
@@ -1303,7 +1307,7 @@ explainer = f"""<article class="wrap narrow explainer">{EXPLAIN_BC[0]}
 <li><b>Get in everywhere.</b> Some sites block agents. One user says Amazon blocked his ({S('X post', 'https://x.com/NickADobos/status/2110749518518235276')}).</li>
 <li><b>Replace a professional.</b> Use bots to organize and draft. Medical, legal and money decisions stay with you and a qualified person. Be wary of anyone promising AI miracles; the U.S. FTC has acted against deceptive AI claims ({S('FTC Operation AI Comply', 'https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes')}).</li></ul></section>
 
-<p class="small">Go deeper: <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini (free)</a> · <a href="{u(GB_GUIDE)}">how to use Grok Bot</a> · <a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a> · <a href="{u(DOTS_GUIDE)}">how to use ChatGPT dots</a> · <a href="{u(CW_GUIDE)}">how to use Claude Cowork</a> · <a href="{u(WORK_GUIDE)}">how to use ChatGPT Work</a> · <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> · <a href="{u(DC_GUIDE)}">Hermes Agent on Discord</a> · <a href="{u(OCSETUP_GUIDE)}">how to set up OpenClaw</a> · <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a> · <a href="{u(INSTR_GUIDE)}">how to write instructions for an AI agent</a> · <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> · <a href="{u(COST_GUIDE)}">how much an AI agent costs</a> · <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent for beginners</a> · <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a> · <a href="{u(ALT_GUIDE)}">OpenClaw alternatives</a> · <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> · <a href="{u(AGENTMODE_GUIDE)}">ChatGPT agent mode is gone</a></p>
+<p class="small">Go deeper: <a href="{u(GA_GUIDE)}">how to use the new Gemini agent (free)</a> · <a href="{u(SKY_GUIDE)}">how to use ChatGPT Skydive</a> · <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini (free)</a> · <a href="{u(GB_GUIDE)}">how to use Grok Bot</a> · <a href="{u(MUSE_GUIDE)}">how to use Meta Muse</a> · <a href="{u(DOTS_GUIDE)}">how to use ChatGPT dots</a> · <a href="{u(CW_GUIDE)}">how to use Claude Cowork</a> · <a href="{u(WORK_GUIDE)}">how to use ChatGPT Work</a> · <a href="{u(TG_GUIDE)}">Hermes Agent on Telegram</a> · <a href="{u(DC_GUIDE)}">Hermes Agent on Discord</a> · <a href="{u(OCSETUP_GUIDE)}">how to set up OpenClaw</a> · <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a> · <a href="{u(INSTR_GUIDE)}">how to write instructions for an AI agent</a> · <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email and calendar?</a> · <a href="{u(COST_GUIDE)}">how much an AI agent costs</a> · <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent for beginners</a> · <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a> · <a href="{u(ALT_GUIDE)}">OpenClaw alternatives</a> · <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a> · <a href="{u(AGENTMODE_GUIDE)}">ChatGPT agent mode is gone</a></p>
 <section class="reveal"><h2>7 rules that keep you safe</h2><ol class="rules">
 <li>Start <b>read-only</b>. Let it look before it does anything.</li>
 <li>Make it <b>ask before</b> it sends, buys, books, cancels or deletes.</li>
@@ -1716,7 +1720,7 @@ cost_body = f"""<article class="wrap narrow explainer">{cbc}
 <li><b>The AI model, pay-per-use:</b> {money(_lo_all)} to {money(_hi_all)} a month for each of our {len(_cost_rows)} everyday bots, depending on the bot and the model (<a href="#examples">full table</a>).</li>
 <li><b>Phone and voice bots:</b> billed per minute, not per token: {_pz(_vp_lo)} to {_pz(_vp_hi)} a minute on the platforms we checked ({_vp_note}), so about {_vp_rate({"price_min": _vp_lo, "price_max": _vp_hi}, _pmo)} for {_pmo} minutes of calls a month before extras (<a href="#voice">voice agent costs</a>).</li>
 <li><b>The biggest lever:</b> model choice. Within one company, the small model can cost up to {LESS_RATIO}× less than the flagship (<a href="#cut">how to pay less</a>).</li>
-<li><b>Recent price changes:</b> on Dec 1, 2026 Google doubled Gemini 4 Carbon and Argon from $2 / $10 to $4 / $20 per 1M input / output tokens, and retired Gemini 2.5 Pro and 2.5 Flash in the API: calls to them are now billed as Gemini 3.8 Flash and Gemini 3.5 Flash-Lite. Groq's hosted gpt-oss-120b went from $0.15 / $0.60 to $0.33 / $0.71. Amazon's new Ergo model costs $1 / $3 on Amazon Bedrock. Next: from Dec 15, 2026 calls to Gemini 4 Argon go to Gemini 4 Carbon (same $4 / $20 price), and Gemini 3.8 Flash doubles to $1.50 / $7.50 on Jan 1, 2027 (<a href="https://aistudio.google.com/docs/pricing" rel="noopener">Google's pricing page</a>, <a href="https://ai.google.dev/gemini-api/docs/deprecations" rel="noopener">Google's deprecations page</a>, <a href="https://console.groq.com/docs/models" rel="noopener">Groq's model list</a>, <a href="https://aws.amazon.com/products/ergo/pricing/" rel="noopener">Amazon Ergo pricing</a>, checked {nice_date(PR['checked_on'])}). If your bot uses one of these, re-check its cost.</li></ul>
+<li><b>Recent price changes:</b> on Dec 1, 2026 Google doubled Gemini 4 Carbon and Argon from $2 / $10 to $4 / $20 per 1M input / output tokens, and retired Gemini 2.5 Pro and 2.5 Flash in the API: calls to them are now billed as Gemini 3.8 Flash and Gemini 3.5 Flash-Lite. Groq's hosted gpt-oss-120b went from $0.15 / $0.60 to $0.33 / $0.71. Amazon's new Ergo model costs $1 / $3 on Amazon Bedrock. Since Dec 15, 2026 calls to Gemini 4 Argon go to Gemini 4 Carbon (same $4 / $20 price) and Meta's Muse Ember 1.1 is no longer free: it now costs $0.07 / $0.35 (cached input $0.002). Next: Gemini 3.8 Flash doubles to $1.50 / $7.50 on Jan 1, 2027, and from Jan 12, 2027 cache writes on all Gemini 4 models cost 1.25x the input price (<a href="https://aistudio.google.com/docs/pricing" rel="noopener">Google's pricing page</a>, <a href="https://ai.google.dev/gemini-api/docs/deprecations" rel="noopener">Google's deprecations page</a>, <a href="https://console.groq.com/docs/models" rel="noopener">Groq's model list</a>, <a href="https://aws.amazon.com/products/ergo/pricing/" rel="noopener">Amazon Ergo pricing</a>, checked {nice_date(PR['checked_on'])}). If your bot uses one of these, re-check its cost.</li></ul>
 <p><a class="btn btn-sm" href="{u(LESS)}#calculator">Work out your own bot's cost</a> <a class="btn btn-sm btn-ghost" href="{u(BUILD_GUIDE)}">Build one without coding</a></p></section>
 
 <section class="reveal"><h2>What sets the price</h2><ol class="rules">
@@ -3490,7 +3494,164 @@ page(GB_GUIDE, "How to use Grok Bot: plans, setup, first task", _gbg_desc, gbgui
       {"@context": "https://schema.org", "@type": "HowTo", "name": "How to set up Grok Bot and run a first task", "description": _gbg_desc,
        "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(GB_STEPS)]}], og_type="article")
 
-NEW_GUIDES = [(BUILD_GUIDE, "How to build an AI agent without coding", "Beginner guide: pick one job, write it in four lines, paste instructions into an agent app, test once, schedule it safely."),
+# ----- 20. How to use ChatGPT Skydive + the Gemini agent (2026-12-15, weekly SEO run) -----
+SRC.update({
+ "sky_news": ("OpenAI: Meet Skydive (Dec 14, 2026)", "https://openai.com/index/meet-skydive"),
+ "sky_help": ("OpenAI Help Center: Using Skydive on your Mac", "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"),
+ "sky_learn": ("ChatGPT Learn: Skydive", "https://learn.chatgpt.com/docs/features/skydive"),
+ "sky_verge": ("The Verge: OpenAI claims ChatGPT will use your computer faster than you can with Skydive", "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"),
+ "gpt_price": ("ChatGPT: Plans and pricing", "https://chatgpt.com/pricing"),
+ "ga_blog": ("Google: Meet the new Gemini agent (Dec 14, 2026)", "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"),
+})
+_px = lambda prov, plan: next((c["price"] for c in PR["consumer"] if c["provider"] == prov and c["plan"] == plan), "")
+SKY_STEPS = [
+ ("Check you have it", "Skydive is only in the ChatGPT desktop app for Mac. It comes with ChatGPT Pro (Pro 100, 200 and 500) outside the EEA, the UK and Switzerland, and with a Business Premium seat anywhere ChatGPT is available. It isn't in Free, Go, Plus or a Business Standard seat, and a Windows version is only “soon”."),
+ ("Update the Mac app and find the button", "In the ChatGPT app choose Check for Updates, install, then quit and reopen it. Skydive appears at the bottom of the sidebar, next to your profile."),
+ ("Allow the Mac permissions you're comfortable with", "Setup asks for Screen Recording (so it can see your screen) and, separately, Accessibility or Device Control and Data Access (so it can click and type). Microphone is optional; skip it and type your requests. You can switch each one off later in System Settings → Privacy & Security."),
+ ("Pick a shortcut you don't use", "The default is Control + Space. Change it in Settings → Keyboard shortcuts → Skydive."),
+ ("Start with “show me”, not “do it”", "Ask where something is (“Where do I turn on dark mode?”). Skydive points at it or explains. Only then say “turn it on for me” and watch it click."),
+ ("Add custom instructions and slow it down", "In Skydive settings, Edit next to Custom instructions lets you say things like “Use Apple Mail for email.” Set Action speed to Deliberate while you learn what it does."),
+ ("Know how to stop it", "Click Stop, press Esc twice within one second, or press your Skydive shortcut. Moving your mouse or typing pauses it, but some actions may continue."),
+]
+SKY_RULE = """For this session: don't send, post, buy, delete, move or overwrite anything. Point at things, explain, or do reversible steps like selecting or scrolling, and tell me before each change. If a step needs my password, a payment or a message to another person, stop and say so."""
+SKY_PROMPT = """Look at the spreadsheet that's open on my screen. Don't change any cell values. First, tell me in two sentences what it contains. Then show me where to turn on a header-row filter and where to freeze the top row, pointing at each control. Wait for me to say "go" before you click anything."""
+SKY_PLANS = [
+ ("ChatGPT Free, Go or Plus", "No", f"Plus is {_px('OpenAI', 'ChatGPT Plus') or '$20'} a month and doesn't include Skydive (OpenAI Help Center)"),
+ ("ChatGPT Pro 100, 200 or 500", "Yes, outside the EEA, UK and Switzerland", f"Pro starts at {_px('OpenAI', 'ChatGPT Pro') or 'from $100'} a month. About 5 / 10 / 25 hours a week of Skydive if you spent the whole allowance on it (Default speed)"),
+ ("ChatGPT Pro 500", "Also Fastest speed", "Fastest uses about 2.7 hours a week of the whole allowance"),
+ ("ChatGPT Business Premium seat", "Yes, everywhere ChatGPT is available", "About 5 hours a week; a Standard seat can request a Premium seat"),
+ ("Windows", "Not yet", "OpenAI says Windows is coming soon; upgrading your plan doesn't help on Windows"),
+]
+SKY_FAQ = [
+ ("How do I use ChatGPT Skydive?",
+  "Update the ChatGPT desktop app on your Mac, open Skydive at the bottom of the sidebar (next to your profile), allow Screen Recording and Accessibility (or Device Control and Data Access), then type or say what you want. Start by asking it to show you where a control is, then ask it to do the step. Stop it with the Stop button or by pressing Esc twice.", None),
+ ("Is ChatGPT Skydive available on Windows?",
+  "Not yet. OpenAI says it is rolling out Skydive in the ChatGPT desktop app for macOS and is working to bring it to Windows “soon”. Its Help Center says that on Windows, upgrading your plan won't give you Skydive.", None),
+ ("Who gets ChatGPT Skydive, and what does it cost?",
+  f"On Dec 14, 2026 OpenAI started rolling it out to all ChatGPT Pro users outside the European Economic Area, the UK and Switzerland, and to Business Premium seats everywhere. Plus, Go, Free and Business Standard don't include it. There's no separate Skydive price: it uses your plan's ChatGPT and Codex allowance. ChatGPT Pro starts at {_px('OpenAI', 'ChatGPT Pro') or 'from $100'} a month ({_px('OpenAI', 'ChatGPT Plus') or '$20'} for Plus).", None),
+ ("How much Skydive can I use?",
+  "It shares your plan's ChatGPT Work and Codex allowance, and listening counts even when you're silent. If you spent the whole weekly allowance on Skydive, OpenAI says that is about 5 hours on Pro 100, 10 on Pro 200, 25 on Pro 500 at Default speed (2.7 hours at Fastest) and 5 on Business Premium. It pauses and asks the first time you pass 50% of your 5-hour or weekly allowance.", None),
+ ("Is Skydive safe to use?",
+  "It pauses for a few seconds and asks you to review before steps like sending a message or permanently deleting files, and your mouse always wins if you take over. OpenAI says it doesn't retain video or audio from the Skydive app and doesn't train on its data, but it may keep a transcript, a text summary of what was on screen and a record of actions if a safety check flags a concern. It sees your whole screen while it's on, so close private windows first.", None),
+ ("How do I stop Skydive?",
+  "Click Stop, press Esc twice within one second (use Stop instead if there's a blinking cursor in the text box, since Esc can clear your draft), or press your Skydive shortcut. Quit it from the Dock menu. Revoke its access any time in System Settings → Privacy & Security.", None),
+ ("Skydive isn't in my sidebar. What do I do?",
+  "Check you're signed in to a Pro account or a Business workspace where you have a Premium seat, choose Check for Updates in the ChatGPT app menu, then quit and reopen ChatGPT. OpenAI says the rollout is gradual, so some eligible accounts may not have it yet.", None),
+ ("What's the difference between Skydive and ChatGPT Work or dots?",
+  "Work runs tasks for you, and dots are an always-on agent with its own cloud computer. Skydive works on your own Mac, on whatever is on your screen, while you watch and steer. OpenAI says it is over 10 times faster than ChatGPT's old computer use.", None),
+]
+sky_b, sky_bld = crumbs([("Home", "/"), ("What is an AI agent?", "/what-can-bots-do/"), ("How to use ChatGPT Skydive", None)])
+_sky_desc = mdesc("How to use ChatGPT Skydive on your Mac: who gets it (Pro, Business Premium), setup and permissions, a safe first task, usage limits and how to stop it.")
+_sky_tbl = "".join(f'<tr><th scope="row">{e(a)}</th><td class="small">{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in SKY_PLANS)
+skydive_body = f"""<article class="wrap narrow explainer">{sky_b}
+<header class="page-head"><p class="eyebrow">Beginner guide · ChatGPT Skydive</p><h1 class="kinetic-sm">How to use ChatGPT Skydive: who gets it, setup, first task</h1>
+<p class="lead"><b>Short answer:</b> Skydive lets you talk or type to ChatGPT on a Mac and watch it click and type in your apps. You need the ChatGPT desktop app for Mac and a Pro plan outside the EEA, UK and Switzerland, or a Business Premium seat. Open Skydive at the bottom of the sidebar, allow Screen Recording and Accessibility, and start by asking it to <i>show</i> you something before you ask it to do it. Stop it any time with Stop or Esc twice ({C('sky_help', 'OpenAI Help Center')}).</p>
+{_byline()}<p class="small muted">Every step is from OpenAI's launch post, Help Center and ChatGPT Learn page (all opened Dec 15, 2026), linked inline. Skydive launched on Dec 14, 2026, so menus and limits may change; if yours looks different, follow the linked page.</p></header>
+<section class="glass explain-card reveal" id="what-it-is"><h2>What Skydive is</h2><ul class="big-list">
+<li><b>A voice-and-typing way to run your Mac.</b> It sees your screen, then clicks, types and scrolls in your apps while you watch. It can start before you finish speaking ({C('sky_news', 'OpenAI')}).</li>
+<li><b>It can teach as well as do.</b> It can circle where to click, draw or write notes on an overlay on your screen ({C('sky_news', 'OpenAI')}).</li>
+<li><b>It's fast.</b> OpenAI says it finished benchmark desktop tasks in about 2 minutes against 11 minutes with ChatGPT's earlier computer use, with similar accuracy ({C('sky_news', 'OpenAI')}; {C('sky_verge', 'The Verge')}).</li>
+<li><b>It works on your computer, not a cloud one.</b> That is why the permissions and the stop controls below matter.</li></ul>
+<p class="small">New to agents? Read <a href="{u('/what-can-bots-do/')}">what an AI agent is, in simple terms</a>.</p></section>
+<section class="reveal" id="steps"><h2>How to use ChatGPT Skydive: {len(SKY_STEPS)} steps</h2><ol class="rules">{''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for t, d in SKY_STEPS)}</ol>
+<p>Say this at the start of a session so the limits stick:</p>
+{copybox(SKY_RULE, "Ground rules for a Skydive session", "sky-rule")}
+<p>Then try this as a safe first task in a spreadsheet you already have open. It only points and explains until you say go:</p>
+{copybox(SKY_PROMPT, "First task for Skydive (look, then ask)", "sky-prompt")}
+<p class="small">Sources: {C('sky_help', 'Using Skydive on your Mac')}, {C('sky_learn', 'Skydive on ChatGPT Learn')}, {C('sky_news', 'Meet Skydive')}. Writing a longer job? Use the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> or the <a href="{u(INSTR_GUIDE)}">6-part AI agent instructions template</a>.</p></section>
+<section class="reveal" id="plans"><h2>Who gets Skydive, and what it costs</h2>
+<div class="table-wrap glass"><table class="rank-table cmp-table"><thead><tr><th scope="col">Plan</th><th scope="col">Skydive?</th><th scope="col">Notes</th></tr></thead><tbody>{_sky_tbl}</tbody></table></div>
+<p class="small">Availability from {C('sky_help', 'the Help Center')} and {C('sky_news', 'OpenAI')}; plan prices from {C('gpt_price', 'chatgpt.com/pricing')}, checked {MOD_NICE}. Hours are OpenAI's figures for spending your entire allowance on Skydive; it shares the allowance with ChatGPT Work and Codex. Compare every plan: <a href="{u(PRICING)}">AI price table</a>.</p></section>
+<section class="reveal warn glass" id="safety"><h2>Before you let it act: 6 rules</h2><ol class="rules">
+<li><b>Close what's private first.</b> While it's on, Skydive can see what you can see on screen. Close banking, medical and password-manager windows.</li>
+<li><b>Ask “show me” before “do it.”</b> Let it point first, then approve each change.</li>
+<li><b>Watch it, especially before it sends or shares.</b> OpenAI says to watch before it sends a message or shares sensitive information ({C('sky_help', 'Help Center')}).</li>
+<li><b>Keep the pause for review.</b> It pauses for a few seconds before steps like sending a message or permanently deleting files; don't wave it through.</li>
+<li><b>Turn off what you don't use.</b> Microphone access is optional, and every permission can be switched off in System Settings → Privacy & Security.</li>
+<li><b>Mute when you're done talking.</b> Listening counts toward your usage even when you're silent; select the waveform to stop listening.</li></ol>
+<p class="small">More: <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email?</a> · free <a href="{u('/bot-checkup/')}">Bot Checkup</a>.</p></section>
+<section class="reveal" id="compare"><h2>Skydive vs ChatGPT Work and dots</h2>
+<p>Want a task done while you're away from the Mac? That is <a href="{u(WORK_GUIDE)}">ChatGPT Work</a> or an always-on <a href="{u(DOTS_GUIDE)}">ChatGPT dot</a>. Skydive is for jobs you want to watch on your own screen. Free option from Google: the <a href="{u(GA_GUIDE)}">new Gemini agent</a>. Side by side: <a href="{u(PA_GUIDE)}">personal AI agents compared</a>.</p></section>
+<section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(SKY_FAQ)}</section>
+<section class="glass explain-card"><h2>Next step</h2><p>Write your first job's rules in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored), then paste them into Skydive. Or follow a <a href="{u('/blueprints/')}">blueprint</a> step by step.</p></section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['sky_news','sky_help','sky_learn','sky_verge','gpt_price'])}</section>
+</article>"""
+page(SKY_GUIDE, "How to use ChatGPT Skydive: who gets it, setup, first task", _sky_desc, skydive_body,
+     [sky_bld, _art_ld(SKY_GUIDE, "How to use ChatGPT Skydive: who gets it, setup and a safe first task", _sky_desc, published="2026-12-15"), _faq_ld(SKY_FAQ),
+      {"@context": "https://schema.org", "@type": "HowTo", "name": "How to set up and use ChatGPT Skydive on a Mac", "description": _sky_desc,
+       "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(SKY_STEPS)]}], og_type="article")
+
+GA_STEPS = [
+ ("Check you're in a supported country", "The new Gemini agent started rolling out on Dec 14, 2026 in the US, Canada, Australia and South Korea, over the coming days, with more countries early next year. It isn't available in the UK or EEA yet."),
+ ("Open the Agent tab", "In the Gemini app (Android, iPhone, web, Mac or Windows) pick Agent in the left menu, or tap the prompt on your home screen. It's one continuous chat, so quick questions and errands live in the same thread."),
+ ("Choose what it can see", "It works across the Google apps you choose to connect (Gmail, Calendar, Drive, Photos) using Personal Intelligence. Connect only what your first job needs."),
+ ("Ask for one small errand", "Start with something that only reads or drafts, like the prompt below. Don't hand it a purchase or a call on day one."),
+ ("Read the morning rundown, then tune it", "Each morning it can post your priorities, schedule clashes and key emails. Tell it in plain words which updates you do and don't want."),
+ ("Approve actions yourself", "It asks for a quick voice OK or one tap before sending messages or completing purchases. You can watch live progress in Activity and take over the screen."),
+ ("Add phone calls and checkout only when you trust it", "It can sign in through Google Password Manager (with your permission), check out with Google Pay (US only) and call businesses for you (US, Canada, Australia and New Zealand). Leave these off until the small errands go well."),
+]
+GA_RULE = """Ground rule for this chat: never send, reply, buy, call anyone or change my calendar without showing me first and waiting for my OK. Draft instead. If something is unclear, ask me."""
+GA_PROMPT = """Look at my email from the last 7 days and my calendar for the next 7 days. Make one short list: replies I owe, bills or forms with a due date, and calendar clashes, most urgent first, with a link to each email or event. Don't send, accept, delete or change anything. If you're unsure about an item, write "check" instead of guessing."""
+GA_FAQ = [
+ ("How do I use the new Gemini agent?",
+  "Open the Gemini app, select the Agent tab in the left menu (or tap the prompt on your home screen) and ask for what you need in one continuous chat. Start with a read-only errand such as a summary of this week's email and calendar, then approve any message or purchase with a quick voice OK or one tap.", None),
+ ("Is the Gemini agent free, and where is it available?",
+  "Google says it is free. It started rolling out on Dec 14, 2026 to eligible users in the US, Canada, Australia and South Korea on Android, iPhone, web, macOS and Windows, ramping up over the coming days, with more countries early next year. The upgraded Gemini Live is rolling out globally on Android and iOS in 70+ languages.", None),
+ ("What can the Gemini agent do?",
+  "Google lists: a morning rundown of priorities and clashes, drafting Gmail replies, updating Calendar, comparing prices, signing in through Google Password Manager, checking out with Google Pay (US only) and calling businesses for details (US, Canada, Australia, New Zealand). Connecting Google Messages is coming in beta on Android for Google AI subscribers in the US.", None),
+ ("Does the Gemini agent ask before it buys or sends?",
+  "Yes. Google says you confirm important actions like sending messages or completing purchases with a quick voice or one-tap approval, you can check live progress in Activity, and you can take over the screen yourself. Background web work runs in isolated virtual machines.", None),
+ ("Is this the same as Tasks in Gemini?",
+  "Not exactly. Tasks in Gemini lets you schedule a job from a Task mode. Google says that over time Chat and Tasks will come together in the new Agent tab, so Gemini works out what to do from your prompt. Your individual chats stay where they were.", None),
+ ("How is it different from ChatGPT Skydive, Grok Bot or Meta Muse?",
+  "The Gemini agent is free for eligible users and lives in the Gemini app, working through your Google apps and the web. Skydive controls your Mac and needs ChatGPT Pro. Grok Bot needs a paid X Subscription plan. See the comparison page for plans, where each runs and how each asks first.", None),
+]
+ga_b, ga_bld = crumbs([("Home", "/"), ("What is an AI agent?", "/what-can-bots-do/"), ("How to use the Gemini agent", None)])
+_ga_desc = mdesc("How to use the new Gemini agent: the free Agent tab, which countries get it, a safe first errand to copy, what it asks before doing, and calls, checkout and limits.")
+gemini_agent_body = f"""<article class="wrap narrow explainer">{ga_b}
+<header class="page-head"><p class="eyebrow">Beginner guide · Gemini agent</p><h1 class="kinetic-sm">How to use the new Gemini agent (free Agent tab)</h1>
+<p class="lead"><b>Short answer:</b> open the Gemini app, choose the <b>Agent</b> tab, and ask for one small errand in the single ongoing chat, like a read-only summary of your week's email and calendar. Google says it is free and rolling out from Dec 14, 2026 in the US, Canada, Australia and South Korea. It asks for a voice OK or one tap before sending messages or buying anything ({C('ga_blog', 'Google')}).</p>
+{_byline()}<p class="small muted">Everything here is from Google's launch post (opened Dec 15, 2026). The rollout is gradual, so you may not see the tab yet; menus and countries will change.</p></header>
+<section class="glass explain-card reveal" id="what-it-is"><h2>What the Gemini agent is</h2><ul class="big-list">
+<li><b>One ongoing chat.</b> Quick questions, plans and background errands live in one thread that remembers where you left off ({C('ga_blog', 'Google')}).</li>
+<li><b>It speaks up only when it matters.</b> A morning rundown, then nudges for things like an unpaid invoice, a double-booking or an urgent email.</li>
+<li><b>It works across your Google apps and the web.</b> Gmail drafts, Calendar updates, price comparisons, and calls to businesses where available.</li>
+<li><b>Gemini Live got agent powers too.</b> Show your camera or screen and hand off tasks that keep going after you hang up, free in 70+ languages on Android and iOS.</li></ul>
+<p class="small">New to agents? Read <a href="{u('/what-can-bots-do/')}">what an AI agent is, in simple terms</a>.</p></section>
+<section class="reveal" id="steps"><h2>How to use the Gemini agent: {len(GA_STEPS)} steps</h2><ol class="rules">{''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for t, d in GA_STEPS)}</ol>
+<p>Say this first so the limit applies to the whole chat:</p>
+{copybox(GA_RULE, "Ground rule for the Gemini agent", "ga-rule")}
+<p>Then paste this as your first errand. It only reads and lists:</p>
+{copybox(GA_PROMPT, "First errand for the Gemini agent (read-only)", "ga-prompt")}
+<p class="small">Source: {C('ga_blog', 'Meet the new Gemini agent')}. Writing a longer job? Use the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> or the <a href="{u(INSTR_GUIDE)}">6-part AI agent instructions template</a>.</p></section>
+<section class="reveal" id="availability"><h2>Where it works and what's limited</h2><ul class="big-list">
+<li><b>Gemini agent:</b> US, Canada, Australia, South Korea; Android, iPhone, web, Mac and Windows; more countries early next year. Excludes the UK and EEA for now.</li>
+<li><b>Gemini Live agent features:</b> global, Android and iOS, 70+ languages.</li>
+<li><b>Google Pay checkout:</b> US only. <b>Calling businesses:</b> US, Canada, Australia and New Zealand.</li>
+<li><b>Google Messages connection:</b> beta on Android, mobile in the US for Google AI subscribers.</li></ul>
+<p class="small">Google AI plan prices are in the <a href="{u(PRICING)}">AI price table</a>. For scheduled jobs, see <a href="{u(GT_GUIDE)}">how to use Tasks in Gemini</a>.</p></section>
+<section class="reveal warn glass" id="safety"><h2>Before you let it act: 6 rules</h2><ol class="rules">
+<li><b>Connect one app at a time.</b> Only what the job needs.</li>
+<li><b>Start read-only.</b> Lists and drafts before sends and purchases.</li>
+<li><b>Approve each send and purchase yourself.</b> Read what it's about to do before you tap OK.</li>
+<li><b>Treat what it reads as untrusted.</b> Emails and web pages can hide instructions for an agent: {_ua('keep-hidden-instructions-in-email-from-steering-your-bot')}.</li>
+<li><b>Be slow to allow sign-ins and checkout.</b> It can sign in through Google Password Manager and pay with Google Pay once you say yes; turn those on last.</li>
+<li><b>Check Activity.</b> Look at what it did while you weren't watching.</li></ol>
+<p class="small">More: <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email?</a> · free <a href="{u('/bot-checkup/')}">Bot Checkup</a>.</p></section>
+<section class="reveal" id="compare"><h2>Gemini agent vs other personal agents</h2>
+<p>On a Mac with ChatGPT Pro: <a href="{u(SKY_GUIDE)}">ChatGPT Skydive</a>. Always-on: <a href="{u(DOTS_GUIDE)}">ChatGPT dots</a>, <a href="{u(GB_GUIDE)}">Grok Bot</a> or <a href="{u(MUSE_GUIDE)}">Meta Muse</a>. All compared: <a href="{u(PA_GUIDE)}">personal AI agents compared</a>.</p></section>
+<section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(GA_FAQ)}</section>
+<section class="glass explain-card"><h2>Next step</h2><p>Write your first job's rules in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored). Or browse <a href="{u('/ai-agent-examples/')}">{len(ucs)} AI agent examples</a>.</p></section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['ga_blog'])}</section>
+</article>"""
+page(GA_GUIDE, "How to use the new Gemini agent (free Agent tab)", _ga_desc, gemini_agent_body,
+     [ga_bld, _art_ld(GA_GUIDE, "How to use the new Gemini agent: the free Agent tab, step by step", _ga_desc, published="2026-12-15"), _faq_ld(GA_FAQ),
+      {"@context": "https://schema.org", "@type": "HowTo", "name": "How to use the Gemini agent", "description": _ga_desc,
+       "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(GA_STEPS)]}], og_type="article")
+
+NEW_GUIDES = [(SKY_GUIDE, "How to use ChatGPT Skydive: who gets it, setup, first task", "ChatGPT Skydive on a Mac step by step: Pro (outside the EEA, UK, Switzerland) and Business Premium only, permissions, a safe first task to copy, usage hours per plan, how to stop it, and 6 safety rules."),
+              (GA_GUIDE, "How to use the new Gemini agent (free Agent tab)", "The free Gemini agent step by step: the Agent tab, US, Canada, Australia and South Korea rollout, a read-only first errand to copy, approvals, calls and checkout limits, and 6 safety rules."),
+              (BUILD_GUIDE, "How to build an AI agent without coding", "Beginner guide: pick one job, write it in four lines, paste instructions into an agent app, test once, schedule it safely."),
               (COST_GUIDE, "How much does it cost to run an AI agent?", f"Monthly estimates for {len(_cost_rows)} everyday bots at official API prices, with the math shown."),
               (CLAW_GUIDE, "OpenClaw vs Hermes Agent: a beginner's guide", "What each open-source agent is, side-by-side comparison, how to pick, cost and safety tips."),
               (SAFE_GUIDE, "Is it safe to give an AI agent your email and calendar?", "Prompt injection, too much access, sending without review, and 8 rules that keep you in charge."),
@@ -3866,6 +4027,8 @@ F += ["## How to use Claude Cowork: setup, first task and safe settings", f"URL:
 F += ["## How to set up OpenClaw safely (Mac, Windows, Linux)", f"URL: {absu(u(OCSETUP_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(OCS_STEPS)] + [f"Q: {q} A: {a}" for q, a, _ in OCS_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('oc_start', 'oc_install', 'oc_sec', 'oc_pair', 'oc_tg', 'oc_what', 'oc_pi', 'oc_uninst', 'ms_oc')] + [""]
 F += ["## How to use ChatGPT Work: your first task, step by step", f"URL: {absu(u(WORK_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(WORK_STEPS)] + ["First task prompt:", WORK_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in WORK_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in WORK_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('work_page', 'work_learn', 'work_web', 'oai_work', 'oai_sched', 'oai_apps', 'oai_agent_gone')] + [""]
 F += ["## How to use Grok Bot: plans, setup and your first task", f"URL: {absu(u(GB_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(GB_STEPS)] + ["Lasting rule:", GB_RULE, "First task prompt:", GB_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in GB_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in GB_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('gb_over', 'gb_start', 'gb_bots', 'gb_apps', 'gb_skills', 'gb_appr', 'gb_vault', 'gb_mobile', 'gb_faq', 'gb_xsub', 'x_pricing')] + [""]
+F += ["## How to use ChatGPT Skydive: who gets it, setup and a safe first task", f"URL: {absu(u(SKY_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(SKY_STEPS)] + ["Ground rules:", SKY_RULE, "First task prompt:", SKY_PROMPT, "Plans:"] + [f"- {a}: {b} — {c}" for a, b, c in SKY_PLANS] + [f"Q: {q} A: {a}" for q, a, _ in SKY_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('sky_news', 'sky_help', 'sky_learn', 'sky_verge', 'gpt_price')] + [""]
+F += ["## How to use the new Gemini agent (free Agent tab)", f"URL: {absu(u(GA_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(GA_STEPS)] + ["Ground rule:", GA_RULE, "First errand prompt:", GA_PROMPT] + [f"Q: {q} A: {a}" for q, a, _ in GA_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('ga_blog',)] + [""]
 F += ["## Hermes Agent Telegram setup: chat with your agent from your phone", f"URL: {absu(u(TG_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(TG_STEPS)] + ["First job prompt:", TG_PROMPT, "Telegram commands:"] + [f"- {a}: {b}" for a, b in TG_CMDS] + [f"Q: {q} A: {a}" for q, a, _ in TG_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_tg', 'hm_gw', 'hm_qs', 'hm_cron', 'hm_sec', 'hm_portal')] + [""]
 F += ["## Hermes Agent Discord setup: the intent, the allowlist and the safety settings", f"URL: {absu(u(DC_GUIDE))}", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(DC_STEPS)] + ["First job prompt:", DC_PROMPT, "Fixes:"] + [f"- {a}: {b}" for a, b in DC_FIX] + [f"Q: {q} A: {a}" for q, a, _ in DC_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_dc', 'hm_gw', 'hm_sec', 'hm_qs', 'hm_cron', 'hm_dc_bug')] + [""]
 F += ["## Hermes Agent WhatsApp setup: safe steps and the ban risk", f"URL: {absu(u(WA_GUIDE))}", "Ban risk: the standard Hermes WhatsApp connection is an unofficial WhatsApp Web bridge (Baileys); WhatsApp's Help Center says linking an account to unofficial versions violates its Terms of Service and can lead to a temporary or permanent ban. Use a dedicated number, no bulk or cold messages; for a business use the official WhatsApp Business Cloud API (hermes whatsapp-cloud).", "Steps:"] + [f"{i+1}. {t}: {d}" for i, (t, d) in enumerate(WA_STEPS)] + ["First job prompt:", WA_PROMPT] + [f"Q: {q} A: {a}" for q, a, _ in WA_FAQ] + ["Sources:"] + [f"- {SRC[k][0]}: {SRC[k][1]}" for k in ('hm_wa', 'hm_wac', 'wa_unoff', 'wa_tban', 'hm_gw', 'hm_sec')] + [""]
