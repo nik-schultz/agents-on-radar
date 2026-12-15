@@ -1,0 +1,46 @@
+{
+ "slug": "ask-claude-to-build-a-phone-widget-that-keeps-itself-up-to-date",
+ "title": "Ask Claude to build a phone widget that keeps itself up to date",
+ "category": "work",
+ "source_date": "2026-12-14",
+ "summary": "Claude can now make a small live box for your phone's Home Screen from one sentence: your next meeting with what to know and a Join button, a countdown with what's left to do, or a tracker you tap. It can read from one app you connect and keeps refreshing on its own, about every 15 to 60 minutes, even when Claude is closed. It's a beta on the paid Pro, Max and Ultra plans.",
+ "what_the_bot_does": [
+  "Designs the widget from your description and shows you how it looks in each size.",
+  "Asks your permission before the widget uses an app you've connected (like your calendar), your location, a website, or Claude itself.",
+  "Keeps the widget updated in the background, usually every 15 to 60 minutes, even with the Claude app closed.",
+  "Changes it whenever you ask in the same chat, for example 'bigger text' or 'set the goal to 10'."
+ ],
+ "what_you_end_up_with": "A Home Screen widget that shows exactly the thing you check most, built without any code, that updates itself.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "claude", "note": "Beta on Pro, Max and Ultra; Claude app on iPhone or iPad with iOS 26.4 or later, or Android 12 or later (Claude changelog, Dec 14, 2026)"}
+ ],
+ "prompt": "Make me a Home Screen widget for my phone that shows [what I want to see, for example: my next meeting with 3 things to know and a Join button / a countdown to [date] with what's left to do: [list] / a tracker I tap each time I [drink a glass of water]].\nOnly read from [the one app it needs, for example my Google Calendar], nothing else. Before it uses any app, website or my location, tell me what it will read and wait for my OK.\nMake it easy to read at a glance, with words or symbols as well as colors.\nIt should only show information. It must not send, buy, delete or change anything.\nIf it doesn't need you (Claude) to think about anything to stay updated, build it so it doesn't ask you at all, to save my usage. If it does, tell me how often it will ask.",
+ "setup": [
+  "Update the Claude app on your phone. You need a Pro, Max or Ultra plan, and an iPhone or iPad on iOS 26.4 or later or an Android phone on Android 12 or later.",
+  "Start a normal chat (widgets can't be made in an incognito chat) and paste the prompt, or start from a ready-made template in Settings > Widgets in the Claude app.",
+  "If the widget needs an app, a website or your location, tap Allow in the Claude app.",
+  "On iPhone: open the Claude app once, touch and hold the Home Screen, tap Edit > Add Widget, choose Claude, swipe to Widgets, tap Add Widget, then tap Choose and pick yours.",
+  "Want a change? Ask in the same chat. A new version usually installs by itself; if the widget shows 'Update', tap it and allow the change.",
+  "Open the Claude app at least once a week. After about seven days without it, a widget that uses a connected app, Claude or your location stops getting new content."
+ ],
+ "watch_out": [
+  "It uses your plan's usage even when the app is closed. Each widget can ask Claude up to 30 times a day on each device, and past your limit it uses usage credits if you've turned them on (auto-reload can buy more). Delete widgets you stop using (Claude Help Center).",
+  "Things you enter in a widget (counts, streaks, lists) are saved only on that phone. They don't sync or go into your backups, and you lose them if you sign out, delete the app or move to a new phone (Claude Help Center).",
+  "Each widget can use only one connected app, most health and finance connectors aren't supported, and you can't share widgets yet (Claude, Dec 14, 2026). One user on X found a widget couldn't read his Apple Health data.",
+  "It's a beta and may not get the widget right on the first try. On iPhone, if Claude is missing from the Add Widget list, touch and hold the Claude icon and turn off 'Require Face ID' (Claude Help Center).",
+  "A widget can send what you type into it to a website or app you allowed. Only allow the one source it really needs."
+ ],
+ "sources": [
+  {"label": "Claude changelog (2026-12-14), 'Ask Claude for a Home Screen widget': in beta on Pro, Max and Ultra for iPhone, iPad and Android; after you allow access the widget can use a connector or websites and ask Claude even when the app is closed", "url": "https://claude.com/changelog/home-screen-widgets-from-claude", "kind": "official", "posted_at": "2026-12-14"},
+  {"label": "Claude, 'Make your own phone widgets with Claude' (2026-12-14): example prompts for a meeting-prep widget with a Join button, a launch countdown, store orders and a pickleball scoreboard; widgets refresh about every 15 to 60 minutes", "url": "https://claude.com/resources/articles/make-widgets", "kind": "official", "posted_at": "2026-12-14"},
+  {"label": "Claude Help Center, 'Make your own Home Screen widgets with Claude for iOS': how to add, change and delete a widget, what it can access, the 30-requests-a-day limit and where its data is saved", "url": "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios", "kind": "docs"},
+  {"label": "MacStories (Dec 15, 2026), Federico Viticci, 'A Closer Look at Claude's Personal Widgets for iOS': a day of testing, from a Mac Studio status monitor to a summarized RSS widget, all without writing code", "url": "https://www.macstories.net/ios/a-closer-look-at-claudes-personal-widgets-for-ios/", "kind": "article", "posted_at": "2026-12-15"},
+  {"label": "9to5Mac (Dec 14, 2026): Claude can now build custom iPhone Home Screen widgets", "url": "https://9to5mac.com/2026/12/14/claude-custom-iphone-home-screen-widgets/", "kind": "article", "posted_at": "2026-12-14"},
+  {"label": "Medium post by @adityanandaaa (Dec 15, 2026), 'I was curious about Claude's new iPhone widgets': a gym-recovery widget, rebuilt twice until it showed weekly training per muscle group right before a workout", "url": "https://adityanandaaa.medium.com/i-was-curious-about-claudes-new-iphone-widgets-68e62bfbd338", "kind": "article", "posted_at": "2026-12-15"},
+  {"label": "Hacker News: 'Make your own phone widgets with Claude' (28 points / 8 comments, measured 2026-12-15)", "url": "https://news.ycombinator.com/item?id=50900415", "kind": "hn", "stats": {"points": 28, "comments": 8}, "posted_at": "2026-12-15", "measured_at": "2026-12-15"},
+  {"label": "X post by @viticci (2026-12-14): built a better Reminders widget, an RSS widget that uses Claude to summarize what MacStories published, and a Mac Studio status monitor (402 likes / 22 replies / 39,725 views, measured 2026-12-15)", "url": "https://x.com/viticci/status/2132578950245183602", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2132578950245183602", "author": "@viticci", "url": "https://x.com/viticci/status/2132578950245183602", "posted_at": "2026-12-14", "likes": 402, "reposts": 11, "replies": 22, "bookmarks": 221, "views": 39725, "measured_at": "2026-12-15"},
+ "tags": ["widget", "Home Screen", "iPhone", "Android", "Claude", "no code", "meeting prep", "tracker", "countdown", "beginner build"]
+}

@@ -691,3 +691,29 @@ Top domains: x.com (176), youtube.com (96), news.ycombinator.com (62), reddit.co
 - Extended: add-an-ai-to-your-friends-group-chat-to-make-plans (+Product Hunt Dec 14 Filament 129 upvotes / 22 comments, +Instinct app 110 / 5, +TechCrunch Dec 10 Instinct app; + WhatsApp watch-out), hand-your-most-hated-chores-to-a-personal-agent (+Product Hunt weekly #1 Buffy by Freebuff 614 upvotes / 206 comments; + ad-supported watch-out), show-ai-your-screen-for-tech-help (+Product Hunt Nico 349 / 48, +HN 'Unbricking six Google WiFi pucks' 214 points / 98 comments, +Grok Bot 1.11.1 Point and Chat; + grok-bot tool), make-a-roblox-game-with-your-kid-by-describing-it (+Product Hunt Vibe Kids 107 / 21), team-of-agents-with-roles (+@vibecoderoliver Grok Bot works / Claude Duet reviews via a shared Drive folder, 30 likes / 27 replies / 823 views; + watch-out). New links this run: 21, of which 3 X (14%).
 - Refreshed: 86 X popularity blocks (84 tracked + the 2 new popularity posts, plus 1 extension post, in three get_posts_by_ids calls of 28/28/31, all returned) + 80 community stats (53 Hacker News via Algolia, 27 GitHub via API). Non-X share of new links + refreshed items: 98/187 = 52%.
 - Mentions/feedback of BotsDoThat: none found. X search Dec 11 18:00 UTC to now (botsdothat / "botsdothat.com" / "bots do that"): 1 post, unrelated (@mehul about home robots: "...navigate like this"; matched only loosely); HN Algolia "botsdothat" and "botsdothat.com": 0 (all time), "bots do that": nothing since Dec 11; web search: only our own pages; Reddit returned 403 to the box (web search only).
+## After midday trending (measured 2026-12-15)
+
+- Use cases: **174**; source links: **979**
+- X share of source links: **178/979 = 18%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **178/441 = 40%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **122**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 267
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 512 | 145 |
+| X | 178 | 105 |
+| YouTube | 97 | 67 |
+| Hacker News | 66 | 45 |
+| Reddit | 52 | 42 |
+| GitHub | 31 | 23 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 17 | 15 |
+
+Top domains: x.com (178), youtube.com (97), news.ycombinator.com (66), reddit.com (48), github.com (31), support.google.com (30), help.openai.com (29), google.com (26), support.claude.com (21), blog.google (18), producthunt.com (17), techcrunch.com (11)
+
+- Added this run: ask-claude-to-build-a-phone-widget-that-keeps-itself-up-to-date (9 sources, 1 X: Claude changelog 2026-12-14; Claude 'Make your own phone widgets' article; Claude Help Center iOS widgets; MacStories 2026-12-15 Viticci; 9to5Mac 2026-12-14; Medium @adityanandaaa 2026-12-15; HN 'Make your own phone widgets with Claude' 28 points / 8 comments; Product Hunt Dec 15 Claude Widgets #10, 122 upvotes / 4 comments; @viticci 402 likes / 11 reposts / 39,725 views, popularity); let-chatgpt-show-you-where-to-click-or-do-a-fiddly-computer-task-while-you-watch (9 sources, 1 X: OpenAI 'Meet Skydive' 2026-12-14; OpenAI Help Center 'Using Skydive on your Mac'; HN 'Skydive' 1,631 points / 1,403 comments; Business Insider 2026-12-15; TechRadar 2026-12-15; Reddit r/singularity u/ReadSeparate 854 upvotes as shown on a mirror; YouTube WhatAboutSaaS 2,921 views; Product Hunt Dec 15 Skydive in ChatGPT #9, 122 upvotes / 6 comments; @petergyang 133 likes / 15 reposts / 103,126 views, popularity). All measured 2026-12-15.
+- Extended (Gemini agent, Skydive, Claude widgets): catch-calendar-clashes-hiding-in-your-email (+Google blog Dec 14 Gemini agent, +HN 'Gemini Agent' 610 points / 304 comments, +9to5Google; + gemini tool, + watch-out), proactive-next-moves-bot (+Google blog, +HN; + gemini tool, + watch-out), have-your-bot-call-stores-to-check-if-something-is-in-stock (+Google blog 'Skip the hold music', +9to5Google; + calling-countries watch-out), book-a-car-service-by-letting-ai-call-the-shops (+Google blog, +9to5Google; + gemini tool), show-ai-your-screen-for-tech-help (+OpenAI Help Center Skydive 'Where do I turn on dark mode?', +Google blog Gemini Live screen share; + chatgpt tool, + watch-out), get-a-meeting-prep-brief-every-morning (+Claude widgets meeting-prep prompt, +XDA Dec 13 Duet Morning Brief). New links this run: 31, of which 2 X (6%).
+- Refreshed: 88 X popularity blocks (86 tracked + the 2 new popularity posts, three get_posts_by_ids calls of 30/30/28, all returned) + 86 community stats (58 Hacker News via Algolia, 28 GitHub via API). Non-X share of new links + refreshed items: 115/205 = 56%.
+- Mentions/feedback of BotsDoThat: none found. X search Dec 14 18:00 UTC to now (botsdothat / "botsdothat.com" / "bots do that"): 1 post, unrelated (@bugatsinho on SaaS pricing; loose match); HN Algolia "botsdothat" and "botsdothat.com": 0 (all time), "bots do that": nothing new; web search: only our own pages; Reddit returned 302/403 to the box (web search and a mirror only).

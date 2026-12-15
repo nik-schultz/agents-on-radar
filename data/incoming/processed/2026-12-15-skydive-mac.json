@@ -1,0 +1,47 @@
+{
+ "slug": "let-chatgpt-show-you-where-to-click-or-do-a-fiddly-computer-task-while-you-watch",
+ "title": "Let ChatGPT show you where to click, or do a fiddly computer task while you watch",
+ "category": "work",
+ "source_date": "2026-12-14",
+ "summary": "ChatGPT's new Skydive mode on the Mac can see your screen and click and type for you while you talk or type. Ask 'where do I turn on dark mode?' and it points to the switch; say 'do it for me' and it does. Early users have it tidying slides, editing videos, updating product listings and teaching them new apps. It needs the ChatGPT Mac app and a Pro plan or a Business Premium seat.",
+ "what_the_bot_does": [
+  "Watches a live view of your screen, once you allow it.",
+  "Points to or circles what to click, with notes drawn on your screen, when you just want to learn how.",
+  "Clicks, types and moves between apps for you when you ask it to do the job, and changes course if you change your mind halfway.",
+  "Pauses for your review before things like sending a message or permanently deleting files.",
+  "Stops the moment you move your mouse, click Stop, or press Esc twice."
+ ],
+ "what_you_end_up_with": "A fiddly job on your computer done, or learned, while you watched, without hunting through menus.",
+ "difficulty": "Medium",
+ "tools": [
+  {"id": "chatgpt", "note": "Skydive in the ChatGPT desktop app for Mac (macOS 26 or later): Pro 100, 200 or 500 outside the EEA, UK and Switzerland, or a Business Premium seat anywhere; not included with Plus; Windows 'soon' (OpenAI, Dec 14, 2026)"}
+ ],
+ "prompt": "I want help with [the task, for example: move the legend on this chart / resize every photo in this folder to 1200 pixels wide / turn on dark mode in this app].\nFirst, point to where things are on my screen and tell me the steps in plain words. Don't click anything yet.\nWhen I say 'go', do it one step at a time so I can follow.\nOnly use [the app or apps it needs]. Don't open my email, messages, banking or password manager.\nStop and ask me before you send, post, buy, delete or share anything, or if something looks different from what you expected.\nWhen you're done, tell me exactly what you changed.",
+ "setup": [
+  "Update the ChatGPT app for Mac, then quit and reopen it. Look for Skydive next to your profile at the bottom of the sidebar.",
+  "When asked, allow Screen Recording so it can see your screen, then turn on the switch for Skydive under Accessibility (or Device Control and Data Access) so it can click and type. Microphone access is only needed if you want to talk to it.",
+  "Pick a keyboard shortcut you don't use for anything else (Control + Space is the default).",
+  "Open Settings > Integrations > Skydive: add custom instructions like 'Always ask before sending anything' and choose a slower mouse speed so you can follow along.",
+  "Close windows you don't want it to see (email, bank, private chats), open the app you need, start Skydive and say or paste the prompt.",
+  "To stop at any time, click Stop, press Esc twice, or just move your mouse to take over."
+ ],
+ "watch_out": [
+  "It uses your ChatGPT and Codex allowance while it acts or listens: about 5 hours a week on Pro 100 if you spent the whole allowance on Skydive (OpenAI). Early users warn it eats limits fast, so mute the microphone when you aren't talking to it (OpenAI Help Center; Business Insider, Dec 15, 2026).",
+  "Fast also means fast mistakes. Matt Shumer said it often makes silly mistakes or takes the slow road (Business Insider, Dec 15, 2026). Watch it, especially before it sends or shares anything.",
+  "It sees your whole screen. OpenAI says it never stores screen video or microphone audio, but may keep a transcript, a text summary of what was on screen and a record of its actions if a safety check flags something (OpenAI, Dec 14, 2026).",
+  "On macOS 27.3 the click-and-type permission may show up as 'System & App Protection Override' instead of Accessibility (AppleScoop, Dec 14, 2026).",
+  "Not on the Plus plan or on Windows yet. Upgrading your plan doesn't help on a Windows PC (OpenAI Help Center)."
+ ],
+ "sources": [
+  {"label": "OpenAI (2026-12-14), 'Meet Skydive': tell ChatGPT on your Mac what you want by voice or typing and watch it click, type and navigate your apps; it can circle where to click to teach you a tool, pauses before sending messages or deleting files, and you take over by moving your mouse", "url": "https://openai.com/index/meet-skydive/", "kind": "official", "posted_at": "2026-12-14"},
+  {"label": "OpenAI Help Center, 'Using Skydive on your Mac': plans, macOS 26 requirement, the Screen Recording and Accessibility permissions, the keyboard shortcut, custom instructions and action speed; 'Where do I turn on dark mode?' example", "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac", "kind": "docs"},
+  {"label": "Hacker News: 'Skydive' (1,630 points / 1,399 comments, measured 2026-12-15), with commenters pointing to accessibility as the biggest win and privacy as the worry", "url": "https://news.ycombinator.com/item?id=50895017", "kind": "hn", "stats": {"points": 1630, "comments": 1399}, "posted_at": "2026-12-14", "measured_at": "2026-12-15"},
+  {"label": "Business Insider (Dec 15, 2026): first reactions to Skydive, from 'game-changer' to warnings that it makes mistakes quickly and that listening eats usage limits", "url": "https://www.businessinsider.com/openai-skydive-chatgpt-reactions-iron-man-memes-praise-warnings-2026-12", "kind": "article", "posted_at": "2026-12-15"},
+  {"label": "TechRadar (Dec 15, 2026): how Skydive works and what early Reddit users said, including using on-screen notes to learn a new skill in Photoshop", "url": "https://www.techradar.com/ai-platforms-assistants/chatgpt/it-responds-to-commands-faster-than-a-human-with-a-mouse-could-openais-new-skydive-ai-can-control-your-computer-in-real-time-and-its-blowing-peoples-minds", "kind": "article", "posted_at": "2026-12-15"},
+  {"label": "Reddit r/singularity, u/ReadSeparate (2026-12-14): asked Skydive to start and play a Rome: Total War campaign, then had it trim, compress and upload the video and write the post (854 upvotes as shown on a Reddit mirror, checked 2026-12-15)", "url": "https://www.reddit.com/r/singularity/comments/1yl2rsv/chatgpt_skydive_doing_the_craziest_shit_ive_ever/", "kind": "reddit", "posted_at": "2026-12-14"},
+  {"label": "YouTube: 'ChatGPT Skydive Took Over My Mac (Unscripted First Test)' by WhatAboutSaaS (2026-12-14): updating titles, descriptions and links on draft product reviews, with approvals and first impressions (2,921 views, measured 2026-12-15)", "url": "https://www.youtube.com/watch?v=dRMOgEB-HiA", "kind": "youtube", "stats": {"views": 2921}, "posted_at": "2026-12-14", "measured_at": "2026-12-15"},
+  {"label": "X post by @petergyang (2026-12-14): a video testing Skydive on drawing, data and games, hands free (133 likes / 17 replies / 103,126 views, measured 2026-12-15)", "url": "https://x.com/petergyang/status/2132615087185891720", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2132615087185891720", "author": "@petergyang", "url": "https://x.com/petergyang/status/2132615087185891720", "posted_at": "2026-12-14", "likes": 133, "reposts": 15, "replies": 17, "bookmarks": 33, "views": 103126, "measured_at": "2026-12-15"},
+ "tags": ["Skydive", "ChatGPT", "Mac", "computer use", "voice", "learn an app", "accessibility", "screen"]
+}
