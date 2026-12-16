@@ -804,3 +804,5 @@ html[data-page="today"] main>.wrap{max-width:920px}
 .arch-list li{line-height:1.45}
 .arch-list time{color:var(--muted,#8a93a6);font-size:.9em}
 .arch-list li:target{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+/* inline code: let long paths/identifiers wrap on narrow screens instead of being clipped (2026-12-16 site health) */
+code{overflow-wrap:anywhere}
