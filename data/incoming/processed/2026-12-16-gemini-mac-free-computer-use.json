@@ -1,0 +1,52 @@
+{
+ "slug": "let-gemini-do-a-boring-computer-job-on-your-mac-in-the-background-for-free",
+ "title": "Let Gemini do a boring computer job on your Mac in the background, for free",
+ "category": "work",
+ "source_date": "2026-12-15",
+ "summary": "The free Gemini app for Mac can now click, type and fill in forms across your files, apps and websites for you, in its own hidden window, so you can keep using your computer. Hand it chores like batch-editing a folder of photos, copying details from a PDF into a web form, or turning promised follow-ups in your texts and emails into Reminders. You watch a live preview and can stop it with one click. Free for personal Google accounts (18+) in English in the US, India, Japan and Korea.",
+ "what_the_bot_does": [
+  "Opens a separate virtual screen on your Mac, so your own screen and mouse stay free.",
+  "Clicks, types, scrolls and goes through menus in the apps you allow, and can carry information from one app to another.",
+  "Asks before it uses an app for the first time, and before sensitive steps.",
+  "Tries to make a backup copy of files before it changes them (kept for 24 hours), if you turn backups on.",
+  "Shows its progress live in the chat and stops when you click Stop task."
+ ],
+ "what_you_end_up_with": "A dull job of dozens of clicks done while you got on with something else, ready for you to check.",
+ "difficulty": "Medium",
+ "tools": [
+  {"id": "gemini", "note": "Computer use in the Gemini app for Mac: free from Dec 15, 2026 for personal Google accounts (18+) in English in the US, India, Japan and Korea (paid plans only since Nov 19); Apple silicon Mac with macOS Sequoia 15 or later; not for work or school accounts. Apple Mail, Notes, Reminders, Calendar and Messages connections: US first"}
+ ],
+ "prompt": "@Computer use\nPlease do this job for me: [the job, for example: resize every photo in my 'Trip 2026' folder to 2000 pixels wide and save the copies in a new folder called 'Trip small' / copy the name, address and order number from the PDF in Downloads into the return form that's open in Safari].\nOnly use these apps: [app names]. Don't open my email, messages, bank, password manager or any other app.\nDon't delete, move or overwrite my originals. Work on copies.\nStop before you submit, send, buy, post or share anything, and leave it on screen for me to check.\nIf a login, a code or anything unexpected comes up, stop and ask me.\nWhen you're done, list exactly what you changed and where the new files are.",
+ "setup": [
+  "Download the Gemini app for Mac from gemini.google/desktop (or update it from the Gemini menu with Check for Updates). Sign in with your personal Google account.",
+  "Open Gemini Settings (Command + comma), click Computer use and turn on 'Allow Gemini to work with your Mac'. Turn on Accessibility and Screen & System Audio Recording when your Mac asks.",
+  "In the same screen, turn on 'Use on-demand file backups', and add apps you never want it to touch (bank, password manager, email) under Blocked apps.",
+  "Start small: below the chat box click Task, type @Computer use and paste the prompt with one low-risk job, like resizing copies of a few photos.",
+  "When it asks to use an app, choose 'Allow once' at first rather than 'Always allow'.",
+  "Watch the live preview (click Full screen for a bigger view) and click Stop task the moment it goes wrong. Check the result before you submit or send anything yourself."
+ ],
+ "watch_out": [
+  "It can see and use whatever you're logged into in the apps you allow, and it can read sign-in codes that pop up in Messages or other apps (Google's Gemini Help page). Block your bank, password manager and email unless the job really needs them.",
+  "Something on screen in one app (a web page or an email) can trick it into doing things in another app you allowed (Google's Gemini Help page). Give it only the apps the job needs.",
+  "Backups aren't guaranteed, and some actions can't be undone in the app itself (Google's Gemini Help page). Work on copies of important files.",
+  "Letting it use code editors or developer tools can let it run commands or change files more broadly (Google's Gemini Help page). Beginners should leave those blocked.",
+  "Google hasn't published a separate limit for free computer-use runs; paid plans raise the general Gemini usage allowance (omidsaffari.com, Dec 15, 2026). Long jobs may stop partway.",
+  "Not every reader trusts it: early MacRumors commenters called it 'spyware' or asked what happens if it deletes the wrong file or contacts the wrong person (MacRumors, Dec 15, 2026). If that's you, try it on a spare user account on your Mac first.",
+  "Using a bot in some third-party apps may break that app's terms of service; that's on you, not Google (Google's Gemini Help page)."
+ ],
+ "sources": [
+  {"label": "Gemini Apps release notes (2026-12-15), 'Try computer use in the Gemini app for Mac for free': handles repetitive work across local files, desktop apps and the web in its own virtual display so your screen and cursor stay free; you choose the apps, watch live, stop in one click and confirm sensitive actions; free in English for personal accounts (18+) in the US, India, Japan and Korea; plus Apple Mail, Notes, Reminders, Calendar and Messages connections in the US", "url": "https://gemini.google/release-notes/", "kind": "official", "posted_at": "2026-12-15"},
+  {"label": "Gemini Apps Help, 'Use Gemini to work with apps on your Mac': turning on Computer use, Allowed and Blocked apps, Task + @Computer use, Stop task, on-demand backups kept 24 hours, and the risks (logged-in apps, sign-in codes, on-screen tricks, irreversible actions)", "url": "https://support.google.com/gemini/answer/18956635?hl=en", "kind": "docs"},
+  {"label": "Google blog (2026-11-19), 'Let Gemini tackle repetitive chores on your Mac': the original launch for paid plans; requires an Apple silicon Mac running macOS Sequoia 15.0 or later", "url": "https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/", "kind": "official", "posted_at": "2026-11-19"},
+  {"label": "9to5Google (Dec 15, 2026), Abner Li: Gemini for Mac connects to Apple Calendar, Mail, Messages, Notes and Reminders (asks before anything is sent or saved) as computer use goes free; examples include batch-editing portraits and pulling promised follow-ups from texts and emails into Reminders", "url": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail/", "kind": "article", "posted_at": "2026-12-15"},
+  {"label": "The Verge (Dec 15, 2026), 'Gemini's computer use is now free on Mac': works in a background window with a live preview in your chat; free a day after OpenAI's paid Skydive launch", "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free", "kind": "article", "posted_at": "2026-12-15"},
+  {"label": "MacRumors (Dec 15, 2026), 'Gemini's Mac Computer Use Feature is Now Free', with reader comments split between 'will try it out' and privacy and mistake worries", "url": "https://www.macrumors.com/2026/12/15/gemini-mac-computer-use-free/", "kind": "article", "posted_at": "2026-12-15"},
+  {"label": "omidsaffari.com (updated 2026-12-15), 'Gemini Computer Use on Mac: Setup, Controls and Prompts': step-by-step setup, the Mac requirements (Apple silicon, macOS 15+, 8 GB memory), ready-made prompts that name where Gemini should stop, and no published free-run limit", "url": "https://omidsaffari.com/blog/gemini-computer-use-mac", "kind": "article", "posted_at": "2026-12-15"},
+  {"label": "YouTube: 'Gemini Now Uses Your Mac For You' by Simply AI (2026-11-19), a first look at computer use on the Mac (119 views, measured 2026-12-16)", "url": "https://www.youtube.com/watch?v=McuASZBOlHI", "kind": "youtube", "stats": {"views": 119}, "posted_at": "2026-11-19", "measured_at": "2026-12-16"},
+  {"label": "Hacker News: 'Computer use in the Gemini app for Mac for free' (1 point / 0 comments, measured 2026-12-16)", "url": "https://news.ycombinator.com/item?id=50910738", "kind": "hn", "stats": {"points": 1, "comments": 0}, "posted_at": "2026-12-15", "measured_at": "2026-12-16"},
+  {"label": "X post by @GeminiApp (2026-12-16): 'Computer use is now free of charge. Hand off clicking, typing, and form-filling across your files, apps, and the web... It runs in the background, so your screen stays free.' (1,677 likes / 88 reposts / 104 replies / 135,083 views, measured 2026-12-16)", "url": "https://x.com/GeminiApp/status/2133238511910396355", "kind": "x"},
+  {"label": "X post by @joshwoodward, Google's Gemini app lead (2026-12-16): 'New and free: Gemini for Mac updates', free computer use plus Apple Mail, Notes, Reminders, Calendar and Messages connectors in the US (350 likes / 48 replies / 24,779 views, measured 2026-12-16)", "url": "https://x.com/joshwoodward/status/2133241778568577363", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2133238511910396355", "author": "@GeminiApp", "url": "https://x.com/GeminiApp/status/2133238511910396355", "posted_at": "2026-12-16", "likes": 1677, "reposts": 88, "replies": 104, "bookmarks": 547, "views": 135083, "measured_at": "2026-12-16"},
+ "tags": ["computer use", "Mac", "Gemini", "free", "background", "photos", "forms", "Apple Reminders", "Apple Mail", "files", "beginner"]
+}

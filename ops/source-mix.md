@@ -717,3 +717,30 @@ Top domains: x.com (178), youtube.com (97), news.ycombinator.com (66), reddit.co
 - Extended (Gemini agent, Skydive, Claude widgets): catch-calendar-clashes-hiding-in-your-email (+Google blog Dec 14 Gemini agent, +HN 'Gemini Agent' 610 points / 304 comments, +9to5Google; + gemini tool, + watch-out), proactive-next-moves-bot (+Google blog, +HN; + gemini tool, + watch-out), have-your-bot-call-stores-to-check-if-something-is-in-stock (+Google blog 'Skip the hold music', +9to5Google; + calling-countries watch-out), book-a-car-service-by-letting-ai-call-the-shops (+Google blog, +9to5Google; + gemini tool), show-ai-your-screen-for-tech-help (+OpenAI Help Center Skydive 'Where do I turn on dark mode?', +Google blog Gemini Live screen share; + chatgpt tool, + watch-out), get-a-meeting-prep-brief-every-morning (+Claude widgets meeting-prep prompt, +XDA Dec 13 Duet Morning Brief). New links this run: 31, of which 2 X (6%).
 - Refreshed: 88 X popularity blocks (86 tracked + the 2 new popularity posts, three get_posts_by_ids calls of 30/30/28, all returned) + 86 community stats (58 Hacker News via Algolia, 28 GitHub via API). Non-X share of new links + refreshed items: 115/205 = 56%.
 - Mentions/feedback of BotsDoThat: none found. X search Dec 14 18:00 UTC to now (botsdothat / "botsdothat.com" / "bots do that"): 1 post, unrelated (@bugatsinho on SaaS pricing; loose match); HN Algolia "botsdothat" and "botsdothat.com": 0 (all time), "bots do that": nothing new; web search: only our own pages; Reddit returned 302/403 to the box (web search and a mirror only).
+
+## After midday trending (measured 2026-12-16)
+
+- Use cases: **176**; source links: **1006**
+- X share of source links: **182/1006 = 18%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **182/452 = 40%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **124**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 273
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 528 | 148 |
+| X | 182 | 107 |
+| YouTube | 99 | 68 |
+| Hacker News | 68 | 46 |
+| Reddit | 55 | 44 |
+| GitHub | 31 | 23 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 17 | 15 |
+
+Top domains: x.com (182), youtube.com (99), news.ycombinator.com (68), reddit.com (51), help.openai.com (32), support.google.com (31), github.com (31), google.com (26), support.claude.com (21), blog.google (19), producthunt.com (17), theverge.com (13)
+
+- Added this run: have-your-bot-email-a-few-people-for-you-and-bring-back-the-answers (10 sources, 2 X: ChatGPT release notes 2026-12-15; OpenAI Help Center 'Set up and use your dot's email'; 9to5Mac 2026-12-15; The Verge 2026-12-15; Notebookcheck 2026-12-16; Reddit r/OpenAI no-draft venue email (no score shown); Reddit r/ChatGPT 'I had no idea that Chatgpt could send emails for you' 3 points / 29 comments as shown; OpenAI Developer Community 'Email for Dots' 913 views / 5 posts; @ChatGPT 7,286 likes / 523 reposts / 1,015,111 views, popularity; @ChatGPT examples 256 likes / 69,423 views); let-gemini-do-a-boring-computer-job-on-your-mac-in-the-background-for-free (11 sources, 2 X: Gemini release notes 2026-12-15; Gemini Apps Help 'Use Gemini to work with apps on your Mac'; Google blog 2026-11-19; 9to5Google, The Verge, MacRumors 2026-12-15; omidsaffari.com guide; YouTube Simply AI 119 views; HN 1 point / 0 comments; @GeminiApp 1,677 likes / 88 reposts / 135,083 views, popularity; @joshwoodward 350 likes / 24,779 views). All measured 2026-12-16.
+- Extended: give-your-agent-its-own-email-address (+ChatGPT release notes Dec 15, +YouTube Josh Pocock Dotmail 1,278 views; dots tool note now Plus + email others), let-ai-send-emails-for-you (+release notes, +Reddit r/OpenAI; + chatgpt-dots tool, + per-app permission watch-out), let-chatgpt-show-you-where-to-click-or-do-a-fiddly-computer-task-while-you-watch (+The Verge free Gemini computer use, +HN 'Opensky' 205 points / 62 comments; + gemini tool, + open-source-copies watch-out), hand-a-clunky-web-form-to-an-agent (+Gemini release notes; + gemini tool, + stop-before-submit watch-out), keep-one-to-do-list-that-builds-itself-from-your-email-chats-and-meetings (+9to5Google Apple apps connectors; + gemini tool). New links this run: 27, of which 4 X (15%).
+- Refreshed: 90 X popularity blocks (88 tracked + the 2 new popularity posts; the 2 other new X source posts were measured in the same calls; three get_posts_by_ids calls of 30/30/32, all returned) + 89 community stats (61 Hacker News via Algolia, 28 GitHub via API). Non-X share of new links + refreshed items: 112/206 = 54%.
+- Mentions/feedback of BotsDoThat: none found. X search Dec 15 18:00 UTC to now (botsdothat / "botsdothat.com" / "bots do that"): 3 posts, all unrelated replies using the phrase "bots do that"; HN Algolia "botsdothat" and "botsdothat.com": 0, "bots do that": nothing relevant since Dec 14; web search: only our own pages; Reddit search JSON returned 403 to the box (web search only).
