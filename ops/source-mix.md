@@ -744,3 +744,31 @@ Top domains: x.com (182), youtube.com (99), news.ycombinator.com (68), reddit.co
 - Extended: give-your-agent-its-own-email-address (+ChatGPT release notes Dec 15, +YouTube Josh Pocock Dotmail 1,278 views; dots tool note now Plus + email others), let-ai-send-emails-for-you (+release notes, +Reddit r/OpenAI; + chatgpt-dots tool, + per-app permission watch-out), let-chatgpt-show-you-where-to-click-or-do-a-fiddly-computer-task-while-you-watch (+The Verge free Gemini computer use, +HN 'Opensky' 205 points / 62 comments; + gemini tool, + open-source-copies watch-out), hand-a-clunky-web-form-to-an-agent (+Gemini release notes; + gemini tool, + stop-before-submit watch-out), keep-one-to-do-list-that-builds-itself-from-your-email-chats-and-meetings (+9to5Google Apple apps connectors; + gemini tool). New links this run: 27, of which 4 X (15%).
 - Refreshed: 90 X popularity blocks (88 tracked + the 2 new popularity posts; the 2 other new X source posts were measured in the same calls; three get_posts_by_ids calls of 30/30/32, all returned) + 89 community stats (61 Hacker News via Algolia, 28 GitHub via API). Non-X share of new links + refreshed items: 112/206 = 54%.
 - Mentions/feedback of BotsDoThat: none found. X search Dec 15 18:00 UTC to now (botsdothat / "botsdothat.com" / "bots do that"): 3 posts, all unrelated replies using the phrase "bots do that"; HN Algolia "botsdothat" and "botsdothat.com": 0, "bots do that": nothing relevant since Dec 14; web search: only our own pages; Reddit search JSON returned 403 to the box (web search only).
+
+## After midday trending (measured 2026-12-17)
+
+- Use cases: **178**; source links: **1033**
+- X share of source links: **186/1033 = 18%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **186/463 = 40%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **127**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 279
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 544 | 150 |
+| X | 186 | 109 |
+| YouTube | 101 | 69 |
+| Hacker News | 72 | 48 |
+| Reddit | 55 | 44 |
+| GitHub | 32 | 24 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 17 | 15 |
+
+Top domains: x.com (186), youtube.com (101), news.ycombinator.com (72), reddit.com (51), help.openai.com (33), github.com (32), support.google.com (31), google.com (26), support.claude.com (21), blog.google (19), producthunt.com (17), theverge.com (13)
+
+
+- Added this run: have-your-bot-tell-you-when-youre-due-for-a-haircut-or-checkup-and-offer-to-book-it (9 sources, 2 X: NAVER Bird press release 2026-12-16; EDAILY Bird review 2026-12-16; Chosun Biz Bird review 2026-12-16; Google Gemini agent overview; 9to5Google 2026-12-16; Wajo reminders page; HN 'Gemini Agent' 634 points / 325 comments; @negligible_cap 130 likes / 5 reposts / 10,310 views, popularity; @millenialmetfan 0 likes / 65 views); let-a-parent-who-finds-apps-hard-just-say-what-they-want-and-have-ai-do-it (8 sources, 1 X: @gauravkheterpal 1,623 likes / 128 reposts / 114,078 views, popularity; CNBC TV18 2026-12-17; Aju Press Memento Click 2026-12-17; OpenAI 'Meet Skydive'; OpenAI Help Center; YouTube Shane Hummus 12,408 views; HN 'Skydive' 1,695 points / 1,477 comments; Business Insider 2026-12-15). All measured 2026-12-17.
+- Extended: build-a-small-app-by-describing-it (+HN 'Show HN: I'm 80 and built a wisdom playground with AI' 453 points / 129 comments, +Medium 'Nine months... nothing that works', +HN 22 / 19; + 'don't take done on trust' watch-out), find-an-apartment-that-fits-your-list (+DEV Community Gabriel Branquinho pass/fail method, +GitHub projetos-muse 0 stars; + meta-muse tool, + pass/fail watch-out), set-up-a-talk-to-it-bot-for-a-parent-who-finds-typing-hard (+CNBC TV18; + pointer to the new hands-on entry), call-and-book-by-phone (+Gemini agent overview, +9to5Google Dec 16; + gemini tool), let-chatgpt-show-you-where-to-click-or-do-a-fiddly-computer-task-while-you-watch (+@gauravkheterpal, +YouTube Shane Hummus 12,408 views). New links this run: 27, of which 4 X (15%).
+- Refreshed: 92 X popularity blocks (90 tracked, three get_posts_by_ids calls of 30/30/30, all returned, + the 2 new popularity posts) + 89 community stats (61 Hacker News via Algolia, 2 of them on a retry after a timeout/SSL error; 28 GitHub via API, commutescout on a retry). Non-X share of new links + refreshed items: 112/208 = 54%.
+- Mentions/feedback of BotsDoThat: none found. X search Dec 16 18:00 UTC to now (botsdothat / "botsdothat.com" / "bots do that"): 3 posts, all unrelated replies using the phrase "bots do that"; HN Algolia "botsdothat": 0; web search: only our own pages; Reddit JSON and old.reddit returned 403 to the box (web search only).

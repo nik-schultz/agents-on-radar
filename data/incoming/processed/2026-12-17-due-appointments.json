@@ -1,0 +1,51 @@
+{
+ "slug": "have-your-bot-tell-you-when-youre-due-for-a-haircut-or-checkup-and-offer-to-book-it",
+ "title": "Have your bot tell you when you're due for a haircut or checkup, and offer to book it",
+ "category": "travel",
+ "source_date": "2026-12-16",
+ "summary": "Give your AI agent a short list of the things you book again and again (a haircut every six weeks, a dental cleaning every six months, the dog's yearly vet visit). Once a week it checks the list, tells you what's coming due, offers a few times that fit your calendar, and only books after you say yes. Korea's new Naver Bird agent does exactly this for salon visits, and the free Gemini agent can run it on a schedule and phone the place in the US, Canada and Australia.",
+ "what_the_bot_does": [
+  "Keeps a list of your regular appointments: the place, how often you go and when you last went.",
+  "Checks the list once a week on a schedule and works out what's due in the next two weeks.",
+  "Looks at your calendar and suggests two or three times you're free.",
+  "Waits for you to pick a time, then books it online or by phone, adds it to your calendar with the address, and reminds you the day before.",
+  "Updates 'last visit' after each appointment, so the next nudge comes at the right time."
+ ],
+ "what_you_end_up_with": "No more realising your hair, teeth or dog are overdue: a weekly heads-up with times ready to approve, and appointments that land on your calendar.",
+ "difficulty": "Easy",
+ "tools": [
+  {"id": "gemini", "note": "Free Gemini agent tab (US, Canada, Australia, South Korea): scheduled tasks you can see in Activity, Gmail and Calendar built in, and it can call local businesses in the US, Canada and Australia; it asks before sending messages or buying"},
+  {"id": "meta-muse", "note": "Can call businesses and fill in booking forms; asks before it books or pays"},
+  {"id": "grok-bot", "note": "Routines run on a schedule; it can call places from your own number after you approve each call"}
+ ],
+ "prompt": "Please keep a list of my regular appointments and remind me when each one is coming due:\n- [Haircut at Marco's Barbershop, 12 Main St, every 6 weeks, last visit Nov 20]\n- [Dental cleaning at Bright Smile Dental, every 6 months, last visit Jun 12]\n- [Vet check-up for Biscuit at Oak Vet Clinic, once a year, last visit Jan 8]\n\nEvery [Monday at 8 am], check the list. If anything is due in the next 2 weeks, tell me what's due and suggest 2-3 times that fit my calendar. I'm usually free [weekday evenings after 5:30 and Saturday mornings].\nDon't book, call or message anyone until I say yes to one specific time.\nWhen I say yes, book it the way that place takes bookings (their website or a phone call), add it to my calendar with the address, and remind me the day before.\nAfter each appointment, change 'last visit' to that date. If I tell you I moved or cancelled one, update the list.\nIf a booking asks for a card, a deposit, a sign-in or anything you're not sure about, stop and ask me. Don't add extra services I didn't ask for.",
+ "setup": [
+  "Write down your regular appointments with the place, how often you go and roughly when you last went. Three is plenty to start.",
+  "Open your agent. In the Gemini app, tap the Agent tab (free in the US, Canada, Australia and South Korea); in Muse or Grok Bot, start a new chat.",
+  "Paste the prompt with your list and your usual free times, and say yes when it asks to see your calendar.",
+  "Say 'Run the check once now and show me what you'd suggest' before you let it run every week.",
+  "When it offers times, reply with just the one you want, like 'Book Saturday 10 am'. Check the calendar entry it makes.",
+  "After a few weeks, add more things that repeat: car service, eye test, flu shot, filter changes."
+ ],
+ "watch_out": [
+  "Phone booking only works in some countries: Google says the Gemini agent can call local businesses in the US, Canada and Australia. Naver's Bird couldn't phone a restaurant at launch and just gave the number (Chosun Biz, Dec 16, 2026). Elsewhere, ask for the place's booking link or number instead.",
+  "Give it the exact name of the place and how you usually book. A reviewer's Bird first said it couldn't see an existing reservation until he named the shop, then found it and moved it (EDAILY, Dec 16, 2026).",
+  "Check what actually got booked. One X user said his car shop's own booking AI kept pushing a $200 'diagnostics' appointment when he only wanted an oil change (X, Dec 9, 2026). Your prompt should say 'don't add extra services'.",
+  "Keep health details out of the list. 'Dental cleaning every 6 months' is enough; the bot doesn't need your medical history to book.",
+  "A weekly check uses a little of your plan's allowance each time. Once a week is plenty for things that repeat every few weeks or months."
+ ],
+ "sources": [
+  {"label": "NAVER press release (2026-12-16), 'NAVER Launches Everyday AI Agent Bird': 'if a user visits a hair salon every two months, Bird proactively suggests booking an appointment when their next visit is due', checks slots at the regular salon, books after approval, adds it to the calendar and suggests a route on the day; payments, bookings and logins always need the user's final approval", "url": "https://www.navercorp.com/en/media/pressReleasesDetail?seq=10035011", "kind": "official", "posted_at": "2026-12-16"},
+  {"label": "EDAILY (Dec 16, 2026), hands-on review of Naver's Bird, 'From rescheduling appointments to grocery shopping': it found the reviewer's reservation once he named the shop, then moved it to an open slot on Dec 24; slow at times", "url": "https://en.edaily.co.kr/news/eda202612165653/", "kind": "article", "posted_at": "2026-12-16"},
+  {"label": "Chosun Biz (Dec 16, 2026, Korean), Bird hands-on: bookings and shopping worked well; it would not phone a restaurant to book a quiet room and gave the number and what to say instead", "url": "https://biz.chosun.com/it-science/ict/2026/12/16/VLRXU4SKAVHIXFV7AVVLIITP4A/", "kind": "article", "posted_at": "2026-12-16"},
+  {"label": "Google, Gemini agent overview: proactive morning brief and nudges, works with Gmail, Calendar and Drive, can call local businesses in the U.S., Canada and Australia, and doesn't complete actions without asking", "url": "https://gemini.google/overview/agent/", "kind": "docs"},
+  {"label": "9to5Google (Dec 16, 2026), 'Gemini agent is widely rolling out in 4 countries for free': an Activity view shows Tasks and what's Scheduled; it can browse and make calls (in the US); nudges include spotting an unfinished to-do; you approve messages and purchases", "url": "https://9to5google.com/2026/12/16/gemini-agent-rollout/", "kind": "article", "posted_at": "2026-12-16"},
+  {"label": "Wajo, 'Set reminders and book appointments, all by text' (checked 2026-12-17): example 'Remind me every Sunday night to plan my week, and book my next dentist cleaning'; it calls the office, books a time you're free and adds it to your calendar", "url": "https://wajo.ai/join-wajo/reminders", "kind": "official"},
+  {"label": "Hacker News: 'Gemini Agent' (634 points / 325 comments, measured 2026-12-17)", "url": "https://news.ycombinator.com/item?id=50893169", "kind": "hn", "stats": {"points": 634, "comments": 325}, "posted_at": "2026-12-14", "measured_at": "2026-12-17"},
+  {"label": "X post by @negligible_cap (2026-12-14): 'Using the new Gemini agent with Neon to book my haircut', with a video (130 likes / 5 reposts / 10,310 views, measured 2026-12-17)", "url": "https://x.com/negligible_cap/status/2132529857997443151", "kind": "x"},
+  {"label": "X post by @millenialmetfan (2026-12-09): his oil-change shop now books through an AI agent that 'tries to book you a $200 appointment for \"diagnostics\"' (0 likes / 65 views, measured 2026-12-17)", "url": "https://x.com/millenialmetfan/status/2130806751981187546", "kind": "x"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2132529857997443151", "author": "@negligible_cap", "url": "https://x.com/negligible_cap/status/2132529857997443151", "posted_at": "2026-12-14", "likes": 130, "reposts": 5, "replies": 2, "bookmarks": 9, "views": 10310, "measured_at": "2026-12-17"},
+ "tags": ["appointments", "haircut", "dentist", "vet", "reminders", "schedule", "calendar", "phone calls", "Gemini agent", "Naver Bird", "beginner"],
+ "seo_title": "AI that reminds you when you're due and books it"
+}

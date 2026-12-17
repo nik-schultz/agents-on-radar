@@ -1,0 +1,51 @@
+{
+ "slug": "let-a-parent-who-finds-apps-hard-just-say-what-they-want-and-have-ai-do-it",
+ "title": "Let a parent who finds apps hard just say what they want, and have AI do it on the computer",
+ "category": "family",
+ "source_date": "2026-12-16",
+ "summary": "New 'computer use' assistants can click and type in apps for you while you just talk. One son says his 82-year-old bedridden mother now says 'Call Jyoti on WhatsApp' or 'Order my oats from Amazon' in Hindi, and ChatGPT's Skydive does it, so she no longer waits for someone to help. You set it up once on their Mac, sign in to the apps they use, and add house rules so it asks before it calls someone new or buys anything.",
+ "what_the_bot_does": [
+  "Listens when your parent speaks a request, like calling a family member, reordering something they buy often, or playing a favourite video.",
+  "Opens the right app on the computer and clicks and types through it for them.",
+  "Says what it's about to do and waits for a yes before it calls someone new, sends a message or buys anything.",
+  "Stays away from banking, passwords and settings, because your house rules tell it to.",
+  "Stops the moment they say stop, press Esc twice or move the mouse."
+ ],
+ "what_you_end_up_with": "A parent who can make a video call, reorder the usual or put on their programme by asking out loud, without waiting for you or fighting with small buttons.",
+ "difficulty": "Medium",
+ "tools": [
+  {"id": "chatgpt", "note": "Skydive in the ChatGPT desktop app for Mac (macOS 26 or later), by voice or typing: Pro 100, 200 or 500 outside the EEA, UK and Switzerland, or a Business Premium seat anywhere; not included with Plus; Windows 'soon' (OpenAI, Dec 14, 2026)"},
+  {"id": "gemini", "note": "Free alternative for typed requests: computer use in the Gemini app for Mac (personal accounts 18+, English, US, India, Japan, Korea) works in a hidden window; Google doesn't describe voice control for it"}
+ ],
+ "prompt": "You're helping [Mom], who is [82] and finds apps hard to use. She will talk to you in [Hindi / English].\nDo small everyday jobs for her on this computer: call or message family on [WhatsApp], reorder things she has bought before on [Amazon], and play videos she asks for on [YouTube].\nBefore you call someone who isn't in this list: [Jyoti, Raj, Dr. Mehta's clinic], before you send any message, and before you buy anything, say out loud exactly what you're about to do and wait for her to say yes.\nNever buy anything over [$30] or anything she hasn't bought before; tell her to ask [your name] instead.\nNever open banking, passwords, email settings or system settings, and never change an account or a password.\nIf a stranger calls or messages asking for money, codes or personal details, don't reply. Tell her to call [your name].\nKeep your answers short and speak slowly.",
+ "setup": [
+  "Check the cost first: Skydive needs the ChatGPT Mac app on macOS 26 or later and a Pro plan (or a Business Premium seat). It is not on Plus or on Windows yet.",
+  "On a visit, install the ChatGPT app on their Mac and sign in. Look for Skydive at the bottom of the sidebar.",
+  "Allow Screen Recording, turn on Skydive under Accessibility (or Device Control and Data Access), and allow the microphone so they can talk to it.",
+  "Sign them in to the few apps they actually want (WhatsApp desktop, Amazon, YouTube), and log out of or close banking and email.",
+  "In Settings > Integrations > Skydive, paste the prompt above as custom instructions and pick a slower mouse speed so they can follow along.",
+  "Practise three real requests together, like 'Call Jyoti on WhatsApp'. Show them how to stop it: say stop, press Esc twice or move the mouse.",
+  "Show them how to mute the microphone when they're done, so it isn't listening (and using up the plan) all day."
+ ],
+ "watch_out": [
+  "It isn't cheap or universal: Skydive is Mac-only and needs a Pro plan or a Business Premium seat, and it isn't offered on Pro in the EEA, UK or Switzerland (OpenAI Help Center). The free Gemini Mac option is typed, not spoken.",
+  "Listening uses the plan's allowance even when nobody is talking (OpenAI Help Center). Mute the microphone between requests.",
+  "It sees the whole screen and can act in any app that's open. Keep banking, email and passwords closed, and keep the list of apps short.",
+  "It's fast, and fast mistakes happen: early users said it makes silly mistakes (Business Insider, Dec 15, 2026). Set a low spending limit and check the order history now and then.",
+  "An assistant that can buy and send messages is also a target for scammers. Your house rules should send any 'urgent money' message straight to you.",
+  "This is one family's story: Gaurav Kheterpal's post doesn't say exactly how it's set up, and Skydive itself only runs on a Mac."
+ ],
+ "sources": [
+  {"label": "X post by @gauravkheterpal (2026-12-16): his '82-year-old bedridden mother struggles with most mobile apps' but now speaks to Skydive in Hindi: 'Call Jyoti on WhatsApp.' 'Order my oats from Amazon.' 'Play Premanand Maharaj's pravachan on YouTube.' (1,623 likes / 128 reposts / 114,078 views, measured 2026-12-17)", "url": "https://x.com/gauravkheterpal/status/2133214626737504395", "kind": "x"},
+  {"label": "CNBC TV18 (Dec 17, 2026), 'Viral post claims OpenAI's SkyDive is helping an 82-year-old woman make WhatsApp calls, order groceries': the story and reactions ('Finally technology being used how it was meant to')", "url": "https://www.cnbctv18.com/india/viral-post-claims-openais-skydive-is-helping-an-82-year-old-woman-make-whatsapp-calls-order-groceries-20056618.htm", "kind": "article", "posted_at": "2026-12-17"},
+  {"label": "Aju Press (Dec 17, 2026), 'Memento AI's Click agent finds its way into daily routines': a Korean phone agent that runs apps already on your phone; users have it summarise missed chats, load a breakfast order and hail taxis for parents who struggle with smartphones (Android, Korea)", "url": "https://www.ajupress.com/view/20261217090058072", "kind": "article", "posted_at": "2026-12-17"},
+  {"label": "OpenAI (2026-12-14), 'Meet Skydive': tell ChatGPT on your Mac what you want by speaking or typing and watch it click, type and navigate your apps", "url": "https://openai.com/index/meet-skydive/", "kind": "official", "posted_at": "2026-12-14"},
+  {"label": "OpenAI Help Center, 'Using Skydive on your Mac': plans, macOS 26 requirement, microphone and Command + D to switch between voice and typing, background listening counts toward usage, Stop and custom instructions", "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac", "kind": "docs"},
+  {"label": "YouTube: 'How to Use ChatGPT Skydive for Beginners (Step-by-Step)' by Shane Hummus (2026-12-15) (12,408 views, measured 2026-12-17)", "url": "https://www.youtube.com/watch?v=r69geDZy8AE", "kind": "youtube", "stats": {"views": 12408}, "posted_at": "2026-12-15", "measured_at": "2026-12-17"},
+  {"label": "Hacker News: 'Skydive' (1,695 points / 1,477 comments, measured 2026-12-17), with commenters pointing to accessibility as the biggest win and privacy as the worry", "url": "https://news.ycombinator.com/item?id=50895017", "kind": "hn", "stats": {"points": 1695, "comments": 1477}, "posted_at": "2026-12-14", "measured_at": "2026-12-17"},
+  {"label": "Business Insider (Dec 15, 2026): first reactions to Skydive, from 'game-changer' to warnings that it makes mistakes quickly and that listening eats usage limits", "url": "https://www.businessinsider.com/openai-skydive-chatgpt-reactions-iron-man-memes-praise-warnings-2026-12", "kind": "article", "posted_at": "2026-12-15"}
+ ],
+ "popularity": {"platform": "x", "post_id": "2133214626737504395", "author": "@gauravkheterpal", "url": "https://x.com/gauravkheterpal/status/2133214626737504395", "posted_at": "2026-12-16", "likes": 1623, "reposts": 128, "replies": 51, "bookmarks": 263, "views": 114078, "measured_at": "2026-12-17"},
+ "tags": ["parent", "older adults", "voice", "accessibility", "computer use", "Skydive", "WhatsApp", "Mac", "family", "set up"],
+ "seo_title": "Help an older parent use apps by voice with AI"
+}
