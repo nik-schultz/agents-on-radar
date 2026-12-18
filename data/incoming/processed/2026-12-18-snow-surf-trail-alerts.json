@@ -1,0 +1,100 @@
+{
+ "slug": "have-your-bot-check-snow-surf-or-trail-conditions-every-morning-and-tell-you-when-to-go",
+ "title": "Have your bot check snow, surf or trail conditions every morning and tell you when to go",
+ "category": "travel",
+ "source_date": "2026-12-17",
+ "date_added": "2026-12-18",
+ "last_checked": "2026-12-18",
+ "origin": "trending-watch-2026-12-18",
+ "summary": "Instead of checking five resort pages, surf buoys or park alerts before coffee, tell an AI agent your favourite spots and your personal 'worth going' rules. Every morning it checks fresh snow, swell or trail status and only pings you when conditions actually hit your bar.",
+ "what_the_bot_does": [
+  "Checks snow reports, surf forecasts or trail/park advisories for your list of spots every morning at the time you pick.",
+  "Compares today's numbers against your personal rules (such as at least 6 inches of fresh snow, clean 3–5 ft swell, or dry trails).",
+  "Ranks your top 1–2 spots with drive time and any road or wind warnings.",
+  "Stays quiet (or sends a one-line 'skip today' note) when conditions aren't worth the drive."
+ ],
+ "what_you_end_up_with": "A 6 AM go-or-skip call tailored to your favourite spots, so you catch the best powder, surf or trail mornings without refreshing five apps.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "chatgpt",
+   "note": "Scheduled morning web check via ChatGPT Dots or Tasks"
+  },
+  {
+   "id": "claude",
+   "note": "Claude Duet scheduled routine with web search or a custom skill"
+  },
+  {
+   "id": "gemini",
+   "note": "Free Gemini agent scheduled morning check"
+  },
+  {
+   "id": "n8n",
+   "note": "For power users: scheduled weather/buoy API check that texts you on Telegram or Slack"
+  }
+ ],
+ "prompt": "Every morning at [6:00 am] on [Fridays, Saturdays and Sundays], check the latest official [snow / surf / trail] reports for these spots:\n1. [Spot A — e.g. Arapahoe Basin]\n2. [Spot B — e.g. Loveland Ski Area]\n3. [Spot C — e.g. Winter Park]\n\nMy 'worth going' bar: [at least 5 inches of new snow in the last 24 hours, wind under 30 mph, and no major highway closure on I-70].\n\nIf at least one spot meets my bar, send me a short alert with:\n- Which spot looks best today and why (exact numbers + source link)\n- Wind, temperature and any road or parking warning\n- Best window to arrive\n\nIf NO spot meets my bar, stay quiet (or just send 'No go today' if your scheduler always sends a message). Never guess numbers—if a resort or buoy page won't load, say 'couldn't read report'.",
+ "setup": [
+  "List 3 to 6 spots you actually drive to, plus the exact numbers that make a trip worth it for you.",
+  "Paste the prompt into ChatGPT (Dots / Tasks), Claude Duet or Gemini Agent as a scheduled morning routine.",
+  "For automated Telegram or Slack alerts pulled directly from weather APIs, start from n8n's daily weather workflow template or a dedicated powder alert bot like SnowLive."
+ ],
+ "watch_out": [
+  "Always double-check official avalanche, rip-current, tide or road-closure advisories before heading out—never rely on an AI summary alone for backcountry or ocean safety.",
+  "Some resort and surf-cam sites block automated web fetches, so test your prompt once manually and verify the links it cites.",
+  "Keep the bot strictly read-only: fun demos like Kook have wired surf bots to send messages or calls, but never let a conditions bot message your boss or cancel plans on your behalf."
+ ],
+ "sources": [
+  {
+   "label": "n8n official workflow template: 'Daily weather reports with OpenWeatherMap and Telegram Bot'",
+   "url": "https://n8n.io/workflows/8162-daily-weather-reports-with-openweathermap-and-telegram-bot/",
+   "kind": "docs"
+  },
+  {
+   "label": "SnowLive Integrations: automated 6:15 AM powder alerts across 4,792 ski resorts for Slack, Teams, Discord and custom agents",
+   "url": "https://snowlive.io/integrations/",
+   "kind": "official"
+  },
+  {
+   "label": "GitHub (aaronparton2-sketch/kook): open-source n8n + Claude workflow that checks surf forecasts and beach cams every morning",
+   "url": "https://github.com/aaronparton2-sketch/kook",
+   "kind": "github",
+   "stats": {
+    "stars": 5
+   },
+   "measured_at": "2026-12-18"
+  },
+  {
+   "label": "X (@maxclaxOS, Dec 17, 2026; 8 likes): 'My AI agent checks 87 ski resorts every morning and tells me where the fresh snow is. One skill file, installed in a minute.'",
+   "url": "https://x.com/maxclaxOS/status/2133593952129618357",
+   "kind": "x",
+   "posted_at": "2026-12-17",
+   "stats": {
+    "views": 193
+   },
+   "measured_at": "2026-12-18"
+  }
+ ],
+ "tags": [
+  "ski",
+  "snow",
+  "surf",
+  "trails",
+  "weather",
+  "morning alert",
+  "scheduled"
+ ],
+ "popularity": {
+  "platform": "x",
+  "post_id": "2133593952129618357",
+  "url": "https://x.com/maxclaxOS/status/2133593952129618357",
+  "author": "@maxclaxOS",
+  "likes": 8,
+  "reposts": 0,
+  "replies": 0,
+  "bookmarks": 0,
+  "views": 193,
+  "measured_at": "2026-12-18",
+  "posted_at": "2026-12-17"
+ }
+}

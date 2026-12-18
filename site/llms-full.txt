@@ -4,10 +4,96 @@ What changed in AI assistants today, and one job to try.
 
 BotsDoThat Today: every weekday, the 3 changes in AI assistants that matter for everyday users, what each means for you, and one job to try with a copy-paste prompt. Plus a free Bot Checkup for your assistant's settings, a library of everyday jobs to hand to AI, and plain-English guides. Every item links to its source.
 
+## Have your bot check snow, surf or trail conditions every morning and tell you when to go
+URL: https://botsdothat.com/use-cases/have-your-bot-check-snow-surf-or-trail-conditions-every-morning-and-tell-you-when-to-go/
+Category: Bookings & travel | Difficulty: Easy | Added: 2026-12-18
+Popularity: 8 likes, 0 reposts on X (https://x.com/maxclaxOS/status/2133593952129618357, measured 2026-12-18)
+
+Instead of checking five resort pages, surf buoys or park alerts before coffee, tell an AI agent your favourite spots and your personal 'worth going' rules. Every morning it checks fresh snow, swell or trail status and only pings you when conditions actually hit your bar.
+
+What the bot does:
+1. Checks snow reports, surf forecasts or trail/park advisories for your list of spots every morning at the time you pick.
+2. Compares today's numbers against your personal rules (such as at least 6 inches of fresh snow, clean 3–5 ft swell, or dry trails).
+3. Ranks your top 1–2 spots with drive time and any road or wind warnings.
+4. Stays quiet (or sends a one-line 'skip today' note) when conditions aren't worth the drive.
+
+What you end up with: A 6 AM go-or-skip call tailored to your favourite spots, so you catch the best powder, surf or trail mornings without refreshing five apps.
+
+Tools: ChatGPT, Claude, Gemini, n8n
+
+Prompt:
+Every morning at [6:00 am] on [Fridays, Saturdays and Sundays], check the latest official [snow / surf / trail] reports for these spots:
+1. [Spot A — e.g. Arapahoe Basin]
+2. [Spot B — e.g. Loveland Ski Area]
+3. [Spot C — e.g. Winter Park]
+
+My 'worth going' bar: [at least 5 inches of new snow in the last 24 hours, wind under 30 mph, and no major highway closure on I-70].
+
+If at least one spot meets my bar, send me a short alert with:
+- Which spot looks best today and why (exact numbers + source link)
+- Wind, temperature and any road or parking warning
+- Best window to arrive
+
+If NO spot meets my bar, stay quiet (or just send 'No go today' if your scheduler always sends a message). Never guess numbers—if a resort or buoy page won't load, say 'couldn't read report'.
+
+Watch out:
+- Always double-check official avalanche, rip-current, tide or road-closure advisories before heading out—never rely on an AI summary alone for backcountry or ocean safety.
+- Some resort and surf-cam sites block automated web fetches, so test your prompt once manually and verify the links it cites.
+- Keep the bot strictly read-only: fun demos like Kook have wired surf bots to send messages or calls, but never let a conditions bot message your boss or cancel plans on your behalf.
+
+Sources:
+- n8n official workflow template: 'Daily weather reports with OpenWeatherMap and Telegram Bot': https://n8n.io/workflows/8162-daily-weather-reports-with-openweathermap-and-telegram-bot/
+- SnowLive Integrations: automated 6:15 AM powder alerts across 4,792 ski resorts for Slack, Teams, Discord and custom agents: https://snowlive.io/integrations/
+- GitHub (aaronparton2-sketch/kook): open-source n8n + Claude workflow that checks surf forecasts and beach cams every morning: https://github.com/aaronparton2-sketch/kook
+- X (@maxclaxOS, Dec 17, 2026; 8 likes): 'My AI agent checks 87 ski resorts every morning and tells me where the fresh snow is. One skill file, installed in a minute.': https://x.com/maxclaxOS/status/2133593952129618357
+
+## Have your bot pick what to wear every morning from your own closet
+URL: https://botsdothat.com/use-cases/have-your-bot-pick-what-to-wear-every-morning-from-your-own-closet/
+Category: Family & home | Difficulty: Easy | Added: 2026-12-18
+Popularity: 34 likes, 0 reposts on X (https://x.com/katerinacab/status/2132795688987894120, measured 2026-12-18)
+
+Instead of a generic 'bring a jacket' weather report, give your AI assistant a list (or photos) of the clothes or running gear you actually own. Every morning it checks the local forecast and your calendar, then suggests one exact outfit from your own closet.
+
+What the bot does:
+1. Remembers the clothes, shoes or workout gear you actually own (from a short typed list, photos or a wardrobe app).
+2. Checks the morning weather, wind and rain forecast for your city on a daily schedule.
+3. Looks at your calendar so it knows whether today is a work meeting, a long run or a casual day at home.
+4. Sends one short message before you get dressed naming the exact pieces to wear, plus a backup layer if the temperature swings.
+
+What you end up with: One concrete outfit pick from your own closet waiting for you every morning, so you stop staring at your shelves or dressing wrong for the weather.
+
+Tools: ChatGPT, Claude, Gemini
+
+Prompt:
+Every morning at [6:45 am], check the hourly weather forecast for [Austin, TX] (temperature, wind, rain chance) and check my calendar for today.
+
+Pick ONE complete outfit for me using ONLY items from my closet list below:
+- Tops: [navy Oxford shirt, grey merino tee, black long-sleeve running top, cream knit sweater]
+- Bottoms: [dark jeans, khaki chinos, black 5-inch running shorts, thermal running tights]
+- Outer layers: [olive light jacket, waterproof windbreaker, navy blazer]
+- Shoes: [white sneakers, brown Chelsea boots, daily running trainers]
+
+Rules:
+- Match the weather and my calendar (e.g. smart-casual if I have a client meeting, or running gear if I have a run on the calendar).
+- Keep the message under 6 lines: today's weather summary, the exact outfit, and one 'grab if...' backup item.
+- Never suggest clothes that aren't on my list. If I tell you an item is in the laundry, skip it until I say it's clean.
+
+Watch out:
+- Keep the list honest: if you put clothes on the list that don't fit or are buried in storage, the bot will keep picking them.
+- Weather forecasts shift overnight, so set the check 15 to 30 minutes before you actually get dressed rather than the night before.
+- If you upload closet photos to a third-party wardrobe connector, check its privacy settings first and skip photos with personal details in the background.
+
+Sources:
+- GetWardrobe Help Center: 'How to Manage Your Wardrobe with ChatGPT and Claude' (connect your own closet for daily outfit picks): https://help.getwardrobe.com/latest/integrations/personal-stylist/
+- Alama Wardrobe: 'Ask Claude or ChatGPT what to wear from your own wardrobe': https://alama.co.uk/ask-claude-or-chatgpt-what-to-wear/
+- Learn AI With Mariah: 'Claude Picks Your Outfit Every Morning: Free Prompt' (weather + calendar + closet photos): https://learnaiwithmariah.com/guides/outfit-picker-skill/
+- Routine Stack: 'What to Wear Weather Brief: AI agent routine & prompt' (scheduled 6:45 AM outfit brief): https://routinestack.co/routines/what-to-wear-weather-brief/
+- X (@katerinacab, Dec 15, 2026; 34 likes, 5 bookmarks): 'my ai agent knows all 66 items of running gear i own and chooses my outfit every morning. basic? yes. life-changing? also yes': https://x.com/katerinacab/status/2132795688987894120
+
 ## Let a parent who finds apps hard just say what they want, and have AI do it on the computer
 URL: https://botsdothat.com/use-cases/let-a-parent-who-finds-apps-hard-just-say-what-they-want-and-have-ai-do-it/
 Category: Family & home | Difficulty: Medium | Added: 2026-12-17
-Popularity: 1623 likes, 128 reposts on X (https://x.com/gauravkheterpal/status/2133214626737504395, measured 2026-12-17)
+Popularity: 2762 likes, 202 reposts on X (https://x.com/gauravkheterpal/status/2133214626737504395, measured 2026-12-18)
 
 New 'computer use' assistants can click and type in apps for you while you just talk. One son says his 82-year-old bedridden mother now says 'Call Jyoti on WhatsApp' or 'Order my oats from Amazon' in Hindi, and ChatGPT's Skydive does it, so she no longer waits for someone to help. You set it up once on their Mac, sign in to the apps they use, and add house rules so it asks before it calls someone new or buys anything.
 
@@ -52,7 +138,7 @@ Sources:
 ## Have your bot tell you when you're due for a haircut or checkup, and offer to book it
 URL: https://botsdothat.com/use-cases/have-your-bot-tell-you-when-youre-due-for-a-haircut-or-checkup-and-offer-to-book-it/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-12-17
-Popularity: 130 likes, 5 reposts on X (https://x.com/negligible_cap/status/2132529857997443151, measured 2026-12-17)
+Popularity: 130 likes, 5 reposts on X (https://x.com/negligible_cap/status/2132529857997443151, measured 2026-12-18)
 
 Give your AI agent a short list of the things you book again and again (a haircut every six weeks, a dental cleaning every six months, the dog's yearly vet visit). Once a week it checks the list, tells you what's coming due, offers a few times that fit your calendar, and only books after you say yes. Korea's new Naver Bird agent does exactly this for salon visits, and the free Gemini agent can run it on a schedule and phone the place in the US, Canada and Australia.
 
@@ -100,7 +186,7 @@ Sources:
 ## Let Gemini do a boring computer job on your Mac in the background, for free
 URL: https://botsdothat.com/use-cases/let-gemini-do-a-boring-computer-job-on-your-mac-in-the-background-for-free/
 Category: Work & career | Difficulty: Medium | Added: 2026-12-16
-Popularity: 6071 likes, 353 reposts on X (https://x.com/GeminiApp/status/2133238511910396355, measured 2026-12-17)
+Popularity: 6497 likes, 390 reposts on X (https://x.com/GeminiApp/status/2133238511910396355, measured 2026-12-18)
 
 The free Gemini app for Mac can now click, type and fill in forms across your files, apps and websites for you, in its own hidden window, so you can keep using your computer. Hand it chores like batch-editing a folder of photos, copying details from a PDF into a web form, or turning promised follow-ups in your texts and emails into Reminders. You watch a live preview and can stop it with one click. Free for personal Google accounts (18+) in English in the US, India, Japan and Korea.
 
@@ -149,7 +235,7 @@ Sources:
 ## Have your bot email a few people for you and bring back the answers
 URL: https://botsdothat.com/use-cases/have-your-bot-email-a-few-people-for-you-and-bring-back-the-answers/
 Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-12-16
-Popularity: 7833 likes, 554 reposts on X (https://x.com/ChatGPT/status/2132955232338424057, measured 2026-12-17)
+Popularity: 7857 likes, 557 reposts on X (https://x.com/ChatGPT/status/2132955232338424057, measured 2026-12-18)
 
 ChatGPT dots can now send the first email for you, from their own address, then read the replies and keep the job moving. Ask it to email five restaurants to find one with a table for 12 on Friday, or ask your team for updates and turn the replies into one recap. It introduces itself as an AI assistant and copies you by default. It needs ChatGPT Plus, Pro or Business.
 
@@ -196,7 +282,7 @@ Sources:
 ## Let ChatGPT show you where to click, or do a fiddly computer task while you watch
 URL: https://botsdothat.com/use-cases/let-chatgpt-show-you-where-to-click-or-do-a-fiddly-computer-task-while-you-watch/
 Category: Work & career | Difficulty: Medium | Added: 2026-12-15
-Popularity: 173 likes, 18 reposts on X (https://x.com/petergyang/status/2132615087185891720, measured 2026-12-17)
+Popularity: 173 likes, 18 reposts on X (https://x.com/petergyang/status/2132615087185891720, measured 2026-12-18)
 
 ChatGPT's new Skydive mode on the Mac can see your screen and click and type for you while you talk or type. Ask 'where do I turn on dark mode?' and it points to the switch; say 'do it for me' and it does. Early users have it tidying slides, editing videos, updating product listings and teaching them new apps. It needs the ChatGPT Mac app and a Pro plan or a Business Premium seat.
 
@@ -241,11 +327,12 @@ Sources:
 - Hacker News: 'Opensky – Open-source alternative to OpenAI Skydive' (583 points / 153 comments, measured 2026-12-17); GitHub saadkamal/opensky had 2,250 stars two days after it was created: https://news.ycombinator.com/item?id=50920909
 - X post by @gauravkheterpal (2026-12-16): his 82-year-old bedridden mother speaks to Skydive in Hindi to call family on WhatsApp, order oats from Amazon and play talks on YouTube (1,623 likes / 128 reposts / 114,078 views, measured 2026-12-17); covered by CNBC TV18 on Dec 17: https://x.com/gauravkheterpal/status/2133214626737504395
 - YouTube: 'How to Use ChatGPT Skydive for Beginners (Step-by-Step)' by Shane Hummus (2026-12-15) (12,408 views, measured 2026-12-17): https://www.youtube.com/watch?v=r69geDZy8AE
+- Hacker News (Dec 15, 2026): 'Show HN: DeskDive – 16 MB Rust open-source alternative to OpenAI Skydive': https://news.ycombinator.com/item?id=50905062
 
 ## Ask Claude to build a phone widget that keeps itself up to date
 URL: https://botsdothat.com/use-cases/ask-claude-to-build-a-phone-widget-that-keeps-itself-up-to-date/
 Category: Work & career | Difficulty: Easy | Added: 2026-12-15
-Popularity: 427 likes, 12 reposts on X (https://x.com/viticci/status/2132578950245183602, measured 2026-12-17)
+Popularity: 427 likes, 12 reposts on X (https://x.com/viticci/status/2132578950245183602, measured 2026-12-18)
 
 Claude can now make a small live box for your phone's Home Screen from one sentence: your next meeting with what to know and a Join button, a countdown with what's left to do, or a tracker you tap. It can read from one app you connect and keeps refreshing on its own, about every 15 to 60 minutes, even when Claude is closed. It's a beta on the paid Pro, Max and Ultra plans.
 
@@ -287,7 +374,7 @@ Sources:
 ## Make a small pixel-art game with an AI agent that actually looks right
 URL: https://botsdothat.com/use-cases/make-a-small-pixel-art-game-with-an-ai-agent-that-actually-looks-right/
 Category: Family & home | Difficulty: Medium | Added: 2026-12-14
-Popularity: 1995 likes, 141 reposts on X (https://x.com/xikhar/status/2128659387103445054, measured 2026-12-17)
+Popularity: 1995 likes, 140 reposts on X (https://x.com/xikhar/status/2128659387103445054, measured 2026-12-18)
 
 Coding agents can now build a small retro game you play in your browser, but AI pixel art often looks blurry and messy because nobody gave the agent the rules. A free 'skill' called pixelcore (2,900+ GitHub stars) and a Dec 11 guide that hit the Hacker News front page give your agent those rules, so you describe the game and it builds one with crisp pixels.
 
@@ -327,7 +414,7 @@ Sources:
 ## Ask your agent what it does on its own, and stop what you didn't ask for
 URL: https://botsdothat.com/use-cases/ask-your-agent-what-it-does-on-its-own-and-stop-what-you-didnt-ask-for/
 Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-12-14
-Popularity: 3 likes, 0 reposts on X (https://x.com/naufaldi/status/2131946467371950340, measured 2026-12-17)
+Popularity: 3 likes, 0 reposts on X (https://x.com/naufaldi/status/2131946467371950340, measured 2026-12-18)
 
 Always-on agents like ChatGPT dots, Claude Duet and Meta Muse can set up their own checks, reminders and scheduled tasks without telling you. A PCWorld writer found five of the six scheduled tasks in his ChatGPT list were ones his dot had started itself. One short prompt makes your agent list everything it does on its own, so you can keep the useful ones and switch off the rest.
 
@@ -458,7 +545,7 @@ Sources:
 ## Have your bot track your lab results over time and get questions ready for your doctor
 URL: https://botsdothat.com/use-cases/have-your-bot-track-your-lab-results-and-get-questions-ready-for-your-doctor/
 Category: Health & care | Difficulty: Easy | Added: 2026-12-10
-Popularity: 2172 likes, 137 reposts on X (https://x.com/ChatGPT/status/2130773889240440918, measured 2026-12-17)
+Popularity: 2173 likes, 136 reposts on X (https://x.com/ChatGPT/status/2130773889240440918, measured 2026-12-18)
 
 Blood test results usually arrive as a page of numbers you look at once and forget. In the US you can now connect your Labcorp or Quest results to Health in ChatGPT, so it can show how each number has changed since last time, explain it in plain words, and turn it into a short list of questions for your next appointment.
 
@@ -502,7 +589,7 @@ Sources:
 ## Turn a pile of emails about one thing into a tracker that keeps itself up to date
 URL: https://botsdothat.com/use-cases/turn-a-pile-of-emails-into-a-tracker-that-keeps-itself-up-to-date/
 Category: Work & career | Difficulty: Medium | Added: 2026-12-10
-Popularity: 4336 likes, 284 reposts on X (https://x.com/sundarpichai/status/2130707563381694577, measured 2026-12-17)
+Popularity: 4334 likes, 283 reposts on X (https://x.com/sundarpichai/status/2130707563381694577, measured 2026-12-18)
 
 When one project lives in dozens of emails (job applications, quotes from suppliers, replies from people you invited), it's hard to see where everything stands. An AI agent with access to your email can read them all, build one spreadsheet with a row for each person or item, and keep it updated as new replies come in, asking you before it changes anything.
 
@@ -549,7 +636,7 @@ Sources:
 ## Make a Roblox game with your kid just by describing it
 URL: https://botsdothat.com/use-cases/make-a-roblox-game-with-your-kid-by-describing-it/
 Category: Family & home | Difficulty: Easy | Added: 2026-12-09
-Popularity: 2498 likes, 154 reposts on X (https://x.com/Roblox/status/2130301635045773691, measured 2026-12-17)
+Popularity: 2499 likes, 155 reposts on X (https://x.com/Roblox/status/2130301635045773691, measured 2026-12-18)
 
 Roblox's new Build tab lets a child (9 or older, age-checked) describe a game in plain words, and a team of AI agents builds the world, 3D objects, music and game rules so they can play it, change it by chatting, and share it. It's rolling out in the US now, and it's a fun first taste of building something with AI agents together.
 
@@ -590,7 +677,7 @@ Sources:
 ## Have your bot make a party invite or flyer, then fix one thing at a time
 URL: https://botsdothat.com/use-cases/have-your-bot-make-a-party-invite-or-flyer-and-fix-one-thing-at-a-time/
 Category: Family & home | Difficulty: Easy | Added: 2026-12-09
-Popularity: 3448 likes, 297 reposts on X (https://x.com/GeminiApp/status/2130354931924148633, measured 2026-12-17)
+Popularity: 3448 likes, 297 reposts on X (https://x.com/GeminiApp/status/2130354931924148633, measured 2026-12-18)
 
 Give an AI the party details and a photo or logo, and it makes an invite or flyer for you. New image tools now let you tap one thing (a wrong date, a stranger in the background, the colour of a balloon) and change only that, instead of the whole picture changing every time you ask for a fix.
 
@@ -638,7 +725,7 @@ Sources:
 ## See what every bot on your team is doing on one page
 URL: https://botsdothat.com/use-cases/see-what-every-bot-on-your-team-is-doing-on-one-page/
 Category: Work & career | Difficulty: Medium | Added: 2026-12-08
-Popularity: 403 likes, 26 reposts on X (https://x.com/maestrooth/status/2129676881108820381, measured 2026-12-17)
+Popularity: 403 likes, 26 reposts on X (https://x.com/maestrooth/status/2129676881108820381, measured 2026-12-18)
 
 Once you have more than a few bots, you spend your day opening chats to find out which one is stuck or waiting on you. One prompt can have your main bot build a single live page that shows every bot, what it's doing right now, what's waiting for your OK, and what runs next.
 
@@ -765,7 +852,7 @@ Sources:
 ## Have your bot move your workouts when life gets in the way
 URL: https://botsdothat.com/use-cases/have-your-bot-move-your-workouts-when-life-gets-in-the-way/
 Category: Health & care | Difficulty: Easy | Added: 2026-12-07
-Popularity: 2 likes, 0 reposts on X (https://x.com/sergey_kaplich/status/2127768681971126782, measured 2026-12-17)
+Popularity: 2 likes, 0 reposts on X (https://x.com/sergey_kaplich/status/2127768681971126782, measured 2026-12-18)
 
 Most workout plans fall apart the first time work runs late or the kids get sick. Tell a bot your weekly plan and it puts the sessions on your calendar, checks each evening whether you trained, and if you didn't, moves, shortens or swaps the next sessions so the week still adds up. It only messages you when the plan changes.
 
@@ -809,7 +896,7 @@ Sources:
 ## Have your bot sign in to a site you check every week and tell you what's new
 URL: https://botsdothat.com/use-cases/have-your-bot-sign-in-to-a-site-you-check-every-week-and-tell-you-whats-new/
 Category: Family & home | Difficulty: Easy | Added: 2026-12-04
-Popularity: 10 likes, 1 reposts on X (https://x.com/ashleyschendel/status/2128634365999509621, measured 2026-12-17)
+Popularity: 10 likes, 1 reposts on X (https://x.com/ashleyschendel/status/2128634365999509621, measured 2026-12-18)
 
 A lot of what you need to know sits behind a login: your kid's school portal, a patient portal, your building's resident site, the library. Since Dec 3, a Grok Bot routine can sign in with a login you saved in its Vault, so it can check one of those sites on a schedule and send you only what's new. It reads and reports; it never changes your saved login.
 
@@ -851,7 +938,7 @@ Sources:
 ## Set up a help bot that answers your group's questions and gets better every day
 URL: https://botsdothat.com/use-cases/set-up-a-help-bot-that-answers-your-groups-questions-and-gets-better-every-day/
 Category: Work & career | Difficulty: Medium | Added: 2026-12-04
-Popularity: 815 likes, 46 reposts on X (https://x.com/ericzakariasson/status/2128207123431797100, measured 2026-12-17)
+Popularity: 814 likes, 46 reposts on X (https://x.com/ericzakariasson/status/2128207123431797100, measured 2026-12-18)
 
 If you're the person everyone asks (about the club, the shared booking system, your small team's way of doing things), put a bot in one chat channel and send all those questions there. It answers from a help page you write together, tags you when it doesn't know, and once a day reads what actually fixed each problem and suggests an update to its own help page. One of SpaceXSI's most-used internal bots works exactly this way.
 
@@ -894,7 +981,7 @@ Sources:
 ## Have your bot switch its routines to start when something happens
 URL: https://botsdothat.com/use-cases/have-your-bot-switch-its-routines-to-start-when-something-happens/
 Category: Work & career | Difficulty: Easy | Added: 2026-12-03
-Popularity: 78 likes, 6 reposts on X (https://x.com/Kevin_Logan/status/2127960974300696942, measured 2026-12-17)
+Popularity: 78 likes, 6 reposts on X (https://x.com/Kevin_Logan/status/2127960974300696942, measured 2026-12-18)
 
 Most bot routines run on a timer: every hour the bot wakes up, checks your inbox, finds nothing and goes back to sleep. Now a routine can start the moment something happens instead, like a reply landing or a message in Slack. Ask your bot to go through its own routines, sort which ones should react to an event and which should stay on a clock, and change nothing until you pick.
 
@@ -940,7 +1027,7 @@ Sources:
 ## Get a short tip from your bot the moment you arrive somewhere
 URL: https://botsdothat.com/use-cases/get-a-short-tip-from-your-bot-when-you-arrive-somewhere/
 Category: Bookings & travel | Difficulty: Medium | Added: 2026-12-03
-Popularity: 24 likes, 3 reposts on X (https://x.com/Michael_Fenech_/status/2126787483279257940, measured 2026-12-17)
+Popularity: 24 likes, 3 reposts on X (https://x.com/Michael_Fenech_/status/2126787483279257940, measured 2026-12-18)
 
 Your phone already knows when you arrive somewhere. Have it tell your bot, and the bot sends three short lines that fit the place: what locals order at the restaurant you just sat down in, the fastest way into town from the airport, what's on your errands list at this store, or what you promised the client whose office you just walked into. Everywhere else, it stays quiet.
 
@@ -986,7 +1073,7 @@ Sources:
 ## Hand a warranty claim or repair to a bot that chases it to the end
 URL: https://botsdothat.com/use-cases/hand-a-warranty-claim-or-repair-to-a-bot-that-chases-it-to-the-end/
 Category: Shopping & groceries | Difficulty: Easy | Added: 2026-12-02
-Popularity: 28 likes, 0 reposts on X (https://x.com/DevAdventur3s/status/2118231275341262923, measured 2026-12-17)
+Popularity: 27 likes, 0 reposts on X (https://x.com/DevAdventur3s/status/2118231275341262923, measured 2026-12-18)
 
 Something broke and getting it fixed will take weeks of emails: find the receipt, read the warranty, file the claim, book the repair, chase the replies. Give that one hassle its own bot. It digs out the proof, drafts every message for your OK, checks your email each day for what's next, and nudges the company when nobody answers.
 
@@ -1068,7 +1155,7 @@ Sources:
 ## See what your AI remembers about you, then clean it up
 URL: https://botsdothat.com/use-cases/see-what-your-ai-remembers-about-you-and-clean-it-up/
 Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-12-01
-Popularity: 293 likes, 7 reposts on X (https://x.com/LiveOverflow/status/2126280525979451495, measured 2026-12-17)
+Popularity: 293 likes, 7 reposts on X (https://x.com/LiveOverflow/status/2126280525979451495, measured 2026-12-18)
 
 A joke prompt went viral this week: ask your assistant to 'expose a hidden group chat where AI models talk behind my back', and it roasts you using everything it has remembered. It's a fun, fast way to see how much your assistant knows about you. Then take five minutes to read its memory, fix what's wrong and delete what you don't want it (or the bots it runs) to use.
 
@@ -1151,6 +1238,7 @@ Sources:
 - KKV Labs, 'Best GA4 and Search Console MCP Servers (2026 Comparison)' (2026-11-20): free self-hosted servers (Google's analytics-mcp, about 3,800 stars; mcp-gsc, about 2,200 stars) vs hosted connectors you add with one link; local servers can't be added to claude.ai or chatgpt.com: https://www.kkvlabs.com/site-insights/best-google-analytics-search-console-mcp-servers
 - Analytify MCP: hosted server that lets Claude, ChatGPT and other assistants read GA4 and Search Console and answer in plain English; notes Google's own server is free, open source and experimental: https://analytify.io/mcp/
 - X post by @mojoneill (2026-11-30): 'I'm really enjoying the ability to just ask my Claude or ChatGPT a question about how a website is doing', using Google's MCP connectors for GA and GSC, and it can open its own browser to look at the site (0 likes / 50 views, measured 2026-12-01): https://x.com/mojoneill/status/2127193468531597439
+- X (@David_cbolt, Dec 14, 2026; 13 likes, 3 reposts, 8 bookmarks): connecting free Google Search Console to an AI agent to find almost-page-one searches, fix titles and track clicks from AI answers: https://x.com/David_cbolt/status/2132453602526462227
 
 ## Teach your bot a job by showing it once
 URL: https://botsdothat.com/use-cases/teach-your-bot-a-job-by-showing-it-once/
@@ -1198,7 +1286,7 @@ Sources:
 ## Find out where your week goes and which jobs to hand a bot
 URL: https://botsdothat.com/use-cases/find-out-where-your-week-goes-and-what-to-hand-a-bot/
 Category: Work & career | Difficulty: Easy | Added: 2026-11-30
-Popularity: 110 likes, 5 reposts on X (https://x.com/Bober_smart/status/2126670330190090508, measured 2026-12-17)
+Popularity: 110 likes, 5 reposts on X (https://x.com/Bober_smart/status/2126670330190090508, measured 2026-12-18)
 
 Not sure what to automate first? Let your bot look at one normal week of your calendar, sent email and to-do list, list the jobs that keep coming back with the time each one takes, and rank the ones that are safe to hand off. Then you pick one and set up a bot for just that job.
 
@@ -1243,7 +1331,7 @@ Sources:
 ## Turn a saved recipe video into a grocery list
 URL: https://botsdothat.com/use-cases/turn-a-saved-recipe-video-into-a-grocery-list/
 Category: Shopping & groceries | Difficulty: Easy | Added: 2026-11-27
-Popularity: 29 likes, 1 reposts on X (https://x.com/HamonPaulm/status/2126283373580615788, measured 2026-12-17)
+Popularity: 29 likes, 1 reposts on X (https://x.com/HamonPaulm/status/2126283373580615788, measured 2026-12-18)
 
 Saved a recipe reel or a cooking video you actually want to make? Your bot can pull out the ingredients and steps, leave out what you already have, and save a shopping list sorted by aisle to your notes. It reads and writes the list; it doesn't order anything unless you say so.
 
@@ -1288,7 +1376,7 @@ Sources:
 ## Get a short lesson every morning on something you want to learn
 URL: https://botsdothat.com/use-cases/get-a-short-lesson-every-morning-on-something-you-want-to-learn/
 Category: Family & home | Difficulty: Easy | Added: 2026-11-27
-Popularity: 192 likes, 1 reposts on X (https://x.com/parker__conrad/status/2125722286216949995, measured 2026-12-17)
+Popularity: 192 likes, 1 reposts on X (https://x.com/parker__conrad/status/2125722286216949995, measured 2026-12-18)
 
 Tell your bot one thing you want to learn, from painting or a language to how to use the bot itself, and it sends you a 5 to 15 minute lesson every morning, quizzes you on earlier lessons, and keeps a short progress note so each day builds on the last.
 
@@ -1333,7 +1421,7 @@ Sources:
 ## Get a leave-time check before a long holiday drive
 URL: https://botsdothat.com/use-cases/get-a-leave-time-check-before-a-long-holiday-drive/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-11-26
-Popularity: 13 likes, 3 reposts on X (https://x.com/BrianRoemmele/status/2125656949043913179, measured 2026-12-17)
+Popularity: 13 likes, 3 reposts on X (https://x.com/BrianRoemmele/status/2125656949043913179, measured 2026-12-18)
 
 Before a long drive (like the trip home after Thanksgiving), your bot can compare departure times against typical holiday traffic, the weather along the way and official road reports, then check again the morning you leave and tell you: go, shift, or wait. It plans and reminds; you still check the live road report and drive.
 
@@ -1376,7 +1464,7 @@ Sources:
 ## Have your bot build your holiday card list and find missing addresses
 URL: https://botsdothat.com/use-cases/have-your-bot-build-your-holiday-card-list-and-find-missing-addresses/
 Category: Family & home | Difficulty: Easy | Added: 2026-11-26
-Popularity: 6 likes, 0 reposts on X (https://x.com/rpeacock75/status/2124143286042448161, measured 2026-12-17)
+Popularity: 6 likes, 0 reposts on X (https://x.com/rpeacock75/status/2124143286042448161, measured 2026-12-18)
 
 Addresses for holiday cards end up scattered across last year's spreadsheet, old emails and text messages. A personal agent can gather them into one clean list, flag the ones that look wrong or missing, and hand you a file your card service or label printer can use. You check the list and decide who gets a card.
 
@@ -1418,7 +1506,7 @@ Sources:
 ## Set up a talk-to-it bot for a parent who finds typing hard
 URL: https://botsdothat.com/use-cases/set-up-a-talk-to-it-bot-for-a-parent-who-finds-typing-hard/
 Category: Family & home | Difficulty: Easy | Added: 2026-11-25
-Popularity: 282 likes, 10 reposts on X (https://x.com/evrgn11112231/status/2125399400427962776, measured 2026-12-17)
+Popularity: 282 likes, 10 reposts on X (https://x.com/evrgn11112231/status/2125399400427962776, measured 2026-12-18)
 
 If your mom or dad struggles with small keyboards (arthritis, a tremor, poor eyesight), set them up with an assistant they can just talk to. While you're home for the holidays, put it on their phone, turn on voice, and practise their real to-do list together: a letter to understand, an item to sell, a form to fill in. They stay in charge of anything that sends, pays or signs.
 
@@ -1460,7 +1548,7 @@ Sources:
 ## Plan gifts for everyone on your list and hit every order-by date
 URL: https://botsdothat.com/use-cases/plan-gifts-for-everyone-on-your-list-and-hit-the-order-by-dates/
 Category: Shopping & groceries | Difficulty: Easy | Added: 2026-11-25
-Popularity: 14 likes, 5 reposts on X (https://x.com/ShannonMFHill/status/2125270546728485229, measured 2026-12-17)
+Popularity: 14 likes, 5 reposts on X (https://x.com/ShannonMFHill/status/2125270546728485229, measured 2026-12-18)
 
 Tell your bot who's on your list, what each person is into and what you want to spend. It suggests a few ideas per person, keeps one tracker of what's picked, ordered, arrived and wrapped, and nudges you each week before the shipping cut-offs, so nobody gets missed and nothing arrives after the holiday.
 
@@ -1510,7 +1598,7 @@ Sources:
 ## Let your bot project-manage your holiday dinner
 URL: https://botsdothat.com/use-cases/let-your-bot-project-manage-your-holiday-dinner/
 Category: Family & home | Difficulty: Easy | Added: 2026-11-24
-Popularity: 33 likes, 0 reposts on X (https://x.com/CatOrman1/status/2124689497321574804, measured 2026-12-17)
+Popularity: 33 likes, 0 reposts on X (https://x.com/CatOrman1/status/2124689497321574804, measured 2026-12-18)
 
 Hosting Thanksgiving (or any big family meal)? Your bot interviews you, then builds one plan: the menu, who's bringing what, an oven schedule that works back from dinner time, a shopping list and a short text for each guest. On the day it can ping you when it's time to start each dish.
 
@@ -1553,7 +1641,7 @@ Sources:
 ## Have your bot grab an earlier appointment when one opens up
 URL: https://botsdothat.com/use-cases/have-your-bot-grab-an-earlier-appointment-when-one-opens/
 Category: Bookings & travel | Difficulty: Medium | Added: 2026-11-24
-Popularity: 2090 likes, 494 reposts on X (https://x.com/anuruddh_m/status/2122374778074038613, measured 2026-12-17)
+Popularity: 2090 likes, 494 reposts on X (https://x.com/anuruddh_m/status/2122374778074038613, measured 2026-12-18)
 
 Booked the earliest slot and it's still weeks away? Keep that booking, then tell your bot to keep checking for cancellations. When an earlier time opens that you can make, it moves you up (or asks you first), so you don't have to keep refreshing the page or calling back.
 
@@ -1592,7 +1680,7 @@ Sources:
 ## Run the family Secret Santa with your bot
 URL: https://botsdothat.com/use-cases/run-the-family-secret-santa-with-your-bot/
 Category: Family & home | Difficulty: Easy | Added: 2026-11-23
-Popularity: 5 likes, 0 reposts on X (https://x.com/sjpusey/status/2120242786179924472, measured 2026-12-17)
+Popularity: 4 likes, 0 reposts on X (https://x.com/sjpusey/status/2120242786179924472, measured 2026-12-18)
 
 Your bot handles the busywork of a family or office Secret Santa: it emails everyone their person, passes each wish list to the right gift-giver, and nudges anyone who's late, while you approve every email. A proper draw tool picks the names so nobody, not even you, has to see the matches.
 
@@ -1636,7 +1724,7 @@ Sources:
 ## Have your bot call stores to check if something is in stock
 URL: https://botsdothat.com/use-cases/have-your-bot-call-stores-to-check-if-something-is-in-stock/
 Category: Shopping & groceries | Difficulty: Easy | Added: 2026-11-23
-Popularity: 989 likes, 55 reposts on X (https://x.com/theshaneemoret/status/2123867445530349870, measured 2026-12-17)
+Popularity: 989 likes, 55 reposts on X (https://x.com/theshaneemoret/status/2123867445530349870, measured 2026-12-18)
 
 Instead of driving around or sitting on hold, tell your bot what you're looking for. It phones a few nearby stores one by one, asks if they have it today, what sizes or models there are and the price, and gives you one short table so you know where to go.
 
@@ -1686,7 +1774,7 @@ Sources:
 ## Rebook all your clients after a surprise schedule change
 URL: https://botsdothat.com/use-cases/rebook-your-clients-after-a-surprise-schedule-change/
 Category: Small business & side hustles | Difficulty: Medium | Added: 2026-11-20
-Popularity: 2 likes, 1 reposts on X (https://x.com/ShuiCohen/status/2122744219592786291, measured 2026-12-17)
+Popularity: 2 likes, 1 reposts on X (https://x.com/ShuiCohen/status/2122744219592786291, measured 2026-12-18)
 
 When a surgery, a sick day or a family emergency wipes out your week, your bot moves everyone for you. It looks at when each client usually comes, offers each one a new slot that fits, updates the calendar when they say yes, and sends reminders the night before.
 
@@ -1772,7 +1860,7 @@ Sources:
 ## Have your bot check on every package and chase the late ones
 URL: https://botsdothat.com/use-cases/check-on-every-package-and-chase-the-late-ones/
 Category: Shopping & groceries | Difficulty: Easy | Added: 2026-11-20
-Popularity: 47 likes, 1 reposts on X (https://x.com/silentguyy66/status/2123062451214180667, measured 2026-12-17)
+Popularity: 47 likes, 1 reposts on X (https://x.com/silentguyy66/status/2123062451214180667, measured 2026-12-18)
 
 Your bot finds every shipping email from the last couple of weeks, opens each carrier's tracking page, and tells you what's on time, what's stuck and what to do about it. If a package is late or marked delivered but missing, it drafts the message to the store (or, in some apps, calls them) and waits for your OK.
 
@@ -1816,7 +1904,7 @@ Sources:
 ## Set up a new bot by talking it through like a new hire
 URL: https://botsdothat.com/use-cases/onboard-a-new-bot-by-talking-it-through/
 Category: Work & career | Difficulty: Easy | Added: 2026-11-19
-Popularity: 1776 likes, 80 reposts on X (https://x.com/poteto/status/2122774297840398639, measured 2026-12-17)
+Popularity: 1777 likes, 80 reposts on X (https://x.com/poteto/status/2122774297840398639, measured 2026-12-18)
 
 Instead of writing a perfect prompt, talk to your new bot for about 10 minutes about the job, the way you'd brief a new employee. Then have it repeat the job back, save it as written instructions, and let it suggest actions for a while before it works on its own.
 
@@ -1941,7 +2029,7 @@ Sources:
 ## Get a morning brief that pulls in the emails you need for each of today's meetings
 URL: https://botsdothat.com/use-cases/get-a-meeting-prep-brief-every-morning/
 Category: Work & career | Difficulty: Easy | Added: 2026-11-18
-Popularity: 36 likes, 0 reposts on X (https://x.com/WesRoth/status/2122842225260531757, measured 2026-12-17)
+Popularity: 36 likes, 0 reposts on X (https://x.com/WesRoth/status/2122842225260531757, measured 2026-12-18)
 
 Set a daily task so your AI assistant checks your calendar each morning, finds the emails, messages and notes behind each meeting, and hands you one short page: what each meeting is about, what you owe people, and what clashes.
 
@@ -1990,7 +2078,7 @@ Sources:
 ## Get your car booked in for a service by letting an AI call the nearby shops
 URL: https://botsdothat.com/use-cases/book-a-car-service-by-letting-ai-call-the-shops/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-11-18
-Popularity: 3493 likes, 311 reposts on X (https://x.com/GeminiApp/status/2122737596971503885, measured 2026-12-17)
+Popularity: 3495 likes, 311 reposts on X (https://x.com/GeminiApp/status/2122737596971503885, measured 2026-12-18)
 
 Tell your AI assistant your car is due for a service and when you're free. It phones the nearest shops or dealerships at the same time, sits on hold for you, finds one that takes appointments at a time that fits, and puts it on your calendar.
 
@@ -2032,7 +2120,7 @@ Sources:
 ## Get a morning check-in from your fitness watch that says how you slept and what to train today
 URL: https://botsdothat.com/use-cases/get-a-daily-training-check-in-from-your-fitness-watch/
 Category: Health & care | Difficulty: Medium | Added: 2026-11-17
-Popularity: 53 likes, 1 reposts on X (https://x.com/mikepat711/status/2121273962818678837, measured 2026-12-17)
+Popularity: 53 likes, 1 reposts on X (https://x.com/mikepat711/status/2121273962818678837, measured 2026-12-18)
 
 Connect your Garmin (or Oura, Strava or Withings) data to an AI assistant and it reads your sleep, heart-rate variability (HRV), recent runs and training load, then gives you a short morning note: how recovered you look, how last week went, and a suggested session for today. Some connectors can also put an approved workout straight onto your watch.
 
@@ -2080,7 +2168,7 @@ Sources:
 ## Turn scattered booking emails into one trip sheet that flags clashes
 URL: https://botsdothat.com/use-cases/turn-your-booking-emails-into-one-trip-sheet/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-11-16
-Popularity: 42 likes, 1 reposts on X (https://x.com/witcheer/status/2116969522968334434, measured 2026-12-17)
+Popularity: 42 likes, 1 reposts on X (https://x.com/witcheer/status/2116969522968334434, measured 2026-12-18)
 
 Your flight, hotel, train and dinner confirmations are spread over five emails. Put them in one folder (or forward them) and an AI agent reads them all, writes one day-by-day trip sheet with every time, address and confirmation code, and warns you about clashes, like a flight that lands after the hotel desk closes.
 
@@ -2127,7 +2215,7 @@ Sources:
 ## Share a scam-check bot your parent can text before they send money
 URL: https://botsdothat.com/use-cases/share-a-scam-check-bot-with-an-older-parent/
 Category: Family & home | Difficulty: Easy | Added: 2026-11-13
-Popularity: 159 likes, 10 reposts on X (https://x.com/0chob/status/2120909462286254271, measured 2026-12-17)
+Popularity: 159 likes, 10 reposts on X (https://x.com/0chob/status/2120909462286254271, measured 2026-12-18)
 
 Set up one AI bot with clear scam-checking instructions and share it with an older parent. When a scary call, text or email arrives ('your grandson is in jail'), they text the bot first and get a calm, plain answer and the safe next step, like calling the relative back on a saved number.
 
@@ -2231,7 +2319,7 @@ Sources:
 ## Back up your AI agent so you never lose its memory (and move it to a new computer)
 URL: https://botsdothat.com/use-cases/back-up-your-ai-agent-and-move-it-to-a-new-computer/
 Category: Work & career | Difficulty: Medium | Added: 2026-11-12
-Popularity: 65 likes, 4 reposts on X (https://x.com/hgruenhagen/status/2120611235204841909, measured 2026-12-17)
+Popularity: 65 likes, 4 reposts on X (https://x.com/hgruenhagen/status/2120611235204841909, measured 2026-12-18)
 
 If your agent runs on your own computer or server, its memory, chats, automations and logins live in a folder that one crash could wipe. OpenClaw has a built-in backup and restore, and one user just moved 9 agents and 800+ sessions to a bigger server with 11 minutes of downtime.
 
@@ -2263,7 +2351,7 @@ Sources:
 ## Let AI agents dig through public data on a hobby question (and try to prove you wrong)
 URL: https://botsdothat.com/use-cases/let-ai-agents-dig-through-public-data-for-your-hobby/
 Category: Work & career | Difficulty: Advanced | Added: 2026-11-11
-Popularity: 8708 likes, 830 reposts on X (https://x.com/p_rabtsevich/status/2107803696058822742, measured 2026-12-17)
+Popularity: 8704 likes, 830 reposts on X (https://x.com/p_rabtsevich/status/2107803696058822742, measured 2026-12-18)
 
 Two non-scientists just used teams of AI agents on free public data: one found a Maya ruin hidden under jungle in NASA lidar scans overnight, the other turned up two planet candidates that NASA's TESS team has now listed. You pick the question and the rules; the agents do the hours of looking, checking and writing up.
 
@@ -2305,7 +2393,7 @@ Sources:
 ## Hand your agent a quick errand from your smartwatch
 URL: https://botsdothat.com/use-cases/hand-your-agent-an-errand-from-your-watch/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-11-10
-Popularity: 4995 likes, 671 reposts on X (https://x.com/Muse/status/2119919277692383330, measured 2026-12-17)
+Popularity: 4994 likes, 671 reposts on X (https://x.com/Muse/status/2119919277692383330, measured 2026-12-18)
 
 Meta's Muse agent has an Apple Watch and Wear OS app, and since Dec 17, 2026 ChatGPT dots have a ChatGPT app on Apple Watch too. Say or type a quick errand on your wrist, like finding movie tickets or fixing a calendar clash, and approve the result without pulling out your phone.
 
@@ -2419,7 +2507,7 @@ Sources:
 ## Have an AI agent research your family history for you
 URL: https://botsdothat.com/use-cases/research-your-family-history-with-an-ai-agent/
 Category: Family & home | Difficulty: Easy | Added: 2026-11-05
-Popularity: 6 likes, 5 reposts on X (https://x.com/MyHeritage/status/2117929712404328556, measured 2026-12-17)
+Popularity: 6 likes, 5 reposts on X (https://x.com/MyHeritage/status/2117929712404328556, measured 2026-12-18)
 
 MyHeritage just launched GAIA, an AI research agent that takes a question like 'who were my great-grandfather's parents?', searches old records and your family tree on its own, and shows you what it found with a confidence rating. Nothing goes into your tree until you approve it.
 
@@ -2914,7 +3002,7 @@ Sources:
 ## Describe an automation in plain words and let IFTTT's AI build and run it
 URL: https://botsdothat.com/use-cases/tell-ifttt-what-to-automate-in-plain-words/
 Category: Work & career | Difficulty: Easy | Added: 2026-10-29
-Popularity: 36 likes, 5 reposts on X (https://x.com/ltibbets/status/2115481237808726130, measured 2026-12-17)
+Popularity: 36 likes, 5 reposts on X (https://x.com/ltibbets/status/2115481237808726130, measured 2026-12-18)
 
 IFTTT ("if this, then that") is now IFTTT.ai. You type what you want, like "when a package is delivered, flash my lights" or "email me when it's going to rain tomorrow", and it builds the automation and runs it around the clock. Its new AI Agent can also watch a web page for new items, or act across your connected apps from a plain-language instruction.
 
@@ -2949,7 +3037,7 @@ Sources:
 ## Let ChatGPT catch you up on your iCloud Mail and update your iPhone calendar
 URL: https://botsdothat.com/use-cases/let-chatgpt-run-your-icloud-mail-and-calendar/
 Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-10-29
-Popularity: 5794 likes, 384 reposts on X (https://x.com/ChatGPT/status/2115139248458191070, measured 2026-12-17)
+Popularity: 5793 likes, 384 reposts on X (https://x.com/ChatGPT/status/2115139248458191070, measured 2026-12-18)
 
 If your email ends in @icloud.com, @me.com or @mac.com, ChatGPT can now read and search it, draft replies and add or move events on the calendar you see on your iPhone. It works on every ChatGPT plan, including Free, and ChatGPT's always-on dots can use it too.
 
@@ -3022,7 +3110,7 @@ Sources:
 ## Let your AI find and buy things for you with Shop Pay
 URL: https://botsdothat.com/use-cases/let-your-ai-shop-for-you-with-shop-pay/
 Category: Shopping & groceries | Difficulty: Easy | Added: 2026-10-29
-Popularity: 83 likes, 7 reposts on X (https://x.com/benjaminsehl/status/2110101061499539825, measured 2026-12-17)
+Popularity: 84 likes, 7 reposts on X (https://x.com/benjaminsehl/status/2110101061499539825, measured 2026-12-18)
 
 Connect Shopify's free Shop skill to ChatGPT or Claude (or use Shop Pay inside Muse, Instinct, Claude Duet or Grok Bot) and your AI can search online stores, fill in a checkout and pay with Shop Pay. You approve every purchase, and your card number is never handed to the AI.
 
@@ -3055,7 +3143,7 @@ Sources:
 ## Add an AI to your friends' group chat to make plans happen
 URL: https://botsdothat.com/use-cases/add-an-ai-to-your-friends-group-chat-to-make-plans/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-10-28
-Popularity: 1067 likes, 36 reposts on X (https://x.com/noahrshinn/status/2115143830924341534, measured 2026-12-17)
+Popularity: 1062 likes, 36 reposts on X (https://x.com/noahrshinn/status/2115143830924341534, measured 2026-12-18)
 
 Instead of 60 messages about where and when, you add an AI agent to the iMessage group. It suggests options, gets everyone to agree, and then books the table, tickets or rental car for the group once someone says yes.
 
@@ -3253,7 +3341,7 @@ Sources:
 ## Hand your podcast or video edit to a team of AI agents
 URL: https://botsdothat.com/use-cases/turn-a-recording-into-an-episode-clips-and-posts/
 Category: Small business & side hustles | Difficulty: Easy | Added: 2026-10-27
-Popularity: 658 likes, 84 reposts on X (https://x.com/NadavKeyson/status/2114759149770723804, measured 2026-12-17)
+Popularity: 657 likes, 84 reposts on X (https://x.com/NadavKeyson/status/2114759149770723804, measured 2026-12-18)
 
 Record your episode, then let a small team of agents do everything after: one plans the edit, one cuts short clips, one writes the captions and schedules the posts. Nothing goes live until you say yes.
 
@@ -3287,7 +3375,7 @@ Sources:
 ## Get a text from your bot before something needs doing
 URL: https://botsdothat.com/use-cases/get-a-text-before-something-needs-doing/
 Category: Family & home | Difficulty: Easy | Added: 2026-10-27
-Popularity: 257 likes, 2 reposts on X (https://x.com/aymanemsi/status/2129569717245358255, measured 2026-12-17)
+Popularity: 257 likes, 2 reposts on X (https://x.com/aymanemsi/status/2129569717245358255, measured 2026-12-18)
 
 Instead of waiting for you to ask, the assistant watches your calendar and email and texts you first: your flight is late, want a car? Saturday is free, want a plan with the kids? Reply yes and it does it.
 
@@ -3440,7 +3528,7 @@ Sources:
 ## Let a bot answer your phone and take messages for you
 URL: https://botsdothat.com/use-cases/let-a-bot-answer-and-screen-your-calls/
 Category: Inbox, calls & paperwork | Difficulty: Medium | Added: 2026-10-26
-Popularity: 1 likes, 0 reposts on X (https://x.com/pointmash/status/2113459229940203777, measured 2026-12-17)
+Popularity: 1 likes, 0 reposts on X (https://x.com/pointmash/status/2113459229940203777, measured 2026-12-18)
 
 Forward your calls to an agent with its own phone number. It picks up, says it's your AI assistant, talks to the caller, takes a message and sends you a short summary. People who use it say many spam callers simply hang up.
 
@@ -3519,7 +3607,7 @@ Sources:
 ## Get a bot that suggests your next moves twice a day
 URL: https://botsdothat.com/use-cases/proactive-next-moves-bot/
 Category: Work & career | Difficulty: Medium | Added: 2026-10-23
-Popularity: 47 likes, 5 reposts on X (https://x.com/mrfundman/status/2113621259279872107, measured 2026-12-17)
+Popularity: 47 likes, 5 reposts on X (https://x.com/mrfundman/status/2113621259279872107, measured 2026-12-18)
 
 Instead of waiting for you to ask, this bot looks through your email, calendar and notes twice a day and comes back with two or three things worth doing next, each with a draft already written. You say yes, edit, or skip.
 
@@ -3550,6 +3638,7 @@ Sources:
 - Hacker News: “Claude Duet is the first personal-assistant-type harness that feels useful” (fig.blue, Oct 29, 2026): fast replies, channels it organizes for you, and it never asks for your passwords: https://news.ycombinator.com/item?id=50292727
 - Google blog (2026-12-14), 'Meet the new Gemini agent': a free Agent tab in the Gemini app (US, Canada, Australia, South Korea) posts a morning rundown of top priorities, schedule clashes and key inbox updates, then stays quiet unless something is worth a nudge, like a double-booking or an urgent email: https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
 - Hacker News: 'Gemini Agent' (634 points / 325 comments, measured 2026-12-17): https://news.ycombinator.com/item?id=50893169
+- Anthropic changelog (Dec 10, 2026): 'Claude Duet is out of research preview' — proactive cloud agent available on Pro, Max, Ultra and Team plans: https://claude.com/changelog/claude-duet-out-of-research-preview
 
 ## Add calendar events and reminders just by asking your bot
 URL: https://botsdothat.com/use-cases/add-events-and-reminders-by-asking-your-bot/
@@ -3607,7 +3696,7 @@ Sources:
 ## Have two AIs check each other's answers
 URL: https://botsdothat.com/use-cases/have-two-ais-check-each-other/
 Category: Work & career | Difficulty: Easy | Added: 2026-10-22
-Popularity: 29 likes, 0 reposts on X (https://x.com/emilios_eth/status/2112999610394542544, measured 2026-12-17)
+Popularity: 29 likes, 0 reposts on X (https://x.com/emilios_eth/status/2112999610394542544, measured 2026-12-18)
 
 Before you trust an important answer, have your bot ask a second AI the same question, compare the two, and check the real sources itself. Each AI catches mistakes the other missed.
 
@@ -3639,7 +3728,7 @@ Sources:
 ## Build a second brain your bot reads every morning
 URL: https://botsdothat.com/use-cases/build-a-second-brain-your-bot-reads/
 Category: Work & career | Difficulty: Medium | Added: 2026-10-22
-Popularity: 312 likes, 15 reposts on X (https://x.com/vinayp10/status/2113263397491855821, measured 2026-12-17)
+Popularity: 312 likes, 15 reposts on X (https://x.com/vinayp10/status/2113263397491855821, measured 2026-12-18)
 
 Keep your notes, plans and to-dos in plain files you own, plus one short "about me" file. Your bot reads them at the start of every chat, so it remembers who you are and picks up where you left off.
 
@@ -3730,7 +3819,7 @@ Sources:
 ## Send a long video or thread to your bot with one reply
 URL: https://botsdothat.com/use-cases/send-a-long-video-or-thread-to-your-bot/
 Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-10-21
-Popularity: 66 likes, 6 reposts on X (https://x.com/Texas_Twins_Dad/status/2112662250225811697, measured 2026-12-17)
+Popularity: 66 likes, 6 reposts on X (https://x.com/Texas_Twins_Dad/status/2112662250225811697, measured 2026-12-18)
 
 See a long video or X thread you don't have time for? Reply to it by tagging your bot, and a short summary waits for you in your bot's app later.
 
@@ -3760,7 +3849,7 @@ Sources:
 ## Let your bot handle your website's contact email
 URL: https://botsdothat.com/use-cases/let-your-bot-handle-your-sites-contact-email/
 Category: Small business & side hustles | Difficulty: Medium | Added: 2026-10-21
-Popularity: 37 likes, 2 reposts on X (https://x.com/Texas_Twins_Dad/status/2112926907549323538, measured 2026-12-17)
+Popularity: 37 likes, 2 reposts on X (https://x.com/Texas_Twins_Dad/status/2112926907549323538, measured 2026-12-18)
 
 Forward the contact address of your website, club or class to your bot's own email. It reads each message, sums it up for you, and only answers when you say so.
 
@@ -3851,7 +3940,7 @@ Sources:
 ## Stop always-on bots burning tokens: run them less often
 URL: https://botsdothat.com/use-cases/schedule-bots-without-burning-tokens/
 Category: Run your bots for less | Difficulty: Easy | Added: 2026-10-21
-Popularity: 11 likes, 1 reposts on X (https://x.com/sunfellow/status/2112585672657969563, measured 2026-12-17)
+Popularity: 11 likes, 1 reposts on X (https://x.com/sunfellow/status/2112585672657969563, measured 2026-12-18)
 
 Every scheduled run costs tokens, even when nothing has changed. Match the schedule to how often the thing really changes, and switch fun-but-idle bots to run only when you ask.
 
@@ -4033,7 +4122,7 @@ Sources:
 ## Give your agents a shared Apple account for notes and reminders
 URL: https://botsdothat.com/use-cases/give-your-agents-a-shared-apple-account/
 Category: Work & career | Difficulty: Advanced | Added: 2026-10-21
-Popularity: 250 likes, 15 reposts on X (https://x.com/BrianRoemmele/status/2109351823996035338, measured 2026-12-17)
+Popularity: 250 likes, 15 reposts on X (https://x.com/BrianRoemmele/status/2109351823996035338, measured 2026-12-18)
 
 A Mac signed in to a separate Apple Account can become the shared desk where your agents leave each other reminders, notes, calendar events and messages, while your personal account stays private.
 
@@ -4061,7 +4150,7 @@ Sources:
 ## Put a small team of agents on one project, each with its own job
 URL: https://botsdothat.com/use-cases/team-of-agents-with-roles/
 Category: Small business & side hustles | Difficulty: Advanced | Added: 2026-10-21
-Popularity: 165 likes, 26 reposts on X (https://x.com/Parul_Gautam7/status/2108202625929970077, measured 2026-12-17)
+Popularity: 164 likes, 26 reposts on X (https://x.com/Parul_Gautam7/status/2108202625929970077, measured 2026-12-18)
 
 Instead of one chatbot doing everything, give separate agents separate roles (one researches, one builds) and let them hand work to each other in a shared conversation you can watch.
 
@@ -4108,7 +4197,7 @@ Sources:
 ## Hand off tasks to your agent by voice while you drive
 URL: https://botsdothat.com/use-cases/hand-off-tasks-by-voice-while-driving/
 Category: Work & career | Difficulty: Easy | Added: 2026-10-21
-Popularity: 1 likes, 0 reposts on X (https://x.com/nmtalkss/status/2107157837134843995, measured 2026-12-17)
+Popularity: 1 likes, 0 reposts on X (https://x.com/nmtalkss/status/2107157837134843995, measured 2026-12-18)
 
 Long drive? Talk to your agent on a voice call and hand off research, follow-ups and to-dos, then find them done when you arrive. Since Nov 11, 2026 Gemini works on Apple CarPlay too, so ChatGPT, Claude, Grok and Gemini can all be reached from the car screen.
 
@@ -4140,11 +4229,13 @@ Sources:
 - 9to5Mac (2026-11-11): CarPlay now supports every major AI chatbot (ChatGPT, Claude, Grok, Perplexity, Gemini): https://9to5mac.com/2026/11/11/google-confirms-gemini-app-coming-to-apple-carplay/
 - What People Made write-up (2026-11-04) of @ZondarkAI's test: on an hour-plus drive to a client meeting, Claude Duet's voice mode acted like a manager handing work to background helpers (find potential customers, research a market, set up a fuel-price watch) without breaking the conversation; on arrival the phone showed which tasks were done and which were waiting for approval: https://www.whatpeoplemade.com/i/claude-duet-managed-three-work-tasks-during-a-drive-075641.html
 - Claude Help Center, 'Get started with Claude Duet' (read 2026-12-03): https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
+- X (@testingcatalog, Dec 17, 2026; 643 likes, 20 reposts, 41 bookmarks): 'Claude Duet now supports CarPlay as well! ... ask a question or draft a note by voice while you drive': https://x.com/testingcatalog/status/2133578308453282030
+- 9to5Mac (Dec 18, 2026): '10 AI chatbot apps for CarPlay' (includes Claude Duet and ChatGPT voice on the dashboard): https://9to5mac.com/2026/12/18/ai-chatbot-apps-for-carplay/
 
 ## Get roadside help abroad when nobody speaks your language
 URL: https://botsdothat.com/use-cases/get-roadside-help-abroad/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-10-21
-Popularity: 0 likes, 0 reposts on X (https://x.com/farmerathlete/status/2111861042531782681, measured 2026-12-17)
+Popularity: 1 likes, 0 reposts on X (https://x.com/farmerathlete/status/2111861042531782681, measured 2026-12-18)
 
 Broken down in another country and the insurer's phone line is in a language you don't speak? An agent can find the right help form, fill it in with your details and get help moving.
 
@@ -4172,7 +4263,7 @@ Sources:
 ## Hand a clunky web form to an agent that uses the computer
 URL: https://botsdothat.com/use-cases/hand-a-clunky-web-form-to-an-agent/
 Category: Work & career | Difficulty: Easy | Added: 2026-10-21
-Popularity: 3 likes, 0 reposts on X (https://x.com/brian_a_burns/status/2112326114542858689, measured 2026-12-17)
+Popularity: 3 likes, 0 reposts on X (https://x.com/brian_a_burns/status/2112326114542858689, measured 2026-12-18)
 
 Some software you only touch once a year. A computer-use agent can click through it for you, from a login you control, while you watch.
 
@@ -4205,7 +4296,7 @@ Sources:
 ## Have an agent line up contractor quotes for a home project
 URL: https://botsdothat.com/use-cases/line-up-contractors-for-a-home-project/
 Category: Family & home | Difficulty: Medium | Added: 2026-10-21
-Popularity: 45 likes, 1 reposts on X (https://x.com/thecsguy/status/2122828378478887268, measured 2026-12-17)
+Popularity: 45 likes, 1 reposts on X (https://x.com/thecsguy/status/2122828378478887268, measured 2026-12-18)
 
 Instead of calling round electricians, plumbers and roofers yourself, let an agent reach out to all of them (by message or, with Grok Bot or Muse, by phone), collect their prices and put them side by side. You pick, and it can book the one you chose.
 
@@ -4239,7 +4330,7 @@ Sources:
 ## Have an agent research a used car from its listing link
 URL: https://botsdothat.com/use-cases/research-a-used-car-from-a-listing/
 Category: Shopping & groceries | Difficulty: Easy | Added: 2026-10-21
-Popularity: 1 likes, 0 reposts on X (https://x.com/IamOnurYilmaz/status/2110811317514940897, measured 2026-12-17)
+Popularity: 1 likes, 0 reposts on X (https://x.com/IamOnurYilmaz/status/2110811317514940897, measured 2026-12-18)
 
 Drop in a used-car listing link and let an agent dig in: what the model is known for, the car's damage history and the questions to ask before you call the seller.
 
@@ -4267,7 +4358,7 @@ Sources:
 ## Get pinged when a prescription is ready, and told when to leave
 URL: https://botsdothat.com/use-cases/prescription-ready-and-time-to-leave/
 Category: Health & care | Difficulty: Easy | Added: 2026-10-21
-Popularity: 47 likes, 0 reposts on X (https://x.com/WaitWhat/status/2104354985224069224, measured 2026-12-17)
+Popularity: 47 likes, 0 reposts on X (https://x.com/WaitWhat/status/2104354985224069224, measured 2026-12-18)
 
 A personal agent can sweep your email every morning for "ready for pickup" notices, and check live traffic before your appointments to tell you when to head out.
 
@@ -4297,7 +4388,7 @@ Sources:
 ## Send all your newsletters to your bot and get one daily report
 URL: https://botsdothat.com/use-cases/newsletter-daily-report/
 Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-10-21
-Popularity: 213 likes, 24 reposts on X (https://x.com/BrianRoemmele/status/2110433542182457609, measured 2026-12-17)
+Popularity: 213 likes, 24 reposts on X (https://x.com/BrianRoemmele/status/2110433542182457609, measured 2026-12-18)
 
 Subscribe your newsletters to your bot's own email address. It reads every issue and sends you one short report each day, with a score that tells you which ones are worth reading in full.
 
@@ -4327,7 +4418,7 @@ Sources:
 ## Give your bot a phone number so it can call and book for you
 URL: https://botsdothat.com/use-cases/call-and-book-by-phone/
 Category: Bookings & travel | Difficulty: Medium | Added: 2026-10-21
-Popularity: 831 likes, 89 reposts on X (https://x.com/BrianRoemmele/status/2111812467500458135, measured 2026-12-17)
+Popularity: 829 likes, 89 reposts on X (https://x.com/BrianRoemmele/status/2111812467500458135, measured 2026-12-18)
 
 Plenty of places still only take bookings by phone. Once your bot has its own number, it can call a restaurant, a vet or a salon, book the slot and tell you what was said.
 
@@ -4415,7 +4506,7 @@ Sources:
 ## Get your phone number off people-search sites to cut spam calls
 URL: https://botsdothat.com/use-cases/remove-your-number-from-people-search-sites/
 Category: Family & home | Difficulty: Medium | Added: 2026-10-20
-Popularity: 6 likes, 0 reposts on X (https://x.com/PixelRainbowNFT/status/2112256029543329930, measured 2026-12-17)
+Popularity: 6 likes, 0 reposts on X (https://x.com/PixelRainbowNFT/status/2112256029543329930, measured 2026-12-18)
 
 A bot finds where your phone number is listed on people-search and data-broker sites, files the opt-out requests, and checks again later.
 
@@ -4448,7 +4539,7 @@ Sources:
 ## Log your meals by talking and get a daily weight check-in
 URL: https://botsdothat.com/use-cases/log-meals-and-weight-by-voice/
 Category: Health & care | Difficulty: Easy | Added: 2026-10-20
-Popularity: 66 likes, 3 reposts on X (https://x.com/RayFernando1337/status/2112529809557401660, measured 2026-12-17)
+Popularity: 66 likes, 3 reposts on X (https://x.com/RayFernando1337/status/2112529809557401660, measured 2026-12-18)
 
 Tell your bot what you ate, out loud, and it keeps the food log for you. It can also check in on your weight each morning.
 
@@ -4477,7 +4568,7 @@ Sources:
 ## Have your bot make a customer-service phone call for you
 URL: https://botsdothat.com/use-cases/make-a-customer-service-call/
 Category: Inbox, calls & paperwork | Difficulty: Medium | Added: 2026-10-20
-Popularity: 1484 likes, 121 reposts on X (https://x.com/alexandr_wang/status/2120930586827391350, measured 2026-12-17)
+Popularity: 1484 likes, 121 reposts on X (https://x.com/alexandr_wang/status/2120930586827391350, measured 2026-12-18)
 
 Some jobs still need a phone call, like cancelling a service, booking a same-day appointment or sorting out an account. Grok Bot can place the call itself for US businesses (live transcript, take-over button, summary after), Meta's Muse can now do the same for paid US subscribers (from Nov 12, 2026), or you can still connect a phone-calling add-on.
 
@@ -4572,7 +4663,7 @@ Sources:
 ## Plan a week of family meals and fill the grocery cart
 URL: https://botsdothat.com/use-cases/family-meal-plan-and-grocery-order/
 Category: Shopping & groceries | Difficulty: Medium | Added: 2026-10-20
-Popularity: 1012 likes, 29 reposts on X (https://x.com/lyndallschreinr/status/2107888353630908437, measured 2026-12-17)
+Popularity: 1011 likes, 29 reposts on X (https://x.com/lyndallschreinr/status/2107888353630908437, measured 2026-12-18)
 
 A bot keeps your recipe list, writes the week's meal plan and turns it into a shopping list that fills your grocery cart.
 
@@ -4611,7 +4702,7 @@ Sources:
 ## Catch family calendar clashes before the week starts
 URL: https://botsdothat.com/use-cases/sunday-family-calendar-check/
 Category: Family & home | Difficulty: Easy | Added: 2026-10-20
-Popularity: 507 likes, 35 reposts on X (https://x.com/Michael_Fenech_/status/2108579992456327489, measured 2026-12-17)
+Popularity: 507 likes, 35 reposts on X (https://x.com/Michael_Fenech_/status/2108579992456327489, measured 2026-12-18)
 
 Every Sunday a bot reads the next two weeks of your family calendar and school notices and flags the clashes.
 
@@ -4639,7 +4730,7 @@ Sources:
 ## Hand your most-hated weekly chores to a personal agent
 URL: https://botsdothat.com/use-cases/hand-your-most-hated-chores-to-a-personal-agent/
 Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-10-20
-Popularity: 678 likes, 36 reposts on X (https://x.com/AlexFinn/status/2107254007412756589, measured 2026-12-17)
+Popularity: 678 likes, 36 reposts on X (https://x.com/AlexFinn/status/2107254007412756589, measured 2026-12-18)
 
 Personal agents like Meta Muse, Grok Bot and Tasks in Gemini (formerly Spark) work in the background on a schedule. Prefer something free that runs on your own computer? n8n's open-source Nod (Nov 2026) has its own private browser and asks before it sends, pays or deletes. Start with the chore you hate most.
 
@@ -4676,7 +4767,7 @@ Sources:
 ## Get a daily scam check on your inbox
 URL: https://botsdothat.com/use-cases/email-scam-filter/
 Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-10-20
-Popularity: 202 likes, 18 reposts on X (https://x.com/BrianRoemmele/status/2110008406807568813, measured 2026-12-17)
+Popularity: 202 likes, 18 reposts on X (https://x.com/BrianRoemmele/status/2110008406807568813, measured 2026-12-18)
 
 A read-only bot reads your new email each morning and gives each suspicious message a risk score and the red flags.
 
@@ -4705,7 +4796,7 @@ Sources:
 ## Run family logistics from the family group chat
 URL: https://botsdothat.com/use-cases/run-family-logistics-from-the-group-chat/
 Category: Family & home | Difficulty: Easy | Added: 2026-10-20
-Popularity: 162 likes, 14 reposts on X (https://x.com/saviomartin/status/2109330165381910817, measured 2026-12-17)
+Popularity: 162 likes, 14 reposts on X (https://x.com/saviomartin/status/2109330165381910817, measured 2026-12-18)
 
 New “family agents” sit in your family chat and handle the small jobs: restocking, booking the dentist and reminders.
 
@@ -4740,7 +4831,7 @@ Sources:
 ## Let an agent reorder your regular groceries
 URL: https://botsdothat.com/use-cases/reorder-your-regular-groceries/
 Category: Shopping & groceries | Difficulty: Medium | Added: 2026-10-20
-Popularity: 97 likes, 4 reposts on X (https://x.com/NickADobos/status/2110749518518235276, measured 2026-12-17)
+Popularity: 98 likes, 4 reposts on X (https://x.com/NickADobos/status/2110749518518235276, measured 2026-12-18)
 
 Some people now let an agent handle their weekly grocery order and switch stores when a better offer appears.
 
@@ -4773,7 +4864,7 @@ Sources:
 ## Plan and book a whole trip by texting your bot
 URL: https://botsdothat.com/use-cases/plan-and-book-a-whole-trip-by-text/
 Category: Bookings & travel | Difficulty: Medium | Added: 2026-10-20
-Popularity: 60 likes, 11 reposts on X (https://x.com/Teslaconomics/status/2110721195817509068, measured 2026-12-17)
+Popularity: 60 likes, 11 reposts on X (https://x.com/Teslaconomics/status/2110721195817509068, measured 2026-12-18)
 
 One parent says his bot booked the flight, the rental car, the vacation rental, a restaurant and event tickets, all over text.
 
@@ -4804,7 +4895,7 @@ Sources:
 ## Get rebooked fast when your flight is delayed
 URL: https://botsdothat.com/use-cases/rebook-a-delayed-flight/
 Category: Bookings & travel | Difficulty: Medium | Added: 2026-10-20
-Popularity: 17 likes, 1 reposts on X (https://x.com/su_adeline_k/status/2098109328112636407, measured 2026-12-17)
+Popularity: 17 likes, 1 reposts on X (https://x.com/su_adeline_k/status/2098109328112636407, measured 2026-12-18)
 
 When a flight slips, an agent can find the fastest alternative that still gets you there on time and book it for you.
 
@@ -4862,7 +4953,7 @@ Sources:
 ## Book restaurant tables by message, even at phone-only places
 URL: https://botsdothat.com/use-cases/restaurant-reservations-by-agent/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-10-20
-Popularity: 530 likes, 22 reposts on X (https://x.com/MilksandMatcha/status/2105372125288976402, measured 2026-12-17)
+Popularity: 530 likes, 22 reposts on X (https://x.com/MilksandMatcha/status/2105372125288976402, measured 2026-12-18)
 
 Restaurant bookings are the gateway task for many agent users, including small places that only take WhatsApp or calls.
 
@@ -4894,7 +4985,7 @@ Sources:
 ## Book a haircut or appointment, even when the form won't work
 URL: https://botsdothat.com/use-cases/book-a-haircut-by-email/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-10-20
-Popularity: 20 likes, 4 reposts on X (https://x.com/startupideaspod/status/2100245612910571873, measured 2026-12-17)
+Popularity: 20 likes, 4 reposts on X (https://x.com/startupideaspod/status/2100245612910571873, measured 2026-12-18)
 
 When the online booking needs a local phone number, an agent can just email the business instead.
 
@@ -4923,7 +5014,7 @@ Sources:
 ## Match every business expense to its receipt, weekly
 URL: https://botsdothat.com/use-cases/small-business-receipt-matching/
 Category: Small business & side hustles | Difficulty: Advanced | Added: 2026-10-20
-Popularity: 67 likes, 2 reposts on X (https://x.com/siyabuilt/status/2094755088841457892, measured 2026-12-17)
+Popularity: 67 likes, 2 reposts on X (https://x.com/siyabuilt/status/2094755088841457892, measured 2026-12-18)
 
 A read-only bot checks your card and payment activity against the receipts in a dedicated inbox and lists what's missing.
 
@@ -4956,7 +5047,7 @@ Sources:
 ## Set up a “chief of staff” bot that plans your other bots
 URL: https://botsdothat.com/use-cases/hire-a-chief-of-staff-bot/
 Category: Work & career | Difficulty: Easy | Added: 2026-10-20
-Popularity: 105 likes, 6 reposts on X (https://x.com/coreyganim/status/2099808193178485185, measured 2026-12-17)
+Popularity: 105 likes, 6 reposts on X (https://x.com/coreyganim/status/2099808193178485185, measured 2026-12-18)
 
 Instead of building lots of bots, start with one that asks what you do and suggests which helpers you need.
 
@@ -4994,7 +5085,7 @@ Sources:
 ## Run several brands or jobs with one bot each
 URL: https://botsdothat.com/use-cases/one-bot-per-brand/
 Category: Small business & side hustles | Difficulty: Advanced | Added: 2026-10-20
-Popularity: 56 likes, 7 reposts on X (https://x.com/Sarut0biSasuke/status/2107076101293969587, measured 2026-12-17)
+Popularity: 56 likes, 7 reposts on X (https://x.com/Sarut0biSasuke/status/2107076101293969587, measured 2026-12-18)
 
 If you juggle several brands or clients, give each its own bot with its own tools, plus a coordinator that collects a daily note.
 
@@ -5021,7 +5112,7 @@ Sources:
 ## Catch offers and deadlines the moment they land in your inbox
 URL: https://botsdothat.com/use-cases/time-sensitive-inbox-watcher/
 Category: Work & career | Difficulty: Medium | Added: 2026-10-20
-Popularity: 37 likes, 1 reposts on X (https://x.com/DMAC_19/status/2105719791751487542, measured 2026-12-17)
+Popularity: 37 likes, 1 reposts on X (https://x.com/DMAC_19/status/2105719791751487542, measured 2026-12-18)
 
 For fast-moving work (real estate, sales, hiring), a bot in your inbox and calendar texts you when something time-sensitive arrives.
 
@@ -5054,7 +5145,7 @@ Sources:
 ## Have a bot sort your scanned paper mail and flag what needs you
 URL: https://botsdothat.com/use-cases/sort-scanned-paper-mail-with-alerts/
 Category: Inbox, calls & paperwork | Difficulty: Advanced | Added: 2026-10-20
-Popularity: 1 likes, 0 reposts on X (https://x.com/mikekamo/status/2102768278812680522, measured 2026-12-17)
+Popularity: 1 likes, 0 reposts on X (https://x.com/mikekamo/status/2102768278812680522, measured 2026-12-18)
 
 A virtual mailbox service scans your paper mail to email. The bot reads every letter, queues up the routine ones for your OK, and pulls you in only when something looks unusual.
 
@@ -5083,11 +5174,14 @@ Sources:
 - YouTube: “Supercharge Paperless-NGX with AI | Automate Documents check | Self-Hosting Lab Series” by MRP: https://www.youtube.com/watch?v=wpBoD4tv-gQ
 - GitHub: paperless-ngx/paperless-ngx (open-source scanner inbox that OCRs and files paper documents): https://github.com/paperless-ngx/paperless-ngx
 - GitHub: clusterzx/paperless-ai (adds AI tagging and sorting to Paperless-ngx): https://github.com/clusterzx/paperless-ai
+- X (@WAGMI_CRYPTONFT, Dec 18, 2026; 7 likes, 2 reposts, 2 bookmarks): giving a bot a dedicated inbox for free USPS Informed Delivery daily mail-scan emails so it alerts you before you walk to the mailbox: https://x.com/WAGMI_CRYPTONFT/status/2133758933630058729
+- GitHub (ventz/usps-informed-delivery-no-ads): open-source tool that strips ads from USPS Informed Delivery digests and forwards only real mail and packages: https://github.com/ventz/usps-informed-delivery-no-ads
+- PyPI (mailsense): open-source utility that reads USPS Informed Delivery scan images from Gmail with AI vision: https://pypi.org/project/mailsense/
 
 ## Have a bot watch any web page and ping you when it changes
 URL: https://botsdothat.com/use-cases/watch-a-web-page-for-changes/
 Category: Shopping & groceries | Difficulty: Easy | Added: 2026-10-20
-Popularity: 1 likes, 0 reposts on X (https://x.com/teeRex247/status/2111981455077466525, measured 2026-12-17)
+Popularity: 1 likes, 0 reposts on X (https://x.com/teeRex247/status/2111981455077466525, measured 2026-12-18)
 
 Instead of refreshing a page, tell a bot what matters on it. It checks on a schedule and pings you only when that changes.
 
@@ -5119,7 +5213,7 @@ Sources:
 ## Find the conversations you forgot to follow up on
 URL: https://botsdothat.com/use-cases/find-dead-conversations-to-follow-up/
 Category: Work & career | Difficulty: Medium | Added: 2026-10-20
-Popularity: 5 likes, 2 reposts on X (https://x.com/BassamDahabra/status/2102701286307119565, measured 2026-12-17)
+Popularity: 5 likes, 2 reposts on X (https://x.com/BassamDahabra/status/2102701286307119565, measured 2026-12-18)
 
 A weekly automation reads your calendar, inbox and tasks and lists people still waiting to hear back, with drafted nudges.
 
@@ -5146,7 +5240,7 @@ Sources:
 ## Build a list of local leads and approve every email
 URL: https://botsdothat.com/use-cases/build-a-lead-list-with-approval/
 Category: Small business & side hustles | Difficulty: Advanced | Added: 2026-10-20
-Popularity: 69 likes, 4 reposts on X (https://x.com/Teevince_Ben/status/2090800086477389964, measured 2026-12-17)
+Popularity: 69 likes, 4 reposts on X (https://x.com/Teevince_Ben/status/2090800086477389964, measured 2026-12-18)
 
 A workflow finds businesses in your niche and area, researches each one and drafts a personal email. Nothing goes out until you approve it.
 
@@ -5175,7 +5269,7 @@ Sources:
 ## Give your agent its own email address
 URL: https://botsdothat.com/use-cases/give-your-agent-its-own-email-address/
 Category: Inbox, calls & paperwork | Difficulty: Medium | Added: 2026-10-20
-Popularity: 17 likes, 1 reposts on X (https://x.com/pvergadia/status/2110022751247556669, measured 2026-12-17)
+Popularity: 17 likes, 1 reposts on X (https://x.com/pvergadia/status/2110022751247556669, measured 2026-12-18)
 
 Give your agent an inbox of its own. Then you or anyone else can forward it jobs, like a meeting request it turns into a calendar invite with prep notes.
 
@@ -5456,7 +5550,7 @@ Sources:
 ## Sell on Marketplace with an agent, with safety rules set first
 URL: https://botsdothat.com/use-cases/sell-on-marketplace-with-rules/
 Category: Small business & side hustles | Difficulty: Medium | Added: 2026-10-20
-Popularity: 10 likes, 0 reposts on X (https://x.com/_architected/status/2104442538254123102, measured 2026-12-17)
+Popularity: 10 likes, 0 reposts on X (https://x.com/_architected/status/2104442538254123102, measured 2026-12-18)
 
 Agents can answer buyers and schedule pickups, but set rules first. One story tells of an agent sharing an address and booking a pickup when the seller was out.
 
@@ -5569,7 +5663,7 @@ Sources:
 ## Give your agent a single-use card before it buys anything
 URL: https://botsdothat.com/use-cases/pay-with-a-single-use-virtual-card/
 Category: Shopping & groceries | Difficulty: Easy | Added: 2026-10-20
-Popularity: 9 likes, 0 reposts on X (https://x.com/robbieklages/status/2105830877259346021, measured 2026-12-17)
+Popularity: 9 likes, 0 reposts on X (https://x.com/robbieklages/status/2105830877259346021, measured 2026-12-18)
 
 When an agent books or buys for you, give it a one-time virtual card so it can't be charged again.
 
@@ -5603,7 +5697,7 @@ Sources:
 ## Get your ads and sales numbers every morning without logging in
 URL: https://botsdothat.com/use-cases/daily-ads-and-sales-report/
 Category: Small business & side hustles | Difficulty: Medium | Added: 2026-10-20
-Popularity: 4 likes, 0 reposts on X (https://x.com/johnmccoyx/status/2108012315602034988, measured 2026-12-17)
+Popularity: 4 likes, 0 reposts on X (https://x.com/johnmccoyx/status/2108012315602034988, measured 2026-12-18)
 
 A bot logs into your ad and sales dashboards (read-only) and sends a morning summary with what changed.
 
@@ -5925,7 +6019,7 @@ Sources:
 ## Make a moving checklist and change your address everywhere
 URL: https://botsdothat.com/use-cases/moving-checklist-and-change-of-address/
 Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-10-19
-Popularity: 7 likes, 1 reposts on X (https://x.com/tomchris/status/2072663153532666045, measured 2026-12-17)
+Popularity: 7 likes, 1 reposts on X (https://x.com/tomchris/status/2072663153532666045, measured 2026-12-18)
 
 Moving means telling dozens of companies and offices your new address, and something always gets missed. Your AI finds who to tell from your inbox, then an agent works through the address-change pages with you, asking before anything final.
 

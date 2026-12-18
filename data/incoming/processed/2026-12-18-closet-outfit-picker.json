@@ -1,0 +1,96 @@
+{
+ "slug": "have-your-bot-pick-what-to-wear-every-morning-from-your-own-closet",
+ "title": "Have your bot pick what to wear every morning from your own closet",
+ "category": "family",
+ "source_date": "2026-12-15",
+ "date_added": "2026-12-18",
+ "last_checked": "2026-12-18",
+ "origin": "trending-watch-2026-12-18",
+ "summary": "Instead of a generic 'bring a jacket' weather report, give your AI assistant a list (or photos) of the clothes or running gear you actually own. Every morning it checks the local forecast and your calendar, then suggests one exact outfit from your own closet.",
+ "what_the_bot_does": [
+  "Remembers the clothes, shoes or workout gear you actually own (from a short typed list, photos or a wardrobe app).",
+  "Checks the morning weather, wind and rain forecast for your city on a daily schedule.",
+  "Looks at your calendar so it knows whether today is a work meeting, a long run or a casual day at home.",
+  "Sends one short message before you get dressed naming the exact pieces to wear, plus a backup layer if the temperature swings."
+ ],
+ "what_you_end_up_with": "One concrete outfit pick from your own closet waiting for you every morning, so you stop staring at your shelves or dressing wrong for the weather.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "chatgpt",
+   "note": "Scheduled daily routine (ChatGPT Dots or Tasks) with your closet list saved in memory or a project"
+  },
+  {
+   "id": "claude",
+   "note": "Claude Duet or a Claude Project holding photos or a list of your clothes, or connected to a wardrobe app"
+  },
+  {
+   "id": "gemini",
+   "note": "Free Gemini agent scheduled morning brief with your wardrobe note in Google Drive"
+  }
+ ],
+ "prompt": "Every morning at [6:45 am], check the hourly weather forecast for [Austin, TX] (temperature, wind, rain chance) and check my calendar for today.\n\nPick ONE complete outfit for me using ONLY items from my closet list below:\n- Tops: [navy Oxford shirt, grey merino tee, black long-sleeve running top, cream knit sweater]\n- Bottoms: [dark jeans, khaki chinos, black 5-inch running shorts, thermal running tights]\n- Outer layers: [olive light jacket, waterproof windbreaker, navy blazer]\n- Shoes: [white sneakers, brown Chelsea boots, daily running trainers]\n\nRules:\n- Match the weather and my calendar (e.g. smart-casual if I have a client meeting, or running gear if I have a run on the calendar).\n- Keep the message under 6 lines: today's weather summary, the exact outfit, and one 'grab if...' backup item.\n- Never suggest clothes that aren't on my list. If I tell you an item is in the laundry, skip it until I say it's clean.",
+ "setup": [
+  "Start small: type out 15 to 25 things you wear most (or just your workout/running gear first), or connect a wardrobe app like GetWardrobe or Alama Wardrobe.",
+  "Paste the prompt into ChatGPT (Dots / Tasks), Claude (Duet / Projects) or Gemini Agent, filling in your city, wake-up time and closet list.",
+  "Let it run for three mornings and tell it what felt too warm or too cold—it will adjust its picks to match how you like to dress."
+ ],
+ "watch_out": [
+  "Keep the list honest: if you put clothes on the list that don't fit or are buried in storage, the bot will keep picking them.",
+  "Weather forecasts shift overnight, so set the check 15 to 30 minutes before you actually get dressed rather than the night before.",
+  "If you upload closet photos to a third-party wardrobe connector, check its privacy settings first and skip photos with personal details in the background."
+ ],
+ "sources": [
+  {
+   "label": "GetWardrobe Help Center: 'How to Manage Your Wardrobe with ChatGPT and Claude' (connect your own closet for daily outfit picks)",
+   "url": "https://help.getwardrobe.com/latest/integrations/personal-stylist/",
+   "kind": "docs"
+  },
+  {
+   "label": "Alama Wardrobe: 'Ask Claude or ChatGPT what to wear from your own wardrobe'",
+   "url": "https://alama.co.uk/ask-claude-or-chatgpt-what-to-wear/",
+   "kind": "article"
+  },
+  {
+   "label": "Learn AI With Mariah: 'Claude Picks Your Outfit Every Morning: Free Prompt' (weather + calendar + closet photos)",
+   "url": "https://learnaiwithmariah.com/guides/outfit-picker-skill/",
+   "kind": "article"
+  },
+  {
+   "label": "Routine Stack: 'What to Wear Weather Brief: AI agent routine & prompt' (scheduled 6:45 AM outfit brief)",
+   "url": "https://routinestack.co/routines/what-to-wear-weather-brief/",
+   "kind": "article"
+  },
+  {
+   "label": "X (@katerinacab, Dec 15, 2026; 34 likes, 5 bookmarks): 'my ai agent knows all 66 items of running gear i own and chooses my outfit every morning. basic? yes. life-changing? also yes'",
+   "url": "https://x.com/katerinacab/status/2132795688987894120",
+   "kind": "x",
+   "posted_at": "2026-12-15",
+   "stats": {
+    "views": 1826
+   },
+   "measured_at": "2026-12-18"
+  }
+ ],
+ "tags": [
+  "wardrobe",
+  "outfit",
+  "weather",
+  "morning routine",
+  "running",
+  "scheduled"
+ ],
+ "popularity": {
+  "platform": "x",
+  "post_id": "2132795688987894120",
+  "url": "https://x.com/katerinacab/status/2132795688987894120",
+  "author": "@katerinacab",
+  "likes": 34,
+  "reposts": 0,
+  "replies": 3,
+  "bookmarks": 5,
+  "views": 1826,
+  "measured_at": "2026-12-18",
+  "posted_at": "2026-12-15"
+ }
+}
