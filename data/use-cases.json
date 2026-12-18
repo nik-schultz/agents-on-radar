@@ -297,7 +297,7 @@
    "Something on screen in one app (a web page or an email) can trick it into doing things in another app you allowed (Google's Gemini Help page). Give it only the apps the job needs.",
    "Backups aren't guaranteed, and some actions can't be undone in the app itself (Google's Gemini Help page). Work on copies of important files.",
    "Letting it use code editors or developer tools can let it run commands or change files more broadly (Google's Gemini Help page). Beginners should leave those blocked.",
-   "Google hasn't published a separate limit for free computer-use runs; paid plans raise the general Gemini usage allowance (omidsaffari.com, Dec 15, 2026). Long jobs may stop partway.",
+   "Gemini usage limits refresh every 5 hours until you reach your weekly limit, and paid Google AI plans raise those limits (Google's Gemini Apps limits help page). Long jobs may stop partway.",
    "Not every reader trusts it: early MacRumors commenters called it 'spyware' or asked what happens if it deletes the wrong file or contacts the wrong person (MacRumors, Dec 15, 2026). If that's you, try it on a spare user account on your Mac first.",
    "Using a bot in some third-party apps may break that app's terms of service; that's on you, not Google (Google's Gemini Help page)."
   ],
@@ -320,6 +320,11 @@
     "posted_at": "2026-11-19"
    },
    {
+    "label": "Gemini Apps Help, 'Gemini Apps limits & feature availability': compute-based usage limits that refresh every 5 hours until you reach your weekly limit; Google AI Plus, Pro and Ultra plans raise the limits",
+    "url": "https://support.google.com/gemini/answer/16275805?hl=en",
+    "kind": "docs"
+   },
+   {
     "label": "9to5Google (Dec 15, 2026), Abner Li: Gemini for Mac connects to Apple Calendar, Mail, Messages, Notes and Reminders (asks before anything is sent or saved) as computer use goes free; examples include batch-editing portraits and pulling promised follow-ups from texts and emails into Reminders",
     "url": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail/",
     "kind": "article",
@@ -334,12 +339,6 @@
    {
     "label": "MacRumors (Dec 15, 2026), 'Gemini's Mac Computer Use Feature is Now Free', with reader comments split between 'will try it out' and privacy and mistake worries",
     "url": "https://www.macrumors.com/2026/12/15/gemini-mac-computer-use-free/",
-    "kind": "article",
-    "posted_at": "2026-12-15"
-   },
-   {
-    "label": "omidsaffari.com (updated 2026-12-15), 'Gemini Computer Use on Mac: Setup, Controls and Prompts': step-by-step setup, the Mac requirements (Apple silicon, macOS 15+, 8 GB memory), ready-made prompts that name where Gemini should stop, and no published free-run limit",
-    "url": "https://omidsaffari.com/blog/gemini-computer-use-mac",
     "kind": "article",
     "posted_at": "2026-12-15"
    },
@@ -403,7 +402,7 @@
   ],
   "date_added": "2026-12-16",
   "origin": "pipeline",
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-18",
   "seo_title": "Gemini computer use on Mac: free background tasks"
  },
  {
@@ -6070,7 +6069,7 @@
   "title": "Hand your agent a quick errand from your smartwatch",
   "category": "travel",
   "source_date": "2026-11-09",
-  "summary": "Meta's Muse agent now has an Apple Watch and Wear OS app. Say or type a quick errand on your wrist, like finding movie tickets or fixing a calendar clash, and approve the result without pulling out your phone.",
+  "summary": "Meta's Muse agent has an Apple Watch and Wear OS app, and since Dec 17, 2026 ChatGPT dots have a ChatGPT app on Apple Watch too. Say or type a quick errand on your wrist, like finding movie tickets or fixing a calendar clash, and approve the result without pulling out your phone.",
   "what_the_bot_does": [
    "Takes your request from the watch by voice call, dictation or a typed message.",
    "Does the work in the cloud with the apps and sites you connected (calendar, email, booking sites), even after you close the app.",
@@ -6085,6 +6084,10 @@
     "note": "Free app; Apple Watch needs watchOS 9+ and the iPhone app; Wear OS also supported"
    },
    {
+    "id": "chatgpt-dots",
+    "note": "Apple Watch only; needs watchOS 26 or later, the latest ChatGPT iPhone app and an active dot; eligible Plus, Pro or Business users 18+ (OpenAI Help Center)"
+   },
+   {
     "id": "gemini",
     "note": "Built into many Wear OS watches for reminders and quick questions"
    }
@@ -6092,7 +6095,7 @@
   "prompt": "[Say this to your agent from the watch] Find two tickets for [movie] near [area] this [day] after [time]. Check my calendar for clashes first. Show me the best two options and wait for me to approve before booking or paying.",
   "setup": [
    "Set up the agent on your phone first and connect only the accounts you want it to use (for example calendar and email).",
-   "Install the watch app: on Apple Watch it comes with the Muse iPhone app (watchOS 9 or later); on Wear OS get it from Google Play.",
+   "Install the watch app. For Muse: on Apple Watch it comes with the Muse iPhone app (watchOS 9 or later); on Wear OS get it from Google Play. For a ChatGPT dot (Apple Watch, watchOS 26 or later): update ChatGPT on your iPhone, and if ChatGPT isn't on your watch, install it from the Watch app on your iPhone (My Watch > Apps). Then open ChatGPT on your watch, tap Sign in with iPhone and approve the request on your iPhone.",
    "Add the watch-face shortcut (Apple Watch complication) so it's one tap away.",
    "Keep approvals on for anything that sends, shares or buys, and check the activity log on your phone the first few times."
   ],
@@ -6100,7 +6103,8 @@
    "The watch is only a remote: the agent works in the cloud with whatever accounts you connected, so connect as few as you need (Gadgets & Wearables).",
    "Meta's own Google Play listing warns Muse may give inaccurate information or take unexpected actions, so read the summary before you approve.",
    "A small screen makes it easy to tap 'approve' without reading. Save bigger bookings or payments for your phone.",
-   "Meta hasn't published a full list of compatible Wear OS watches, so check your model first (Times of India Gadgets Now)."
+   "Meta hasn't published a full list of compatible Wear OS watches, so check your model first (Times of India Gadgets Now).",
+   "On Apple Watch, the ChatGPT app only talks to your dot; regular ChatGPT conversations aren't available there. At launch it doesn't support Enterprise, Edu or Healthcare workspaces, workspaces that require single sign-on, or accounts with Advanced Account Security turned on (OpenAI Help Center)."
   ],
   "sources": [
    {
@@ -6127,6 +6131,28 @@
     "label": "X post by @Muse (2026-11-09): \"Works around the clock, and now on your wrist\"",
     "url": "https://x.com/Muse/status/2119919277692383330",
     "kind": "x"
+   },
+   {
+    "label": "OpenAI Help Center, 'Using your dot on Apple Watch': read your dot's messages, send typed or dictated messages, start an in-app voice call; watch face shortcuts; watchOS 26 or later, latest ChatGPT iPhone app, active dot; eligible Plus, Pro or Business users 18+; sign-in steps and limits",
+    "url": "https://help.openai.com/en/articles/20001746-using-your-dot-on-apple-watch",
+    "kind": "docs"
+   },
+   {
+    "label": "OpenAI Help Center, ChatGPT release notes (Dec 17, 2026), 'Your dot on Apple Watch': once signed in, the watch can connect over Wi-Fi or cellular on its own",
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "kind": "official",
+    "posted_at": "2026-12-17"
+   },
+   {
+    "label": "9to5Mac (2026-12-17): OpenAI rolls out its first ChatGPT app for Apple Watch with Dots support",
+    "url": "https://9to5mac.com/2026/12/17/chatgpt-apple-watch-dots-mac-menu-bar/",
+    "kind": "article",
+    "posted_at": "2026-12-17"
+   },
+   {
+    "label": "X post by @ChatGPT: dots are now rolling out on Apple Watch",
+    "url": "https://x.com/ChatGPT/status/2133750211990425714",
+    "kind": "x"
    }
   ],
   "popularity": {
@@ -6149,12 +6175,13 @@
    "meta muse",
    "voice",
    "errands",
-   "calendar"
+   "calendar",
+   "chatgpt dots"
   ],
   "seo_title": "Use an AI agent from your Apple Watch or Wear OS watch",
   "date_added": "2026-11-10",
   "origin": "pipeline",
-  "last_checked": "2026-11-10"
+  "last_checked": "2026-12-18"
  },
  {
   "slug": "teach-your-bot-to-remember-what-works",

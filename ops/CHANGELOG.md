@@ -2116,3 +2116,4 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - Today page: set days["2026-12-18"].picks to claude-quick-write-live-translation, chatgpt-dots-apple-watch-iphone-apps, raycast-agents-mac-app (automatic picks had picked developer voice API, Israel regional launch, and biology conjectures). /news/ header unchanged.
 - BACKLOG notes + skips under "AM news 2026-12-18".
 - Validate 0 errors; build 279 pages + 404; check_links 0 broken internal; test_today OK; check_today --site site OK (Friday, Dec 18).
+- Deployed (~6:33 AM CT): local main `04393c9a`, publish `2a60fcb2` (`0aa63583..2a60fcb2`), Actions run 50296095065 succeeded. Live: `check_today.py` OK (Friday, Dec 18) on the first check. Untracked `ops/newsletter/issue-*-email-body-ascii.*` kept out via temporary `.git/info/exclude`, removed after deploy. This deploy line is committed locally and published with the next deploy.
