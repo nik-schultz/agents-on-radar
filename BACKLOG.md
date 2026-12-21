@@ -1054,3 +1054,9 @@ Bugs/complaints: none found on the site or in feedback scans.
 - Site feedback/bugs: none found (X: only earlier Nov 25 / Dec 2 / Dec 3 Chinese AI digest citations already noted; HN Algolia: 0; web: own pages + ToolHype listing with no user comments + SaaSHub 100% uptime; Reddit direct fetch 403 from box).
 - [ ] Walk through a hands-on repair, furniture build, or tricky phone form live on camera or screen share with your bot (enabled by OpenAI GPT-Live-1.2 full-duplex video & screen sharing, 2026-12-18)
 - [ ] Check your portfolio and prepare trades in a walled-off brokerage account with human approval on every order (enabled by Robinhood plugins for ChatGPT, Grok Bot, and Meta Muse, 2026-12-17)
+
+## AM news 2026-12-21
+- [ ] Saved website logins for Claude's cloud browser tasks (claude-saved-logins-browser-tasks, Dec 18, beta, Pro/Max/Ultra US): candidate watch-out or extension for browser-errand jobs ("let your bot sign in to sites for you"); note the Always allow option means Anthropic holds the key that can open that password, and many banks can't be saved.
+- [ ] Muse Interests connector (meta-muse-interests-connector, Dec 18): candidate privacy tip for Bot Checkup / Meta Muse notes: check Settings > Interests, on by default for new Muse users; ads use starts no earlier than March 31.
+- [ ] Grok Bot texting / own phone number for iMessage and group chats (user reports Dec 19-20, rolling out; no official changelog/docs entry found yet): watch for an official announcement before adding a news item or a "put your bot in the family group chat" job.
+- Skipped: see ops/CHANGELOG.md AM news run 2026-12-21.
