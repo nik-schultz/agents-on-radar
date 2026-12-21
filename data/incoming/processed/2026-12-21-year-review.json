@@ -1,0 +1,91 @@
+{
+ "slug": "have-your-bot-look-back-at-your-year-before-you-plan-the-next-one",
+ "title": "Have your bot look back at your year before you plan the next one",
+ "category": "work",
+ "source_date": "2026-12-18",
+ "date_added": "2026-12-21",
+ "last_checked": "2026-12-21",
+ "origin": "trending-watch-2026-12-21",
+ "summary": "Most people write next year's goals on a blank page without looking back at the year they just had. If your AI assistant can read your calendar and email, it can gather what actually happened in 2026 (wins, stalled projects, promises you didn't finish, people you lost touch with) so you can pick a few priorities for 2027 based on facts, not memory.",
+ "what_the_bot_does": [
+  "Reads your calendar, meeting notes and email from January 1 to today, using only the apps you connect.",
+  "Groups the year into what worked, what stalled and what's still unfinished, pointing to the meeting or email behind each item.",
+  "Finds open loops: things you said you'd do ('I'll send', 'I'll follow up') that have no visible follow-through.",
+  "Lists people you met or worked with often and haven't been in touch with lately, in case you want to reconnect or thank them.",
+  "Asks you a few questions, then helps you choose up to three priorities for next year, each with a first small step. You make the decisions."
+ ],
+ "what_you_end_up_with": "A one-page look back at your year built from your own calendar and email, plus up to three priorities for next year that you chose yourself.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "claude",
+   "note": "Connect Google Calendar and Gmail (or Outlook) so it can read your year; it asks before taking actions"
+  },
+  {
+   "id": "chatgpt",
+   "note": "Works with connected email and calendar; or paste month-by-month notes you write yourself"
+  },
+  {
+   "id": "grok-bot",
+   "note": "A podcast guest used Grok Bot to review a year of Gmail and calendar meetings, then wrote thank-you notes to people he met with"
+  }
+ ],
+ "prompt": "Help me look back at 2026 before I plan 2027.\n\nUsing my calendar and email from January 1, 2026 to today:\n1. Group the year's main projects and events into three lists: what went well (with the result), what stalled (with the likely reason), and what's still unfinished.\n2. Find commitments I made (\"I'll send\", \"I'll follow up\", \"let me get back to you\") that don't seem to have been followed through.\n3. List people I was often in touch with earlier in the year but haven't heard from lately.\n4. For each item, name the meeting, email or date it came from.\n\nThen ask me up to 3 questions about anything that's unclear. After I answer, help me pick up to 3 priorities for 2027, each with one first step I can do within a week.\n\nRules:\n- Use only what's in my calendar and email. Mark anything you're unsure about.\n- Don't send, reply to, delete or change anything.",
+ "setup": [
+  "Connect your calendar and email to your assistant, or, if you'd rather not, write one to three lines about what happened each month and paste those in instead.",
+  "Paste the prompt. Read the lists and correct anything it got wrong or misunderstood.",
+  "Answer its questions, choose your priorities, and put the first steps on your calendar."
+ ],
+ "watch_out": [
+  "Without facts, AI fills the gaps with phrases that could apply to anyone. Give it your real calendar and email, or your own month-by-month notes (Vista, Dec 18, 2026).",
+  "A year-end review touches private details. Replace names with roles if you're unsure, check your account's data settings, and connect only the apps you want reviewed (Vista; TimeBandit).",
+  "Ask for evidence, not opinions: have it cite the meeting, date or email behind each finding, and keep the judgment calls for yourself (TimeBandit, Dec 6, 2026).",
+  "Work email may be covered by your employer's rules on AI tools; check before connecting it."
+ ],
+ "sources": [
+  {
+   "label": "Vista (Dec 18, 2026), 'A 30-Minute Year-End Review with AI: Six Steps to Recover 2026 and Pick Your Three Priorities for 2027': recover the facts month by month, split facts from feelings, and keep private details out unless needed",
+   "url": "https://www.vista.tw/en/blog/ai-annual-review-30-minutes",
+   "kind": "article",
+   "posted_at": "2026-12-18"
+  },
+  {
+   "label": "The Habit Architect podcast (Dec 18, 2026), episode 16, 'Year-End Review With AI Before You Set 2027 Goals': Michael Cupps used Grok Bot to review a year of Gmail and calendar meetings, then wrote personal thank-you notes to the people he met with",
+   "url": "https://thehabitarchitect.buzzsprout.com/2435802/episodes/20283234-year-end-review-with-ai-before-you-set-2027-goals",
+   "kind": "article",
+   "posted_at": "2026-12-18"
+  },
+  {
+   "label": "TimeBandit (Dec 6, 2026), Michael Cupps, 'How Can an AI Agent Run Your Year-End Review Before You Set Next Year's Goals?': nine review prompts covering calendar and notes, open loops, time vs priorities, wins and people to reconnect with; give scoped access and ask for evidence",
+   "url": "https://timebandit.io/blog/ai-agent-year-end-review",
+   "kind": "article",
+   "posted_at": "2026-12-06"
+  },
+  {
+   "label": "The Limitless Jess newsletter (Dec 15, 2026), 'How to Audit Your 2026 With Claude/ChatGPT in 20 Minutes (And Get a 1-Page Dashboard of Your Year)'",
+   "url": "https://thelimitlessjess.beehiiv.com/p/how-to-audit-your-2026-with-claude-chatgpt-in-20-minutes-and-get-a-1-page-dashboard-of-your-year",
+   "kind": "article",
+   "posted_at": "2026-12-15"
+  },
+  {
+   "label": "X (@gregbailey, Dec 15, 2026; 11 likes, 3 replies, 2 bookmarks, 716 views, measured 2026-12-21): 'before January, have your Grok Bot build your 2026 year in review: what took the most hours on your calendar... what you said you'd do and never did... you'll plan next year from facts, not memory.'",
+   "url": "https://x.com/gregbailey/status/2132936232518721867",
+   "kind": "x",
+   "posted_at": "2026-12-15",
+   "stats": {
+    "views": 716
+   },
+   "measured_at": "2026-12-21"
+  }
+ ],
+ "tags": [
+  "year in review",
+  "year-end review",
+  "goals",
+  "new year",
+  "reflection",
+  "calendar",
+  "2027"
+ ],
+ "popularity": null
+}

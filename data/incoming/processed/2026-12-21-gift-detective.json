@@ -1,0 +1,94 @@
+{
+ "slug": "have-your-bot-find-gift-ideas-in-what-people-already-told-you-in-emails-and-texts",
+ "title": "Have your bot find gift ideas in what people already told you in emails and texts",
+ "category": "family",
+ "source_date": "2026-12-21",
+ "date_added": "2026-12-21",
+ "last_checked": "2026-12-21",
+ "origin": "trending-watch-2026-12-21",
+ "summary": "People often mention what they want without anyone writing it down: \"I wish I had...\", a hobby they just started, a trip they're planning. If your AI assistant can read your email or messages, it can search the past year for those clues and suggest specific gift ideas for each person, quoting what they actually said so you can check it.",
+ "what_the_bot_does": [
+  "Searches your email (or your texts, if your assistant can read them) from the past year for messages with the people on your gift list.",
+  "Looks for clues: things they said they wanted or wished for, hobbies and interests, favourite brands, and trips or experiences they talked about.",
+  "Suggests a few thoughtful, specific gift ideas for each person and explains which message inspired each one, with the person's own words and the date.",
+  "Marks close matches as 'similar' instead of pretending it found the exact thing.",
+  "Stops at ideas. You choose, and you buy everything yourself."
+ ],
+ "what_you_end_up_with": "A short list of gift ideas per person, each backed by something they actually said, so gifts feel personal instead of guessed.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "meta-muse",
+   "note": "KTLA's gift-detective tip names Meta's Muse, ChatGPT Dots and Gemini Agent as assistants that can search your email"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "Named in KTLA's tip; needs access to your email"
+  },
+  {
+   "id": "gemini-spark",
+   "note": "Gemini Agent, named in KTLA's tip; needs access to Gmail"
+  },
+  {
+   "id": "claude",
+   "note": "Claude Academy shows searching Apple Notes and iMessage for forgotten gift hints with the Notes and iMessage extensions on a Mac"
+  }
+ ],
+ "prompt": "Act as my personal holiday gift detective. Search my emails from the past year with these people: [Mom, Dad, my sister Jen, my partner].\n\nLook for clues about what each person might enjoy receiving as a gift: things they've mentioned wanting or wishing for, hobbies, interests, favourite brands, and upcoming trips or experiences they've talked about.\n\nFor each person, suggest 2 or 3 thoughtful, specific gift ideas. For each idea, show:\n- the gift idea\n- their own words that inspired it (exact quote)\n- the date of that message\n\nRules:\n- Use only real quotes from my messages. If you found no clue for someone, say so instead of guessing.\n- Label close matches \"similar\".\n- Don't send, reply to, or buy anything. I'll choose and buy myself.",
+ "setup": [
+  "Connect your email to your assistant (Gmail or Outlook), or use an assistant that can read your messages, such as Claude on a Mac with the Notes and iMessage extensions.",
+  "Paste the prompt and fill in the names of the people on your list. Start with one or two people to see how well it does.",
+  "Check each quote against the real message, then move the ideas you like into your gift tracker."
+ ],
+ "watch_out": [
+  "Your messages include other people's words. Only search conversations you're part of, and think twice before letting an assistant read chats with someone who wouldn't expect it.",
+  "It can miss messages. One tester's Claude warned that Messages was still indexing, so it may have missed some texts (Medium, Dec 2026). If it finds nothing for someone, that doesn't mean they never mentioned anything.",
+  "Links and prices can be wrong or out of date, so open each product page yourself before you buy.",
+  "Keep buying in your own hands: the prompt tells it not to send or buy anything."
+ ],
+ "sources": [
+  {
+   "label": "KTLA (Dec 21, 2026), 'AI tools to try this Christmas': 'Turn your AI agent into a personal holiday gift detective. Ask Meta's Muse, ChatGPT Dots or Gemini Agent to search your emails from the past year for clues about what your loved ones might want.' The writer says: 'I tried this myself, and it gave me some great ideas.'",
+   "url": "https://ktla.com/news/ai-tools-to-try-this-christmas/",
+   "kind": "article",
+   "posted_at": "2026-12-21"
+  },
+  {
+   "label": "Medium (Dec 16, 2026), Matt Chappell, 'I had Claude read my mom's texts to find her Christmas gifts': Claude searched his mom's texts for 'I wish', 'I want' and 'I love' and found five ideas in her own words, with prices and links, in under five minutes; four were marked 'similar'",
+   "url": "https://authent3ch.medium.com/i-had-claude-read-my-moms-texts-to-find-her-christmas-gifts-e9f62fd4c454",
+   "kind": "article",
+   "posted_at": "2026-12-16"
+  },
+  {
+   "label": "Claude Academy, 'Thoughtful gift giving with Claude': add the Notes and iMessage extensions on a Mac so Claude can search your notes and messages for gift hints you've forgotten, like when your mom mentioned wanting a specific bird feeder",
+   "url": "https://academy.claude.com/use-cases/thoughtful-gift-giving-with-claude",
+   "kind": "official"
+  },
+  {
+   "label": "Agents 101, 'Kids' Christmas lists scattered in your email?': a Grok Bot user had it scan their emails for their kids' Christmas lists and compile them into a spreadsheet with a price and a link for each item (X post dated Nov 27, 2026)",
+   "url": "https://agents-101.com/use-cases/grokbot-0207/",
+   "kind": "article",
+   "posted_at": "2026-11-27"
+  },
+  {
+   "label": "X (@jdpeterson, Dec 18, 2026 CT; 0 likes, 117 views, measured 2026-12-21): used Muse to read family chats and siblings' Facebook and Instagram pages for gift ideas for their children",
+   "url": "https://x.com/jdpeterson/status/2134119110862856698",
+   "kind": "x",
+   "posted_at": "2026-12-18",
+   "stats": {
+    "views": 117
+   },
+   "measured_at": "2026-12-21"
+  }
+ ],
+ "tags": [
+  "gifts",
+  "christmas",
+  "holiday",
+  "email",
+  "texts",
+  "family",
+  "gift ideas"
+ ],
+ "popularity": null
+}
