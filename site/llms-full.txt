@@ -6626,7 +6626,7 @@ URL: https://botsdothat.com/use-cases/show-ai-your-screen-for-tech-help/
 Category: Family & home | Difficulty: Easy | Added: 2026-10-24
 Popularity: not measured
 
-Stuck on a phone setting, a confusing app or a blinking router? Share your screen or point your camera with Gemini Live and talk it through, like having a patient helper next to you.
+Stuck on a phone setting, a confusing app, a furniture build or a blinking router? Share your screen or point your camera and talk it through, like having a patient helper next to you. Gemini Live does this on Android, and since Dec 18, 2026 ChatGPT voice can watch live video or your phone screen on iPhone and Android.
 
 What the bot does:
 1. Sees what's on your phone screen or in front of your camera while you talk.
@@ -6639,13 +6639,14 @@ What you end up with: The setting found, the error explained or the gadget set u
 Tools: Gemini, Grok Bot (personal agents), ChatGPT
 
 Prompt:
-I'm not very technical. I'm sharing my screen. I'm trying to [turn on captions / free up storage / connect my printer]. Tell me one step at a time and wait for me to say “done” before the next one. Tell me before I change anything that could delete data.
+I'm not very technical. I'm sharing my screen or pointing my camera at what I'm working on. I'm trying to [turn on captions / free up storage / connect my printer / put together this furniture]. Tell me one step at a time and wait for me to say “done” before the next one. Tell me before I change anything that could delete data.
 
 Watch out:
 - Don't share your screen while a password, bank app or private message is showing.
 - Google's help page asks you to respect other people's privacy and ask permission before pointing the camera at them.
 - AI can be wrong about menus that changed recently. If a step doesn't match your screen, tell it what you see.
 - If you let the AI click for you instead of just pointing (ChatGPT Skydive), it sees your whole screen: close private windows first and keep an eye on it before it sends anything (OpenAI, Dec 14, 2026).
+- In ChatGPT, the camera is only on while you have live video turned on. Stop live video or screen sharing when you finish (OpenAI, Dec 18, 2026).
 
 Sources:
 - Hacker News: “Gemini Live with camera and screen sharing capabilities”: https://news.ycombinator.com/item?id=43613463
@@ -6655,8 +6656,9 @@ Sources:
 - Product Hunt daily leaderboard, Dec 11, 2026: Nico 'AI desktop buddy. Share your screen, talk about anything' #3 (349 upvotes / 48 comments as shown, measured 2026-12-14): https://www.producthunt.com/leaderboard/daily/2026/12/11
 - Hacker News: 'Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall', a step-by-step device recovery talked through with Claude (214 points / 98 comments, measured 2026-12-17): https://news.ycombinator.com/item?id=50835309
 - Grok Bot changelog (1.11.1, Dec 11, 2026): Point and Chat on Mac lets you point your bot at anything on screen and ask about it, from the menu bar or a keyboard shortcut: https://grok.com/product/bot/changelog
-- OpenAI Help Center, 'Using Skydive on your Mac': ask 'Where do I turn on dark mode?' and Skydive points to the switch on your screen; say 'Can you turn it on for me?' and it uses its own cursor to do it (Pro or Business Premium, Mac only): https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac
+- OpenAI Help Center, 'Using Skydive on Mac and Windows': ask 'Where do I turn on dark mode?' and Skydive points to the switch on your screen; say 'Can you turn it on for me?' and it uses its own cursor to do it (Pro or Business Premium; Windows added Dec 18, 2026): https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows
 - Google blog (2026-12-14): Gemini Live now lets you share your camera or screen and hand off tasks that keep working after you hang up, free in 70+ languages (not yet in the UK or EEA): https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
+- OpenAI, 'Introducing GPT-Live-1.2 with full-duplex video' (Dec 18, 2026): start a voice conversation and click the video icon in the top right for live video; to share your screen, open the + menu during a voice conversation and select Share screen. Live video and screen sharing on iOS and Android for Plus, Pro, Business and Enterprise.: https://openai.com/index/introducing-gpt-live-1-2
 
 ## Get meeting notes and action items written for you
 URL: https://botsdothat.com/use-cases/get-meeting-notes-and-action-items/

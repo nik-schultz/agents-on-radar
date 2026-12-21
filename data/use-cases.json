@@ -17890,7 +17890,7 @@
   "title": "Show AI your screen or camera and get live tech help",
   "category": "family",
   "source_date": "2025-04-07",
-  "summary": "Stuck on a phone setting, a confusing app or a blinking router? Share your screen or point your camera with Gemini Live and talk it through, like having a patient helper next to you.",
+  "summary": "Stuck on a phone setting, a confusing app, a furniture build or a blinking router? Share your screen or point your camera and talk it through, like having a patient helper next to you. Gemini Live does this on Android, and since Dec 18, 2026 ChatGPT voice can watch live video or your phone screen on iPhone and Android.",
   "what_the_bot_does": [
    "Sees what's on your phone screen or in front of your camera while you talk.",
    "Explains what you're looking at in plain words.",
@@ -17910,13 +17910,15 @@
    },
    {
     "id": "chatgpt",
-    "note": "On a Mac with a Pro plan, Skydive can point to what to click on your screen or do it for you"
+    "note": "On iPhone or Android, start a ChatGPT voice chat, then tap the video icon for live video or open + and choose Share screen (Plus, Pro, Business or Enterprise). On a Mac or Windows PC, Skydive can point to what to click or do it for you."
    }
   ],
-  "prompt": "I'm not very technical. I'm sharing my screen. I'm trying to [turn on captions / free up storage / connect my printer]. Tell me one step at a time and wait for me to say “done” before the next one. Tell me before I change anything that could delete data.",
+  "prompt": "I'm not very technical. I'm sharing my screen or pointing my camera at what I'm working on. I'm trying to [turn on captions / free up storage / connect my printer / put together this furniture]. Tell me one step at a time and wait for me to say “done” before the next one. Tell me before I change anything that could delete data.",
   "setup": [
    "Open the Gemini app on your Android phone and start Gemini Live (the Live button).",
    "Tap the share-screen or camera button, then say what you're trying to do.",
+   "For ChatGPT on an iPhone or Android phone (Plus, Pro, Business or Enterprise): start a voice conversation. For live video, tap the video icon in the top right. To talk about what's on your phone screen, open the + menu and select Share screen.",
+   "On a Mac or Windows PC, open the ChatGPT desktop app and select Skydive at the bottom of the sidebar if you want it to point at something on that computer or do the click for you.",
    "Follow one step at a time, and say “wait” or interrupt any time.",
    "Stop sharing when you're done."
   ],
@@ -17924,7 +17926,8 @@
    "Don't share your screen while a password, bank app or private message is showing.",
    "Google's help page asks you to respect other people's privacy and ask permission before pointing the camera at them.",
    "AI can be wrong about menus that changed recently. If a step doesn't match your screen, tell it what you see.",
-   "If you let the AI click for you instead of just pointing (ChatGPT Skydive), it sees your whole screen: close private windows first and keep an eye on it before it sends anything (OpenAI, Dec 14, 2026)."
+   "If you let the AI click for you instead of just pointing (ChatGPT Skydive), it sees your whole screen: close private windows first and keep an eye on it before it sends anything (OpenAI, Dec 14, 2026).",
+   "In ChatGPT, the camera is only on while you have live video turned on. Stop live video or screen sharing when you finish (OpenAI, Dec 18, 2026)."
   ],
   "sources": [
    {
@@ -17986,8 +17989,8 @@
     "posted_at": "2026-12-11"
    },
    {
-    "label": "OpenAI Help Center, 'Using Skydive on your Mac': ask 'Where do I turn on dark mode?' and Skydive points to the switch on your screen; say 'Can you turn it on for me?' and it uses its own cursor to do it (Pro or Business Premium, Mac only)",
-    "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac",
+    "label": "OpenAI Help Center, 'Using Skydive on Mac and Windows': ask 'Where do I turn on dark mode?' and Skydive points to the switch on your screen; say 'Can you turn it on for me?' and it uses its own cursor to do it (Pro or Business Premium; Windows added Dec 18, 2026)",
+    "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
     "kind": "docs"
    },
    {
@@ -17995,6 +17998,12 @@
     "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
     "kind": "official",
     "posted_at": "2026-12-14"
+   },
+   {
+    "label": "OpenAI, 'Introducing GPT-Live-1.2 with full-duplex video' (Dec 18, 2026): start a voice conversation and click the video icon in the top right for live video; to share your screen, open the + menu during a voice conversation and select Share screen. Live video and screen sharing on iOS and Android for Plus, Pro, Business and Enterprise.",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2",
+    "kind": "official",
+    "posted_at": "2026-12-18"
    }
   ],
   "tags": [
@@ -18003,10 +18012,12 @@
    "camera",
    "Gemini Live",
    "seniors",
-   "setup help"
+   "setup help",
+   "chatgpt",
+   "live video"
   ],
   "date_added": "2026-10-24",
-  "last_checked": "2026-12-15",
+  "last_checked": "2026-12-21",
   "origin": "community-backfill-2026-10-24",
   "popularity": null
  },
