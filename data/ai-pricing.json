@@ -61,6 +61,17 @@
   },
   {
    "provider": "Anthropic",
+   "model": "Claude Opus 5.6",
+   "tier": "flagship",
+   "input": 4,
+   "output": 20,
+   "cached_input": 0.2,
+   "note": "New Dec 21, 2026; same price as Opus 5.5. Optional fast mode $8 / $40 (Google Cloud now, coming soon to the Claude Platform).",
+   "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "provider": "Anthropic",
    "model": "Claude Opus 5.5",
    "tier": "flagship",
    "input": 4,
@@ -69,6 +80,17 @@
    "note": "",
    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
    "checked_on": "2026-12-15"
+  },
+  {
+   "provider": "Anthropic",
+   "model": "Claude Sonnet 5.6",
+   "tier": "mid",
+   "input": 2,
+   "output": 10,
+   "cached_input": 0.1,
+   "note": "New Dec 21, 2026; same price as Sonnet 5.5. Now the default model on the Claude Free plan.",
+   "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checked_on": "2026-12-21"
   },
   {
    "provider": "Anthropic",
