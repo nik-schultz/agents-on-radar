@@ -93,6 +93,7 @@
  {
   "slug": "have-your-bot-find-gift-ideas-in-what-people-already-told-you-in-emails-and-texts",
   "title": "Have your bot find gift ideas in what people already told you in emails and texts",
+  "seo_title": "Have your bot find gift ideas in your emails and texts",
   "category": "family",
   "source_date": "2026-12-21",
   "date_added": "2026-12-21",
@@ -187,6 +188,7 @@
  {
   "slug": "have-your-bot-check-snow-surf-or-trail-conditions-every-morning-and-tell-you-when-to-go",
   "title": "Have your bot check snow, surf or trail conditions every morning and tell you when to go",
+  "seo_title": "Have your bot check snow, surf or trail conditions every morning",
   "category": "travel",
   "source_date": "2026-12-17",
   "date_added": "2026-12-18",
@@ -287,6 +289,7 @@
  {
   "slug": "have-your-bot-pick-what-to-wear-every-morning-from-your-own-closet",
   "title": "Have your bot pick what to wear every morning from your own closet",
+  "seo_title": "Have your bot pick what to wear each morning from your closet",
   "category": "family",
   "source_date": "2026-12-15",
   "date_added": "2026-12-18",
@@ -398,7 +401,7 @@
   "tools": [
    {
     "id": "chatgpt",
-    "note": "Skydive in the ChatGPT desktop app for Mac (macOS 26 or later), by voice or typing: Pro 100, 200 or 500 outside the EEA, UK and Switzerland, or a Business Premium seat anywhere; not included with Plus; Windows 'soon' (OpenAI, Dec 14, 2026)"
+    "note": "Skydive in the ChatGPT desktop app for Mac (macOS 26 or later), by voice or typing: Pro 100, 200 or 500 outside the EEA, UK and Switzerland, or a Business Premium seat anywhere; also in the ChatGPT desktop app for Windows since Dec 18, 2026; Plus can try it free for up to 60 minutes a week until Jan 2, 2027 (OpenAI Help Center)"
    },
    {
     "id": "gemini",
@@ -407,7 +410,7 @@
   ],
   "prompt": "You're helping [Mom], who is [82] and finds apps hard to use. She will talk to you in [Hindi / English].\nDo small everyday jobs for her on this computer: call or message family on [WhatsApp], reorder things she has bought before on [Amazon], and play videos she asks for on [YouTube].\nBefore you call someone who isn't in this list: [Jyoti, Raj, Dr. Mehta's clinic], before you send any message, and before you buy anything, say out loud exactly what you're about to do and wait for her to say yes.\nNever buy anything over [$30] or anything she hasn't bought before; tell her to ask [your name] instead.\nNever open banking, passwords, email settings or system settings, and never change an account or a password.\nIf a stranger calls or messages asking for money, codes or personal details, don't reply. Tell her to call [your name].\nKeep your answers short and speak slowly.",
   "setup": [
-   "Check the cost first: Skydive needs the ChatGPT Mac app on macOS 26 or later and a Pro plan (or a Business Premium seat). It is not on Plus or on Windows yet.",
+   "Check the cost first: Skydive needs the ChatGPT desktop app (on a Mac, macOS 26 or later; Windows works since Dec 18, 2026) and a Pro plan or a Business Premium seat. Plus doesn't normally include it, but can try it free for up to 60 minutes a week until Jan 2, 2027.",
    "On a visit, install the ChatGPT app on their Mac and sign in. Look for Skydive at the bottom of the sidebar.",
    "Allow Screen Recording, turn on Skydive under Accessibility (or Device Control and Data Access), and allow the microphone so they can talk to it.",
    "Sign them in to the few apps they actually want (WhatsApp desktop, Amazon, YouTube), and log out of or close banking and email.",
@@ -416,7 +419,7 @@
    "Show them how to mute the microphone when they're done, so it isn't listening (and using up the plan) all day."
   ],
   "watch_out": [
-   "It isn't cheap or universal: Skydive is Mac-only and needs a Pro plan or a Business Premium seat, and it isn't offered on Pro in the EEA, UK or Switzerland (OpenAI Help Center). The free Gemini Mac option is typed, not spoken.",
+   "It isn't cheap or universal: Skydive needs a Pro plan or a Business Premium seat (Plus gets a free trial of up to 60 minutes a week until Jan 2, 2027), and it isn't offered on Pro in the EEA, UK or Switzerland (OpenAI Help Center). The free Gemini Mac option is typed, not spoken.",
    "Listening uses the plan's allowance even when nobody is talking (OpenAI Help Center). Mute the microphone between requests.",
    "It sees the whole screen and can act in any app that's open. Keep banking, email and passwords closed, and keep the list of apps short.",
    "It's fast, and fast mistakes happen: early users said it makes silly mistakes (Business Insider, Dec 15, 2026). Set a low spending limit and check the order history now and then.",
@@ -508,7 +511,7 @@
   "seo_title": "Help an older parent use apps by voice with AI",
   "date_added": "2026-12-17",
   "origin": "pipeline",
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-22"
  },
  {
   "slug": "have-your-bot-tell-you-when-youre-due-for-a-haircut-or-checkup-and-offer-to-book-it",
@@ -936,7 +939,7 @@
   "tools": [
    {
     "id": "chatgpt",
-    "note": "Skydive in the ChatGPT desktop app for Mac (macOS 26 or later): Pro 100, 200 or 500 outside the EEA, UK and Switzerland, or a Business Premium seat anywhere; not included with Plus; Windows 'soon' (OpenAI, Dec 14, 2026)"
+    "note": "Skydive in the ChatGPT desktop app for Mac (macOS 26 or later): Pro 100, 200 or 500 outside the EEA, UK and Switzerland, or a Business Premium seat anywhere; also in the ChatGPT desktop app for Windows since Dec 18, 2026; Plus can try it free for up to 60 minutes a week until Jan 2, 2027 (OpenAI Help Center)"
    },
    {
     "id": "gemini",
@@ -957,7 +960,7 @@
    "Fast also means fast mistakes. Matt Shumer said it often makes silly mistakes or takes the slow road (Business Insider, Dec 15, 2026). Watch it, especially before it sends or shares anything.",
    "It sees your whole screen. OpenAI says it never stores screen video or microphone audio, but may keep a transcript, a text summary of what was on screen and a record of its actions if a safety check flags something (OpenAI, Dec 14, 2026).",
    "On macOS 27.3 the click-and-type permission may show up as 'System & App Protection Override' instead of Accessibility (AppleScoop, Dec 14, 2026).",
-   "Not on the Plus plan or on Windows yet. Upgrading your plan doesn't help on a Windows PC (OpenAI Help Center).",
+   "Windows works since Dec 18, 2026. Plus doesn't normally include it, but a holiday promotion lets Plus try it free for up to 60 minutes a week until Jan 2, 2027 (OpenAI Help Center).",
    "Free open-source Skydive copies (Opensky, Freefall, DeskDive and others) appeared within two days and gathered thousands of GitHub stars (HN, GitHub, Dec 16, 2026). They are days old, unreviewed and ask for full screen and control access; beginners should stick to the official apps."
   ],
   "sources": [
@@ -1096,7 +1099,7 @@
   ],
   "date_added": "2026-12-15",
   "origin": "pipeline",
-  "last_checked": "2026-12-18",
+  "last_checked": "2026-12-22",
   "seo_title": "ChatGPT Skydive: let it click for you on your Mac"
  },
  {

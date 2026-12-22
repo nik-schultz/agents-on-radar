@@ -1077,3 +1077,16 @@ Bugs/complaints: none found on the site or in feedback scans.
 ## AM news 2026-12-22
 - [ ] Build a grocery cart in Google AI Mode or Gemini in India (Connected Apps India, Dec 22, 2026): regional variant of the existing connected-apps grocery jobs; only worth a use case if India-specific coverage is wanted.
 - [ ] Build custom business apps with Shopify Shell (experimental, Shopify Labs, Dec 21, 2026, every Shopify plan, Mac and web): candidate Medium small-business job "describe the booking desk, client portal or internal tool you need and review the draft before it goes live".
+
+## Weekly SEO run 2026-12-22 (Tue)
+- [x] Skydive Windows (Dec 15 item): /how-to-use-chatgpt-skydive/ updated for Windows (Dec 18) and the Plus/Business Standard holiday trial until Jan 2, 2027. Still open: update again after Jan 2 when the trial ends, and when Pro reaches the EEA, UK and Switzerland.
+- [x] Hermes gateway troubleshooting (open since Dec 9): new /hermes-agent-gateway-troubleshooting/.
+- [ ] Hermes + Gmail/Outlook via MCP or connectors: still unchecked.
+- [ ] OpenClaw Slack / email sections on /how-to-set-up-openclaw/ (docs.openclaw.ai only): still open.
+- [ ] Comparison page: add Skydive and the Gemini agent to /chatgpt-dots-vs-grok-bot-vs-meta-muse/ (autocomplete today: "gemini agent vs muse", "gemini agent vs claude duet", "grok bot vs muse").
+- [ ] "how to build an AI agent in chatgpt / with claude / in copilot / with gemini" and "how to make an ai agent for free" appear in autocomplete; /how-to-build-an-ai-agent-without-coding/ is not in the WebSearch top 5. Consider per-app sections (ChatGPT, Claude, Gemini, Copilot) from official docs.
+- [ ] Page weight still open: /use-cases/ 385 KB, /news/archive/2026-11/ 358 KB, /news/ 242 KB.
+- [ ] Gemini 3.8 Flash doubles Jan 1, 2027 ($1.50 / $7.50): update ai-pricing.json on the first run in January. Gemini 4 cache writes 1.25x input from Jan 12, 2027.
+- [x] Gemini 4 Argon dropped from the price table (no longer on Google's pricing page).
+- [ ] Cloudflare Web Analytics: US mobile spike on Dec 16-18 and Dec 21 (~550/day, no referrer) looks automated; compare desktop-only numbers next week.
+- [ ] Recheck next week: "how to use skydive on windows", "hermes agent gateway not running", "hermes agent email setup", cost guide (#4 today), comparison (#4 today).
