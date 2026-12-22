@@ -1073,3 +1073,7 @@ Bugs/complaints: none found on the site or in feedback scans.
 ## PM news 2026-12-21
 - [ ] Plan things together through connected agents (Meta Muse Network, launched Dec 21, 2026): candidate Easy/Medium family or friends job "let your Muse and a friend's Muse work out a dinner, trip or shared project", with a watch-out to review each connection's sharing rules (by default Muse asks before sharing private details beyond shared plans). Also shared Muse spaces (family shopping list, concert crew).
 - [ ] Design a part or object for 3D printing with Claude 3D Builds (beta, Dec 21, 2026, Pro/Max/Ultra): candidate Medium hobby job "describe what you want to make and get a printable STL/3MF"; note the stress test is only an estimate, so test anything that holds weight or affects safety.
+
+## AM news 2026-12-22
+- [ ] Build a grocery cart in Google AI Mode or Gemini in India (Connected Apps India, Dec 22, 2026): regional variant of the existing connected-apps grocery jobs; only worth a use case if India-specific coverage is wanted.
+- [ ] Build custom business apps with Shopify Shell (experimental, Shopify Labs, Dec 21, 2026, every Shopify plan, Mac and web): candidate Medium small-business job "describe the booking desk, client portal or internal tool you need and review the draft before it goes live".
