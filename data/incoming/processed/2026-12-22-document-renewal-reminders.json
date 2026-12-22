@@ -1,0 +1,96 @@
+{
+ "slug": "have-your-bot-remind-you-before-your-passport-licence-or-registration-expires",
+ "title": "Have your bot remind you before your passport, licence or registration expires",
+ "category": "family",
+ "source_date": "2026-12-21",
+ "date_added": "2026-12-22",
+ "last_checked": "2026-12-22",
+ "origin": "trending-watch-2026-12-22",
+ "summary": "Passports, driving licences, car registrations and insurance policies expire quietly, and renewing them can take weeks. Give your bot a simple list of what expires and when, and it can check the list once a month, warn you about anything due in the next 90 days, and tell you how to renew and when to start.",
+ "what_the_bot_does": [
+  "Keeps a list of the things in your household that expire: passports, driving licences, visas, car registrations, insurance policies, and anything else you add, with each expiry date.",
+  "Once a month, lists anything expiring in the next 90 days, soonest first, with the days left, and flags anything already expired.",
+  "For anything due within about 60 days, looks up the renewal steps, the documents you'll need and the current processing time on the official website, and suggests a date to start.",
+  "If nothing is due, it says so in one line, so you aren't bothered.",
+  "Never fills in forms, books appointments or pays for anything. You do the renewal yourself."
+ ],
+ "what_you_end_up_with": "A monthly heads-up about documents that are about to expire, early enough to renew them without a rush, plus the steps to do it.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "chatgpt",
+   "note": "Paste the prompt and add the schedule line; ChatGPT creates a scheduled task. Claude's scheduler has no monthly option (Routine Stack), so run it monthly by hand or use a weekly check"
+  },
+  {
+   "id": "gemini-spark",
+   "note": "Routine Stack lists Gemini chat or task schedules for this monthly routine"
+  },
+  {
+   "id": "grok-bot",
+   "note": "Create a monthly automation (Routine Stack shows Monthly on the 1st at 9:00 AM)"
+  },
+  {
+   "id": "openclaw",
+   "note": "JagaDokumen (DEV, Dec 21, 2026) is an OpenClaw skill that warns 90, 30 and 7 days before family documents expire; more technical to set up"
+  }
+ ],
+ "prompt": "Here is my list of things that expire (item | expiry date | who it belongs to):\n[Passport | 2027-04-30 | me]\n[Driver's licence | 2028-01-15 | me]\n[Car registration | 2027-02-28 | family car]\n[add more lines]\n\nOn the 1st of every month at 9:00 AM:\n1. List anything expiring in the next 90 days, soonest first, with the days remaining.\n2. For anything under 60 days, look up the renewal steps, the documents needed and the current processing time on the official website for [my country/state], link that page, and suggest a date to start.\n3. Flag anything already expired.\n4. If a passport is involved and I have a trip coming up, remind me that some countries want a passport valid for months beyond the travel dates, and tell me to check the rules for that country.\n\nIf nothing is due in the next 90 days, reply \"Nothing due in the next 90 days.\"\n\nRules:\n- If you can't find an official source, say so instead of guessing dates or steps.\n- Never fill in forms, book appointments, submit anything or pay for anything.",
+ "setup": [
+  "Make your list: go through the family's passports, licences, registrations and insurance papers and write down each expiry date. Type the dates; don't upload photos of ID documents unless you have to.",
+  "Paste the prompt into your assistant with your list filled in, and ask it to run on the 1st of every month. Check the schedule it confirms.",
+  "Use Run now (or just ask it to check today) to see the first result, then fix any dates it misread.",
+  "When it warns you about something, open the official link it gives you and start the renewal yourself."
+ ],
+ "watch_out": [
+  "Don't paste or upload full ID numbers or scans of passports and licences unless you need to. The expiry date is enough for a reminder.",
+  "Processing times change, and some countries require a passport to be valid for months after your trip. Check the official site before you book or travel.",
+  "A scheduled job only runs if the assistant is set up for it. Claude's built-in schedules have no monthly option (Routine Stack), and free plans may run tasks in a time window rather than at an exact time.",
+  "Renewal sites have look-alike scam sites. Use the link from the official government site, not an ad."
+ ],
+ "sources": [
+  {
+   "label": "Routine Stack, 'Document & Renewal Reminders: AI agent routine & prompt': monthly check on the 1st at 9:00 AM of expiring passports, licences, warranties, domains and insurance, with renewal steps from the official source and 'Never submit forms or payments yourself'; notes Claude has no monthly preset",
+   "url": "https://routinestack.co/routines/document-renewal-reminders/",
+   "kind": "article"
+  },
+  {
+   "label": "Agent Routines, 'Document expiry tracker': monthly routine (1st, 9 AM) that warns about passports, licences and insurance expiring within 90 days, with renewal steps, required documents, processing time and when to start",
+   "url": "https://agentroutines.si/r/document-expiry-tracker/",
+   "kind": "article"
+  },
+  {
+   "label": "DEV Community (Dec 21, 2026), Alberto Soldado, 'JagaDokumen: an OpenClaw agent that watches family document expiry': watches family document records, warns at 90, 30 and 7 days before expiry with a renewal checklist and verified official links; keeps documents local",
+   "url": "https://dev.to/alberto_soldado/jagadokumen-an-openclaw-agent-that-watches-family-document-expiry-simstnkpassport-503f",
+   "kind": "article",
+   "posted_at": "2026-12-21"
+  },
+  {
+   "label": "prompts.chat, 'Travel Document Checker' bot for Grok Bot, OpenClaw and Hermes Agent: checks passport validity rules and visa needs for upcoming trips and reminds two weeks before departure",
+   "url": "https://prompts.chat/bots/cfgmv5qrjr9zgzkeh47v52uqi_travel-document-checker",
+   "kind": "article"
+  },
+  {
+   "label": "Reddit r/MuseAgent (Nov 17, 2026), 'My Muse runs my household admin like a staff': 'Tracks every ID and document expiry I have, working backwards from real processing times so renewals never become emergencies' (227 points, 44 comments, measured 2026-12-22)",
+   "url": "https://www.reddit.com/r/MuseAgent/comments/1xywrcr/my_muse_runs_my_household_admin_like_a_staff/",
+   "kind": "reddit",
+   "posted_at": "2026-11-17",
+   "stats": {
+    "upvotes": 227,
+    "comments": 44
+   },
+   "measured_at": "2026-12-22"
+  }
+ ],
+ "tags": [
+  "passport",
+  "renewal",
+  "expiry",
+  "licence",
+  "registration",
+  "reminders",
+  "scheduled",
+  "family",
+  "life admin"
+ ],
+ "popularity": null
+}

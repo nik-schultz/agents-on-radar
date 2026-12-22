@@ -4,6 +4,31 @@ Why this exists: Nik asked (2026-10-24) for use cases to be sourced from more th
 
 How it's counted: each link in a use case's `sources` list, grouped by platform. "Community links" = X + Reddit + Hacker News + YouTube + GitHub + Product Hunt. Official docs, news and blogs and Google search-demand lookups are counted separately.
 
+## After midday trending run (2026-12-22)
+
+- Use cases: **184**; source links: **1086**
+- X share of source links: **194/1086 = 18%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **194/480 = 40%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **130**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 289
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 580 | 157 |
+| X | 194 | 113 |
+| YouTube | 101 | 69 |
+| Hacker News | 75 | 49 |
+| Reddit | 56 | 45 |
+| GitHub | 34 | 25 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 20 | 17 |
+
+Top domains: x.com (194), youtube.com (101), news.ycombinator.com (75), reddit.com (52), help.openai.com (35), github.com (34), support.google.com (32), google.com (26), support.claude.com (21), producthunt.com (20), blog.google (19), theverge.com (14)
+
+
+What changed (2026-12-22 midday trending run): new use cases `have-your-bot-remind-you-before-your-passport-licence-or-registration-expires` (Routine Stack, Agent Routines, DEV JagaDokumen, prompts.chat, Reddit r/MuseAgent) and `let-your-muse-sort-out-plans-with-your-partner-or-friends-muse` (Meta Newsroom, TechCrunch, The Verge, MacRumors, 9to5Mac, HN), 11 links, none on X; extended 3 entries with 3 non-X links (Muse Network on run-family-logistics and add-an-ai-to-your-friends-group-chat, Routine Stack on the emergency-kit entry). All 14 new links are non-X. X stayed at 194 links; share 18% of all links, 40% of community links.
+
 ## After midday trending run (2026-12-21)
 
 - Use cases: **182**; source links: **1072**
