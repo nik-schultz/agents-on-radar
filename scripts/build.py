@@ -3713,6 +3713,9 @@ SRC.update({
  "gb_vault": ("Grok Bot docs: Vault", "https://docs.grok.com/grok-bot/vault"),
  "gb_mobile": ("Grok Bot docs: Grok Bot on mobile", "https://docs.grok.com/grok-bot/mobile"),
  "gb_xsub": ("Grok docs: Grok Bot on The X Subscription", "https://docs.grok.com/x-subscription/grok-bot"),
+ "gb_watch": ("9to5Mac (Dec 10, 2026): Grok Bot arrives on Apple Watch", "https://9to5mac.com/2026/12/10/apple-watch-keeps-getting-smarter-as-grok-bot-arrives/"),
+ "gb_changelog": ("Grok release notes: Point and Chat on macOS 1.11.1", "https://grok.com/product/bot/changelog"),
+ "gb_imsg": ("9to5Mac (Dec 22, 2026): Grok Bot comes to iMessage with support for group chats", "https://9to5mac.com/2026/12/22/grok-bot-imessage-group-chats/"),
  "x_pricing": ("x.ai: Pricing (The X Subscription plans)", "https://x.ai/pricing"),
 })
 _gb_prem = _cp("xAI", "The X Subscription Premium") or "$30 per month"
@@ -3773,7 +3776,8 @@ gbguide_body = f"""<article class="wrap narrow explainer">{gbb}
 <li><b>A team of agents, not one chat.</b> Each Bot has a name, a job, its own conversation and a memory that grows over time. Your <b>primary Bot</b> checks in with you and coordinates the others ({C('gb_bots', 'docs')}).</li>
 <li><b>It works on a cloud computer.</b> Your Bots share one computer with a browser, files and logins, so they keep working after you close your laptop ({C('gb_faq', 'FAQ')}).</li>
 <li><b>It uses your apps.</b> Gmail, Google Calendar, Drive, Slack, Notion and more through Connect apps, and websites without an app through its browser ({C('gb_apps', 'docs')}).</li>
-<li><b>It's a different app from Grok.</b> The Grok chat app and Grok Bot are separate; Grok Bot signs in with your Cursor account ({C('gb_faq', 'FAQ')}).</li></ul>
+<li><b>It's a different app from Grok.</b> The Grok chat app and Grok Bot are separate; Grok Bot signs in with your Cursor account ({C('gb_faq', 'FAQ')}).</li>
+<li><b>New in Dec 2026: watch, Mac screen, and iMessage.</b> Call your Bot from Apple Watch ({C('gb_watch', '9to5Mac')}; {_ua('hand-your-agent-an-errand-from-your-watch')}), use <b>Point and Chat</b> on macOS 1.11.1+ to point it at anything on your screen ({C('gb_changelog', 'release notes')}), or add it to an iMessage group chat to run polls and share plans ({C('gb_imsg', '9to5Mac')}; {_ua('add-an-ai-to-your-friends-group-chat-to-make-plans')}).</li></ul>
 <p class="small">New to agents? Read <a href="{u('/what-can-bots-do/')}">what an AI agent is, in simple terms</a>.</p></section>
 <section class="reveal" id="steps"><h2>How to use Grok Bot: {len(GB_STEPS)} steps</h2><ol class="rules">{''.join(f'<li><b>{e(t)}.</b> {e(d)}</li>' for t, d in GB_STEPS)}</ol>
 <p>Send this first, so the rule sticks for every task the Bot does later:</p>
@@ -3797,7 +3801,7 @@ gbguide_body = f"""<article class="wrap narrow explainer">{gbb}
 <li><b>Mornings:</b> {_ua('get-a-meeting-prep-brief-every-morning')} or {_ua('have-your-bot-ask-for-tomorrows-top-three-every-evening')}.</li>
 <li><b>Email and calendar:</b> {_ua('catch-calendar-clashes-hiding-in-your-email')} or {_ua('check-on-every-package-and-chase-the-late-ones')}.</li>
 <li><b>Family:</b> {_ua('watch-your-kids-team-apps-for-schedule-changes')} or {_ua('share-a-scam-check-bot-with-an-older-parent')}.</li>
-<li><b>Errands:</b> {_ua('have-your-bot-grab-an-earlier-appointment-when-one-opens')} or {_ua('hand-a-warranty-claim-or-repair-to-a-bot-that-chases-it-to-the-end')}.</li>
+<li><b>Errands &amp; travel:</b> {_ua('have-your-bot-grab-an-earlier-appointment-when-one-opens')}, {_ua('hand-a-warranty-claim-or-repair-to-a-bot-that-chases-it-to-the-end')}, or {_ua('have-your-bot-build-a-packing-list-before-every-trip')}.</li>
 <li><b>Several Bots:</b> {_ua('team-of-agents-with-roles')}.</li></ul>
 <p>More ideas: <a href="{u('/ai-agent-examples/')}">{len(ucs)} AI agent examples</a>, many with Grok Bot steps.</p></section>
 <section class="reveal warn glass" id="safety"><h2>Before you let it act: 6 rules</h2><ol class="rules">
@@ -3812,7 +3816,7 @@ gbguide_body = f"""<article class="wrap narrow explainer">{gbb}
 <p>Grok Bot is the one to pick if you want <b>several agents with separate jobs</b> that hand work to each other. One always-on agent inside ChatGPT: <a href="{u(DOTS_GUIDE)}">ChatGPT dots</a> or <a href="{u(WORK_GUIDE)}">ChatGPT Work</a>. On Claude: <a href="{u(CW_GUIDE)}">Claude Cowork</a>. Free with a Google account in some countries: <a href="{u(GT_GUIDE)}">Tasks in Gemini</a>. Free with a usage limit: <a href="{u(MUSE_GUIDE)}">Meta Muse</a>. Side by side: <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a>.</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(GB_FAQ)}</section>
 <section class="glass explain-card"><h2>Next step</h2><p>Write your first job's rules in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored), then paste them into your Bot. Or follow a <a href="{u('/blueprints/')}">blueprint</a> step by step.</p></section>
-<section class="reveal"><h2>Sources</h2>{_src_list(['gb_over','gb_start','gb_bots','gb_apps','gb_skills','gb_appr','gb_vault','gb_mobile','gb_faq','gb_xsub','x_pricing'])}</section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['gb_over','gb_start','gb_bots','gb_apps','gb_skills','gb_appr','gb_vault','gb_mobile','gb_watch','gb_changelog','gb_imsg','gb_faq','gb_xsub','x_pricing'])}</section>
 </article>"""
 page(GB_GUIDE, "How to use Grok Bot: plans, setup, first task", _gbg_desc, gbguide_body,
      [gbbld, _art_ld(GB_GUIDE, "How to use Grok Bot: plans, setup and your first task", _gbg_desc, published="2026-12-08"), _faq_ld(GB_FAQ),

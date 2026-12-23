@@ -6770,7 +6770,7 @@
   "title": "Hand your agent a quick errand from your smartwatch",
   "category": "travel",
   "source_date": "2026-11-09",
-  "summary": "Meta's Muse agent has an Apple Watch and Wear OS app, and since Dec 17, 2026 ChatGPT dots have a ChatGPT app on Apple Watch too. Say or type a quick errand on your wrist, like finding movie tickets or fixing a calendar clash, and approve the result without pulling out your phone.",
+  "summary": "Meta's Muse agent has an Apple Watch and Wear OS app, Grok Bot launched on Apple Watch on Dec 10, 2026 for quick voice calls from your wrist, and since Dec 17, 2026 ChatGPT dots have an Apple Watch app too. Say or type a quick errand on your wrist, like finding movie tickets or fixing a calendar clash, and approve the result without pulling out your phone.",
   "what_the_bot_does": [
    "Takes your request from the watch by voice call, dictation or a typed message.",
    "Does the work in the cloud with the apps and sites you connected (calendar, email, booking sites), even after you close the app.",
@@ -6785,6 +6785,10 @@
     "note": "Free app; Apple Watch needs watchOS 9+ and the iPhone app; Wear OS also supported"
    },
    {
+    "id": "grok-bot",
+    "note": "Apple Watch app (launched Dec 10, 2026); voice calls with your bot from your wrist, shows responses as text during the call; needs watchOS 26+"
+   },
+   {
     "id": "chatgpt-dots",
     "note": "Apple Watch only; needs watchOS 26 or later, the latest ChatGPT iPhone app and an active dot; eligible Plus, Pro or Business users 18+ (OpenAI Help Center)"
    },
@@ -6797,6 +6801,7 @@
   "setup": [
    "Set up the agent on your phone first and connect only the accounts you want it to use (for example calendar and email).",
    "Install the watch app. For Muse: on Apple Watch it comes with the Muse iPhone app (watchOS 9 or later); on Wear OS get it from Google Play. For a ChatGPT dot (Apple Watch, watchOS 26 or later): update ChatGPT on your iPhone, and if ChatGPT isn't on your watch, install it from the Watch app on your iPhone (My Watch > Apps). Then open ChatGPT on your watch, tap Sign in with iPhone and approve the request on your iPhone.",
+   "For Grok Bot: update the iPhone app, install Grok Bot on your Apple Watch (watchOS 26+), tap the call button to speak an errand hands-free, and read the bot's reply on screen.",
    "Add the watch-face shortcut (Apple Watch complication) so it's one tap away.",
    "Keep approvals on for anything that sends, shares or buys, and check the activity log on your phone the first few times."
   ],
@@ -6854,6 +6859,18 @@
     "label": "X post by @ChatGPT: dots are now rolling out on Apple Watch",
     "url": "https://x.com/ChatGPT/status/2133750211990425714",
     "kind": "x"
+   },
+   {
+    "label": "9to5Mac: Apple Watch keeps getting smarter as Grok Bot arrives (Dec 10, 2026)",
+    "url": "https://9to5mac.com/2026/12/10/apple-watch-keeps-getting-smarter-as-grok-bot-arrives/",
+    "kind": "article",
+    "posted_at": "2026-12-10"
+   },
+   {
+    "label": "9to5Mac: Four Apple Watch AI apps to try, including ChatGPT, Claude, Grok Bot and Muse (Dec 18, 2026)",
+    "url": "https://9to5mac.com/2026/12/18/apple-watch-ai-apps-chatgpt-claude-grok-bot-muse-siri/",
+    "kind": "article",
+    "posted_at": "2026-12-18"
    }
   ],
   "popularity": {
@@ -6882,7 +6899,7 @@
   "seo_title": "Use an AI agent from your Apple Watch or Wear OS watch",
   "date_added": "2026-11-10",
   "origin": "pipeline",
-  "last_checked": "2026-12-18"
+  "last_checked": "2026-12-23"
  },
  {
   "slug": "teach-your-bot-to-remember-what-works",
@@ -19554,5 +19571,147 @@
   "last_checked": "2026-12-04",
   "origin": "community-backfill-2026-10-24",
   "popularity": null
+ },
+ {
+  "slug": "have-your-bot-build-a-packing-list-before-every-trip",
+  "title": "Have your bot build a packing list before every trip",
+  "seo_title": "AI Agent Packing List: Auto-Build Before Every Trip",
+  "category": "travel",
+  "date_added": "2026-12-23",
+  "source_date": "2026-12-22",
+  "last_checked": "2026-12-23",
+  "origin": "weekly-seo-2026-12-23",
+  "summary": "Instead of scrambling the night before a flight, set up a pre-trip routine that wakes up 3 to 5 days before any trip on your calendar, checks your booking details and the destination weather forecast, pulls in your 'what we forgot last time' note, and sends a tailored packing checklist for each traveler.",
+  "what_the_bot_does": [
+   "Watches your calendar for upcoming trips and starts 3 to 5 days before departure.",
+   "Checks your destination weather forecast, trip length, and planned activities from your itinerary.",
+   "Reads your standing 'never forget' note (chargers, meds, kids' gear, passport/ID) so repeat mistakes don't happen.",
+   "Groups items by person and bag (carry-on vs checked) and flags anything you need to buy or wash ahead of time."
+  ],
+  "what_you_end_up_with": "A ready-to-check packing list waiting in your inbox or notes app days before you leave, customized for the actual weather and plans.",
+  "difficulty": "Easy",
+  "tools": [
+   {
+    "id": "chatgpt-dots",
+    "note": "Schedule a pre-trip check against your calendar and notes"
+   },
+   {
+    "id": "grok-bot",
+    "note": "Set a recurring routine that checks upcoming calendar trips and weather"
+   },
+   {
+    "id": "claude-cowork",
+    "note": "Scheduled task on paid plans that runs in the cloud"
+   },
+   {
+    "id": "gemini",
+    "note": "Free option with Google Calendar and Tasks"
+   }
+  ],
+  "prompt": "Every Sunday at 6 PM, check my calendar for any trip starting in the next 7 days. If there is a trip, look up the 7-day weather forecast for the destination, read my trip details and my 'Packing Notes' file, and write a packing checklist grouped by person (carry-on first, then checked bag). Include a short 'do before leaving' list (laundry, chargers, prescriptions, pet/house care). Don't buy anything or message anyone else—just save the checklist for me to review.",
+  "setup": [
+   "Create one short 'Packing Notes' document listing items you always forget (medications, travel adapters, kids' comfort items, airline bag limits).",
+   "Connect your calendar (read-only) and your notes or email folder with trip confirmations to your agent.",
+   "Paste the prompt and run a one-time test on an upcoming or sample trip to check the layout.",
+   "Save it as a weekly Sunday routine, and after each trip add one line to 'Packing Notes' for anything you wished you had packed."
+  ],
+  "watch_out": [
+   "Double-check passports, visas, medications, and airline baggage size rules yourself—an agent can miss recent carrier or entry-rule changes.",
+   "Weather forecasts shift more than 3 days out; have the bot run one quick morning-before check for rain or cold snaps.",
+   "Keep the routine read-only so it never places orders for missing gear without your approval."
+  ],
+  "sources": [
+   {
+    "label": "Travel Vient: 6 Best AI Packing List Generators in 2026 (Free & Tested) — weather-aware suggestions, trip-specific gear, and airline size checks (updated Oct 22, 2026)",
+    "url": "https://travelvient.com/guides/best-ai-packing-list-generators/",
+    "kind": "article",
+    "posted_at": "2026-10-22"
+   },
+   {
+    "label": "Edesy Agents: Free Travel Packing List Agent Template — dates, travelers, itinerary, and packing checklist workflow",
+    "url": "https://edesy.in/ai-agent-builder/templates/travel-packing-list-ai-agent",
+    "kind": "docs"
+   },
+   {
+    "label": "Vaiage: A Multi-Agent Solution to Personalized Travel Planning (arXiv 2505.10922)",
+    "url": "https://arxiv.org/html/2505.10922",
+    "kind": "article"
+   }
+  ],
+  "tags": [
+   "travel",
+   "packing",
+   "family",
+   "routine",
+   "calendar",
+   "weather"
+  ]
+ },
+ {
+  "slug": "drop-a-screen-recording-or-voice-memo-to-your-agent",
+  "title": "Drop a screen recording or voice memo to your agent and ask what happened",
+  "seo_title": "AI Agent for Screen Recordings & Voice Memos (GPT-6.3)",
+  "category": "work",
+  "date_added": "2026-12-23",
+  "source_date": "2026-12-11",
+  "last_checked": "2026-12-23",
+  "origin": "weekly-seo-2026-12-23",
+  "summary": "Instead of re-watching a 20-minute screen recording or scrubbing through a rambling voice memo, upload the clip to an agent that watches video and listens to audio together—like GPT-6.3 Astra in ChatGPT Work or Gemini—and ask for exact timestamps, what caused an error, or a clean list of action items.",
+  "what_the_bot_does": [
+   "Watches the video frames and listens to the audio track together, catching tone changes, background noises, and on-screen details a text transcript misses.",
+   "Pinpoints exact timestamps—for example, what changed on screen right before an error sound or where someone agreed to a deadline.",
+   "Turns a voice memo or recorded walkthrough into structured notes, a bug report, or a step-by-step checklist.",
+   "Drafts the follow-up message or task list for you to check before anything is sent."
+  ],
+  "what_you_end_up_with": "Timestamped answers and a ready-to-use checklist or summary, without scrubbing through the whole recording yourself.",
+  "difficulty": "Easy",
+  "tools": [
+   {
+    "id": "chatgpt-work",
+    "note": "GPT-6.3 Astra analyzes uploaded MP4/WebM video and audio up to 512 MB on Plus, Pro, Business and Enterprise"
+   },
+   {
+    "id": "gemini",
+    "note": "Handles uploaded video and audio clips directly in Google's app"
+   },
+   {
+    "id": "chatgpt",
+    "note": "Video and audio upload support rolled out with GPT-6.3 Astra (Dec 11, 2026); audio support varies by client"
+   }
+  ],
+  "prompt": "Watch and listen to this [screen recording / voice memo]. 1) Give me a 5-bullet summary of what happened. 2) List every action item or decision with the exact timestamp (MM:SS) and who owns it. 3) If something went wrong on screen, tell me what changed in the 10 seconds right before the error. If any word or number is unclear, write 'check original' instead of guessing. Stop after the list—don't send or create anything yet.",
+  "setup": [
+   "Trim the clip to the part that matters and make sure no passwords, account numbers, or private notifications appear on screen.",
+   "Open ChatGPT Work (with GPT-6.3 Astra on a paid plan) or Gemini and attach your MP4, WebM, or audio file.",
+   "Paste the prompt and include any specific timestamp you already want it to focus on.",
+   "Spot-check key timestamps, numbers, and names against the original recording before sharing the notes."
+  ],
+  "watch_out": [
+   "Include a timestamp if you care about a specific moment, and verify important details against the original recording—AI can still mishear names or misread tiny on-screen text.",
+   "Audio upload support varies by client and plan; if your app won't attach a file, check that you are in ChatGPT Work or Codex on an eligible paid plan.",
+   "Never upload confidential meetings, medical recordings, or screens showing passwords unless your account's privacy settings and workplace policy allow it."
+  ],
+  "sources": [
+   {
+    "label": "OpenAI: Introducing GPT-6.3 Astra — direct visual and audio intelligence for uploaded video and sound (Dec 11, 2026)",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "kind": "official",
+    "posted_at": "2026-12-11"
+   },
+   {
+    "label": "OpenTools: Can ChatGPT analyze video? Yes, with GPT-6.3 Astra. Here's how to upload video and audio (Dec 11, 2026)",
+    "url": "https://opentools.ai/news/can-chatgpt-analyze-video-upload-video-audio-gpt-6-3-astra-guide",
+    "kind": "article",
+    "posted_at": "2026-12-11"
+   }
+  ],
+  "tags": [
+   "video",
+   "audio",
+   "screen-recording",
+   "voice-memo",
+   "gpt-6-3-astra",
+   "work"
+  ]
  }
 ]

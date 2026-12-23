@@ -2586,7 +2586,7 @@ URL: https://botsdothat.com/use-cases/hand-your-agent-an-errand-from-your-watch/
 Category: Bookings & travel | Difficulty: Easy | Added: 2026-11-10
 Popularity: 4993 likes, 673 reposts on X (https://x.com/Muse/status/2119919277692383330, measured 2026-12-22)
 
-Meta's Muse agent has an Apple Watch and Wear OS app, and since Dec 17, 2026 ChatGPT dots have a ChatGPT app on Apple Watch too. Say or type a quick errand on your wrist, like finding movie tickets or fixing a calendar clash, and approve the result without pulling out your phone.
+Meta's Muse agent has an Apple Watch and Wear OS app, Grok Bot launched on Apple Watch on Dec 10, 2026 for quick voice calls from your wrist, and since Dec 17, 2026 ChatGPT dots have an Apple Watch app too. Say or type a quick errand on your wrist, like finding movie tickets or fixing a calendar clash, and approve the result without pulling out your phone.
 
 What the bot does:
 1. Takes your request from the watch by voice call, dictation or a typed message.
@@ -2596,7 +2596,7 @@ What the bot does:
 
 What you end up with: Small errands started from your wrist and finished in the background, with you approving the final step.
 
-Tools: Meta Muse, ChatGPT dots (always-on agents), Gemini
+Tools: Meta Muse, Grok Bot (personal agents), ChatGPT dots (always-on agents), Gemini
 
 Prompt:
 [Say this to your agent from the watch] Find two tickets for [movie] near [area] this [day] after [time]. Check my calendar for clashes first. Show me the best two options and wait for me to approve before booking or paying.
@@ -2618,6 +2618,8 @@ Sources:
 - OpenAI Help Center, ChatGPT release notes (Dec 17, 2026), 'Your dot on Apple Watch': once signed in, the watch can connect over Wi-Fi or cellular on its own: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
 - 9to5Mac (2026-12-17): OpenAI rolls out its first ChatGPT app for Apple Watch with Dots support: https://9to5mac.com/2026/12/17/chatgpt-apple-watch-dots-mac-menu-bar/
 - X post by @ChatGPT: dots are now rolling out on Apple Watch: https://x.com/ChatGPT/status/2133750211990425714
+- 9to5Mac: Apple Watch keeps getting smarter as Grok Bot arrives (Dec 10, 2026): https://9to5mac.com/2026/12/10/apple-watch-keeps-getting-smarter-as-grok-bot-arrives/
+- 9to5Mac: Four Apple Watch AI apps to try, including ChatGPT, Claude, Grok Bot and Muse (Dec 18, 2026): https://9to5mac.com/2026/12/18/apple-watch-ai-apps-chatgpt-claude-grok-bot-muse-siri/
 
 ## Teach your bot to remember what works, so it stops repeating mistakes
 URL: https://botsdothat.com/use-cases/teach-your-bot-to-remember-what-works/
@@ -7126,6 +7128,65 @@ Sources:
 - Hacker News: “Launch HN: Midship (YC S24) – Turn PDFs, docs, and images into usable data”: https://news.ycombinator.com/item?id=42066500
 - Hacker News: “Show HN: Open-Source Document Extraction Tool”: https://news.ycombinator.com/item?id=42706867
 - Tech-N-AI Talks (2026-12-03), 'ChatGPT's Dots Agent Is Here: What It Can Do (and What It Can't)': pointed at a folder of PDFs and a target spreadsheet, a dot matched 40 invoice PDFs against a ledger in about six minutes and flagged two mismatches itself; 'Skip it if your files are a naming disaster': https://www.tech-n-ai-talks.com/blog/chatgpt-s-dots-agent-is-here-what-it-can-do-and-what-it-can-t
+
+## Have your bot build a packing list before every trip
+URL: https://botsdothat.com/use-cases/have-your-bot-build-a-packing-list-before-every-trip/
+Category: Bookings & travel | Difficulty: Easy | Added: 2026-12-23
+Popularity: not measured
+
+Instead of scrambling the night before a flight, set up a pre-trip routine that wakes up 3 to 5 days before any trip on your calendar, checks your booking details and the destination weather forecast, pulls in your 'what we forgot last time' note, and sends a tailored packing checklist for each traveler.
+
+What the bot does:
+1. Watches your calendar for upcoming trips and starts 3 to 5 days before departure.
+2. Checks your destination weather forecast, trip length, and planned activities from your itinerary.
+3. Reads your standing 'never forget' note (chargers, meds, kids' gear, passport/ID) so repeat mistakes don't happen.
+4. Groups items by person and bag (carry-on vs checked) and flags anything you need to buy or wash ahead of time.
+
+What you end up with: A ready-to-check packing list waiting in your inbox or notes app days before you leave, customized for the actual weather and plans.
+
+Tools: ChatGPT dots (always-on agents), Grok Bot (personal agents), Claude Cowork, Gemini
+
+Prompt:
+Every Sunday at 6 PM, check my calendar for any trip starting in the next 7 days. If there is a trip, look up the 7-day weather forecast for the destination, read my trip details and my 'Packing Notes' file, and write a packing checklist grouped by person (carry-on first, then checked bag). Include a short 'do before leaving' list (laundry, chargers, prescriptions, pet/house care). Don't buy anything or message anyone else—just save the checklist for me to review.
+
+Watch out:
+- Double-check passports, visas, medications, and airline baggage size rules yourself—an agent can miss recent carrier or entry-rule changes.
+- Weather forecasts shift more than 3 days out; have the bot run one quick morning-before check for rain or cold snaps.
+- Keep the routine read-only so it never places orders for missing gear without your approval.
+
+Sources:
+- Travel Vient: 6 Best AI Packing List Generators in 2026 (Free & Tested) — weather-aware suggestions, trip-specific gear, and airline size checks (updated Oct 22, 2026): https://travelvient.com/guides/best-ai-packing-list-generators/
+- Edesy Agents: Free Travel Packing List Agent Template — dates, travelers, itinerary, and packing checklist workflow: https://edesy.in/ai-agent-builder/templates/travel-packing-list-ai-agent
+- Vaiage: A Multi-Agent Solution to Personalized Travel Planning (arXiv 2505.10922): https://arxiv.org/html/2505.10922
+
+## Drop a screen recording or voice memo to your agent and ask what happened
+URL: https://botsdothat.com/use-cases/drop-a-screen-recording-or-voice-memo-to-your-agent/
+Category: Work & career | Difficulty: Easy | Added: 2026-12-23
+Popularity: not measured
+
+Instead of re-watching a 20-minute screen recording or scrubbing through a rambling voice memo, upload the clip to an agent that watches video and listens to audio together—like GPT-6.3 Astra in ChatGPT Work or Gemini—and ask for exact timestamps, what caused an error, or a clean list of action items.
+
+What the bot does:
+1. Watches the video frames and listens to the audio track together, catching tone changes, background noises, and on-screen details a text transcript misses.
+2. Pinpoints exact timestamps—for example, what changed on screen right before an error sound or where someone agreed to a deadline.
+3. Turns a voice memo or recorded walkthrough into structured notes, a bug report, or a step-by-step checklist.
+4. Drafts the follow-up message or task list for you to check before anything is sent.
+
+What you end up with: Timestamped answers and a ready-to-use checklist or summary, without scrubbing through the whole recording yourself.
+
+Tools: ChatGPT Work (cloud browser), Gemini, ChatGPT
+
+Prompt:
+Watch and listen to this [screen recording / voice memo]. 1) Give me a 5-bullet summary of what happened. 2) List every action item or decision with the exact timestamp (MM:SS) and who owns it. 3) If something went wrong on screen, tell me what changed in the 10 seconds right before the error. If any word or number is unclear, write 'check original' instead of guessing. Stop after the list—don't send or create anything yet.
+
+Watch out:
+- Include a timestamp if you care about a specific moment, and verify important details against the original recording—AI can still mishear names or misread tiny on-screen text.
+- Audio upload support varies by client and plan; if your app won't attach a file, check that you are in ChatGPT Work or Codex on an eligible paid plan.
+- Never upload confidential meetings, medical recordings, or screens showing passwords unless your account's privacy settings and workplace policy allow it.
+
+Sources:
+- OpenAI: Introducing GPT-6.3 Astra — direct visual and audio intelligence for uploaded video and sound (Dec 11, 2026): https://openai.com/index/introducing-gpt-6-3-astra/
+- OpenTools: Can ChatGPT analyze video? Yes, with GPT-6.3 Astra. Here's how to upload video and audio (Dec 11, 2026): https://opentools.ai/news/can-chatgpt-analyze-video-upload-video-audio-gpt-6-3-astra-guide
 
 ## Blueprint: Morning Inbox Briefing
 URL: https://botsdothat.com/blueprints/morning-inbox-briefing/
