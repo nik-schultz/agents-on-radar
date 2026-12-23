@@ -1,6 +1,6 @@
 {
  "_help": "Refresh weekly: re-open each source_url, update numbers and checked_on. Only official pricing pages. If a price can't be verified, remove it (don't guess). Prices in USD per 1M tokens, standard (non-batch) tier, short prompts.",
- "checked_on": "2026-12-22",
+ "checked_on": "2026-12-23",
  "currency": "USD",
  "unit": "per 1M tokens",
  "api": [
@@ -411,6 +411,15 @@
    "note": "Excluding taxes.",
    "source_url": "https://mistral.ai/pricing",
    "checked_on": "2026-12-22"
+  },
+  {
+   "provider": "Mistral",
+   "plan": "Max",
+   "price": "$74.99",
+   "period": "per month",
+   "note": "Excluding taxes. New Dec 23, 2026: 5x Pro usage in Vibe (web, CLI, IDE), Mistral 5 Flash and Nano, faster responses and priority access at peak times.",
+   "source_url": "https://mistral.ai/pricing",
+   "checked_on": "2026-12-23"
   },
   {
    "provider": "OpenAI",
