@@ -8913,7 +8913,7 @@
   "title": "Add an AI to your friends' group chat to make plans happen",
   "category": "travel",
   "source_date": "2026-10-27",
-  "summary": "Instead of 60 messages about where and when, you add an AI agent to the iMessage group. It suggests options, gets everyone to agree, and then books the table, tickets or rental car for the group once someone says yes.",
+  "summary": "Instead of 60 messages about where and when, you add an AI agent to the iMessage group. It suggests options, gets everyone to agree, and then books the table, tickets or rental car for the group once someone says yes. Since Dec 22, 2026, Grok Bot can join an iMessage group too. In its launch demo, friends asked it to find a birthday dinner spot, and it posted three options as an iMessage poll, then sent the group a link with the plan.",
   "what_the_bot_does": [
    "You add the agent to an existing group chat like any other contact. Friends don't need their own account.",
    "Someone asks it for help, like \"plan us a hike on Saturday\" or \"find a dinner spot for six on Friday\".",
@@ -8931,6 +8931,10 @@
    {
     "id": "meta-muse",
     "note": "Meta's older Meta AI can join WhatsApp and Messenger group chats"
+   },
+   {
+    "id": "grok-bot",
+    "note": "Since Dec 22, 2026, you can add Grok Bot to an iMessage group chat. Friends can join in from Messages without installing the Grok Bot app."
    }
   ],
   "prompt": "You're helping our group plan [a weekend trip to the lake / dinner on Friday]. Ask everyone in the chat for the dates and budget that work, suggest 2 or 3 options with prices, and keep a running list of who's in. Don't book or pay for anything until [I / the organiser] replies \"book it\", and post the confirmation number in the chat when it's done.",
@@ -8939,14 +8943,18 @@
    "Open the group chat you want help with and add Instinct as a new member, the same way you'd add a friend.",
    "Tell the group what it's for, then ask it one clear job, like \"find us three brunch spots near Union Square for Sunday at 11\".",
    "Pick one person who's allowed to say \"book it\", so nothing gets booked by accident.",
-   "If your own Instinct asks to share your info with the group's Instinct, only say yes for groups you trust."
+   "If your own Instinct asks to share your info with the group's Instinct, only say yes for groups you trust.",
+   "To use Grok Bot instead, update the Grok Bot app on your iPhone. It is a separate download from the regular Grok app.",
+   "Open Grok Bot, tap your profile icon, scroll to Texting and tap Link your phone, then enter the code it texts you. Save the Grok Bot number in Contacts.",
+   "Add that contact to the group chat the same way you'd add a friend, then ask it something like \"Grok, find us a spot.\""
   ],
   "watch_out": [
    "The group's agent only sees what's in the chat, not anyone's accounts, but anything you type in the thread is visible to it. Keep private details out of the group (per Instinct's founder, Oct 27, 2026).",
    "Your personal Instinct asks before connecting to a group or sharing anything, and you can remove a group's trust any time (TechCrunch, Oct 5, 2026). Say no when you're not sure.",
    "Bookings cost real money. Check the price, date and number of people before anyone says \"book it\".",
    "If someone new joins the chat, Instinct holds back your personal agent's replies until you OK sharing with the bigger group.",
-   "Instinct no longer works in WhatsApp in the US and most countries from Dec 14, 2026; use it in iMessage, RCS, Telegram, Signal or its own app instead (Engadget; TechCrunch, Dec 10, 2026)."
+   "Instinct no longer works in WhatsApp in the US and most countries from Dec 14, 2026; use it in iMessage, RCS, Telegram, Signal or its own app instead (Engadget; TechCrunch, Dec 10, 2026).",
+   "If you add Grok Bot to a group, that group text won't show up in the Grok Bot app, and only you can text your bot one-on-one (Grok Bot's reply, as reported by iPhone in Canada, Dec 22, 2026)."
   ],
   "sources": [
    {
@@ -8999,6 +9007,18 @@
     "url": "https://www.macrumors.com/2026/12/21/meta-muse-network/",
     "kind": "article",
     "posted_at": "2026-12-21"
+   },
+   {
+    "label": "9to5Mac (Dec 22, 2026): Grok Bot comes to iMessage with support for group chats; in the launch demo it posted three dinner options as an iMessage poll and sent the group a link with the plan. Update the Grok Bot iPhone app, which is a separate download from the regular Grok app",
+    "url": "https://9to5mac.com/2026/12/22/grok-bot-imessage-group-chats/",
+    "kind": "article",
+    "posted_at": "2026-12-22"
+   },
+   {
+    "label": "iPhone in Canada (Dec 22, 2026): setup is in the Grok Bot iPhone app, profile icon, then Texting, then Link your phone, and a verification code; save the bot's number in Contacts. Grok Bot told the site that only you can text it one-on-one, and a group text won't show up in the Grok Bot app",
+    "url": "https://www.iphoneincanada.ca/2026/12/22/grok-bot-imessage/",
+    "kind": "article",
+    "posted_at": "2026-12-22"
    }
   ],
   "popularity": {
@@ -9022,11 +9042,12 @@
    "dinner plans",
    "tickets",
    "carpool",
-   "Instinct"
+   "Instinct",
+   "Grok Bot"
   ],
   "date_added": "2026-10-28",
   "origin": "pipeline",
-  "last_checked": "2026-12-22"
+  "last_checked": "2026-12-23"
  },
  {
   "slug": "keep-an-ai-agent-from-deleting-your-files",
@@ -13271,7 +13292,7 @@
    },
    {
     "id": "instinct",
-    "note": "Works over iMessage and WhatsApp"
+    "note": "Works over iMessage. It stopped working in WhatsApp in the US and most countries on Dec 14, 2026."
    },
    {
     "id": "nod",
@@ -13373,7 +13394,7 @@
    "chores",
    "getting started"
   ],
-  "last_checked": "2026-11-13",
+  "last_checked": "2026-12-23",
   "origin": "seed-2026-10-20"
  },
  {
@@ -13479,7 +13500,7 @@
    },
    {
     "id": "instinct",
-    "note": "Works in iMessage and WhatsApp"
+    "note": "Works in iMessage. It stopped working in WhatsApp in the US and most countries on Dec 14, 2026."
    },
    {
     "id": "grok-bot"
@@ -13560,7 +13581,7 @@
    "groceries",
    "dentist"
   ],
-  "last_checked": "2026-12-22",
+  "last_checked": "2026-12-23",
   "origin": "seed-2026-10-20"
  },
  {
