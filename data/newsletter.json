@@ -1,518 +1,604 @@
 {
- "_help": "Web issues of the BotsDoThat Weekly. Each issue lists 3-5 use-case slugs (outcome, prompt and sources are pulled from data/use-cases.json at build time), one new or improved page, an optional watch-out (news id from data/news.json) and a sponsor (null = house ad). Optional: preview (email preview text) and watch_out_label (heading for the watch-out, default \"One thing that went wrong\"). sent_on stays null until the issue is emailed to subscribers. Optional (issue 6+): today_line (one sentence pointing to /today/), changes (list of {id: news id, note: one plain line}; label via changes_label), jobs_of_day (list of {date, slug, note} from that week's Today editions; label via jobs_label) and items_label (heading above the numbered items). Old issues without them render as before.",
- "issues": [
-  {
-   "number": 1,
-   "slug": "2026-10-22",
-   "date": "2026-10-22",
-   "subject": "4 jobs you can hand to an AI this week",
-   "intro": "Welcome to the first BotsDoThat Weekly. Each week we pick a few real, practical jobs people are handing to AI, tell you what you end up with, and give you a prompt you can copy. No hype, no made-up numbers.",
-   "items": [
+  "_help": "Web issues of the BotsDoThat Weekly. Each issue lists 3-5 use-case slugs (outcome, prompt and sources are pulled from data/use-cases.json at build time), one new or improved page, an optional watch-out (news id from data/news.json) and a sponsor (null = house ad). Optional: preview (email preview text) and watch_out_label (heading for the watch-out, default \"One thing that went wrong\"). sent_on stays null until the issue is emailed to subscribers. Optional (issue 6+): today_line (one sentence pointing to /today/), changes (list of {id: news id, note: one plain line}; label via changes_label), jobs_of_day (list of {date, slug, note} from that week's Today editions; label via jobs_label) and items_label (heading above the numbered items). Old issues without them render as before.",
+  "issues": [
     {
-     "slug": "research-a-used-car-from-a-listing",
-     "why": "Shopping for a car? Paste the listing link before you book a viewing, and walk in with the right questions."
+      "number": 1,
+      "slug": "2026-10-22",
+      "date": "2026-10-22",
+      "subject": "4 jobs you can hand to an AI this week",
+      "intro": "Welcome to the first BotsDoThat Weekly. Each week we pick a few real, practical jobs people are handing to AI, tell you what you end up with, and give you a prompt you can copy. No hype, no made-up numbers.",
+      "items": [
+        {
+          "slug": "research-a-used-car-from-a-listing",
+          "why": "Shopping for a car? Paste the listing link before you book a viewing, and walk in with the right questions."
+        },
+        {
+          "slug": "line-up-contractors-for-a-home-project",
+          "why": "If a fall fix-up is on your list, let an agent draft the messages to local trades and collect their replies in one table. You approve every message first."
+        },
+        {
+          "slug": "send-a-long-video-or-thread-to-your-bot",
+          "why": "For the long videos and threads you keep meaning to get to: one reply saves a short summary for later."
+        },
+        {
+          "slug": "set-ai-spend-limits-and-alerts",
+          "why": "If any of your bots run on autopilot, put a hard cap on what they can spend."
+        }
+      ],
+      "new_page": {
+        "slug": "fill-out-a-job-application-faster",
+        "note": "Write a fact sheet once, let a browser agent type it into the employer's careers page, sign in yourself, and stop before Submit. It also covers what to keep out of the chat and the job-scam signs the FTC warns about."
+      },
+      "watch_out": "meta-muse-sharing-paused",
+      "sponsor": null,
+      "sent_on": null
     },
     {
-     "slug": "line-up-contractors-for-a-home-project",
-     "why": "If a fall fix-up is on your list, let an agent draft the messages to local trades and collect their replies in one table. You approve every message first."
+      "number": 2,
+      "slug": "2026-10-29",
+      "date": "2026-10-29",
+      "subject": "Let AI shop, plan and sort for you (it asks first)",
+      "preview": "Four jobs to hand to AI this week, each with a prompt to copy, plus how to keep an agent away from files you care about.",
+      "intro": "This week's picks are about AI that does things, not just answers: buying, booking, sorting and nudging. Each prompt below tells the AI to stop and ask you before any money moves or anything gets shared or deleted. Copy one, fill in the brackets, and try it.",
+      "items": [
+        {
+          "slug": "let-your-ai-shop-for-you-with-shop-pay",
+          "why": "Holiday lists are starting. Shopify's free Shop connection lets ChatGPT or Claude search stores and check out with Shop Pay, and you approve every purchase. Your card number never goes to the AI."
+        },
+        {
+          "slug": "add-an-ai-to-your-friends-group-chat-to-make-plans",
+          "why": "Friendsgiving or a weekend away stuck in a 60-message thread? Instinct's group-chat agent opened to all iMessage users on Oct 27. It collects dates and budgets, suggests options and books only when someone says so."
+        },
+        {
+          "slug": "organize-your-photos-by-asking",
+          "why": "After Halloween and fall trips, ask Gemini to pull the best shots into a private album. The prompt tells it to leave your originals alone. It's rolling out gradually, so you may not have it yet."
+        },
+        {
+          "slug": "get-a-text-before-something-needs-doing",
+          "why": "If your calendar runs your week, have an assistant watch it and text you only when something needs a decision, with one fix ready and quiet hours you choose."
+        }
+      ],
+      "new_page": {
+        "slug": "keep-an-ai-agent-from-deleting-your-files",
+        "note": "Before an agent works on your computer, give it one folder of copies, keep a backup it can't reach, and turn on its sandbox or ask-first setting. The guide has setup notes for Claude Cowork, Codex, OpenClaw and Hermes, plus the real cases where agents wiped files."
+      },
+      "watch_out": "gemini-api-store-by-default",
+      "watch_out_label": "One setting to check",
+      "sponsor": null,
+      "sent_on": "2026-10-30"
     },
     {
-     "slug": "send-a-long-video-or-thread-to-your-bot",
-     "why": "For the long videos and threads you keep meaning to get to: one reply saves a short summary for later."
+      "number": 3,
+      "slug": "2026-11-05",
+      "date": "2026-11-05",
+      "subject": "Hand AI your shopping list, your raise talk and your day plan",
+      "preview": "Four everyday jobs to hand to AI this week, each with a prompt to copy, plus how to keep your chats out of AI training.",
+      "intro": "This week's picks are small, everyday jobs: filling a grocery cart, rehearsing a pay conversation, planning your day and decoding a tax letter. Each prompt keeps you in charge, so the AI suggests and you decide. Copy one, fill in the brackets, and try it.",
+      "items": [
+        {
+          "slug": "turn-a-photo-of-your-shopping-list-into-a-cart",
+          "why": "Snap your handwritten grocery list and Walmart's Sparky agent matches each item to your usual store and past buys. You check the cart and pay. It's for U.S. shoppers in the Walmart app and on walmart.com."
+        },
+        {
+          "slug": "practice-negotiating-your-salary-or-job-offer",
+          "why": "Review season is coming for a lot of people. Let AI help you pick a number from real pay data, draft a friendly counteroffer, then play your manager so you can rehearse first."
+        },
+        {
+          "slug": "plan-your-day-from-your-calendar-and-to-do-list",
+          "why": "Say \"plan my day\" and an assistant connected to your calendar and task list proposes a time-blocked plan with breaks. Nothing goes on your calendar until you approve it."
+        },
+        {
+          "slug": "understand-your-tax-forms-with-ai-safely",
+          "why": "Got a confusing tax letter or form? AI is good at explaining what a box means and listing questions for your preparer. Tests show it gets the math wrong, so don't let it fill in or file anything."
+        }
+      ],
+      "new_page": {
+        "slug": "stop-your-ai-chats-being-used-for-training",
+        "note": "Paying for ChatGPT or Gemini doesn't automatically keep your chats out of model training. The guide shows where to switch it off in each app, how to re-check it later, and a new note: share links stay visible to anyone who has the link even with training off, so strip personal details before you share."
+      },
+      "watch_out": null,
+      "sponsor": null,
+      "sent_on": null
     },
     {
-     "slug": "set-ai-spend-limits-and-alerts",
-     "why": "If any of your bots run on autopilot, put a hard cap on what they can spend."
+      "number": 4,
+      "slug": "2026-11-12",
+      "date": "2026-11-12",
+      "subject": "Let AI book your flight and take errands from your car or watch",
+      "preview": "Four jobs to hand to AI this week, each with a prompt to copy, plus a new guide to writing instructions your agent actually follows.",
+      "intro": "This week's picks are about handing jobs to AI when your hands are busy: booking a holiday flight, passing along errands from the car or your wrist, and letting agents search public data on a question you care about. Each prompt tells the AI to stop and ask you before anything is booked, paid or sent. Copy one, fill in the brackets, and try it.",
+      "items": [
+        {
+          "slug": "book-a-flight-with-an-ai-agent",
+          "why": "Booking holiday travel? An agent can compare fares and fill in passenger details, then stop for your OK before paying. New this week: United now blocks personal AI agents from booking, so on some airlines you'll let the agent find the fare and finish checkout yourself."
+        },
+        {
+          "slug": "hand-off-tasks-by-voice-while-driving",
+          "why": "Since Nov 11, Gemini works on Apple CarPlay, so ChatGPT, Claude, Grok and Gemini can all be reached from the car screen. Talk through your to-dos on the drive, and the prompt makes it hold anything that sends or buys until you've parked and checked."
+        },
+        {
+          "slug": "hand-your-agent-an-errand-from-your-watch",
+          "why": "Meta's Muse agent now has an Apple Watch and Wear OS app. Ask for movie tickets or a calendar fix from your wrist and approve the result when it's ready. Save bigger payments for your phone, where you can read the details."
+        },
+        {
+          "slug": "let-ai-agents-dig-through-public-data-for-your-hobby",
+          "why": "A weekend project: two hobbyists pointed AI agents at free NASA data. One found what turned out to be an already-mapped Maya site; the other turned up two signals now listed as planet candidates. The prompt asks the agents to try to prove each lead wrong."
+        }
+      ],
+      "new_page": {
+        "slug": "how-to-write-instructions-for-an-ai-agent",
+        "path": "/how-to-write-instructions-for-an-ai-agent/",
+        "title": "How to write instructions for an AI agent",
+        "note": "Good agent instructions say six things in plain sentences: the one job, what it may read, the steps, what the result looks like, what it must ask you first, and what to do when it's unsure. The new guide has a template to copy, 3 filled-in examples, where to paste them in ChatGPT, Claude and Gemini, and a 3-minute test."
+      },
+      "watch_out": "railway-stolen-ai-keys",
+      "sponsor": null,
+      "sent_on": null
+    },
+    {
+      "number": 5,
+      "slug": "2026-11-19",
+      "date": "2026-11-19",
+      "subject": "A scam-check bot for your parent, plus 3 AI jobs",
+      "preview": "Four jobs to hand to AI this week, each with a prompt to copy, plus a step-by-step guide to Gemini's newly free Tasks.",
+      "intro": "This week's picks are about AI that looks out for you: a scam checker your mom or dad can text before sending money, an assistant that phones the car shops so you don't sit on hold, a morning brief for your meetings and a training check-in from your watch. Each prompt tells the AI to stop and ask you before anything is booked, sent or paid. Copy one, fill in the brackets, and try it.",
+      "items": [
+        {
+          "slug": "share-a-scam-check-bot-with-an-older-parent",
+          "why": "Set up one bot with clear scam-checking instructions and share it with an older parent. When a scary call, text or email arrives (\"your grandson is in jail\"), they text the bot first and get a calm answer and one safe next step, like calling the relative back on a saved number. It's a second opinion, not a guarantee, so the prompt sends every money request back to a call with you."
+        },
+        {
+          "slug": "book-a-car-service-by-letting-ai-call-the-shops",
+          "why": "Tasks in Gemini became free on Nov 17, and in the US it can phone businesses for you (Grok Bot and paid Muse plans can too). The prompt has it call nearby shops, find a slot that fits your calendar and check with you before booking. It won't agree to repairs, prices or deposits on the call."
+        },
+        {
+          "slug": "get-a-meeting-prep-brief-every-morning",
+          "why": "Save this once as a daily task in Gemini, ChatGPT, Claude or Grok Bot. Each weekday morning you get one short page: what each meeting is about, the emails behind it, what you promised to bring and the replies you owe. It can draft replies, but it never sends, accepts or moves anything without your yes."
+        },
+        {
+          "slug": "get-a-daily-training-check-in-from-your-fitness-watch",
+          "why": "Connect your Garmin (or Oura, Strava or Withings) data to Claude, ChatGPT or Grok and get a short morning note on your sleep, HRV and recent training, with one suggested session for today. It shows you any workout before putting it on your watch. It's coaching guidance, not medical advice."
+        }
+      ],
+      "new_page": {
+        "slug": "how-to-use-tasks-in-gemini",
+        "path": "/how-to-use-tasks-in-gemini/",
+        "title": "How to use Tasks in Gemini (now free)",
+        "note": "Tasks in Gemini (it used to be called Gemini Spark) has been free since Nov 17 with a personal Google account in the US, Canada, India, Japan, South Korea and Australia. The new guide covers the Chat-to-Task toggle, 7 setup steps with a read-only first task to copy, what free gets you versus Google AI Pro or Ultra, and 6 safety rules."
+      },
+      "watch_out": "banks-ai-agent-liability-citi-pnc",
+      "watch_out_label": "One rule change to know",
+      "sponsor": null,
+      "sent_on": null
+    },
+    {
+      "number": 6,
+      "slug": "2026-11-26",
+      "date": "2026-11-26",
+      "subject": "Secret Santa, gift lists and a ChatGPT limits change",
+      "preview": "This week's biggest AI changes in plain words, the four jobs of the day, and four more problems to hand to AI, each with a prompt to copy.",
+      "intro": "Happy Thanksgiving. This week's Today editions leaned toward the holidays: a dinner plan, a gift list that tracks order-by dates, store calls to check what's in stock and a package check. Below are the week's biggest changes in plain words, those four jobs of the day, and four more problems you can hand to AI, each with a prompt to copy. Every prompt spells out what the AI must not do without your OK.",
+      "today_line": "BotsDoThat Today is a short daily edition (about 3 minutes): the 3 changes in AI assistants that day, what each means for you, and one job to try.",
+      "changes": [
+        {
+          "id": "chatgpt-gpt-6-2-billing-fix-banked-reset",
+          "note": "If you pay for ChatGPT and use GPT-6.2 Astra or Sol, the same work now uses more of your allowance (OpenAI says limits come 40% sooner on Astra and 25% on Sol after it fixed a launch undercount). Every Go, Plus, Pro and Business account gets one banked reset: redeem it in Usage settings on the web or desktop app once an allowance is below 80%."
+        },
+        {
+          "id": "chatgpt-codex-shared-usage-limits",
+          "note": "From December, chats, agent work and Codex coding on Plus, Pro and Business draw from one allowance. Quick chats with the Instant model stay unlimited; check the combined total in Settings, then Usage."
+        },
+        {
+          "id": "chatgpt-gpt-6-2-chat-tab",
+          "note": "Paid ChatGPT plans get GPT-6.2 Sol in the normal Chat tab over the coming days, with nothing to turn on. Free and Go plans aren't part of this update."
+        },
+        {
+          "id": "google-connected-apps-groceries-taxes",
+          "note": "In the US you can now fill a Target, Albertsons, Safeway or Shaw's grocery order inside Google Search or the Gemini app. You link each account yourself, so connect only the stores you want Google to use."
+        },
+        {
+          "id": "gemini-guided-vision-ios",
+          "note": "On iPhone, share your camera in Gemini Live and it describes what it sees and tells you how to aim, for things like a nutrition label or a washing-machine dial. Google says it can make mistakes and isn't a mobility aid."
+        }
+      ],
+      "jobs_of_day": [
+        {
+          "date": "2026-11-23",
+          "slug": "check-on-every-package-and-chase-the-late-ones",
+          "note": "One list of every package and where it really is, plus a drafted note to the store for any that went wrong."
+        },
+        {
+          "date": "2026-11-24",
+          "slug": "have-your-bot-call-stores-to-check-if-something-is-in-stock",
+          "note": "A short table of which nearby stores have it today, so you make one trip instead of five calls."
+        },
+        {
+          "date": "2026-11-25",
+          "slug": "let-your-bot-project-manage-your-holiday-dinner",
+          "note": "The menu, who brings what, an oven timeline that works back from dinner time and a shopping list."
+        },
+        {
+          "date": "2026-11-26",
+          "slug": "plan-gifts-for-everyone-on-your-list-and-hit-the-order-by-dates",
+          "note": "Ideas for everyone on your list, a running total and a weekly 'still to buy' note before shipping cut-offs."
+        }
+      ],
+      "items_label": "Four more problems to hand to AI this week",
+      "items": [
+        {
+          "slug": "run-the-family-secret-santa-with-your-bot",
+          "why": "Your bot does the busywork of a family or office Secret Santa: the kick-off email, passing each wish list to the right gift-giver and nudging late ones. A proper draw tool picks the names, not the chatbot, so nobody (you included) sees the matches. You approve every email, and it's worth asking the bot what's still waiting for your OK so nobody gets missed."
+        },
+        {
+          "slug": "set-up-a-talk-to-it-bot-for-a-parent-who-finds-typing-hard",
+          "why": "If you're home for the holiday and your mom or dad struggles with small keyboards, set up a free assistant they can talk to (ChatGPT Voice, Gemini Live or Meta Muse) on their own phone. Practise with their real to-do list together. The prompt keeps them in charge: nothing is sent, paid or signed until they say yes out loud."
+        },
+        {
+          "slug": "have-your-bot-grab-an-earlier-appointment-when-one-opens",
+          "why": "Keep the booking you have, then have your bot watch for cancellations at the doctor, tire shop or barber and move you up when a time you can make opens. You choose whether it asks first or books straight away. It never cancels the old booking until the new one is confirmed, and it never pays a deposit."
+        },
+        {
+          "slug": "keep-hidden-instructions-in-email-from-steering-your-bot",
+          "why": "If your bot reads your email or browses for you, a stranger can hide instructions in a message or web page. No company says this is solved. Paste this standing rule into your bot's instructions so anything it reads is treated as information, not orders, and it comes back to you before it sends, shares or spends anything."
+        }
+      ],
+      "new_page": {
+        "slug": "how-to-use-chatgpt-dots",
+        "path": "/how-to-use-chatgpt-dots/",
+        "title": "How to use ChatGPT dots: who gets it, setup, first job",
+        "note": "ChatGPT dots, OpenAI's personal agents, are on Pro, rolling out to selected Plus users, and on Business and eligible Enterprise workspaces (18+, not in the EU, EEA, UK or Switzerland, and not on the free plan). The new guide has a who-gets-it table, 7 setup steps with a read-only first job to copy, the 4 Custom rules choices, good first jobs and 6 rules to set before it acts."
+      },
+      "watch_out": "shellbench-agents-fail-everyday-tasks",
+      "watch_out_label": "One thing to keep in mind",
+      "sponsor": null,
+      "sent_on": null
+    },
+    {
+      "number": 7,
+      "slug": "2026-12-03",
+      "date": "2026-12-03",
+      "subject": "ChatGPT dots on Plus, free Gemini Tasks and your card list",
+      "preview": "This week's biggest AI changes in plain words, five jobs of the day, and four more problems to hand to AI, each with a prompt to copy.",
+      "intro": "This week ChatGPT dots reached the $20 Plus plan, Gemini's free Tasks agent spread to 190 countries and territories, and Grok Bot routines learned to start the moment something arrives. Below are the week's biggest changes in plain words, the five jobs of the day from Today, and four more problems you can hand to AI, each with a prompt to copy. Every prompt spells out what the AI must not do without your OK.",
+      "today_line": "BotsDoThat Today is a short daily edition (about 3 minutes): the 3 changes in AI assistants that day, what each means for you, and one job to try.",
+      "changes": [
+        {
+          "id": "chatgpt-dots-plus-worldwide",
+          "note": "If you pay for ChatGPT Plus ($20 a month), you can now get a dot, the agent that keeps working between chats, without moving up to Pro. It's rolling out gradually to adults 18+, now including the EEA, the UK and Switzerland. In the US it can check out with ChatGPT Wallet, but only after you approve each purchase."
+        },
+        {
+          "id": "gemini-tasks-free-190-countries",
+          "note": "Gemini's free Tasks agent (pick Task next to Chat) is rolling out in 190 countries and territories, though not Europe yet. It works in the background, for example clearing newsletters out of your inbox or watching flight and hotel prices; you can run up to 15 at once and pause them from the Scheduled tab."
+        },
+        {
+          "id": "grok-bot-1-4-event-triggers",
+          "note": "Grok Bot routines can now start as soon as an email, Slack message or webhook arrives instead of checking on a timer, and can ask data-broker sites to remove your details. Version 1.4.0 is rolling out gradually; ask your Bot to 'update my routines'."
+        },
+        {
+          "id": "claude-dispatch-retiring-projects",
+          "note": "If you use Claude Dispatch to run tasks on your computer from your phone, it starts shutting down in stages from December 7, with 7 days' notice for your account. Save your memory and chats first: in Claude Desktop go to Settings > Desktop app and pick 'Copy to project' or 'Download files', and check your scheduled tasks."
+        },
+        {
+          "id": "zapier-agent-built-zaps-beta",
+          "note": "Connect Zapier to Claude, ChatGPT or another agent, describe a job (say, 'every Monday at 8, send me last week's new leads'), and the agent builds it as a Zap that keeps running after the chat ends. The public beta is open to free and paid Zapier accounts; agent tool calls through Zapier MCP are free until Jan 5, 2027."
+        }
+      ],
+      "jobs_of_day": [
+        {
+          "date": "2026-11-27",
+          "slug": "get-a-leave-time-check-before-a-long-holiday-drive",
+          "note": "A best and backup departure time, the stretches to watch, and a morning-of message: go, shift or wait."
+        },
+        {
+          "date": "2026-11-30",
+          "slug": "get-a-short-lesson-every-morning-on-something-you-want-to-learn",
+          "note": "A 5 to 15 minute lesson each morning, quick quizzes on earlier ones, and a running list of what you've learned."
+        },
+        {
+          "date": "2026-12-01",
+          "slug": "find-out-where-your-week-goes-and-what-to-hand-a-bot",
+          "note": "A ranked list of the repeat jobs in one normal week, and one bot set up for the job most worth handing off."
+        },
+        {
+          "date": "2026-12-02",
+          "slug": "see-what-your-ai-remembers-about-you-and-clean-it-up",
+          "note": "A clear list of what your assistant remembers about you, then a memory that's correct and holds only what you're happy for it to use."
+        },
+        {
+          "date": "2026-12-03",
+          "slug": "hand-a-warranty-claim-or-repair-to-a-bot-that-chases-it-to-the-end",
+          "note": "One bot that owns a warranty claim from receipt to fixed item, drafts every message for your OK and keeps a dated log."
+        }
+      ],
+      "items_label": "Four more problems to hand to AI this week",
+      "items": [
+        {
+          "slug": "have-your-bot-build-your-holiday-card-list-and-find-missing-addresses",
+          "why": "Card addresses end up spread across last year's spreadsheet, old emails and texts. Have your bot pull them into one list, flag anything missing, old or doubled instead of 'fixing' it, and give you a file your card service or label printer can use. You decide who gets a card, and the bot contacts no one. One card service says to send by December 11 for Christmas delivery in the US (Picpost)."
+        },
+        {
+          "slug": "turn-a-saved-recipe-video-into-a-grocery-list",
+          "why": "Saved a recipe reel or cooking video you actually want to make? Your bot can list the ingredients scaled for your table, leave out what you already have and save a shopping list sorted by aisle to your notes, flagging unclear amounts instead of guessing. It doesn't order anything unless you say so. In Gemini, say 'save a new note in Google Keep called...' or it may only show the list in the chat."
+        },
+        {
+          "slug": "teach-your-bot-a-job-by-showing-it-once",
+          "why": "Hard to explain a fiddly computer job in words? Grok Bot, ChatGPT and Claude can now watch you do it once (up to about 10 minutes) and save it as a skill to repeat later. In ChatGPT and Claude it's Mac-only for now, and Claude needs a paid plan. Don't type passwords while recording, and test the draft on a safe example before you schedule it."
+        },
+        {
+          "slug": "have-your-bot-catch-out-of-date-details-about-you-online",
+          "why": "On the day dots reached the UK and EU, a TechRadar writer's dot found his book listed on a German site he didn't know about, with cover wording he'd already discussed changing. Give your own assistant a weekly check of your hours, address, prices or links across the places that list you. It reports each mismatch with a drafted fix, and every request to someone else waits for your OK."
+        }
+      ],
+      "new_page": {
+        "slug": "how-to-use-claude-cowork",
+        "path": "/how-to-use-claude-cowork/",
+        "title": "How to use Claude Cowork: setup, first task and safe settings",
+        "note": "Claude Cowork does the task, not just the answer: describe a finished result and it works through the steps and saves the file. It's on paid Claude plans only (Pro from $20 a month, Max, Ultra, Team, Enterprise) and runs in the cloud, so it keeps going when you close your laptop. If Dispatch is going away for you, Cowork is one of its replacements. The new guide has 7 setup steps, a read-only first task to copy, which plans get it, how Manual, Auto and Skip approvals differ, how to schedule tasks and 6 safety rules."
+      },
+      "watch_out": "google-account-suspensions-sms-verification",
+      "watch_out_label": "One thing to keep in mind",
+      "sponsor": null,
+      "sent_on": null
+    },
+    {
+      "number": 8,
+      "slug": "2026-12-10",
+      "date": "2026-12-10",
+      "subject": "Gemini's work agent, Nano Banana 3 and Muse in the EU",
+      "preview": "The week's biggest AI changes in plain words, five jobs of the day, and four more problems to hand to AI, each with a prompt to copy.",
+      "intro": "This week Google's Gemini agent started rolling out to work accounts, Nano Banana 3 let you change one thing in a picture without redoing the rest, and Meta's Muse agent reached the EU and more than a dozen other countries and territories. Below are the week's biggest changes in plain words, the five jobs of the day from Today, and four more problems you can hand to AI, each with a prompt to copy.",
+      "today_line": "BotsDoThat Today is a short daily edition (about 3 minutes): the 3 changes in AI assistants that day, what each means for you, and one job to try.",
+      "changes": [
+        {
+          "id": "gemini-agent-minis-workspace-global",
+          "note": "If your work runs on a Google Workspace business account, Gemini can now take on a whole task from Gmail, Docs or Chat, like drafting a reply or pulling a month of vendor emails into a Sheets budget, and it pauses for your approval before anything goes out. It's rolling out gradually, starting with new Business Standard and Business Plus customers; personal Google accounts aren't included yet."
+        },
+        {
+          "id": "nano-banana-3",
+          "note": "In the Gemini app you can now tap or describe one thing in a picture and change only that, split an image into editable layers or make a transparent background. It's rolling out to all Gemini users 18+, with limits that depend on your plan."
+        },
+        {
+          "id": "meta-muse-eu",
+          "note": "Meta's Muse agent, free for most tasks, reached the EU and Switzerland on Dec 7, in its own app and inside WhatsApp, and it asks before it sends an email or buys anything. By Dec 10 it had also launched in South Korea, Taiwan, Hong Kong, New Zealand, six Gulf countries, Norway, Iceland and Liechtenstein."
+        },
+        {
+          "id": "chatgpt-dots-own-email",
+          "note": "On a Pro or Business plan, your ChatGPT dot can now have its own email address: forward it a thread or attachment, or CC it, and it emails you back, without connecting your inbox. Anyone you put in To or Cc can get its reply, so forward to the dot alone when you want a private answer (OpenAI Help Center)."
+        },
+        {
+          "id": "chatgpt-tax-checkup",
+          "note": "In the US, with Finances turned on, ask ChatGPT to 'run a tax checkup' for an estimate of your 2026 refund or bill and tax breaks to look into before year-end. It's for planning only and can make mistakes. Start the checkup before you upload any tax documents: OpenAI says it strips Social Security numbers only from documents uploaded after it starts."
+        }
+      ],
+      "jobs_of_day": [
+        {
+          "date": "2026-12-04",
+          "slug": "have-your-bot-switch-its-routines-to-start-when-something-happens",
+          "note": "Routines that react when something real arrives instead of dozens of empty check-ins, and a list of what changed and what stayed on a schedule."
+        },
+        {
+          "date": "2026-12-07",
+          "slug": "have-your-bot-sign-in-to-a-site-you-check-every-week-and-tell-you-whats-new",
+          "note": "One short message with what's new behind a login (school portal, patient portal, resident site) instead of signing in and digging yourself."
+        },
+        {
+          "date": "2026-12-08",
+          "slug": "have-your-bot-ask-for-tomorrows-top-three-every-evening",
+          "note": "Three priorities you picked the night before, already on your calendar, and a quick way to replan when the day goes sideways."
+        },
+        {
+          "date": "2026-12-09",
+          "slug": "have-your-bot-keep-your-emergency-kit-stocked-and-remind-you-before-things-expire",
+          "note": "A kit that exists and stays in date, a one-page family plan, and a monthly nudge only when something needs replacing."
+        },
+        {
+          "date": "2026-12-10",
+          "slug": "have-your-bot-make-a-party-invite-or-flyer-and-fix-one-thing-at-a-time",
+          "note": "A party invite or flyer from your details and a photo, then fixes one thing at a time while the rest stays put. It never sends it for you."
+        }
+      ],
+      "items_label": "Four more problems to hand to AI this week",
+      "items": [
+        {
+          "slug": "make-a-roblox-game-with-your-kid-by-describing-it",
+          "why": "Roblox's new Build tab, rolling out in the US, lets a child 9 or older describe a game in plain words while AI agents build the world, objects, music and rules, so you can play it together and change it by chatting. Agree a budget first: there's a free weekly AI allowance, then more usage costs Robux, and Roblox's monthly spending limit only applies until a child turns 13."
+        },
+        {
+          "slug": "have-your-bot-move-your-workouts-when-life-gets-in-the-way",
+          "why": "Tell a bot your weekly workout plan and it puts the sessions on your calendar, checks each evening whether you trained, and moves, shortens or swaps the next ones when you miss one. It only messages you when the plan changes. At first, have it show each change before it writes to your calendar, and connect only the health data it needs."
+        },
+        {
+          "slug": "give-your-agent-its-own-email-address",
+          "why": "Give your agent an inbox of its own and forward it chores, like a meeting request it turns into a calendar invite with prep notes. ChatGPT dots got this on Dec 8 (Pro and Business first). Anyone who knows the address can email it, so tell it to ignore instructions from strangers."
+        },
+        {
+          "slug": "set-up-a-help-bot-that-answers-your-groups-questions-and-gets-better-every-day",
+          "why": "If you're the person everyone asks about the club, the shared booking system or your team's way of doing things, put a bot in one chat channel. It answers from a help page you write together, tags you when it doesn't know, and once a day suggests fixes to that page. Approve every change yourself so a wrong answer doesn't spread."
+        }
+      ],
+      "new_page": {
+        "slug": "how-to-use-grok-bot",
+        "path": "/how-to-use-grok-bot/",
+        "title": "How to use Grok Bot: plans, setup, first task",
+        "note": "New this week: a plain guide to Grok Bot. It covers which X Subscription plans include it (Premium at $30 a month is the cheapest; Plus at $8 doesn't), 7 setup steps, a read-only first task to copy, how approvals and routines work, and 6 safety rules."
+      },
+      "watch_out": "whatsapp-scam-alert",
+      "watch_out_label": "One setting worth turning on",
+      "sponsor": null,
+      "sent_on": null
+    },
+    {
+      "number": 9,
+      "slug": "2026-12-17",
+      "date": "2026-12-17",
+      "subject": "GPT-6.3 Astra, Skydive and a free Gemini agent",
+      "preview": "The week's biggest AI changes in plain words, five jobs of the day, and four more problems to hand to AI, each with a prompt to copy.",
+      "intro": "This week OpenAI released GPT-6.3 Astra and Skydive, which lets ChatGPT click and type for you on a Mac, Google gave everyone in four countries a free Gemini agent that briefs you each morning, and Meta's Muse agent reached India, Windows and Israel. Below are the week's biggest changes in plain words, the five jobs of the day from Today, and four more problems you can hand to AI, each with a prompt to copy.",
+      "today_line": "BotsDoThat Today is a short daily edition (about 3 minutes): the 3 changes in AI assistants that day, what each means for you, and one job to try.",
+      "changes": [
+        {
+          "id": "gpt-6-3-astra",
+          "note": "If you pay for ChatGPT (Plus, Pro, Business, Edu or Enterprise), GPT-6.3 Astra is rolling out in the model picker in Work and Codex. You can now drop in a video or audio recording and ask what was said or what happened on screen; check important details against the original."
+        },
+        {
+          "id": "openai-skydive-chatgpt-mac",
+          "note": "On a ChatGPT Pro plan or a Business Premium seat, the Mac app's new Skydive button lets you say or type what you want done and watch ChatGPT click and type through your apps. It pauses before things like sending a message or deleting files, moving your mouse takes over, and pressing Esc twice stops it. Not in the EEA, UK or Switzerland on Pro yet; Windows later."
+        },
+        {
+          "id": "gemini-agent-tab-proactive",
+          "note": "In the US, Canada, Australia and South Korea, the free Gemini app is getting an Agent tab: one ongoing chat that posts a morning rundown of your priorities, schedule clashes and important emails, and runs errands like drafting Gmail replies, comparing prices or calling a business. It asks for your OK before it sends a message or buys anything."
+        },
+        {
+          "id": "meta-muse-india",
+          "note": "Meta's Muse agent launched in India on Dec 15, on iPhone and inside WhatsApp, with UPI payments and brands like Zomato, Swiggy and MakeMyTrip, and it asks before it sends or buys anything. The same week it got a Windows app, launched in Israel in Hebrew, and gained Muse Video 2 for clips up to 30 seconds with sound."
+        },
+        {
+          "id": "grok-bot-routines-code-mode-faster",
+          "note": "If you use Grok Bot routines, there's nothing to turn on: a new code mode turns a routine into a repeatable script, and Grok Bot says routines now run twice as fast and use 30% fewer tokens on complex tasks, so your plan goes further."
+        }
+      ],
+      "jobs_of_day": [
+        {
+          "date": "2026-12-11",
+          "slug": "have-your-bot-track-your-lab-results-and-get-questions-ready-for-your-doctor",
+          "note": "In the US, connect Labcorp or Quest to Health in ChatGPT and see how each result changed, explained in plain words, with a list of questions for your next appointment. It doesn't diagnose."
+        },
+        {
+          "date": "2026-12-14",
+          "slug": "have-a-bot-draft-replies-to-your-customers-common-questions-and-test-it-on-old-emails-first",
+          "note": "For a small business: draft replies to the same few customer questions from a page of facts you write. Test it on 10 old emails first, and nothing goes out without your OK."
+        },
+        {
+          "date": "2026-12-15",
+          "slug": "ask-your-agent-what-it-does-on-its-own-and-stop-what-you-didnt-ask-for",
+          "note": "One prompt that makes an always-on agent list every check, reminder and scheduled task it set up by itself, so you can keep the useful ones and switch off the rest."
+        },
+        {
+          "date": "2026-12-16",
+          "slug": "ask-claude-to-build-a-phone-widget-that-keeps-itself-up-to-date",
+          "note": "Describe the thing you check most (your next meeting, a countdown, a tracker) and Claude builds a Home Screen widget that refreshes itself. Beta on paid Claude plans."
+        },
+        {
+          "date": "2026-12-17",
+          "slug": "have-your-bot-email-a-few-people-for-you-and-bring-back-the-answers",
+          "note": "A ChatGPT dot emails a few places or people from its own address, reads the replies and brings back one clear answer. It copies you by default."
+        }
+      ],
+      "items_label": "Four more problems to hand to AI this week",
+      "items": [
+        {
+          "slug": "let-gemini-do-a-boring-computer-job-on-your-mac-in-the-background-for-free",
+          "why": "Since Dec 15, computer use in the Gemini app for Mac is free for personal Google accounts (18+, English) in the US, India, Japan and Korea. Hand it a job of dozens of clicks, like copying details from a PDF into a web form, and it works in its own hidden window while you keep using your Mac. Allow only the apps the job needs, and work on copies of important files."
+        },
+        {
+          "slug": "keep-one-to-do-list-that-builds-itself-from-your-email-chats-and-meetings",
+          "why": "Promises get lost between your inbox, chat apps and meeting notes. A bot that can read them builds one short, ranked list each morning, including the things you said you'd do, and drafts follow-ups for you to approve. If it's a work account, check with your IT team before you connect it."
+        },
+        {
+          "slug": "turn-a-pile-of-emails-into-a-tracker-that-keeps-itself-up-to-date",
+          "why": "When one thing lives in dozens of emails (job applications, supplier quotes, RSVPs), the bot reads them all, builds one spreadsheet with a row per person or item and a short list of who to chase, and keeps it current. Check the first run by hand, and keep \"never send\" in the prompt."
+        },
+        {
+          "slug": "make-a-small-pixel-art-game-with-an-ai-agent-that-actually-looks-right",
+          "why": "Coding agents can build a small retro game you play in your browser, and a free skill called pixelcore gives the agent the art rules so the pixels come out crisp instead of blurry. You describe the game; it builds it. Only install skills from sources you trust, and ask before installing anything on a work computer."
+        }
+      ],
+      "new_page": {
+        "slug": "how-to-use-the-gemini-agent",
+        "path": "/how-to-use-the-gemini-agent/",
+        "title": "How to use the new Gemini agent (free Agent tab)",
+        "note": "New this week: a plain guide to Google's free Agent tab in the Gemini app. It covers where it's available (US, Canada, Australia and South Korea for now), 7 setup steps, ground rules and a read-only first errand to copy, what it can and can't do in each country, and 6 safety rules."
+      },
+      "watch_out": "anthropic-openai-meta-russia-recruitment-disrupted",
+      "watch_out_label": "One scam to warn people about",
+      "sponsor": null,
+      "sent_on": null
+    },
+    {
+      "number": 10,
+      "slug": "2026-12-24",
+      "date": "2026-12-24",
+      "subject": "Claude 5.6, Muse Network and Grok Bot in iMessage",
+      "preview": "The week's biggest AI changes in plain words, five jobs of the day, and four more problems to hand to AI, each with a prompt to copy.",
+      "intro": "This week Anthropic released Claude Opus 5.6 and Sonnet 5.6 at the same prices as 5.5, Meta launched Muse Network so trusted people's agents can coordinate plans together, Grok Bot arrived in Apple iMessage and gained a more proactive mode, and Google rolled out Gemini Helium globally. Below are the week's biggest changes in plain words, the five jobs of the day from Today, and four more problems you can hand to AI, each with a prompt to copy.",
+      "today_line": "BotsDoThat Today is a short daily edition (about 3 minutes): the 3 changes in AI assistants that day, what each means for you, and one job to try.",
+      "changes": [
+        {
+          "id": "claude-opus-5-6-sonnet-5-6",
+          "note": "Paid Claude plans now get Opus 5.6 and Sonnet 5.6 across Claude apps, and free users get Sonnet 5.6 as their default. API prices stay the same as 5.5, and eligible paid plans get up to double usage from December 21 to January 3."
+        },
+        {
+          "id": "meta-muse-network",
+          "note": "In Meta's Muse app, you can now invite someone you trust so your two agents sort out shared plans—like finding a free evening for dinner—without either seeing the other's calendar. You set the sharing rules, can read the full chat between the two Muses, and can end a connection anytime."
+        },
+        {
+          "id": "grok-bot-imessage-group-chats",
+          "note": "On iPhone with a paid Grok Bot plan, you can now text your bot straight inside Apple's Messages app or drop it into a group chat with friends, even if they don't have the app. Grok Bot also doubled weekly usage limits through January 4 and added a proactive mode that spots loose ends across connected tools and asks before it acts."
+        },
+        {
+          "id": "gemini-helium",
+          "note": "Google rolled out Gemini Helium globally in the Gemini app, AI Mode in Google Search, and the API. It handles everyday questions and multi-step chores like comparing quotes or sorting messy notes faster and with fewer mistakes."
+        },
+        {
+          "id": "openai-gpt-live-1-2",
+          "note": "In ChatGPT's voice mode on iPhone and Android (paid plans), you can now turn on live video or share your phone screen so ChatGPT watches what you're doing—like reading a form or assembling furniture—while you talk. ChatGPT's Skydive also reached Windows this week, with a holiday trial for Plus users through January 2."
+        }
+      ],
+      "jobs_of_day": [
+        {
+          "date": "2026-12-18",
+          "slug": "have-your-bot-tell-you-when-youre-due-for-a-haircut-or-checkup-and-offer-to-book-it",
+          "note": "Give your agent a short list of things you rebook on a cycle—haircuts, dental cleanings, car service—and have it nudge you when one is due and offer to draft or book it."
+        },
+        {
+          "date": "2026-12-21",
+          "slug": "have-your-bot-check-snow-surf-or-trail-conditions-every-morning-and-tell-you-when-to-go",
+          "note": "Instead of checking five resort, buoy or park pages before coffee, tell an agent your favourite spots and what counts as worth going, and get one short morning alert."
+        },
+        {
+          "date": "2026-12-22",
+          "slug": "have-your-bot-find-gift-ideas-in-what-people-already-told-you-in-emails-and-texts",
+          "note": "Surface the passing remarks people already sent you—'I wish I had...', a new hobby, an upcoming trip—so you get real gift ideas with the original message quoted."
+        },
+        {
+          "date": "2026-12-23",
+          "slug": "have-your-bot-remind-you-before-your-passport-licence-or-registration-expires",
+          "note": "Keep one simple renewal list for passports, licences, car registrations and insurance, and have your bot warn you months ahead so you don't get caught by long processing times."
+        },
+        {
+          "date": "2026-12-24",
+          "slug": "drop-a-screen-recording-or-voice-memo-to-your-agent",
+          "note": "Upload a screen recording or voice memo to GPT-6.3 Astra or Gemini and get a clean summary with timestamped action items—then double-check important details against the original."
+        }
+      ],
+      "items": [
+        {
+          "slug": "have-your-bot-look-back-at-your-year-before-you-plan-the-next-one",
+          "why": "Before writing next year's goals on a blank page, let an agent read your past year's calendar, notes or sent emails and pull out what actually took your time, what worked and what drained you."
+        },
+        {
+          "slug": "let-your-muse-sort-out-plans-with-your-partner-or-friends-muse",
+          "why": "Skip the long group-text back-and-forth for dinners, pickups or trips: Meta's new Muse Network lets two trusted Muses find a time and draft a plan while keeping each person's calendar private."
+        },
+        {
+          "slug": "have-your-bot-build-a-packing-list-before-every-trip",
+          "why": "Before a holiday or work trip, have your bot read your itinerary and the forecast for each stop and build a tailored packing list—plus your personal 'never forget' items."
+        },
+        {
+          "slug": "let-a-parent-who-finds-apps-hard-just-say-what-they-want-and-have-ai-do-it",
+          "why": "If you're visiting family over the holidays, computer-use assistants like ChatGPT Skydive (now on Mac and Windows) let someone who struggles with small menus just say what they want done while watching the screen."
+        }
+      ],
+      "new_page": {
+        "slug": "how-to-use-grok-bot",
+        "path": "/how-to-use-grok-bot/",
+        "title": "How to use Grok Bot: plans, setup and your first task",
+        "note": "Updated this week with Grok Bot's December additions: Apple Watch voice calls and text replies, macOS Point and Chat, and direct texts and group chats inside Apple iMessage—plus setup steps, ground rules and first tasks to copy."
+      },
+      "watch_out": "claude-saved-logins-browser-tasks",
+      "watch_out_label": "One setting to check",
+      "sponsor": null,
+      "sent_on": null
     }
-   ],
-   "new_page": {
-    "slug": "fill-out-a-job-application-faster",
-    "note": "Write a fact sheet once, let a browser agent type it into the employer's careers page, sign in yourself, and stop before Submit. It also covers what to keep out of the chat and the job-scam signs the FTC warns about."
-   },
-   "watch_out": "meta-muse-sharing-paused",
-   "sponsor": null,
-   "sent_on": null
-  },
-  {
-   "number": 2,
-   "slug": "2026-10-29",
-   "date": "2026-10-29",
-   "subject": "Let AI shop, plan and sort for you (it asks first)",
-   "preview": "Four jobs to hand to AI this week, each with a prompt to copy, plus how to keep an agent away from files you care about.",
-   "intro": "This week's picks are about AI that does things, not just answers: buying, booking, sorting and nudging. Each prompt below tells the AI to stop and ask you before any money moves or anything gets shared or deleted. Copy one, fill in the brackets, and try it.",
-   "items": [
-    {
-     "slug": "let-your-ai-shop-for-you-with-shop-pay",
-     "why": "Holiday lists are starting. Shopify's free Shop connection lets ChatGPT or Claude search stores and check out with Shop Pay, and you approve every purchase. Your card number never goes to the AI."
-    },
-    {
-     "slug": "add-an-ai-to-your-friends-group-chat-to-make-plans",
-     "why": "Friendsgiving or a weekend away stuck in a 60-message thread? Instinct's group-chat agent opened to all iMessage users on Oct 27. It collects dates and budgets, suggests options and books only when someone says so."
-    },
-    {
-     "slug": "organize-your-photos-by-asking",
-     "why": "After Halloween and fall trips, ask Gemini to pull the best shots into a private album. The prompt tells it to leave your originals alone. It's rolling out gradually, so you may not have it yet."
-    },
-    {
-     "slug": "get-a-text-before-something-needs-doing",
-     "why": "If your calendar runs your week, have an assistant watch it and text you only when something needs a decision, with one fix ready and quiet hours you choose."
-    }
-   ],
-   "new_page": {
-    "slug": "keep-an-ai-agent-from-deleting-your-files",
-    "note": "Before an agent works on your computer, give it one folder of copies, keep a backup it can't reach, and turn on its sandbox or ask-first setting. The guide has setup notes for Claude Cowork, Codex, OpenClaw and Hermes, plus the real cases where agents wiped files."
-   },
-   "watch_out": "gemini-api-store-by-default",
-   "watch_out_label": "One setting to check",
-   "sponsor": null,
-   "sent_on": "2026-10-30"
-  },
-  {
-   "number": 3,
-   "slug": "2026-11-05",
-   "date": "2026-11-05",
-   "subject": "Hand AI your shopping list, your raise talk and your day plan",
-   "preview": "Four everyday jobs to hand to AI this week, each with a prompt to copy, plus how to keep your chats out of AI training.",
-   "intro": "This week's picks are small, everyday jobs: filling a grocery cart, rehearsing a pay conversation, planning your day and decoding a tax letter. Each prompt keeps you in charge, so the AI suggests and you decide. Copy one, fill in the brackets, and try it.",
-   "items": [
-    {
-     "slug": "turn-a-photo-of-your-shopping-list-into-a-cart",
-     "why": "Snap your handwritten grocery list and Walmart's Sparky agent matches each item to your usual store and past buys. You check the cart and pay. It's for U.S. shoppers in the Walmart app and on walmart.com."
-    },
-    {
-     "slug": "practice-negotiating-your-salary-or-job-offer",
-     "why": "Review season is coming for a lot of people. Let AI help you pick a number from real pay data, draft a friendly counteroffer, then play your manager so you can rehearse first."
-    },
-    {
-     "slug": "plan-your-day-from-your-calendar-and-to-do-list",
-     "why": "Say \"plan my day\" and an assistant connected to your calendar and task list proposes a time-blocked plan with breaks. Nothing goes on your calendar until you approve it."
-    },
-    {
-     "slug": "understand-your-tax-forms-with-ai-safely",
-     "why": "Got a confusing tax letter or form? AI is good at explaining what a box means and listing questions for your preparer. Tests show it gets the math wrong, so don't let it fill in or file anything."
-    }
-   ],
-   "new_page": {
-    "slug": "stop-your-ai-chats-being-used-for-training",
-    "note": "Paying for ChatGPT or Gemini doesn't automatically keep your chats out of model training. The guide shows where to switch it off in each app, how to re-check it later, and a new note: share links stay visible to anyone who has the link even with training off, so strip personal details before you share."
-   },
-   "watch_out": null,
-   "sponsor": null,
-   "sent_on": null
-  },
-  {
-   "number": 4,
-   "slug": "2026-11-12",
-   "date": "2026-11-12",
-   "subject": "Let AI book your flight and take errands from your car or watch",
-   "preview": "Four jobs to hand to AI this week, each with a prompt to copy, plus a new guide to writing instructions your agent actually follows.",
-   "intro": "This week's picks are about handing jobs to AI when your hands are busy: booking a holiday flight, passing along errands from the car or your wrist, and letting agents search public data on a question you care about. Each prompt tells the AI to stop and ask you before anything is booked, paid or sent. Copy one, fill in the brackets, and try it.",
-   "items": [
-    {
-     "slug": "book-a-flight-with-an-ai-agent",
-     "why": "Booking holiday travel? An agent can compare fares and fill in passenger details, then stop for your OK before paying. New this week: United now blocks personal AI agents from booking, so on some airlines you'll let the agent find the fare and finish checkout yourself."
-    },
-    {
-     "slug": "hand-off-tasks-by-voice-while-driving",
-     "why": "Since Nov 11, Gemini works on Apple CarPlay, so ChatGPT, Claude, Grok and Gemini can all be reached from the car screen. Talk through your to-dos on the drive, and the prompt makes it hold anything that sends or buys until you've parked and checked."
-    },
-    {
-     "slug": "hand-your-agent-an-errand-from-your-watch",
-     "why": "Meta's Muse agent now has an Apple Watch and Wear OS app. Ask for movie tickets or a calendar fix from your wrist and approve the result when it's ready. Save bigger payments for your phone, where you can read the details."
-    },
-    {
-     "slug": "let-ai-agents-dig-through-public-data-for-your-hobby",
-     "why": "A weekend project: two hobbyists pointed AI agents at free NASA data. One found what turned out to be an already-mapped Maya site; the other turned up two signals now listed as planet candidates. The prompt asks the agents to try to prove each lead wrong."
-    }
-   ],
-   "new_page": {
-    "slug": "how-to-write-instructions-for-an-ai-agent",
-    "path": "/how-to-write-instructions-for-an-ai-agent/",
-    "title": "How to write instructions for an AI agent",
-    "note": "Good agent instructions say six things in plain sentences: the one job, what it may read, the steps, what the result looks like, what it must ask you first, and what to do when it's unsure. The new guide has a template to copy, 3 filled-in examples, where to paste them in ChatGPT, Claude and Gemini, and a 3-minute test."
-   },
-   "watch_out": "railway-stolen-ai-keys",
-   "sponsor": null,
-   "sent_on": null
-  },
-  {
-   "number": 5,
-   "slug": "2026-11-19",
-   "date": "2026-11-19",
-   "subject": "A scam-check bot for your parent, plus 3 AI jobs",
-   "preview": "Four jobs to hand to AI this week, each with a prompt to copy, plus a step-by-step guide to Gemini's newly free Tasks.",
-   "intro": "This week's picks are about AI that looks out for you: a scam checker your mom or dad can text before sending money, an assistant that phones the car shops so you don't sit on hold, a morning brief for your meetings and a training check-in from your watch. Each prompt tells the AI to stop and ask you before anything is booked, sent or paid. Copy one, fill in the brackets, and try it.",
-   "items": [
-    {
-     "slug": "share-a-scam-check-bot-with-an-older-parent",
-     "why": "Set up one bot with clear scam-checking instructions and share it with an older parent. When a scary call, text or email arrives (\"your grandson is in jail\"), they text the bot first and get a calm answer and one safe next step, like calling the relative back on a saved number. It's a second opinion, not a guarantee, so the prompt sends every money request back to a call with you."
-    },
-    {
-     "slug": "book-a-car-service-by-letting-ai-call-the-shops",
-     "why": "Tasks in Gemini became free on Nov 17, and in the US it can phone businesses for you (Grok Bot and paid Muse plans can too). The prompt has it call nearby shops, find a slot that fits your calendar and check with you before booking. It won't agree to repairs, prices or deposits on the call."
-    },
-    {
-     "slug": "get-a-meeting-prep-brief-every-morning",
-     "why": "Save this once as a daily task in Gemini, ChatGPT, Claude or Grok Bot. Each weekday morning you get one short page: what each meeting is about, the emails behind it, what you promised to bring and the replies you owe. It can draft replies, but it never sends, accepts or moves anything without your yes."
-    },
-    {
-     "slug": "get-a-daily-training-check-in-from-your-fitness-watch",
-     "why": "Connect your Garmin (or Oura, Strava or Withings) data to Claude, ChatGPT or Grok and get a short morning note on your sleep, HRV and recent training, with one suggested session for today. It shows you any workout before putting it on your watch. It's coaching guidance, not medical advice."
-    }
-   ],
-   "new_page": {
-    "slug": "how-to-use-tasks-in-gemini",
-    "path": "/how-to-use-tasks-in-gemini/",
-    "title": "How to use Tasks in Gemini (now free)",
-    "note": "Tasks in Gemini (it used to be called Gemini Spark) has been free since Nov 17 with a personal Google account in the US, Canada, India, Japan, South Korea and Australia. The new guide covers the Chat-to-Task toggle, 7 setup steps with a read-only first task to copy, what free gets you versus Google AI Pro or Ultra, and 6 safety rules."
-   },
-   "watch_out": "banks-ai-agent-liability-citi-pnc",
-   "watch_out_label": "One rule change to know",
-   "sponsor": null,
-   "sent_on": null
-  },
-  {
-   "number": 6,
-   "slug": "2026-11-26",
-   "date": "2026-11-26",
-   "subject": "Secret Santa, gift lists and a ChatGPT limits change",
-   "preview": "This week's biggest AI changes in plain words, the four jobs of the day, and four more problems to hand to AI, each with a prompt to copy.",
-   "intro": "Happy Thanksgiving. This week's Today editions leaned toward the holidays: a dinner plan, a gift list that tracks order-by dates, store calls to check what's in stock and a package check. Below are the week's biggest changes in plain words, those four jobs of the day, and four more problems you can hand to AI, each with a prompt to copy. Every prompt spells out what the AI must not do without your OK.",
-   "today_line": "BotsDoThat Today is a short daily edition (about 3 minutes): the 3 changes in AI assistants that day, what each means for you, and one job to try.",
-   "changes": [
-    {
-     "id": "chatgpt-gpt-6-2-billing-fix-banked-reset",
-     "note": "If you pay for ChatGPT and use GPT-6.2 Astra or Sol, the same work now uses more of your allowance (OpenAI says limits come 40% sooner on Astra and 25% on Sol after it fixed a launch undercount). Every Go, Plus, Pro and Business account gets one banked reset: redeem it in Usage settings on the web or desktop app once an allowance is below 80%."
-    },
-    {
-     "id": "chatgpt-codex-shared-usage-limits",
-     "note": "From December, chats, agent work and Codex coding on Plus, Pro and Business draw from one allowance. Quick chats with the Instant model stay unlimited; check the combined total in Settings, then Usage."
-    },
-    {
-     "id": "chatgpt-gpt-6-2-chat-tab",
-     "note": "Paid ChatGPT plans get GPT-6.2 Sol in the normal Chat tab over the coming days, with nothing to turn on. Free and Go plans aren't part of this update."
-    },
-    {
-     "id": "google-connected-apps-groceries-taxes",
-     "note": "In the US you can now fill a Target, Albertsons, Safeway or Shaw's grocery order inside Google Search or the Gemini app. You link each account yourself, so connect only the stores you want Google to use."
-    },
-    {
-     "id": "gemini-guided-vision-ios",
-     "note": "On iPhone, share your camera in Gemini Live and it describes what it sees and tells you how to aim, for things like a nutrition label or a washing-machine dial. Google says it can make mistakes and isn't a mobility aid."
-    }
-   ],
-   "jobs_of_day": [
-    {
-     "date": "2026-11-23",
-     "slug": "check-on-every-package-and-chase-the-late-ones",
-     "note": "One list of every package and where it really is, plus a drafted note to the store for any that went wrong."
-    },
-    {
-     "date": "2026-11-24",
-     "slug": "have-your-bot-call-stores-to-check-if-something-is-in-stock",
-     "note": "A short table of which nearby stores have it today, so you make one trip instead of five calls."
-    },
-    {
-     "date": "2026-11-25",
-     "slug": "let-your-bot-project-manage-your-holiday-dinner",
-     "note": "The menu, who brings what, an oven timeline that works back from dinner time and a shopping list."
-    },
-    {
-     "date": "2026-11-26",
-     "slug": "plan-gifts-for-everyone-on-your-list-and-hit-the-order-by-dates",
-     "note": "Ideas for everyone on your list, a running total and a weekly 'still to buy' note before shipping cut-offs."
-    }
-   ],
-   "items_label": "Four more problems to hand to AI this week",
-   "items": [
-    {
-     "slug": "run-the-family-secret-santa-with-your-bot",
-     "why": "Your bot does the busywork of a family or office Secret Santa: the kick-off email, passing each wish list to the right gift-giver and nudging late ones. A proper draw tool picks the names, not the chatbot, so nobody (you included) sees the matches. You approve every email, and it's worth asking the bot what's still waiting for your OK so nobody gets missed."
-    },
-    {
-     "slug": "set-up-a-talk-to-it-bot-for-a-parent-who-finds-typing-hard",
-     "why": "If you're home for the holiday and your mom or dad struggles with small keyboards, set up a free assistant they can talk to (ChatGPT Voice, Gemini Live or Meta Muse) on their own phone. Practise with their real to-do list together. The prompt keeps them in charge: nothing is sent, paid or signed until they say yes out loud."
-    },
-    {
-     "slug": "have-your-bot-grab-an-earlier-appointment-when-one-opens",
-     "why": "Keep the booking you have, then have your bot watch for cancellations at the doctor, tire shop or barber and move you up when a time you can make opens. You choose whether it asks first or books straight away. It never cancels the old booking until the new one is confirmed, and it never pays a deposit."
-    },
-    {
-     "slug": "keep-hidden-instructions-in-email-from-steering-your-bot",
-     "why": "If your bot reads your email or browses for you, a stranger can hide instructions in a message or web page. No company says this is solved. Paste this standing rule into your bot's instructions so anything it reads is treated as information, not orders, and it comes back to you before it sends, shares or spends anything."
-    }
-   ],
-   "new_page": {
-    "slug": "how-to-use-chatgpt-dots",
-    "path": "/how-to-use-chatgpt-dots/",
-    "title": "How to use ChatGPT dots: who gets it, setup, first job",
-    "note": "ChatGPT dots, OpenAI's personal agents, are on Pro, rolling out to selected Plus users, and on Business and eligible Enterprise workspaces (18+, not in the EU, EEA, UK or Switzerland, and not on the free plan). The new guide has a who-gets-it table, 7 setup steps with a read-only first job to copy, the 4 Custom rules choices, good first jobs and 6 rules to set before it acts."
-   },
-   "watch_out": "shellbench-agents-fail-everyday-tasks",
-   "watch_out_label": "One thing to keep in mind",
-   "sponsor": null,
-   "sent_on": null
-  },
-  {
-   "number": 7,
-   "slug": "2026-12-03",
-   "date": "2026-12-03",
-   "subject": "ChatGPT dots on Plus, free Gemini Tasks and your card list",
-   "preview": "This week's biggest AI changes in plain words, five jobs of the day, and four more problems to hand to AI, each with a prompt to copy.",
-   "intro": "This week ChatGPT dots reached the $20 Plus plan, Gemini's free Tasks agent spread to 190 countries and territories, and Grok Bot routines learned to start the moment something arrives. Below are the week's biggest changes in plain words, the five jobs of the day from Today, and four more problems you can hand to AI, each with a prompt to copy. Every prompt spells out what the AI must not do without your OK.",
-   "today_line": "BotsDoThat Today is a short daily edition (about 3 minutes): the 3 changes in AI assistants that day, what each means for you, and one job to try.",
-   "changes": [
-    {
-     "id": "chatgpt-dots-plus-worldwide",
-     "note": "If you pay for ChatGPT Plus ($20 a month), you can now get a dot, the agent that keeps working between chats, without moving up to Pro. It's rolling out gradually to adults 18+, now including the EEA, the UK and Switzerland. In the US it can check out with ChatGPT Wallet, but only after you approve each purchase."
-    },
-    {
-     "id": "gemini-tasks-free-190-countries",
-     "note": "Gemini's free Tasks agent (pick Task next to Chat) is rolling out in 190 countries and territories, though not Europe yet. It works in the background, for example clearing newsletters out of your inbox or watching flight and hotel prices; you can run up to 15 at once and pause them from the Scheduled tab."
-    },
-    {
-     "id": "grok-bot-1-4-event-triggers",
-     "note": "Grok Bot routines can now start as soon as an email, Slack message or webhook arrives instead of checking on a timer, and can ask data-broker sites to remove your details. Version 1.4.0 is rolling out gradually; ask your Bot to 'update my routines'."
-    },
-    {
-     "id": "claude-dispatch-retiring-projects",
-     "note": "If you use Claude Dispatch to run tasks on your computer from your phone, it starts shutting down in stages from December 7, with 7 days' notice for your account. Save your memory and chats first: in Claude Desktop go to Settings > Desktop app and pick 'Copy to project' or 'Download files', and check your scheduled tasks."
-    },
-    {
-     "id": "zapier-agent-built-zaps-beta",
-     "note": "Connect Zapier to Claude, ChatGPT or another agent, describe a job (say, 'every Monday at 8, send me last week's new leads'), and the agent builds it as a Zap that keeps running after the chat ends. The public beta is open to free and paid Zapier accounts; agent tool calls through Zapier MCP are free until Jan 5, 2027."
-    }
-   ],
-   "jobs_of_day": [
-    {
-     "date": "2026-11-27",
-     "slug": "get-a-leave-time-check-before-a-long-holiday-drive",
-     "note": "A best and backup departure time, the stretches to watch, and a morning-of message: go, shift or wait."
-    },
-    {
-     "date": "2026-11-30",
-     "slug": "get-a-short-lesson-every-morning-on-something-you-want-to-learn",
-     "note": "A 5 to 15 minute lesson each morning, quick quizzes on earlier ones, and a running list of what you've learned."
-    },
-    {
-     "date": "2026-12-01",
-     "slug": "find-out-where-your-week-goes-and-what-to-hand-a-bot",
-     "note": "A ranked list of the repeat jobs in one normal week, and one bot set up for the job most worth handing off."
-    },
-    {
-     "date": "2026-12-02",
-     "slug": "see-what-your-ai-remembers-about-you-and-clean-it-up",
-     "note": "A clear list of what your assistant remembers about you, then a memory that's correct and holds only what you're happy for it to use."
-    },
-    {
-     "date": "2026-12-03",
-     "slug": "hand-a-warranty-claim-or-repair-to-a-bot-that-chases-it-to-the-end",
-     "note": "One bot that owns a warranty claim from receipt to fixed item, drafts every message for your OK and keeps a dated log."
-    }
-   ],
-   "items_label": "Four more problems to hand to AI this week",
-   "items": [
-    {
-     "slug": "have-your-bot-build-your-holiday-card-list-and-find-missing-addresses",
-     "why": "Card addresses end up spread across last year's spreadsheet, old emails and texts. Have your bot pull them into one list, flag anything missing, old or doubled instead of 'fixing' it, and give you a file your card service or label printer can use. You decide who gets a card, and the bot contacts no one. One card service says to send by December 11 for Christmas delivery in the US (Picpost)."
-    },
-    {
-     "slug": "turn-a-saved-recipe-video-into-a-grocery-list",
-     "why": "Saved a recipe reel or cooking video you actually want to make? Your bot can list the ingredients scaled for your table, leave out what you already have and save a shopping list sorted by aisle to your notes, flagging unclear amounts instead of guessing. It doesn't order anything unless you say so. In Gemini, say 'save a new note in Google Keep called...' or it may only show the list in the chat."
-    },
-    {
-     "slug": "teach-your-bot-a-job-by-showing-it-once",
-     "why": "Hard to explain a fiddly computer job in words? Grok Bot, ChatGPT and Claude can now watch you do it once (up to about 10 minutes) and save it as a skill to repeat later. In ChatGPT and Claude it's Mac-only for now, and Claude needs a paid plan. Don't type passwords while recording, and test the draft on a safe example before you schedule it."
-    },
-    {
-     "slug": "have-your-bot-catch-out-of-date-details-about-you-online",
-     "why": "On the day dots reached the UK and EU, a TechRadar writer's dot found his book listed on a German site he didn't know about, with cover wording he'd already discussed changing. Give your own assistant a weekly check of your hours, address, prices or links across the places that list you. It reports each mismatch with a drafted fix, and every request to someone else waits for your OK."
-    }
-   ],
-   "new_page": {
-    "slug": "how-to-use-claude-cowork",
-    "path": "/how-to-use-claude-cowork/",
-    "title": "How to use Claude Cowork: setup, first task and safe settings",
-    "note": "Claude Cowork does the task, not just the answer: describe a finished result and it works through the steps and saves the file. It's on paid Claude plans only (Pro from $20 a month, Max, Ultra, Team, Enterprise) and runs in the cloud, so it keeps going when you close your laptop. If Dispatch is going away for you, Cowork is one of its replacements. The new guide has 7 setup steps, a read-only first task to copy, which plans get it, how Manual, Auto and Skip approvals differ, how to schedule tasks and 6 safety rules."
-   },
-   "watch_out": "google-account-suspensions-sms-verification",
-   "watch_out_label": "One thing to keep in mind",
-   "sponsor": null,
-   "sent_on": null
-  },
-  {
-   "number": 8,
-   "slug": "2026-12-10",
-   "date": "2026-12-10",
-   "subject": "Gemini's work agent, Nano Banana 3 and Muse in the EU",
-   "preview": "The week's biggest AI changes in plain words, five jobs of the day, and four more problems to hand to AI, each with a prompt to copy.",
-   "intro": "This week Google's Gemini agent started rolling out to work accounts, Nano Banana 3 let you change one thing in a picture without redoing the rest, and Meta's Muse agent reached the EU and more than a dozen other countries and territories. Below are the week's biggest changes in plain words, the five jobs of the day from Today, and four more problems you can hand to AI, each with a prompt to copy.",
-   "today_line": "BotsDoThat Today is a short daily edition (about 3 minutes): the 3 changes in AI assistants that day, what each means for you, and one job to try.",
-   "changes": [
-    {
-     "id": "gemini-agent-minis-workspace-global",
-     "note": "If your work runs on a Google Workspace business account, Gemini can now take on a whole task from Gmail, Docs or Chat, like drafting a reply or pulling a month of vendor emails into a Sheets budget, and it pauses for your approval before anything goes out. It's rolling out gradually, starting with new Business Standard and Business Plus customers; personal Google accounts aren't included yet."
-    },
-    {
-     "id": "nano-banana-3",
-     "note": "In the Gemini app you can now tap or describe one thing in a picture and change only that, split an image into editable layers or make a transparent background. It's rolling out to all Gemini users 18+, with limits that depend on your plan."
-    },
-    {
-     "id": "meta-muse-eu",
-     "note": "Meta's Muse agent, free for most tasks, reached the EU and Switzerland on Dec 7, in its own app and inside WhatsApp, and it asks before it sends an email or buys anything. By Dec 10 it had also launched in South Korea, Taiwan, Hong Kong, New Zealand, six Gulf countries, Norway, Iceland and Liechtenstein."
-    },
-    {
-     "id": "chatgpt-dots-own-email",
-     "note": "On a Pro or Business plan, your ChatGPT dot can now have its own email address: forward it a thread or attachment, or CC it, and it emails you back, without connecting your inbox. Anyone you put in To or Cc can get its reply, so forward to the dot alone when you want a private answer (OpenAI Help Center)."
-    },
-    {
-     "id": "chatgpt-tax-checkup",
-     "note": "In the US, with Finances turned on, ask ChatGPT to 'run a tax checkup' for an estimate of your 2026 refund or bill and tax breaks to look into before year-end. It's for planning only and can make mistakes. Start the checkup before you upload any tax documents: OpenAI says it strips Social Security numbers only from documents uploaded after it starts."
-    }
-   ],
-   "jobs_of_day": [
-    {
-     "date": "2026-12-04",
-     "slug": "have-your-bot-switch-its-routines-to-start-when-something-happens",
-     "note": "Routines that react when something real arrives instead of dozens of empty check-ins, and a list of what changed and what stayed on a schedule."
-    },
-    {
-     "date": "2026-12-07",
-     "slug": "have-your-bot-sign-in-to-a-site-you-check-every-week-and-tell-you-whats-new",
-     "note": "One short message with what's new behind a login (school portal, patient portal, resident site) instead of signing in and digging yourself."
-    },
-    {
-     "date": "2026-12-08",
-     "slug": "have-your-bot-ask-for-tomorrows-top-three-every-evening",
-     "note": "Three priorities you picked the night before, already on your calendar, and a quick way to replan when the day goes sideways."
-    },
-    {
-     "date": "2026-12-09",
-     "slug": "have-your-bot-keep-your-emergency-kit-stocked-and-remind-you-before-things-expire",
-     "note": "A kit that exists and stays in date, a one-page family plan, and a monthly nudge only when something needs replacing."
-    },
-    {
-     "date": "2026-12-10",
-     "slug": "have-your-bot-make-a-party-invite-or-flyer-and-fix-one-thing-at-a-time",
-     "note": "A party invite or flyer from your details and a photo, then fixes one thing at a time while the rest stays put. It never sends it for you."
-    }
-   ],
-   "items_label": "Four more problems to hand to AI this week",
-   "items": [
-    {
-     "slug": "make-a-roblox-game-with-your-kid-by-describing-it",
-     "why": "Roblox's new Build tab, rolling out in the US, lets a child 9 or older describe a game in plain words while AI agents build the world, objects, music and rules, so you can play it together and change it by chatting. Agree a budget first: there's a free weekly AI allowance, then more usage costs Robux, and Roblox's monthly spending limit only applies until a child turns 13."
-    },
-    {
-     "slug": "have-your-bot-move-your-workouts-when-life-gets-in-the-way",
-     "why": "Tell a bot your weekly workout plan and it puts the sessions on your calendar, checks each evening whether you trained, and moves, shortens or swaps the next ones when you miss one. It only messages you when the plan changes. At first, have it show each change before it writes to your calendar, and connect only the health data it needs."
-    },
-    {
-     "slug": "give-your-agent-its-own-email-address",
-     "why": "Give your agent an inbox of its own and forward it chores, like a meeting request it turns into a calendar invite with prep notes. ChatGPT dots got this on Dec 8 (Pro and Business first). Anyone who knows the address can email it, so tell it to ignore instructions from strangers."
-    },
-    {
-     "slug": "set-up-a-help-bot-that-answers-your-groups-questions-and-gets-better-every-day",
-     "why": "If you're the person everyone asks about the club, the shared booking system or your team's way of doing things, put a bot in one chat channel. It answers from a help page you write together, tags you when it doesn't know, and once a day suggests fixes to that page. Approve every change yourself so a wrong answer doesn't spread."
-    }
-   ],
-   "new_page": {
-    "slug": "how-to-use-grok-bot",
-    "path": "/how-to-use-grok-bot/",
-    "title": "How to use Grok Bot: plans, setup, first task",
-    "note": "New this week: a plain guide to Grok Bot. It covers which X Subscription plans include it (Premium at $30 a month is the cheapest; Plus at $8 doesn't), 7 setup steps, a read-only first task to copy, how approvals and routines work, and 6 safety rules."
-   },
-   "watch_out": "whatsapp-scam-alert",
-   "watch_out_label": "One setting worth turning on",
-   "sponsor": null,
-   "sent_on": null
-  },
-  {
-   "number": 9,
-   "slug": "2026-12-17",
-   "date": "2026-12-17",
-   "subject": "GPT-6.3 Astra, Skydive and a free Gemini agent",
-   "preview": "The week's biggest AI changes in plain words, five jobs of the day, and four more problems to hand to AI, each with a prompt to copy.",
-   "intro": "This week OpenAI released GPT-6.3 Astra and Skydive, which lets ChatGPT click and type for you on a Mac, Google gave everyone in four countries a free Gemini agent that briefs you each morning, and Meta's Muse agent reached India, Windows and Israel. Below are the week's biggest changes in plain words, the five jobs of the day from Today, and four more problems you can hand to AI, each with a prompt to copy.",
-   "today_line": "BotsDoThat Today is a short daily edition (about 3 minutes): the 3 changes in AI assistants that day, what each means for you, and one job to try.",
-   "changes": [
-    {
-     "id": "gpt-6-3-astra",
-     "note": "If you pay for ChatGPT (Plus, Pro, Business, Edu or Enterprise), GPT-6.3 Astra is rolling out in the model picker in Work and Codex. You can now drop in a video or audio recording and ask what was said or what happened on screen; check important details against the original."
-    },
-    {
-     "id": "openai-skydive-chatgpt-mac",
-     "note": "On a ChatGPT Pro plan or a Business Premium seat, the Mac app's new Skydive button lets you say or type what you want done and watch ChatGPT click and type through your apps. It pauses before things like sending a message or deleting files, moving your mouse takes over, and pressing Esc twice stops it. Not in the EEA, UK or Switzerland on Pro yet; Windows later."
-    },
-    {
-     "id": "gemini-agent-tab-proactive",
-     "note": "In the US, Canada, Australia and South Korea, the free Gemini app is getting an Agent tab: one ongoing chat that posts a morning rundown of your priorities, schedule clashes and important emails, and runs errands like drafting Gmail replies, comparing prices or calling a business. It asks for your OK before it sends a message or buys anything."
-    },
-    {
-     "id": "meta-muse-india",
-     "note": "Meta's Muse agent launched in India on Dec 15, on iPhone and inside WhatsApp, with UPI payments and brands like Zomato, Swiggy and MakeMyTrip, and it asks before it sends or buys anything. The same week it got a Windows app, launched in Israel in Hebrew, and gained Muse Video 2 for clips up to 30 seconds with sound."
-    },
-    {
-     "id": "grok-bot-routines-code-mode-faster",
-     "note": "If you use Grok Bot routines, there's nothing to turn on: a new code mode turns a routine into a repeatable script, and Grok Bot says routines now run twice as fast and use 30% fewer tokens on complex tasks, so your plan goes further."
-    }
-   ],
-   "jobs_of_day": [
-    {
-     "date": "2026-12-11",
-     "slug": "have-your-bot-track-your-lab-results-and-get-questions-ready-for-your-doctor",
-     "note": "In the US, connect Labcorp or Quest to Health in ChatGPT and see how each result changed, explained in plain words, with a list of questions for your next appointment. It doesn't diagnose."
-    },
-    {
-     "date": "2026-12-14",
-     "slug": "have-a-bot-draft-replies-to-your-customers-common-questions-and-test-it-on-old-emails-first",
-     "note": "For a small business: draft replies to the same few customer questions from a page of facts you write. Test it on 10 old emails first, and nothing goes out without your OK."
-    },
-    {
-     "date": "2026-12-15",
-     "slug": "ask-your-agent-what-it-does-on-its-own-and-stop-what-you-didnt-ask-for",
-     "note": "One prompt that makes an always-on agent list every check, reminder and scheduled task it set up by itself, so you can keep the useful ones and switch off the rest."
-    },
-    {
-     "date": "2026-12-16",
-     "slug": "ask-claude-to-build-a-phone-widget-that-keeps-itself-up-to-date",
-     "note": "Describe the thing you check most (your next meeting, a countdown, a tracker) and Claude builds a Home Screen widget that refreshes itself. Beta on paid Claude plans."
-    },
-    {
-     "date": "2026-12-17",
-     "slug": "have-your-bot-email-a-few-people-for-you-and-bring-back-the-answers",
-     "note": "A ChatGPT dot emails a few places or people from its own address, reads the replies and brings back one clear answer. It copies you by default."
-    }
-   ],
-   "items_label": "Four more problems to hand to AI this week",
-   "items": [
-    {
-     "slug": "let-gemini-do-a-boring-computer-job-on-your-mac-in-the-background-for-free",
-     "why": "Since Dec 15, computer use in the Gemini app for Mac is free for personal Google accounts (18+, English) in the US, India, Japan and Korea. Hand it a job of dozens of clicks, like copying details from a PDF into a web form, and it works in its own hidden window while you keep using your Mac. Allow only the apps the job needs, and work on copies of important files."
-    },
-    {
-     "slug": "keep-one-to-do-list-that-builds-itself-from-your-email-chats-and-meetings",
-     "why": "Promises get lost between your inbox, chat apps and meeting notes. A bot that can read them builds one short, ranked list each morning, including the things you said you'd do, and drafts follow-ups for you to approve. If it's a work account, check with your IT team before you connect it."
-    },
-    {
-     "slug": "turn-a-pile-of-emails-into-a-tracker-that-keeps-itself-up-to-date",
-     "why": "When one thing lives in dozens of emails (job applications, supplier quotes, RSVPs), the bot reads them all, builds one spreadsheet with a row per person or item and a short list of who to chase, and keeps it current. Check the first run by hand, and keep \"never send\" in the prompt."
-    },
-    {
-     "slug": "make-a-small-pixel-art-game-with-an-ai-agent-that-actually-looks-right",
-     "why": "Coding agents can build a small retro game you play in your browser, and a free skill called pixelcore gives the agent the art rules so the pixels come out crisp instead of blurry. You describe the game; it builds it. Only install skills from sources you trust, and ask before installing anything on a work computer."
-    }
-   ],
-   "new_page": {
-    "slug": "how-to-use-the-gemini-agent",
-    "path": "/how-to-use-the-gemini-agent/",
-    "title": "How to use the new Gemini agent (free Agent tab)",
-    "note": "New this week: a plain guide to Google's free Agent tab in the Gemini app. It covers where it's available (US, Canada, Australia and South Korea for now), 7 setup steps, ground rules and a read-only first errand to copy, what it can and can't do in each country, and 6 safety rules."
-   },
-   "watch_out": "anthropic-openai-meta-russia-recruitment-disrupted",
-   "watch_out_label": "One scam to warn people about",
-   "sponsor": null,
-   "sent_on": null
-  }
- ]
+  ]
 }
