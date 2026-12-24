@@ -393,3 +393,26 @@ What changed (2026-11-02 midday trending run): new use cases `turn-a-photo-of-yo
 | Search demand (Google) | 24 | 20 |
 | GitHub | 15 | 13 |
 | Product Hunt | 4 | 4 |
+
+## After Dec 24, 2026 midday trending run
+
+- Use cases: **190**; source links: **1119**
+- X share of source links: **194/1119 = 17%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **194/490 = 40%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **133**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 289
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 603 | 163 |
+| X | 194 | 113 |
+| YouTube | 102 | 70 |
+| Hacker News | 76 | 50 |
+| Reddit | 62 | 48 |
+| GitHub | 36 | 26 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 20 | 17 |
+
+Top domains: x.com (194), youtube.com (102), news.ycombinator.com (76), reddit.com (58), help.openai.com (38), github.com (36), support.google.com (32), google.com (26), support.claude.com (22), producthunt.com (20), blog.google (19), theverge.com (14)
+
