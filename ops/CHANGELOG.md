@@ -7,6 +7,15 @@
 - Skipped: Google Gemini 4 Neon 2 Vertex AI quota leak (rumor); Anthropic math refusal / METR oversight coverage (commentary/research, not a release); Replit one-click Claude Artifacts import (minor); Runway CLI (minor developer CLI); Amazon Fauna Robotics Sprout (2027 teaser).
 - Validate 0 errors (188 use cases, 12 blueprints); build 290 pages + 404; check_links 28,777 links, 0 broken internal; test_today (33) OK; check_today --site site OK (Wednesday, Dec 23).
 
+## 2026-12-24 (AM news run, ~6:30 AM CT)
+- Covers Wed Dec 23 ~2:35 PM CT through Thu Dec 24 ~6:30 AM CT. Checked OpenAI news RSS, Google AI RSS, TechCrunch AI RSS, The Verge AI RSS, HN (Algolia, since Dec 23 19:00Z), web search, X News, and official X accounts (@OpenAI, @OpenAIDevs, @AnthropicAI, @claudeai, @ClaudeDevs, @GoogleDeepMind, @GeminiApp, @GoogleAI, @xai, @grok, @bot, @MistralAI, @deepseek_ai, @AIatMeta, @Muse, @perplexity_ai, @GroqInc, @MSFTCopilot, @Kimi_Moonshot, @cursor_ai, @cognition, @Zai_org, @Replit, @runwayml, @NotionHQ, @NVIDIAAI, @fermion_ai, @sama, @elonmusk).
+- Added 4 items (1 dated 2026-12-24, 2 dated 2026-12-23, 1 dated 2026-12-22), no MAJOR: **openai-sound-generation-chatgpt-codex** (2026-12-24, notable, feature; OpenAI; @OpenAIDevs 2135893530501685493, 14774L / 1205R / 2547541V), **openai-altman-federal-ai-agency-proposal** (2026-12-23, notable, industry; OpenAI; TechCrunch; @sama 2135841878721589325, 45700L / 5908R / 10969867V), **fermion-neutrino-2-open-weights** (2026-12-23, notable, model release; Fermion Research; @fermion_ai 2135780975531770224, 3216L / 244R / 189651V), and **nvidia-nemotron-dory-2-4b** (2026-12-22, notable, model release; NVIDIA; Hugging Face; @JLuethe 2135599124363825227, 61L / 8R / 4636V). news.json 562 → 566.
+- Refreshed X metrics on 105 recent items (dated ≥2026-12-10) + 4 new posts; measured_at 2026-12-24T12:30:02Z.
+- Pricing: no list price changes.
+- Today: automatic Today picks used for Thursday, Dec 24 (data/today.json unchanged); /news/ header unchanged.
+- Skipped: Perplexity Teammates post-quantum audit (niche enterprise security); OpenAI EIM-1 "A Sonnet for Another Machine" (safety research post, not a release); Jensen Huang Dec 22 interview (commentary); Meta smart glasses Netherlands ban (hardware/privacy ruling).
+- Validate 0 errors (188 use cases, 12 blueprints); build 290 pages + 404; check_links 28,789 links, 0 broken internal; test_today (33) OK; check_today --site site OK (Thursday, Dec 24).
+
 ## 2026-12-23 Weekly SEO run (~10:25 AM CT)
 - Shipped 2 new high-intent use-case pages (184 -> 186 use cases; 286 -> 288 indexed pages):
   - `/use-cases/have-your-bot-build-a-packing-list-before-every-trip/` (pre-trip calendar + weather + "never forget" routine; Travel Vient, Edesy, Vaiage arXiv).
