@@ -3716,8 +3716,9 @@ When you reach a sign-in page for [site], request the login from 1Password inste
 Watch out:
 - Approving a login gives the bot that whole account for the task. Approve only the sites the job needs, and keep banking and email logins for jobs where you're watching.
 - Banks are starting to notice agent activity in accounts, and Chase told Axios customers shouldn't give their usernames and passwords to anyone (reported by TechCrunch, Oct 22, 2026). Check your bank's rules before letting a bot sign in there.
-- Support depends on the agent: Grok Bot and Muse were rolling out first; Claude Duet, ChatGPT Work and dots were listed as coming soon on Oct 22, 2026.
+- 1Password's page now lists its integrations with Muse, Claude Duet, ChatGPT Work and dots, and Grok Bot as available. Additional integrations, including Instinct, are still listed as coming soon.
 - In Grok Bot, a login saved in Vault can be used by every Bot on your account, and since Dec 3 by their routines too. You can't limit it to one Bot, so leave bank logins out of Vault unless you're fine with any of your Bots opening that site (Grok Bot docs).
+- Claude can also save a website login in its own cloud browser, separate from 1Password. Choose "Save for next time" when you sign in during a browser task. By default the password is locked with your passkey and you approve each sign-in. If you set a login to Always allow, Anthropic holds the key that can open that password. Some logins, including many banks, can't be saved. This is in beta on Pro, Max and Ultra plans in the US, in Claude and Claude Duet (Claude changelog, Dec 18, 2026).
 
 Sources:
 - 1Password blog (Oct 22, 2026): Introducing 1Password for Agents, with integrations for Muse, Claude Duet, ChatGPT Work and dots, Grok Bot and Townie: https://1password.com/blog/1password-for-ai-agents
@@ -3726,6 +3727,7 @@ Sources:
 - Hacker News: discussion of the TechCrunch story: https://news.ycombinator.com/item?id=50203268
 - Grok Bot on X (Oct 22, 2026): “Approve the logins you want to share, and your Bot signs in for you” (9,929 likes, 702 reposts on Oct 26): https://x.com/bot/status/2113332983226831339
 - Grok Bot docs, 'Vault and secure sign-in' (read 2026-12-04): Vault holds logins, cards and contact info so Bots can sign in and check out without seeing passwords; a Bot uses Vault first, then a connected password manager such as 1Password, then asks you with a Secure Form; everything saved is available to every Bot on your account. The 1.7.0 changelog (Dec 3) adds that routines on your own unshared Bot can use saved logins too: https://docs.grok.com/grok-bot/vault
+- Claude changelog (Dec 18, 2026): Saved logins for Claude's browser tasks. Save a login once with "Save for next time"; by default you approve each sign-in, Always allow means Anthropic holds the key that can open that password, and many banks can't be saved. Beta, Pro/Max/Ultra in the US.: https://claude.com/changelog/saved-logins-for-browser-tasks
 
 ## Let a bot answer your phone and take messages for you
 URL: https://botsdothat.com/use-cases/let-a-bot-answer-and-screen-your-calls/
