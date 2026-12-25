@@ -1,3 +1,7 @@
+## 2026-12-25 (news routine AM, ~6:30 AM CT)
+- Added 4 verified items to `data/news.json`: `google-antigravity-30-languages` (Dec 25, Antigravity desktop app localized in 30 languages), `xai-grok-4-8-1-8t-looped-model` (Dec 24, xAI switches Grok 4.8 to 1.8T looped model with beta shortly after Christmas), `google-antigravity-holiday-quota-reset` (Dec 24, Antigravity holiday Gemini quota reset without shifting weekly refresh times), and `things-mcp-chatgpt-claude-grok` (Dec 22 / TechCrunch Dec 24, Things to-do app public beta MCP servers for ChatGPT, Claude, and Grok).
+- Refreshed live X engagement metrics on 98 recent items (Dec 11–24). No `data/today.json` override needed; Today page auto-ranked. No model list pricing changes in `data/ai-pricing.json`.
+
 ## 2026-12-24 (news routine PM, ~2:30 PM CT)
 - Added 4 verified items to `data/news.json`: `mistral-vibe-updated-harness` (Dec 24, Mistral Vibe coding agent harness upgrade), `tencent-hy4-1-flash-open-weights` (Dec 24, Tencent Hy4.1 Flash open-weight 220B MoE / 1M context), `loyal-puli-1-5-local-30b` (Dec 24, Loyal Puli 1.5 6.9 GB ternary 30B local model), and `nous-hermes-agent-v1-1-0` (Dec 23, Nous Research Hermes Agent v1.1.0 multi-computer & video editing release).
 - Refreshed live X engagement metrics on 15 recent items (Dec 22–24). No `data/today.json` override needed; Today page auto-ranked. No model pricing changes in `data/ai-pricing.json`.
