@@ -10,7 +10,7 @@ import datetime, html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "checkup.json")
 VENDOR_HOSTS = ("docs.x.ai", "x.ai", "learn.chatgpt.com", "help.openai.com", "openai.com", "support.claude.com", "claude.com",
-                "www.meta.com", "support.google.com")
+                "www.meta.com", "muse.ai", "support.google.com")
 ASSISTANT_IDS = ["grok", "dots", "duet", "muse", "gemini"]
 CHOICES = ("fine", "ask", "never")
 WATCH_PLANS = [("watch", "Checkup Watch", 5, "One person's setup"), ("household", "Household", 9, "Up to 5 people's setups")]
