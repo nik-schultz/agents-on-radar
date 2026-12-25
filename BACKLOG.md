@@ -1115,3 +1115,13 @@ Bugs/complaints: none found on the site or in feedback scans.
 - [ ] **Run 3 overnight maintenance jobs while you sleep** (Reddit r/AI_Agents `1yn24pf`, Dec 17, 2026): developer-focused today (Claude Code sessions); good inspiration for a future non-developer "overnight prep" guide.
 - Skipped: r/AI_Agents and X posts about autonomous crypto/stock trading desks (out of scope / financial risk), Ask HN Apple Studio M5 Ultra leasing math (hardware/money), developer-only coding agent frameworks (Pi Coding Agent, Perplexity for Engineering, Firecracker vs gVisor).
 - Site feedback/bugs: none found. X (`botsdothat.com` / `botsdothat` / `@botsdothat` minus own account, 14 days): 0 external mentions. HN Algolia: 0. Web search: only own `/about/` page (and unrelated `botsforthat.com`).
+
+## Midday trending 2026-12-25
+- [x] Added `turn-your-saved-bookmarks-and-links-into-a-weekly-digest` (Easy, inbox; Karakeep 31,497 stars, Claude+n8n YouTube 17.3K views, Recall Highlights YouTube, r/readwise MCP) — becomes tomorrow's Job of the Day (Dec 26).
+- [x] Added `run-a-private-offline-ai-assistant-on-your-mac` (Medium, run-for-less; Skyfall 2,875 stars, Flavio Copes Dec 25 deep dive, freefall offline Mac dry run YouTube, Nod 0-Cloud YouTube).
+- [x] Verified `walidboulanouar/freefall` at 43,509 stars (resolves Dec 15 backlog note) and added it to `let-chatgpt-show-you-where-to-click-or-do-a-fiddly-computer-task-while-you-watch`.
+- [x] Extended `team-of-agents-with-roles` (+n8n Nod multi-agent YouTube 34.1K views, `infinitary-labs/infinitary-apps` 1,902 stars, HN 51028795), `drop-a-screen-recording-or-voice-memo-to-your-agent` (+`clipy-recorder/clipy` 5,780 stars), and `set-up-a-24-7-bot-that-sleeps-until-something-needs-you` (+`n8n-io/nod` 8,036 stars).
+- Watch: Give any web AI chat safe read/write access to personal notes/folders via link — Show HN PCP (`thom-heinrich/piratecontextprotocol`, HN 51012583, 197 pts, Dec 22) is clever but writes over GET (dev-leaning / security caveats for beginners); wait for a beginner-safe connector pattern.
+- Watch: `yetone/alma` (4,603 stars, Dec 24 — cross-platform AI agent harness + GUI for macOS/Windows/Linux/iPhone/Android) and `AgentWeb` / `Freebuff` on Product Hunt (Dec 19) — check for everyday non-dev demos on a future run.
+- Watch: `r/AI_Agents` self-hosted meal planner filling grocery basket (`1yejm3l`, Tesco UK) and `r/ClaudeAI` "8 AI Employees" MIT open-source setup (`1yq5lol`, Dec 21).
+- Mentions/feedback: none found on X, HN, or web search. Bugs/complaints: none.
