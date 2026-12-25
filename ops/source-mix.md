@@ -4,6 +4,28 @@ Why this exists: Nik asked (2026-10-24) for use cases to be sourced from more th
 
 How it's counted: each link in a use case's `sources` list, grouped by platform. "Community links" = X + Reddit + Hacker News + YouTube + GitHub + Product Hunt. Official docs, news and blogs and Google search-demand lookups are counted separately.
 
+
+## After midday trending run (2026-12-25)
+
+- Use cases: **192**; source links: **1133**
+- X share of source links: **194/1133 = 17%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **194/503 = 39%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **136**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 289
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 604 | 164 |
+| X | 194 | 113 |
+| YouTube | 107 | 72 |
+| Hacker News | 77 | 50 |
+| Reddit | 63 | 49 |
+| GitHub | 42 | 30 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 20 | 17 |
+
+Top domains: x.com (194), youtube.com (107), news.ycombinator.com (77), reddit.com (59), github.com (42), help.openai.com (38), support.google.com (32), google.com (26), support.claude.com (22), producthunt.com (20), blog.google (19), theverge.com (14)
 ## After midday trending run (2026-12-23)
 
 - Use cases: **188**; source links: **1106**

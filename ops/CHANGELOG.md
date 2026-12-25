@@ -1,3 +1,7 @@
+## 2026-12-25 (news routine PM, ~2:30 PM CT)
+- Added 3 verified items to `data/news.json` (577 total): `ant-ling-3-3-flash-open-weights` (Dec 25, Ant Group MIT-licensed 560B/25B multimodal MoE model + Ling-Harness coding agent), `theo-t3os-agent-os` (Dec 25, Theo Browne's free headless Ubuntu 26.04 OS built for parallel coding agents), and `baidu-xiaoda-proactive-work-assistant` (Dec 23 / TechNode Dec 25, Baidu proactive desktop AI work assistant beta + Dazi/Miaoda integration).
+- Refreshed live X engagement metrics on 38 recent items (Dec 21–25). No `data/today.json` override changed (PM run auto-ranked). No model list pricing changes in `data/ai-pricing.json`.
+
 ## 2026-12-25 Site health check (~7:23 AM CT)
 - Live: home, `/today/`, `/today/archive/`, `/robots.txt`, `/sitemap.xml`, `/use-cases/`, `/news/`, and `/bot-checkup/` return 200; all 293 sitemap URLs return 200. `scripts/check_today.py` OK at 7:23 AM CT (Friday, Dec 25 on `/today/` and the home Today box; `/today/archive/` 200). AM news deploy (`b084e1c2`) had already landed.
 - Internal links: 29,094 scanned before edit (29,095 after), 0 broken internal; internal `#fragment` links: 1,615 checked, 0 missing.
@@ -9,6 +13,13 @@
 - Improvement (`/bot-checkup/`): added the `muse-interests` check under Meta Muse ("Review or turn off the Interests connector (ad sharing)", `Settings → Interests`) in `data/checkup.json` and allowed `muse.ai` in `VENDOR_HOSTS` in `scripts/bot_checkup.py`, citing Meta's primary announcement (`https://muse.ai/blog/muse-interests-connector`, Dec 18, 2026: on by default for new Muse users with other Meta profiles, shares an interest/shopping summary with Facebook and Instagram, ad personalization begins no earlier than March 31). Marked the `BACKLOG.md` item done.
 - Validation: `validate.py` (190 use cases, 12 blueprints, 0 errors), `build.py` (293 indexed pages + 404), `check_links.py` (29,095 links, 0 broken), `test_bot_builder.py` (38 OK), `test_bot_checkup.py` (16 OK incl. headless Chrome), `test_today.py` (33 OK incl. headless Chrome).
 - Deploy: `main` commit `c0f59591`, `publish` commit `c8787296`; GitHub Actions Pages run `51793695501` succeeded. Post-deploy live check at 7:39 AM CT: `/bot-checkup/` shows the new `muse-interests` check and `muse.ai` source, all key URLs and all 293 sitemap URLs return 200, and `scripts/check_today.py` is OK (Friday, Dec 25; `/today/archive/` 200).
+
+
+## 2026-12-25 — Midday trending watch
+- Added 2 non-X use cases (192 total): `turn-your-saved-bookmarks-and-links-into-a-weekly-digest` (Easy, inbox — tomorrow's Job of the Day) and `run-a-private-offline-ai-assistant-on-your-mac` (Medium, run-for-less).
+- Extended 4 entries with fresh Dec 2026 non-X sources: `team-of-agents-with-roles`, `drop-a-screen-recording-or-voice-memo-to-your-agent`, `let-chatgpt-show-you-where-to-click-or-do-a-fiddly-computer-task-while-you-watch` (verified `walidboulanouar/freefall` at 43,509 stars), and `set-up-a-24-7-bot-that-sleeps-until-something-needs-you`.
+- Refreshed popularity stats: 94 X posts, 75 HN links (70 unique), 33 GitHub repos. Source mix: X 17% of 1,133 links (39% of community links), 0 X-only.
+- Site mentions/feedback: none. Deployed main `59b59a1c` / publish `c91a3b85` / Actions `51829432661` ok.
 
 ## 2026-12-25 (news routine AM, ~6:30 AM CT)
 - Added 4 verified items to `data/news.json`: `google-antigravity-30-languages` (Dec 25, Antigravity desktop app localized in 30 languages), `xai-grok-4-8-1-8t-looped-model` (Dec 24, xAI switches Grok 4.8 to 1.8T looped model with beta shortly after Christmas), `google-antigravity-holiday-quota-reset` (Dec 24, Antigravity holiday Gemini quota reset without shifting weekly refresh times), and `things-mcp-chatgpt-claude-grok` (Dec 22 / TechCrunch Dec 24, Things to-do app public beta MCP servers for ChatGPT, Claude, and Grok).
