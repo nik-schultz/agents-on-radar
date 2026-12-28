@@ -1,0 +1,72 @@
+{
+ "slug": "keep-a-shared-home-maintenance-and-supplies-list-with-your-household",
+ "title": "Keep a shared home list that tracks supplies and reminds everyone about maintenance",
+ "category": "family",
+ "source_date": "2026-12-26",
+ "date_added": "2026-12-28",
+ "last_checked": "2026-12-28",
+ "origin": "trending-watch-2026-12-28",
+ "summary": "Describe the home list you want, and your bot builds one shared place for groceries, household supplies, and maintenance jobs. Everyone in the household can add items and check them off, and the bot reminds you when a job like changing the air filter is due.",
+ "what_the_bot_does": [
+  "Builds a saved home list from a plain description, with separate sections for groceries, household supplies, and home maintenance.",
+  "Records when each maintenance job was last done and works out when it is due again.",
+  "Sends a reminder before a maintenance job is due, and a weekly summary of what is coming up.",
+  "Lets the people you invite add items and check them off, so everyone sees the same list."
+ ],
+ "what_you_end_up_with": "One shared home list that your whole household can update, plus reminders for the maintenance jobs that are easy to forget.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "meta-muse",
+   "note": "Builds a Space, a small app you describe in chat, which you can share privately with other Muse users"
+  },
+  {
+   "id": "grok-bot",
+   "note": "Can keep a similar list in a shared Google Sheet or doc and run a weekly reminder routine"
+  }
+ ],
+ "prompt": "Build a shared home list for me and [my partner or housemates]. Save everything so it stays there when we close and reopen it.\n\nMake three sections:\n1. Groceries\n2. Household supplies, like [detergent, paper towels, trash bags]\n3. Home maintenance\n\nFor home maintenance, start with these jobs: [change the air filter every 3 months; test the smoke alarms every month; clean the dryer vent every 6 months]. For each job, record when it was last done, who did it, and when it is due next. If I haven't told you when a job was last done, mark it as unknown instead of guessing.\n\nLet each of us add items and check them off. Remind us [3 days] before a maintenance job is due, and send a short summary every [Sunday at 6 PM]. If you can't remind everyone directly, tell me who will get the reminders.\n\nShow me the list first. Don't invite anyone, publish anything, or buy anything until I say so.",
+ "setup": [
+  "In Meta Muse, open a chat or go to Spaces and tap Create a space. Paste the prompt and fill in the brackets. With another agent, connect a shared Google Sheet or doc first and ask it to keep the list there.",
+  "Add a test item, then close and reopen the list to make sure it was saved.",
+  "In Muse, open the Space, tap •••, then Invite collaborators. Leave each person on Can use so they can add and check off items. Use this private option rather than Share link, which publishes a copy to the web.",
+  "When someone finishes a maintenance job, have them mark it done or tell the bot, so the next reminder starts from the right date."
+ ],
+ "watch_out": [
+  "Check what is in the list before you share it. Don't put door codes, alarm codes, or account numbers in it.",
+  "Follow the instructions for your appliances and safety devices. A reminder doesn't replace doing the check yourself.",
+  "Keep shopping as a list only, unless you deliberately give the bot permission to buy something."
+ ],
+ "sources": [
+  {
+   "label": "YouTube (Dec 26, 2026), 'How to Use Meta Muse: 10 Use Cases That Save Me Time and Money' (The Tech Girl): a shared Muse Space for groceries, home essentials, and maintenance reminders for two people (25,695 views, measured 2026-12-28)",
+   "url": "https://www.youtube.com/watch?v=IZPrNY1I1NE",
+   "kind": "youtube",
+   "posted_at": "2026-12-26",
+   "stats": {
+    "views": 25695
+   },
+   "measured_at": "2026-12-28"
+  },
+  {
+   "label": "Meta Help Center: 'How to use Muse Spaces': creating a Space that saves information and inviting collaborators privately",
+   "url": "https://www.meta.com/help/superintelligence/2074655449783957/",
+   "kind": "official"
+  },
+  {
+   "label": "The Verge (Dec 22, 2026), 'Meta Muses can now talk to each other': Muse Spaces can be shared with other Muse users as a shared hub for things like shopping and event planning",
+   "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+   "kind": "article",
+   "posted_at": "2026-12-22"
+  }
+ ],
+ "popularity": null,
+ "tags": [
+  "home",
+  "maintenance",
+  "shared-list",
+  "family",
+  "reminders",
+  "muse"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "slug": "have-your-bot-design-a-3d-printable-fix-or-gift-for-your-home",
+ "title": "Have your bot design a 3D-printable fix, holder, or small gift for your home",
+ "category": "family",
+ "source_date": "2026-12-27",
+ "date_added": "2026-12-28",
+ "last_checked": "2026-12-28",
+ "origin": "trending-watch-2026-12-28",
+ "summary": "Describe a small object you need, like a hook for your desk, a replacement latch, or a name keychain, and an AI agent turns it into a 3D model. It checks and revises the design, shows you a preview, and gives you a file to print once you approve it.",
+ "what_the_bot_does": [
+  "Reads your description, measurements, and any photo or sketch, and asks for sizes that are missing.",
+  "Builds a 3D model and checks it for problems, such as thin walls or parts that won't fit together.",
+  "Shows you a preview and changes the design when you ask.",
+  "Exports a file you can open in your 3D printer's software or send to a library or printing service."
+ ],
+ "what_you_end_up_with": "A custom object made to fit your home, without having to learn 3D design software first.",
+ "difficulty": "Medium",
+ "tools": [
+  {
+   "id": "claude",
+   "note": "3D Builds is in beta on Claude Pro, Max, and Ultra plans; start your message with \"Use 3D Builds to design\""
+  },
+  {
+   "id": "meta-muse",
+   "note": "A Muse viewer described designing a closet latch from photos, measurements, and the screws they had"
+  },
+  {
+   "id": "chatgpt",
+   "note": "Can design printable parts when connected to a 3D printing tool such as the open-source Kiln connector"
+  }
+ ],
+ "prompt": "Use 3D Builds to design [a hook that clips onto the edge of my desk and holds my headphones].\n\nI've attached [photos / a sketch]. My measurements are: [the desk is 25 mm thick; the hook should be 40 mm wide]. If you need any other measurement, ask me instead of guessing.\nI plan to 3D print it on [my printer model, or: a library's 3D printer] using [PLA plastic].\n\nCheck the design for parts that are too thin or won't fit, and fix what you find. Then show me a preview and list the final measurements. Suggest a small test piece if part of it needs to fit exactly. Export a 3MF or STL file only after I approve the design. Do not start a print or order anything yourself.",
+ "setup": [
+  "Start with a small, simple object. Measure anything it has to fit with a ruler or calipers, and take a photo if that helps.",
+  "In Claude, turn on cloud code execution and file creation in Settings > Capabilities if it isn't already on. Then paste the prompt into a chat. If you use another agent, replace the first words with a request to design a 3D-printable object.",
+  "Look at the preview from several angles and check the measurements. Ask for one change at a time.",
+  "Download the file and open it in your printer's slicing software, which prepares the model for printing. No printer? Send the file to a local library or a 3D printing service.",
+  "Print one copy or a small test piece first, check the fit, and tell the bot what to change before printing more."
+ ],
+ "watch_out": [
+  "Previews and stress tests are only estimates. Don't use an AI-designed print for anything that could hurt someone if it breaks, such as a car part, a child safety item, or something holding heavy weight.",
+  "Photos alone don't give exact sizes. Always provide real measurements for parts that need to fit.",
+  "Keep control of the printer yourself. Don't let an agent start prints or place orders without your approval.",
+  "Claude's 3D Builds counts toward your plan's usage and uses more than a typical chat."
+ ],
+ "sources": [
+  {
+   "label": "WIRED (Dec 27, 2026), 'Vibe Printing Is the Future of Manufacturing': people use AI agents to design and 3D print toys, household items, and other objects at home",
+   "url": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/",
+   "kind": "article",
+   "posted_at": "2026-12-27"
+  },
+  {
+   "label": "Claude Help Center: 'Get started with Claude 3D Builds': how to describe, change, test, and export a design for 3D printing",
+   "url": "https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds",
+   "kind": "official"
+  },
+  {
+   "label": "Reddit r/BambuLab (Dec 22, 2026), 'Extremely Impressed With Opus 5.6 and the new \"3D Build\" Artifact': a user describes Claude revising its own design after finding load and fitting problems",
+   "url": "https://www.reddit.com/r/BambuLab/comments/1yqs0sg/extremely_impressed_with_opus_56_and_the_new_3d/",
+   "kind": "reddit",
+   "posted_at": "2026-12-22"
+  },
+  {
+   "label": "Hacker News (Dec 23, 2026), 'What Claude 3D Builds produces': discussion of the models Claude's 3D design feature creates (37 points, 31 comments, measured 2026-12-28)",
+   "url": "https://news.ycombinator.com/item?id=51023248",
+   "kind": "hn",
+   "posted_at": "2026-12-23",
+   "stats": {
+    "points": 37,
+    "comments": 31
+   },
+   "measured_at": "2026-12-28"
+  },
+  {
+   "label": "GitHub (codeofaxel/Kiln): open-source connector that lets an AI agent design a 3D model, check it, and send it to a printer (337 stars, measured 2026-12-28)",
+   "url": "https://github.com/codeofaxel/Kiln",
+   "kind": "github",
+   "posted_at": "2026-02-10",
+   "stats": {
+    "stars": 337
+   },
+   "measured_at": "2026-12-28"
+  }
+ ],
+ "popularity": null,
+ "tags": [
+  "3d-printing",
+  "home",
+  "design",
+  "diy",
+  "claude"
+ ]
+}

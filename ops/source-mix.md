@@ -5,6 +5,30 @@ Why this exists: Nik asked (2026-10-24) for use cases to be sourced from more th
 How it's counted: each link in a use case's `sources` list, grouped by platform. "Community links" = X + Reddit + Hacker News + YouTube + GitHub + Product Hunt. Official docs, news and blogs and Google search-demand lookups are counted separately.
 
 
+## After midday trending run (2026-12-28)
+
+- Use cases: **195**; source links: **1148**
+- X share of source links: **194/1148 = 17%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **194/511 = 38%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **139**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 289
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 611 | 167 |
+| X | 194 | 113 |
+| YouTube | 110 | 74 |
+| Hacker News | 80 | 53 |
+| Reddit | 64 | 50 |
+| GitHub | 43 | 31 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 20 | 17 |
+
+Top domains: x.com (194), youtube.com (110), news.ycombinator.com (80), reddit.com (60), github.com (43), help.openai.com (38), support.google.com (32), google.com (26), support.claude.com (23), producthunt.com (20), blog.google (19), theverge.com (15)
+
+What changed (2026-12-28 midday trending run): new use cases `keep-a-shared-home-maintenance-and-supplies-list-with-your-household` (YouTube, Meta Help Center, The Verge) and `have-your-bot-design-a-3d-printable-fix-or-gift-for-your-home` (WIRED, Claude Help Center, Reddit r/BambuLab, Hacker News, GitHub); extended 5 entries with 6 non-X links. All 14 new links are non-X.
+
 ## After midday trending run (2026-12-25)
 
 - Use cases: **192**; source links: **1133**
