@@ -25,7 +25,7 @@ More run-for-less ideas (source from official docs before adding): per-provider 
 - [x] Organize your photos (autocomplete: "use ai to organize photos", "use ai to organize google photos") → `organize-your-photos-by-asking`
 - [x] Plan your day or week (autocomplete: "ai to plan my day") → `plan-your-day-from-your-calendar-and-to-do-list` (2026-10-30)
 - [x] File an insurance claim (car or home) (autocomplete: "ai to help with insurance claims", "ai agent for insurance claims") → `put-together-an-insurance-claim-with-an-ai-agent` (2026-10-28)
-- [ ] Understand your MRI or lab report before the appointment (autocomplete: "ai to read my mri"; strict "ask your doctor" guardrails)
+- [x] Understand your MRI or lab report before the appointment (autocomplete: "ai to read my mri"; strict "ask your doctor" guardrails). DONE 2026-12-28 site health: added `/use-cases/understand-your-mri-or-scan-report-before-the-appointment/`.
 
 New autocomplete gaps seen 2026-10-20 (weekly SEO run): "ai agent for everyday use/life", "ai agents examples" (now served by `/ai-agent-examples/`), "best ai agent for personal assistant", "best ai agent for personal finance", "how to use ai agent to apply for jobs", "can ai help me decorate a room", "can ai help me write a letter".
 

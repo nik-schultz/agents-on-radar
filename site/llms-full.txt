@@ -4,6 +4,47 @@ What changed in AI assistants today, and one job to try.
 
 BotsDoThat Today: every weekday, the 3 changes in AI assistants that matter for everyday users, what each means for you, and one job to try with a copy-paste prompt. Plus a free Bot Checkup for your assistant's settings, a library of everyday jobs to hand to AI, and plain-English guides. Every item links to its source.
 
+## Understand your MRI or scan report in plain words before the appointment
+URL: https://botsdothat.com/use-cases/understand-your-mri-or-scan-report-before-the-appointment/
+Category: Health & care | Difficulty: Easy | Added: 2026-12-28
+Popularity: not measured
+
+The written report from an MRI, CT scan or X-ray is usually written for doctors, and it can show up in your patient portal before anyone explains it. Upload or paste the written report and ask an AI assistant to explain each finding in plain words, note what the report says looked normal, and write a short list of questions for your doctor. Use it to prepare for the visit, not to diagnose yourself.
+
+What the bot does:
+1. Reads the written radiology report you upload or paste, not the scan pictures themselves.
+2. Explains medical terms in plain words, and quotes the report's own wording next to each explanation.
+3. Separates findings the report describes from guesses about what they might mean for you.
+4. Points out sentences that say a finding is normal, unchanged, or needs follow-up, if the report says that.
+5. Writes a short list of questions to ask the doctor who ordered the scan.
+
+What you end up with: A plain-English walkthrough of your written scan report, plus a short list of questions to take to your appointment.
+
+Tools: ChatGPT, Claude, Gemini
+
+Prompt:
+I will upload or paste the written report from my [MRI / CT / X-ray]. This is to help me understand the wording before I talk to my doctor. It is not a diagnosis.
+
+Please:
+1. Explain each finding in plain words. Put the report's own phrase next to your explanation.
+2. List anything the report itself describes as normal, unchanged, or needing follow-up. Quote that sentence.
+3. If a phrase is unclear, say it is unclear instead of guessing.
+4. Write the [5] most useful questions to ask my doctor at my appointment on [date], most important first.
+5. Do not diagnose me, do not tell me whether I have cancer or another condition, and do not recommend starting, stopping, or changing treatment.
+6. If the report says something needs urgent follow-up, tell me to contact my doctor or emergency services rather than waiting.
+
+Keep the explanation calm and short. Remind me that only my doctor, who knows my history, can say what these findings mean for my care.
+
+Watch out:
+- AI can be wrong, and it can sound sure when it is wrong. WebMD notes that answers can range from accurate to misleading, and that a chatbot may not know your medical history, so a finding that looks abnormal in isolation may not be new or concerning for you.
+- Use it to prepare questions, not to decide what the result means. Ask your doctor, who ordered the scan and knows your history.
+- If you are waiting on a high-stakes result, ask your doctor how and when they will contact you, so you are not alone with the report.
+- These tools do not have the same security and privacy standards as medical records (WebMD). Share only what you need to.
+
+Sources:
+- WebMD (June 5, 2025), Julie Stewart, 'The Right Way to Use AI to Interpret Medical Test Results': patients often see portal results before a doctor explains them; AI can translate radiology jargon into plain language, but it can be wrong, lacks the patient's history, and does not have the same privacy standards as medical records; doctors advise using it to prepare and then discussing it with the clinician: https://www.webmd.com/a-to-z-guides/news/20250604/cm/the-right-way-to-use-ai-to-interpret-medical-test-results
+- Mike Beato (Nov 18, 2024), 'Can AI Help You Decode Medical Jargon? How to Understand Your MRI Reports with AI Assistance': example of an MRI report for lower-back pain, using AI to turn terms such as disc desiccation and spinal stenosis into questions for the doctor; AI is a supplement, not a substitute, and findings should be confirmed with a healthcare professional: https://beato.com/ai-help-medical-reports/
+
 ## Let your Muse sort out plans with your partner's or friend's Muse
 URL: https://botsdothat.com/use-cases/let-your-muse-sort-out-plans-with-your-partner-or-friends-muse/
 Category: Family & home | Difficulty: Easy | Added: 2026-12-22
@@ -2407,7 +2448,6 @@ Sources:
 - Travel Wallet guide (updated 2026-10-16): forward a booking email and the app reads it, splits it into tickets and files them by trip and day; what it can't do: https://gettravelwallet.com/guides/ai-ticket-sorting/
 - Moonjar Help: forward a booking email and Claude classifies and files it into the right trip: https://help.moonjar.io/trips/email-to-booking/
 - GitHub fistfulayen/ubtrippin: open-source, agent-first trip organizer you forward confirmations to (5 stars, checked 2026-11-16): https://github.com/fistfulayen/ubtrippin
-- GPT Dot, 'Can a ChatGPT Dot plan your trips?' (updated 2026-10-17; 54 real trips): the win that repeats most is a dot reading booking confirmations in the inbox and comparing them with the calendar, which caught a stay booked for the wrong month, a hotel booked a year late, a ride to the wrong terminal and two tickets with different bag allowances: https://gptdot.net/use-cases/travel-planner/
 
 ## Share a scam-check bot your parent can text before they send money
 URL: https://botsdothat.com/use-cases/share-a-scam-check-bot-with-an-older-parent/
