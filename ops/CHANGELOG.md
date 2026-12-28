@@ -1,3 +1,10 @@
+## 2026-12-28 — Midday trending watch
+- Added 2 non-X use cases (195 total): `keep-a-shared-home-maintenance-and-supplies-list-with-your-household` (Easy, family — tomorrow's Job of the Day) and `have-your-bot-design-a-3d-printable-fix-or-gift-for-your-home` (Medium, family).
+- Extended 5 entries with 6 non-X sources: `morning-news-digest`, `let-your-muse-sort-out-plans-with-your-partner-or-friends-muse`, `research-your-family-history-with-an-ai-agent`, `keep-an-ai-agent-from-deleting-your-files`, and `build-a-second-brain-your-bot-reads`.
+- Refreshed popularity stats: 94 X posts, 76 existing HN links (70 unique), 42 existing GitHub links. Source mix: X 17% of 1,148 links (38% of community links), 0 X-only.
+- Validation: `validate.py` (195 use cases, 12 blueprints, 0 errors), `build.py` (298 indexed pages + 404), `check_links.py` (29,613 links, 0 broken), `test_bot_builder.py` (38 OK), `test_bot_checkup.py` (16 OK), `test_today.py` (33 OK).
+- Site mentions/feedback: no new mentions; logged existing GitHub issue #6 in BACKLOG.md. Deployed main `bac720ec` / publish `6023970a` / Actions `52357987766` ok. Live check at 12:27 PM CT: new and extended pages return 200; today's job unchanged.
+
 ## 2026-12-28 Site health check (~7:24 AM CT)
 - Live: home, `/today/`, `/today/archive/`, `/robots.txt`, `/sitemap.xml`, `/use-cases/`, `/news/`, and `/bot-checkup/` return 200; all 295 sitemap URLs returned 200 before the edit. `scripts/check_today.py` OK at 7:25 AM CT and again at 7:49 AM CT (Monday, Dec 28 on `/today/` and the home Today box; `/today/archive/` 200). The AM news deploy (`7e7edc1d`) had already landed.
 - Internal links: 29,322 scanned before the edit, 0 broken internal; internal `#fragment` links: 1,628 checked, 0 missing. After the edit: 29,402 scanned, 0 broken internal.
@@ -2047,3 +2054,9 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 
 ## 2026-12-09 PM news run (~2:30 PM CT; covers Wed Dec 9 ~6:45 AM CT through ~2:35 PM CT)
 - Checked openai.com/news RSS (Dec 9 Mazda Astra; violence-interventions post found via search and opened), ChatGPT release notes (nothing after Dec 8), OpenAI API changelog, anthropic.com/news, Claude changelog (Dec 9: Explore beta, Microsoft 365 write tools on by default, Security Center GA), blog.google RSS (Dec 9 Gemini agent expansion), Google Workspace blog, Gemini API changelog (latest Dec 8), x.ai/news + xAI release notes (nothing new), mistral.ai/news, DeepSeek updates (Nov 13), Groq blog (Dec 2), about.fb.com RSS, GitHub blog + changelog, Hugging Face blog, The Verge AI, TechCrunch AI, SiliconANGLE AI, 9to5Google, CNBC tech, and X (official lab/product accounts since 11:00Z Dec 9; CNBC/elonmusk/Microsoft/Copilot/GitHub/Perplexity/others since 12:00Z).
+## 2026-12-28 (news routine PM, ~2:30 PM CT)
+- Added 7 verified items to `data/news.json` (592 total): `codex-cloud-iphone-app-previews` (Dec 28, Codex Cloud live iPhone/iPad app previews), `sandai-magi-2-open-weights` (Dec 28, SandAI open-weights MAGI-2 audio-video model, non-commercial license), `south-korea-pipc-agentic-ai-privacy-guide` (Dec 28), `china-draft-ai-law-first-reading` (Dec 28), `openai-strong-bsd-conjecture-claim` (Dec 27), plus two missed items: `chatgpt-financial-services-gpt-6-3-astra` (Dec 22) and `anthropic-blocks-pretraining-research-next-opus` (Dec 18, with Dec 28 EleutherAI follow-up). All notable; no major release, no model list price change (`data/ai-pricing.json` untouched).
+- Refreshed live X metrics on 46 items (Dec 21–28) plus 4 new posts (measured 2026-12-28T20:30:15Z).
+- Today picks unchanged (auto-ranked; no override).
+- Skipped: Google Ad Manager agent ban (policy email ~Dec 22–23, ad-ops only), Dexmal DM1-Flash robot model, vLLM MOBIUS-1 Flash (niche).
+
