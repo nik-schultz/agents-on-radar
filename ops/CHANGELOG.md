@@ -2061,3 +2061,9 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - Skipped: Google Ad Manager agent ban (policy email ~Dec 22–23, ad-ops only), Dexmal DM1-Flash robot model, vLLM MOBIUS-1 Flash (niche).
 
 - Deploy: main `bb57274c`, publish `8bf39455`; GitHub Actions Pages run `52379651660` succeeded. Live `scripts/check_today.py` OK (Monday, Dec 28).
+## 2026-12-29 AM news run (6:30 AM CT)
+- Added 3 verified items: kakao-hearts-kakaotalk-agent-beta (Dec 29, notable; new NEWS_CO entry "Kakao"), meta-muse-german-consumer-warning (Dec 28, notable), kimi-k3-2-flash-api-live (Dec 28, minor pricing; official @Kimi_Moonshot X post).
+- Refreshed X likes/reposts/views on 145 posts (items dated >= Dec 8), measured 2026-12-29T12:29Z. Raw response kept locally in research/.
+- Skipped: AWS Bedrock Managed Agents for OpenAI (preview since Sep 29; Dec 28 coverage was a guide/region), FT reports on Amazon agent-access talks and OpenAI ads (unconfirmed reports), Codex holiday usage reset (minor).
+- No major release, no AI pricing table change. Today picks automatic.
+- Deployed publish 0e121153 / Actions 52520898205 success; live check_today OK.

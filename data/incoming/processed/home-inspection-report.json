@@ -1,0 +1,71 @@
+{
+  "slug": "understand-your-home-inspection-report-before-you-decide",
+  "title": "Understand your home inspection report in plain words before you decide",
+  "seo_title": "AI home inspection report: sort the findings before you decide",
+  "category": "family",
+  "source_date": "2026-09-23",
+  "date_added": "2026-12-29",
+  "last_checked": "2026-12-29",
+  "origin": "site-health-2026-12-29",
+  "summary": "A home inspection report can run dozens of pages, and it is written to note every imperfection the inspector saw. Upload the full report and ask an AI assistant to explain each finding in plain words, keep the inspector's own wording beside the explanation, and sort the items into safety concerns, things that need another professional, ordinary repairs, and items to watch. Use the sorted list to prepare questions for your inspector or agent. Do not treat the AI as a second inspection.",
+  "what_the_bot_does": [
+    "Reads the full inspection report you upload or paste, including the inspector's own wording.",
+    "Explains unfamiliar terms in plain words and keeps the inspector's phrase next to each explanation.",
+    "Sorts findings into safety or urgent items, items that need another professional, repairs or maintenance, and items to monitor.",
+    "Separates what the report actually says from general possibilities the AI adds.",
+    "Writes a short list of questions to ask the inspector, your agent, or a specialist."
+  ],
+  "what_you_end_up_with": "A plain-English sort of your inspection report, plus a short list of questions to ask before you decide what to do next.",
+  "difficulty": "Easy",
+  "tools": [
+    {
+      "id": "chatgpt",
+      "note": "Upload the full inspection PDF and ask it to explain and sort the findings without replacing the inspector"
+    },
+    {
+      "id": "claude",
+      "note": "Attach the inspection report and ask for a plain-language sort that keeps the inspector's wording"
+    },
+    {
+      "id": "gemini",
+      "note": "Upload the inspection report and ask for plain-language explanations and questions for your inspector"
+    }
+  ],
+  "prompt": "I will upload or paste my home inspection report. Help me understand it before I talk to my inspector or agent. You did not inspect the house.\n\nPlease:\n1. Explain each finding in plain words. Put the inspector's own phrase next to your explanation, and do not change the inspector's conclusion.\n2. Sort the findings into four groups: safety or urgent, needs another professional to evaluate, repair or maintenance, and monitor. Say why each item is in that group, using the report.\n3. Mark which statements come from the report and which are general possibilities.\n4. If a finding is unclear, say it is unclear instead of guessing. Do not say a crack, stain, wire, roof, or appliance is safe, code-compliant, or a certain remaining lifespan.\n5. Write the [5] most useful questions to ask my inspector or agent before [the date I need to respond], most important first.\n6. Do not tell me to walk away from the house or to ask the seller for repairs. Help me understand the report so I can decide with my inspector or agent.\n\nKeep it calm and short. A long report often means the inspector wrote down many small items, not that the house is failing.",
+  "setup": [
+    "Use the full inspection report PDF if you have it, not only the summary. The summary can leave out photos, limits, and related notes.",
+    "Remove the property address and your name if you do not want to share them.",
+    "Upload the report, paste the prompt, and fill in the brackets.",
+    "Read each explanation next to the inspector's wording. If the AI sounds more certain than the report, treat that as a question, not an answer.",
+    "Take the question list to your inspector or agent before your deadline to respond to the inspection."
+  ],
+  "watch_out": [
+    "AI did not visit the house. A home inspector's guide says it cannot judge from one photo whether a crack is structural, whether a stain is mold, or whether wiring is safe, and it should not overrule the inspector.",
+    "A long report is normal. Lovejoy Real Estate notes that inspectors write down imperfections they see, so a long list is not by itself a reason to walk away from a house.",
+    "Repair costs and what you can ask a seller depend on the local market and your contract. Ask your agent, and get a real bid for expensive items instead of relying on a general estimate.",
+    "Share only what you need. Remove the address and personal details if you can."
+  ],
+  "sources": [
+    {
+      "label": "My City Home Inspector (Sep 23, 2026), Stephen Igwebuike, 'Using AI to Review Home Inspection Reports': AI can explain inspection language, group findings, and prepare questions, but it did not visit the property and should not overrule the inspector, declare a component safe, or replace professional judgment; keep the inspector's wording and separate report facts from assumptions",
+      "url": "https://mycityhomeinspector.com/using-ai-to-review-home-inspection-reports/",
+      "kind": "article",
+      "posted_at": "2026-09-23"
+    },
+    {
+      "label": "Lovejoy Real Estate (May 21, 2026), Charles Turner, 'How to Use ChatGPT on Your Home Inspection Report': a long report is often the inspector noting every imperfection; sort findings before reacting, keep the inspector's language, and do not walk away from a good house because an AI made a normal report look catastrophic; ask for questions for the agent",
+      "url": "https://lovejoyrealestate.com/chatgpt-home-inspection-report/",
+      "kind": "article",
+      "posted_at": "2026-05-21"
+    }
+  ],
+  "popularity": null,
+  "tags": [
+    "home inspection",
+    "inspection report",
+    "buying a home",
+    "first-time buyer",
+    "plain language",
+    "family"
+  ]
+}
