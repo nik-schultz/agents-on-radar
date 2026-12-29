@@ -1,0 +1,89 @@
+{
+ "slug": "have-your-bot-track-holiday-returns-and-remind-you-before-deadlines",
+ "title": "Have your bot track holiday returns and remind you of deadlines",
+ "category": "shopping",
+ "source_date": "2026-12-26",
+ "summary": "Your bot finds your order receipts, checks each store's return rules, and keeps a list of what you need to return or exchange. It reminds you before each deadline and watches for updates after you send an item back.",
+ "what_the_bot_does": [
+  "Finds order confirmations and receipts in your email, or reads the ones you upload.",
+  "Looks up each store's official return policy and notes the deadline, return steps, and any fees.",
+  "Keeps a list of returns and reminds you a few days before each deadline.",
+  "Checks your email for shipping updates and refund confirmations, and updates the list."
+ ],
+ "what_you_end_up_with": "One private list of holiday returns and exchanges, with deadlines, reminders, and the status of each item.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "meta-muse",
+   "note": "Can use an order email to find the return deadline and instructions, then remind you"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "Can save a list and run scheduled checks on connected email"
+  },
+  {
+   "id": "grok-bot",
+   "note": "Can keep the return list and run reminder routines"
+  }
+ ],
+ "prompt": "Help me keep track of the gifts and purchases I may need to return or exchange: [list the items, or say \"look through my holiday orders\"].\n\nLook at my [email] from [November 1] until today, plus any receipts or photos I upload. For each item, check the store's official website and save a private list with the item, store, order date, return deadline, how to return it, any fees, and a link to the policy. If you can't find or confirm something, mark it as unknown.\n\nShow me the list first. After I approve it, remind me [3 days] before each deadline. Twice a week, check my email for updates on returns I have started, and update the list with tracking numbers and confirmation that the store received the item or issued a refund. Stop reminding me about an item once I tell you I'm keeping it.\n\nDon't start a return or exchange, contact a store, send a message, accept store credit, or pay anything unless I approve that specific item.",
+ "setup": [
+  "Connect your email to your agent, or upload screenshots of your receipts. For a gift without a receipt, add a photo of the item or its box.",
+  "Paste the prompt, fill in the brackets, and review the list. Open the store's own website to confirm any deadline that is coming up soon.",
+  "Approve the list so the bot can set the reminders, and check that the reminders appear in your agent's scheduled tasks.",
+  "Start the returns yourself or approve each one. Keep the box, receipt, and tracking number until the return is complete, then tell the bot."
+ ],
+ "watch_out": [
+  "Return rules can be different for gifts, opened items, and items sold by another seller. The store's own website is the final word.",
+  "Watch for fake refund texts and emails. Don't open their links or enter card details; check your return directly in the store's app or website.",
+  "Hide card numbers and other people's addresses in any screenshots you upload."
+ ],
+ "sources": [
+  {
+   "label": "Komando (Dec 26, 2026), 'Let AI handle your holiday returns: Find every receipt, check every deadline and dodge the refund scams': finding holiday receipts with Gemini, ChatGPT, or Claude, checking return policies, and watching for refund scams",
+   "url": "https://www.komando.com/tips/artificial-intelligence/ai-holiday-returns-receipts-refund-scams/",
+   "kind": "article",
+   "posted_at": "2026-12-26"
+  },
+  {
+   "label": "PYMNTS (Dec 24, 2026), 'AI Gets Its First Big Holiday Test at the Returns Counter': AI agents that can carry out several steps of a customer's return",
+   "url": "https://www.pymnts.com/news/retail/2026/ai-gets-its-first-big-holiday-test-at-the-returns-counter/",
+   "kind": "article",
+   "posted_at": "2026-12-24"
+  },
+  {
+   "label": "X (@Muse, Dec 26, 2026; 68 likes, 21 replies, 16 bookmarks, 21,039 views, measured 2026-12-29): Muse prompt to find a product's return deadline and instructions from an order email and set a reminder",
+   "url": "https://x.com/Muse/status/2136839466065273148",
+   "kind": "x",
+   "posted_at": "2026-12-26",
+   "stats": {
+    "views": 21039
+   },
+   "measured_at": "2026-12-29"
+  }
+ ],
+ "popularity": {
+  "platform": "x",
+  "post_id": "2136839466065273148",
+  "url": "https://x.com/Muse/status/2136839466065273148",
+  "author": "@Muse",
+  "likes": 68,
+  "reposts": 8,
+  "replies": 21,
+  "bookmarks": 16,
+  "views": 21039,
+  "measured_at": "2026-12-29",
+  "posted_at": "2026-12-26"
+ },
+ "tags": [
+  "returns",
+  "exchanges",
+  "holidays",
+  "receipts",
+  "reminders",
+  "shopping"
+ ],
+ "date_added": "2026-12-29",
+ "last_checked": "2026-12-29",
+ "origin": "trending-watch-2026-12-29"
+}

@@ -5,6 +5,30 @@ Why this exists: Nik asked (2026-10-24) for use cases to be sourced from more th
 How it's counted: each link in a use case's `sources` list, grouped by platform. "Community links" = X + Reddit + Hacker News + YouTube + GitHub + Product Hunt. Official docs, news and blogs and Google search-demand lookups are counted separately.
 
 
+## After midday trending run (2026-12-29)
+
+- Use cases: **198**; source links: **1161**
+- X share of source links: **195/1161 = 17%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **195/514 = 38%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **140**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 291
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 621 | 170 |
+| X | 195 | 114 |
+| YouTube | 111 | 75 |
+| Hacker News | 80 | 53 |
+| Reddit | 65 | 51 |
+| GitHub | 43 | 31 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 20 | 17 |
+
+Top domains: x.com (195), youtube.com (111), news.ycombinator.com (80), reddit.com (61), github.com (43), help.openai.com (38), support.google.com (32), google.com (26), support.claude.com (23), producthunt.com (20), blog.google (19), theverge.com (16)
+
+What changed (2026-12-29 midday trending run): new use cases `have-your-bot-track-holiday-returns-and-remind-you-before-deadlines` (Komando, PYMNTS, X) and `have-your-bot-catalog-a-collection-and-track-new-releases` (Assistant Benchmark newsletter, YouTube, Chad Sheppard's companion article); extended 5 entries with 5 non-X links. 12 of 13 new links are non-X.
+
 ## After midday trending run (2026-12-28)
 
 - Use cases: **195**; source links: **1148**

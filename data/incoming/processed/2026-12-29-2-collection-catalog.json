@@ -1,0 +1,76 @@
+{
+ "slug": "have-your-bot-catalog-a-collection-and-track-new-releases",
+ "title": "Have your bot catalog a collection and follow new releases",
+ "category": "family",
+ "source_date": "2026-12-28",
+ "summary": "Send your bot photos of your comics, cards, books, or other collectibles, and it builds a list you can search. Once a week, it checks for new releases in the series you follow and tells you about them.",
+ "what_the_bot_does": [
+  "Reads photos of your collection and saves what it can identify in a private list.",
+  "Marks items it can't read clearly so you can correct them.",
+  "Answers questions such as which issues or books you already own.",
+  "Checks once a week for upcoming releases and sends a short list with links."
+ ],
+ "what_you_end_up_with": "A saved, searchable record of your collection and a weekly note about new releases.",
+ "difficulty": "Medium",
+ "tools": [
+  {
+   "id": "meta-muse",
+   "note": "Can create a saved list, such as a private Muse Space, and run a weekly check"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "Can keep a saved catalog and run a weekly scheduled check"
+  },
+  {
+   "id": "claude-cowork",
+   "note": "Can organize photos of a collection into a spreadsheet"
+  }
+ ],
+ "prompt": "Help me catalog my collection of [comics, trading cards, books, or other items]. I'll send you photos a few at a time.\n\nCreate a private list with [title or name, series, issue or card number, year, quantity, and where I keep it]. Start with the first photo and wait for me to check it. Flag anything you can't read instead of guessing, and don't add duplicates.\n\nAfter I approve the first batch, keep adding to the same saved list whenever I send more photos or tell you I got something new.\n\nEvery [Wednesday at 9 AM], search official websites for upcoming releases in these series: [series, authors, or sets]. Send me a short list with release dates and links, and skip things I already own. If you can't confirm a date, say so.\n\nDon't publish or share the list, and don't buy or sell anything.",
+ "setup": [
+  "Pick one small part of your collection to start with. Take clear, well-lit photos of a few items at a time.",
+  "If you want the list in a spreadsheet, connect a private Google Sheet or another document your agent can edit. Otherwise, ask the agent to save the list itself.",
+  "Paste the prompt and send the first photo. Compare the bot's list with the actual items and correct any mistakes.",
+  "Send the rest in small batches. After the first weekly update, adjust which series the bot follows or how often it checks."
+ ],
+ "watch_out": [
+  "Photos can hide small differences between editions or card versions. Check those details before you buy, sell, or insure an item.",
+  "Don't post the full list publicly if you collect valuable items, and avoid including photos that show your address.",
+  "If your agent can't read a video, send individual photos instead."
+ ],
+ "sources": [
+  {
+   "label": "A Week in AI Agents (Dec 28, 2026), David Pawlan's Assistant Benchmark newsletter: an agent turned a video of Pokémon card binders into a custom Pokédex, identifying 211 species across 120 families",
+   "url": "https://assistant-benchmark-newsletter.beehiiv.com/p/a-week-in-ai-agents-dec-28",
+   "kind": "article",
+   "posted_at": "2026-12-28"
+  },
+  {
+   "label": "YouTube (Dec 27, 2026), '44 Ways You’re Using Muse AI (And I’m Not)' (Chad Sheppard): a viewer used Muse to make an upcoming Marvel and DC checklist and a space to catalog a comic collection (35,971 views, measured 2026-12-29)",
+   "url": "https://www.youtube.com/watch?v=19DMG8QWe8o",
+   "kind": "youtube",
+   "posted_at": "2026-12-27",
+   "stats": {
+    "views": 35971
+   },
+   "measured_at": "2026-12-29"
+  },
+  {
+   "label": "Chad Sheppard, '44 Meta Muse AI Use Cases: Everyday Viewer Stories': written companion to the same video, describing the comic collection and upcoming-issue checklist",
+   "url": "https://chadesheppard.com/meta-muse-ai-44-use-cases",
+   "kind": "article"
+  }
+ ],
+ "popularity": null,
+ "tags": [
+  "collections",
+  "comics",
+  "books",
+  "collecting",
+  "catalog",
+  "new-releases"
+ ],
+ "date_added": "2026-12-29",
+ "last_checked": "2026-12-29",
+ "origin": "trending-watch-2026-12-29"
+}

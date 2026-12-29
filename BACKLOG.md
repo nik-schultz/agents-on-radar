@@ -1151,3 +1151,14 @@ Bugs/complaints: none found on the site or in feedback scans.
 - [ ] Rankings dropped: only "AI agent examples for everyday life" found botsdothat.com in the WebSearch top 5 (#2). Recheck core queries, /hermes-agent-gmail-setup/ and the no-code guide. Search Console still unavailable.
 - [ ] Open from Dec 22: OpenClaw Slack / email sections; add Skydive and the Gemini agent to the comparison page.
 
+## Midday trending 2026-12-29
+- [x] Added `have-your-bot-track-holiday-returns-and-remind-you-before-deadlines` (Easy, shopping; Komando Dec 26, PYMNTS Dec 24, Meta Muse on X Dec 26, 68 likes / 21 replies / 21,039 views) — easiest new entry, for tomorrow's Job of the Day (Dec 30).
+- [x] Added `have-your-bot-catalog-a-collection-and-track-new-releases` (Medium, family; Assistant Benchmark Dec 28, Chad Sheppard YouTube Dec 27, 35,971 views, and his companion article).
+- [x] Extended `see-what-your-ai-remembers-about-you-and-clean-it-up`, `time-sensitive-inbox-watcher`, `team-of-agents-with-roles`, `build-a-small-app-by-describing-it`, and `turn-documents-into-a-podcast` with 5 non-X links.
+- Watch: New Year resolution coach — weekly check-ins on personal goals are timely before Jan 1 (Meta says Muse builds action plans for goals: https://ai.meta.com/muse/; Grok Bot users on X discussed 2027 goal check-ins Dec 26-28). Could be a strong seasonal entry for the first days of January; overlaps somewhat with `have-your-bot-look-back-at-your-year-before-you-plan-the-next-one`, which is a one-time review.
+- Watch: Automatic flight check-in — Assistant Benchmark (Dec 28) mentioned an agent checking in for a flight, but some airlines block agents, which makes this riskier for beginners. Keep watching for official airline support.
+- Watch: Car and product recall checks — the same Dec 28 newsletter mentioned an agent calling a Ford dealership to schedule a recall appointment. Needs a second independent everyday example.
+- Watch: Local discovery — a Claude Duet guide suggests finding 52 new places near existing routes (https://timeline.place/guides/duet-credit-2027, updated Dec 23). Overlaps with `weekend-family-activities`.
+- Watch: Home camera summaries remain on the watch list from Dec 28; still needs an independent second example.
+- Skipped: money-saving and deal posts, developer-only agent tools, and product launch news without an everyday workflow. Kakao Hearts is a closed beta in Korea.
+- Mentions/feedback: no new mentions found on X, HN, web search, YouTube, OpenAI Community, or n8n Community. GitHub issue #6 remains open with no new comments. Bugs/complaints about BotsDoThat: none found. Reddit's public JSON returned 403 from the box and old.reddit showed a landing page; used web search and web fetch instead.
