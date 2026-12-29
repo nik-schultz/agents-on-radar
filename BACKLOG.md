@@ -1081,10 +1081,10 @@ Bugs/complaints: none found on the site or in feedback scans.
 ## Weekly SEO run 2026-12-22 (Tue)
 - [x] Skydive Windows (Dec 15 item): /how-to-use-chatgpt-skydive/ updated for Windows (Dec 18) and the Plus/Business Standard holiday trial until Jan 2, 2027. Still open: update again after Jan 2 when the trial ends, and when Pro reaches the EEA, UK and Switzerland.
 - [x] Hermes gateway troubleshooting (open since Dec 9): new /hermes-agent-gateway-troubleshooting/.
-- [ ] Hermes + Gmail/Outlook via MCP or connectors: still unchecked.
+- [x] Hermes + Gmail/Outlook via MCP or connectors: DONE 2026-12-29, new /hermes-agent-gmail-setup/.
 - [ ] OpenClaw Slack / email sections on /how-to-set-up-openclaw/ (docs.openclaw.ai only): still open.
 - [ ] Comparison page: add Skydive and the Gemini agent to /chatgpt-dots-vs-grok-bot-vs-meta-muse/ (autocomplete today: "gemini agent vs muse", "gemini agent vs claude duet", "grok bot vs muse").
-- [ ] "how to build an AI agent in chatgpt / with claude / in copilot / with gemini" and "how to make an ai agent for free" appear in autocomplete; /how-to-build-an-ai-agent-without-coding/ is not in the WebSearch top 5. Consider per-app sections (ChatGPT, Claude, Gemini, Copilot) from official docs.
+- [x] (DONE 2026-12-29: per-app sections added) "how to build an AI agent in chatgpt / with claude / in copilot / with gemini" and "how to make an ai agent for free" appear in autocomplete; /how-to-build-an-ai-agent-without-coding/ is not in the WebSearch top 5. Consider per-app sections (ChatGPT, Claude, Gemini, Copilot) from official docs.
 - [ ] Page weight still open: /use-cases/ 385 KB, /news/archive/2026-11/ 358 KB, /news/ 242 KB.
 - [ ] Gemini 3.8 Flash doubles Jan 1, 2027 ($1.50 / $7.50): update ai-pricing.json on the first run in January. Gemini 4 cache writes 1.25x input from Jan 12, 2027.
 - [x] Gemini 4 Argon dropped from the price table (no longer on Google's pricing page).
@@ -1141,3 +1141,13 @@ Bugs/complaints: none found on the site or in feedback scans.
 
 ## PM news 2026-12-28
 - Use-case idea: "Try out your app idea on your phone" (Codex Cloud live iPhone app previews, Dec 28; ChatGPT Plus/Pro/Business; preview only, Mac + Xcode still needed to install). Source: https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/
+
+## Weekly SEO run 2026-12-29 (Tue)
+- [x] New /hermes-agent-gmail-setup/; expanded /how-to-build-an-ai-agent-without-coding/ with ChatGPT, Claude, Gemini, Microsoft Copilot and free-option sections.
+- [ ] Gemini 3.8 Flash: still promotional $0.75 / $3.75 (cached $0.075) through Dec 31, 2026; update to $1.50 / $7.50 (cached $0.15) on the first run from Jan 1, 2027.
+- [ ] Skydive: update /how-to-use-chatgpt-skydive/ after the holiday trial ends Jan 2, 2027.
+- [ ] Page weight: /use-cases/ fell from 419 KB to 341 KB this run; /news/archive/2026-11/ is now the largest at 352 KB (previously 358 KB). Consider further trimming of monthly news archives.
+- [ ] Cloudflare Web Analytics: suspected automated US mobile traffic continued on Dec 23-25 and Dec 28-29 (~580-593/day, mostly no referrer); keep comparing desktop-only numbers.
+- [ ] Rankings dropped: only "AI agent examples for everyday life" found botsdothat.com in the WebSearch top 5 (#2). Recheck core queries, /hermes-agent-gmail-setup/ and the no-code guide. Search Console still unavailable.
+- [ ] Open from Dec 22: OpenClaw Slack / email sections; add Skydive and the Gemini agent to the comparison page.
+

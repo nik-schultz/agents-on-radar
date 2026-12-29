@@ -65,6 +65,13 @@
       var words = norm(qIn ? qIn.value : '').split(' ').filter(Boolean), shown = 0;
       cards.forEach(function (c) {
         var okCat = cat === 'all' || c.dataset.cat === cat, s = c.dataset.search;
+        if (c.dataset.sc === '1') {
+          if (c._search === undefined) {
+            var visible = Array.prototype.slice.call(c.querySelectorAll('.card-link h3, .card-link .card-sum, .card-link .cat-tag, .card-link .tchip'));
+            c._search = norm(visible.map(function (el) { return el.textContent; }).join(' ') + ' ' + (s || ''));
+          }
+          s = c._search;
+        }
         var okQ = words.every(function (w) { return s.indexOf(w) > -1 || (w.length > 3 && s.indexOf(w.replace(/s$/, '')) > -1); });
         c.hidden = !(okCat && okQ); if (!c.hidden) shown++;
       });
