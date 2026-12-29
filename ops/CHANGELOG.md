@@ -2097,3 +2097,11 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - Skipped: AWS Bedrock Managed Agents for OpenAI (preview since Sep 29; Dec 28 coverage was a guide/region), FT reports on Amazon agent-access talks and OpenAI ads (unconfirmed reports), Codex holiday usage reset (minor).
 - No major release, no AI pricing table change. Today picks automatic.
 - Deployed publish 0e121153 / Actions 52520898205 success; live check_today OK.
+
+## 2026-12-29 PM news run (~2:35 PM CT)
+- Checked openai.com/news RSS (nothing after Dec 23), ChatGPT release notes (Dec 23 latest), Claude changelog, blog.google RSS (Dec 29 recaps + security post), xAI release notes (Dec 14 latest), The Verge AI, TechCrunch AI, SiliconANGLE AI, 9to5Google, MacRumors, daily roundups, and X (official lab/product accounts since 12:00Z Dec 29).
+- Added 2 verified items (597 total), both Dec 29, notable, industry: `google-gemini-4-models-code-stolen-testing-environment` (Google blog: attacker copied Gemini 4 Hydrogen/Carbon code from a testing environment Dec 24-25; no user data touched; X coverage @9to5Google) and `anthropic-claude-fraud-test-data-list-deletion` (Claude Help Center: what the Dec 15-27 Claude Desktop fraud test collected, data being deleted; follow-up to the Dec 28 device-check item; X coverage @PCMag).
+- Refreshed X likes/reposts/views on 104 items dated >= Dec 15 plus 2 new posts, measured 2026-12-29T20:36:16Z; raw response kept locally in research/.
+- Skipped: Sony PlayStation AI-training privacy policy (not an assistant/agent item), Musk's internal Grok 4.8 score (unreleased, xAI's own claim), DeepSeek launch speculation (rumor), OpenAI EIM-1 resumption (Dec 23, old), Telegram TinyASR license change (niche).
+- No major release, no AI pricing table change, no new use case. Today picks unchanged (automatic).
+
