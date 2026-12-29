@@ -2060,3 +2060,4 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - Today picks unchanged (auto-ranked; no override).
 - Skipped: Google Ad Manager agent ban (policy email ~Dec 22–23, ad-ops only), Dexmal DM1-Flash robot model, vLLM MOBIUS-1 Flash (niche).
 
+- Deploy: main `bb57274c`, publish `8bf39455`; GitHub Actions Pages run `52379651660` succeeded. Live `scripts/check_today.py` OK (Monday, Dec 28).

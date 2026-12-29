@@ -1138,3 +1138,6 @@ Bugs/complaints: none found on the site or in feedback scans.
 - Skipped: `Gamer92000/echo-dot-assist` (4,329 stars; turns Echo devices into local Home Assistant voice satellites) — its README warns installation can brick the device, too risky for beginners. Also skipped money-saving, deal, trading, and developer-only agent posts.
 - [ ] GitHub issue #6 (open since Dec 16, https://github.com/nik-schultz/agents-on-radar/issues/6): asks whether the gift tracker could show checkout cost including shipping. The commenter says they work on Shop Nobi and included a link to its calculator. Treat as a low-priority suggestion; no reply sent.
 - Mentions/feedback: no new mentions found. X still returns the previously logged @judyeusk link from Dec 14 CT. HN Algolia: 0. Web search: own pages and existing directory listings. Reddit direct access blocked (403 / login page); used web search and Redlisten. YouTube direct watch-page requests began returning 429 after initial reads; used WebFetch afterward.
+
+## PM news 2026-12-28
+- Use-case idea: "Try out your app idea on your phone" (Codex Cloud live iPhone app previews, Dec 28; ChatGPT Plus/Pro/Business; preview only, Mac + Xcode still needed to install). Source: https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/
