@@ -5,6 +5,30 @@ Why this exists: Nik asked (2026-10-24) for use cases to be sourced from more th
 How it's counted: each link in a use case's `sources` list, grouped by platform. "Community links" = X + Reddit + Hacker News + YouTube + GitHub + Product Hunt. Official docs, news and blogs and Google search-demand lookups are counted separately.
 
 
+## After midday trending run (2026-12-30)
+
+- Use cases: **204**; source links: **1187**
+- X share of source links: **195/1187 = 16%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **195/518 = 38%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **142**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 291
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 643 | 176 |
+| X | 195 | 114 |
+| YouTube | 112 | 76 |
+| Hacker News | 80 | 53 |
+| Reddit | 68 | 54 |
+| GitHub | 43 | 31 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 20 | 17 |
+
+Top domains: x.com (195), youtube.com (112), news.ycombinator.com (80), reddit.com (64), github.com (43), help.openai.com (39), support.google.com (32), google.com (26), support.claude.com (24), producthunt.com (20), blog.google (19), theverge.com (16)
+
+What changed (2026-12-30 midday trending run): new use cases `have-your-bot-check-news-stories-against-the-original-sources` (Digital Trends, YouTube, Chad Sheppard's companion article), `have-your-bot-split-household-chores-fairly-each-week` (Los Angeles Times via Yahoo, prompts.chat, note), and `get-a-file-or-screenshot-from-your-home-computer-using-your-phone` (Digital Trends, 9to5Mac); extended 5 entries with 5 non-X links. All 13 new links are non-X.
+
 ## After midday trending run (2026-12-29)
 
 - Use cases: **198**; source links: **1161**

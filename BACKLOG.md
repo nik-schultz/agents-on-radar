@@ -1171,3 +1171,17 @@ Bugs/complaints: none found on the site or in feedback scans.
 - [ ] Bot Checkup: other settings on /bot-checkup/ still show the Nov 19, 2026 check date; recheck them against vendor docs.
 - [ ] After mid-January, review whether the seasonal "A start-of-year check" section on /bot-checkup/ should become a general routine-review section.
 - [ ] Possible gap: personal AI agent that reminds people to stay in touch with friends (r/openclaw, OpenClaw Mobile blog); overlaps the holiday-card and year look-back pages.
+
+## Midday trending 2026-12-30
+- [x] Added `have-your-bot-check-news-stories-against-the-original-sources` (Easy, work; Digital Trends Dec 30, Chad Sheppard YouTube Dec 27, 43,151 views).
+- [x] Added `have-your-bot-split-household-chores-fairly-each-week` (Easy, family; Los Angeles Times Dec 29, prompts.chat, note Dec 28).
+- [x] Added `get-a-file-or-screenshot-from-your-home-computer-using-your-phone` (Medium, work; Digital Trends Dec 30, 9to5Mac Dec 29).
+- [x] Extended 5 existing entries with 5 non-X links.
+- Watch: Home camera summaries now have more support: a Grok Bot bird feeder watcher (https://agent-uses.com/use-cases/grok-bot-builds-a-bird-feeder-watcher-and-ai-bird-identifier-on-a-raspberry-pi-and-ai-camera-adds-cat-detection-and-suggests-solar-bluetooth-speakers-to-scare-the-cats-off/, added Dec 27) and Google's Home Brief (https://support.google.com/googlehome/answer/15542305?hl=en). Good candidate for the next run; keep clear privacy guidance.
+- Watch: Request medical records and transfer them to a new doctor — Grok Bot helped a family request a son's surgery records from a Tokyo hospital (agent-uses.com, added Dec 30; original X post Dec 28). Needs an independent second everyday example because of sensitive health data.
+- Watch: Collect receipts for reimbursements — the Los Angeles Times (Dec 29) described a parent whose ChatGPT dot found receipts for children's expenses. Overlaps with `small-business-receipt-matching`, which is business-focused.
+- Watch: Preheat or cool a car based on calendar events — Grok Bot built a Tesla app for a non-coder (agent-uses.com, Dec 30). Timely in winter but specific to connected cars and somewhat technical.
+- Watch: Clean up personal social feeds and saved posts — Indian Express (updated Dec 29) described Muse reviewing liked and saved posts; an X user on Dec 30 shared an agent that suggests accounts to review before unfollowing. Needs a stronger recurring everyday workflow.
+- Still watching from earlier runs: automatic flight check-in, car and product recall checks, agent quiet hours, and reminders to stay in touch with friends. New Year goal check-ins shipped in this morning's SEO run.
+- Skipped: money-saving and deal posts, autonomous trading, developer-only agent tools, and product news without an everyday workflow.
+- Mentions/feedback: no new mentions found on X, HN, Reddit search (via web search), web search, YouTube, or GitHub issues. GitHub issue #6 remains open with no new comments. Bugs/complaints about BotsDoThat: none found. Reddit's public JSON returned 403; old.reddit showed a landing page, so Reddit was checked through web search and web fetch.

@@ -1,0 +1,74 @@
+{
+ "slug": "have-your-bot-check-news-stories-against-the-original-sources",
+ "title": "Have your bot check news stories against original sources",
+ "category": "work",
+ "source_date": "2026-12-30",
+ "summary": "Send your bot a news story or a post you're unsure about. It finds the original source, tells you what is confirmed and what is still a rumor, and checks back later to see if anything changed.",
+ "what_the_bot_does": [
+  "Picks out the main claims in the link, screenshot, or post you send.",
+  "Looks for the original announcement, document, or reporting behind each claim.",
+  "Labels each claim as confirmed, contradicted, or unconfirmed, with links and dates.",
+  "Saves the unconfirmed claims and checks again a few days later."
+ ],
+ "what_you_end_up_with": "A short private list of claims showing what the original sources say and what is still unknown.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "grok-bot",
+   "note": "You can set up a separate bot just for checking news"
+  },
+  {
+   "id": "meta-muse",
+   "note": "Can watch sources you choose and separate confirmed facts from speculation"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "Can keep a list of claims and run scheduled follow-up checks"
+  }
+ ],
+ "prompt": "Check this news story or post before I share it: [paste a link, or describe the screenshot I'm uploading].\n\nList its main claims. For each one, find the original announcement, document, or report. Tell me whether the claim is confirmed, contradicted, or unconfirmed, and explain why in plain English. Include links and the dates those sources were published. Don't count several articles repeating the same unnamed report as separate proof. If you can't open or find a source, say so.\n\nSave the unconfirmed claims to a private list and check again on [Friday at 9 AM]. Tell me only if there is new information or a correction. If I ask, also check [a topic or channel I follow] every [Sunday] and show me which stories are confirmed and which are still speculation.\n\nDon't post, reply to, or forward anything to anyone.",
+ "setup": [
+  "Open your AI agent and start a new chat or create a bot for checking news.",
+  "Paste the prompt and add one link or screenshot. Remove any private messages from screenshots first.",
+  "Open the linked original sources yourself for anything important.",
+  "Check that the follow-up appears in your agent's scheduled tasks, or ask the bot to confirm when it will check again."
+ ],
+ "watch_out": [
+  "AI can also get things wrong or cite a page that doesn't support its answer. Read the original source before sharing an important claim.",
+  "Breaking news changes quickly. An unconfirmed claim isn't necessarily false.",
+  "Don't rely on a bot alone for medical, legal, or emergency information."
+ ],
+ "sources": [
+  {
+   "label": "Digital Trends (Dec 30, 2026), 'AI agents made my 2026 easier, and I can't go back to working alone': a writer uses a Grok Bot researcher to check the original sources behind links he sends and separate confirmed facts from rumors",
+   "url": "https://www.digitaltrends.com/computing/ai-agents-made-my-2026-easier-and-i-cant-go-back-to-working-alone/",
+   "kind": "article",
+   "posted_at": "2026-12-30"
+  },
+  {
+   "label": "YouTube (Dec 27, 2026), '44 Ways You’re Using Muse AI (And I’m Not)' (Chad Sheppard): a viewer has Muse monitor selected YouTube communities to help separate confirmed facts from speculation (43,151 views, measured 2026-12-30)",
+   "url": "https://www.youtube.com/watch?v=19DMG8QWe8o",
+   "kind": "youtube",
+   "posted_at": "2026-12-27",
+   "stats": {
+    "views": 43151
+   },
+   "measured_at": "2026-12-30"
+  },
+  {
+   "label": "Chad Sheppard, '44 Meta Muse AI Use Cases: Everyday Viewer Stories': written companion to the same video, with the viewer's fact-checking example",
+   "url": "https://chadesheppard.com/meta-muse-ai-44-use-cases",
+   "kind": "article"
+  }
+ ],
+ "tags": [
+  "news",
+  "fact checking",
+  "research",
+  "rumors"
+ ],
+ "popularity": null,
+ "date_added": "2026-12-30",
+ "last_checked": "2026-12-30",
+ "origin": "trending-watch-2026-12-30"
+}

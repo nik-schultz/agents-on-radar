@@ -1,0 +1,71 @@
+{
+ "slug": "have-your-bot-split-household-chores-fairly-each-week",
+ "title": "Have your bot split household chores fairly each week",
+ "category": "family",
+ "source_date": "2026-12-29",
+ "summary": "Your bot suggests who does each household chore based on everyone's week. After you all agree, it sends gentle reminders and keeps track of swaps.",
+ "what_the_bot_does": [
+  "Keeps one list of household chores, including small tasks like noticing that supplies are running out.",
+  "Suggests a weekly split based on each person's preferences, schedule, and time away.",
+  "Shows the draft to you before anything is shared.",
+  "Reminds people about agreed chores and records swaps and completed jobs."
+ ],
+ "what_you_end_up_with": "A weekly chore plan that everyone in the household has agreed to, with one shared place to see what's done.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "chatgpt-dots",
+   "note": "A parent described using a shared ChatGPT dot to suggest how to divide home duties"
+  },
+  {
+   "id": "grok-bot",
+   "note": "Can save standing instructions and run a weekly chore routine"
+  },
+  {
+   "id": "meta-muse",
+   "note": "Can keep shared household lists; check who can see your shared space"
+  }
+ ],
+ "prompt": "Help our household share chores fairly. The people are [names]. Each person listed their own chores here: [list of chores].\n\nEvery [Sunday at 6 PM], suggest a chore plan for the coming week. Remember to include behind-the-scenes tasks like noticing when we're out of detergent. Consider [preferences, busy days, travel, and tasks children can do]. If you can see our shared calendar, use only our free and busy times. Rotate the less pleasant jobs so the same person doesn't always get them.\n\nShow me the draft first so we can all approve or change it. Save the approved plan in [shared note or list]. On the day a chore is due, send one gentle reminder only to [the people we've approved]. When someone tells you a job is done or proposes a swap, record it, and ask before changing who is responsible. At the end of the month, give us a friendly summary and ask what we want to change.\n\nDon't message anyone else, buy anything, or change our calendars without asking me.",
+ "setup": [
+  "Ask everyone in your household to list the chores they already do or need help with.",
+  "Create a shared note or list for the plan. Connect a shared calendar only if everyone agrees.",
+  "Paste the prompt into your agent and review the first week's plan together.",
+  "Approve the plan, confirm the weekly schedule is saved, and try it for one week before adjusting it."
+ ],
+ "watch_out": [
+  "The bot's plan is only a suggestion. Let each person speak for their own tasks and agree to the split.",
+  "Share only the calendar details the bot needs. Each person can keep private appointments and messages to themselves.",
+  "If you include children, choose tasks that fit their age and have an adult send reminders where needed."
+ ],
+ "sources": [
+  {
+   "label": "Los Angeles Times (Dec 29, 2026, republished by Yahoo), 'Carpool schedules, lunch menus, teacher interactions: How L.A. parents use AI agents at home': a couple uses a shared ChatGPT dot to recommend how to divide home duties; another mother has her agent follow up with her husband about household tasks",
+   "url": "https://www.yahoo.com/lifestyle/family-relationships/articles/bots-tots-why-l-moms-110000736.html",
+   "kind": "article",
+   "posted_at": "2026-12-29"
+  },
+  {
+   "label": "prompts.chat, 'Chore Wheel Diplomat': a bot template for Grok Bot, OpenClaw, and other agents that assigns chores every Sunday, records swaps, and drafts reminders",
+   "url": "https://prompts.chat/bots/c13p1jt1nam10nh259vr89rlf_chore-wheel-diplomat",
+   "kind": "article"
+  },
+  {
+   "label": "Mocha on note (Dec 28, 2026), 'Reducing the 'I'll do it if you tell me' approach to housework. A small system for sharing tasks between couples using AI': a one-week trial with a shared note, including tasks that are easy to overlook",
+   "url": "https://note.com/moca_0307/n/n3273c569d0b0?hl=en",
+   "kind": "article",
+   "posted_at": "2026-12-28"
+  }
+ ],
+ "tags": [
+  "chores",
+  "family",
+  "couples",
+  "household",
+  "reminders"
+ ],
+ "popularity": null,
+ "date_added": "2026-12-30",
+ "last_checked": "2026-12-30",
+ "origin": "trending-watch-2026-12-30"
+}

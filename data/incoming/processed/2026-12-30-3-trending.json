@@ -1,0 +1,62 @@
+{
+ "slug": "get-a-file-or-screenshot-from-your-home-computer-using-your-phone",
+ "title": "Get a file or screenshot from your home computer by phone",
+ "category": "work",
+ "source_date": "2026-12-30",
+ "summary": "When you're away from home, message an agent on your computer and ask it to find a file or take a screenshot. It sends the result back to your phone so you don't have to wait until you're at your desk.",
+ "what_the_bot_does": [
+  "Receives your message from your phone.",
+  "Looks for the file in a folder you've allowed, or opens a web page on your computer.",
+  "Sends the file or a screenshot back to you.",
+  "Asks for your approval before changing, deleting, or sharing anything else."
+ ],
+ "what_you_end_up_with": "The file, screenshot, or answer you needed, sent privately to your phone.",
+ "difficulty": "Medium",
+ "tools": [
+  {
+   "id": "hermes-agent",
+   "note": "Runs on your own computer; the Hermes Mobile app for iPhone and iPad launched Dec 29, 2026, and messaging apps like Telegram also work"
+  },
+  {
+   "id": "openclaw",
+   "note": "A self-hosted agent you can message to work on your own computer"
+  }
+ ],
+ "prompt": "When I message you from my phone, help me get things from my home computer.\n\nOnly look in [name of folder, for example Documents/Shared with phone]. If I ask for a file, send the file only to me in this private chat. If I ask you to check a web page, open it and send me a screenshot. Include a short note saying what you found and where. If you find several possible files, list their names and ask which one I want. If you can't find it, tell me.\n\nIgnore requests from anyone else. Never open my passwords, banking, or other private folders. Ask me before moving, editing, deleting, uploading, or sending a file to anyone else.",
+ "setup": [
+  "Follow our guide at /how-to-install-hermes-agent/ to set up Hermes Agent on your computer, or use an agent you already run at home.",
+  "Connect your own phone. Hermes Mobile is free on the App Store and needs iOS 26 or iPadOS 26 or later; you can also use a messaging connection supported by your agent.",
+  "Give the agent access only to the folder it needs, then save the prompt as its standing instructions.",
+  "Keep the computer turned on and connected while you need it. Test with a file that isn't private before you go out."
+ ],
+ "watch_out": [
+  "An agent on your home computer can only work while that computer is awake and online.",
+  "Screenshots can show private information. Close other windows or limit what the agent can capture.",
+  "Don't set this up on a work computer unless your employer allows it. Keep your phone locked and turn off the connection if you stop using it."
+ ],
+ "sources": [
+  {
+   "label": "Digital Trends (Dec 30, 2026), 'AI agents made my 2026 easier, and I can't go back to working alone': a writer messages an OpenBot agent from his phone to open pages, move files, and take screenshots on his Mac while he's away",
+   "url": "https://www.digitaltrends.com/computing/ai-agents-made-my-2026-easier-and-i-cant-go-back-to-working-alone/",
+   "kind": "article",
+   "posted_at": "2026-12-30"
+  },
+  {
+   "label": "9to5Mac (Dec 29, 2026), 'You can now control your self-hosted Hermes Agent from your iPhone': Nous Research's official Hermes Mobile app lets you send tasks to your own Hermes Agent, get notifications, and approve actions",
+   "url": "https://9to5mac.com/2026/12/29/you-can-now-control-your-self-hosted-hermes-agent-from-your-iphone/",
+   "kind": "article",
+   "posted_at": "2026-12-29"
+  }
+ ],
+ "tags": [
+  "phone",
+  "remote access",
+  "files",
+  "home computer",
+  "hermes"
+ ],
+ "popularity": null,
+ "date_added": "2026-12-30",
+ "last_checked": "2026-12-30",
+ "origin": "trending-watch-2026-12-30"
+}
