@@ -2105,3 +2105,11 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - Skipped: Sony PlayStation AI-training privacy policy (not an assistant/agent item), Musk's internal Grok 4.8 score (unreleased, xAI's own claim), DeepSeek launch speculation (rumor), OpenAI EIM-1 resumption (Dec 23, old), Telegram TinyASR license change (niche).
 - No major release, no AI pricing table change, no new use case. Today picks unchanged (automatic).
 
+- Deployed: main d6985f66, publish e446f2f4; Actions run 52608772987 succeeded. Live check_today OK (Tuesday, Dec 29); /news/ shows the new items. This deploy line is committed locally and published with the next deploy.
+
+## 2026-12-30 AM news run (6:30 AM CT)
+- Checked X (official lab/product accounts since 20:00Z Dec 29), AI Morning Brief, OpenTrends and AIHOT daily roundups, Kimi news, Qwen docs, MarkTechPost, CNN/Axios/NPR.
+- Added 3 verified items (600 total): alibaba-qwen-image-3-5 (Dec 30, notable model release; official @Alibaba_Qwen post), kimi-life-science-plugin (Dec 30, notable feature; official @Kimi_Moonshot post), four-states-sue-ai-labs-halt-high-risk-models (missed Dec 16 item, notable industry; no credible X post with real engagement, so no x block). New NEWS_CO entry "US States".
+- Refreshed X likes/reposts/views on 86 items dated >= Dec 16 plus 2 new posts, measured 2026-12-30T12:31:00Z; raw response kept locally in research/.
+- Skipped: Alexandr Wang "thought experiment" remarks (opinion), South Korea KRW 9T frontier AI plan and ByteDance SeedWorld 1.0 Preview (invite-only/enterprise), FT on OpenAI IPO revenue (report), Anthropic apology posts (covered by Dec 28-29 items), Telegram TinyASR (skipped Dec 29).
+- No major release; no AI pricing table change (Qwen-Image-3.5 per-image prices are not in the table's scope). No new use case. Today picks automatic.
