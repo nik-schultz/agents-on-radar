@@ -462,7 +462,7 @@ hero_heads = (f'<h1 class="kinetic hl hl-0"><span class="k-line">What AI agents<
 hero_leads = f'<p class="lead hl hl-0">{e(HERO_LEAD_A)}</p>' + "".join(f'<p class="lead hl hl-{i+1}" aria-hidden="true">{e(l)}</p>' for i, (_, l) in enumerate(HERO_ALTS))
 NEWS_CAT_ICON = {"model release": "🧠", "agent launch": "🤖", "feature": "✨", "pricing": "🏷", "industry": "🏢"}
 # company accent colours + text monograms (no logos)
-NEWS_CO = {"OpenAI": ("OA", "#5ef2d6"), "Kakao": ("Ka", "#ffe14d"), "Anthropic": ("An", "#ffb38a"), "Google": ("G", "#7cb2ff"), "xAI": ("xA", "#e6ebff"),
+NEWS_CO = {"US Congress": ("UC", "#3c5aa6"), "StepFun": ("SF", "#7a6cff"), "OpenAI": ("OA", "#5ef2d6"), "Kakao": ("Ka", "#ffe14d"), "Anthropic": ("An", "#ffb38a"), "Google": ("G", "#7cb2ff"), "xAI": ("xA", "#e6ebff"),
            "Meta": ("M", "#8f9bff"), "Mistral": ("Mi", "#ffcf6e"), "DeepSeek": ("DS", "#5aa8ff"), "Groq": ("Gq", "#ff8fa3"), "Recursive": ("Rc", "#b9f27c"), "Ricursive": ("Ri", "#c6f58a"), "Canva": ("Cv", "#c9a2ff"),
            "Moonshot": ("Ki", "#9ad7ff"), "Cursor": ("Cu", "#d8dde8"), "NVIDIA": ("NV", "#9be15d"), "Block": ("Bk", "#f5e27a"), "Walmart": ("Wm", "#6fb6ff"),
            "Riverside": ("Rv", "#ff9ad5"), "Ant Group": ("AG", "#7fe0c3"), "Apple": ("Ap", "#e8e8ee"), "Robinhood": ("Rh", "#9ef08a"),
