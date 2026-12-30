@@ -1,5 +1,86 @@
 [
  {
+  "slug": "research-land-or-a-property-before-you-buy",
+  "title": "Research land or a property before you buy, and get the legal jargon explained",
+  "seo_title": "Research land before you buy: explain the legal jargon",
+  "category": "family",
+  "source_date": "2026-10-06",
+  "date_added": "2026-12-30",
+  "last_checked": "2026-12-30",
+  "origin": "site-health-2026-12-30",
+  "summary": "Before you buy land or a property, the papers can be full of words like easement, deed restriction, and title exception. Upload the documents you already have, such as a title commitment, recorded easements, deed restrictions, or a zoning letter, and ask an AI assistant to explain each term in plain words next to the original wording. Then take a short question list to the title company, the county, or your attorney. Do not treat the AI as a title search or a zoning decision.",
+  "what_the_bot_does": [
+   "Reads the property papers you upload or paste, such as a title commitment, recorded easement, deed restrictions, survey notes, or a zoning letter.",
+   "Explains unfamiliar legal terms in plain words and keeps the document's own phrase next to each explanation.",
+   "Points out items that could affect how you plan to use the land, such as access, building limits, or restrictions on mobile homes, animals, or rentals.",
+   "Separates what the documents actually say from general possibilities the AI adds.",
+   "Writes questions to ask the title company, county planning staff, or an attorney before you decide."
+  ],
+  "what_you_end_up_with": "A plain-English explanation of the legal jargon in the papers you have, plus a short list of questions to confirm before you buy.",
+  "difficulty": "Easy",
+  "tools": [
+   {
+    "id": "chatgpt",
+    "note": "Upload the title commitment, restrictions, or zoning letter and ask for a plain-language explanation"
+   },
+   {
+    "id": "claude",
+    "note": "Attach the property papers and ask it to keep the original wording next to each explanation"
+   },
+   {
+    "id": "gemini",
+    "note": "Upload the documents and ask for plain-language explanations and questions to confirm"
+   }
+  ],
+  "prompt": "I am looking at [land / a house / a property] and I want to [build a home / keep animals / park an RV / live there / something else]. I will upload or paste the papers I have, such as a title commitment, recorded easements, deed restrictions, survey notes, or a zoning letter.\n\nPlease:\n1. Explain each unfamiliar term in plain words. Put the document's own phrase next to your explanation.\n2. List anything that could affect my plans, including access, easements, deed restrictions, zoning, setbacks, flood or wetland notes, and title exceptions. Say which document each point comes from.\n3. Mark which statements come from the papers I gave you and which are general possibilities.\n4. If a document is missing, or a point is unclear, say so. Do not guess the zoning, the boundaries, or whether I have a legal right to use a road.\n5. Do not use your memory for current zoning, HOA rules, or local ordinances. Those can change. Tell me to confirm them with the county or the association.\n6. Write the [6] most useful questions to ask the title company, county planning staff, or an attorney before [my deadline], most important first.\n7. Do not tell me the property is safe to buy, and do not tell me to walk away. Help me understand the papers so I can decide with the people who can confirm them.\n\nKeep it calm and short.",
+  "setup": [
+   "Gather the papers you already have: the title commitment or preliminary title report, any recorded easements or deed restrictions the title company can send, survey notes, and any zoning letter.",
+   "Remove names, account numbers, and the street address if you do not want to share them. A legal description is enough for this explanation.",
+   "Upload the papers, paste the prompt, and fill in the brackets with what you want to do with the property.",
+   "Read each explanation next to the original wording. If the AI sounds more certain than the document, treat that as a question.",
+   "Take the question list to the title company, county planning staff, or an attorney, and ask for important zoning answers in writing."
+  ],
+  "watch_out": [
+   "Vacant land does not show zoning, easements, or access. A road on the ground is not the same as a legal right to use it, and a deed can restrict a use even when zoning allows it.",
+   "Ask the title company for the recorded document behind an easement or exception. The short line in a title commitment may not show where the easement runs or what it allows.",
+   "Confirm zoning with county planning staff and get the answer in writing. Do not rely on an AI's memory for current rules.",
+   "AI cannot do a title search, insure title, or replace a survey. Use it to understand the papers, then confirm with the title company or an attorney.",
+   "Share only what you need. Remove personal details if you can."
+  ],
+  "sources": [
+   {
+    "label": "Randal Jenkins Team (Oct 6, 2026), 'Before You Buy Vacant Land: A Due Diligence Checklist': vacant land does not show zoning, easements, wetlands, or access; a deed can restrict a use even if zoning allows it; physical access is not the same as legal access; verify zoning with county planning staff and get it in writing",
+    "url": "https://randaljenkinsteam.com/2026/10/06/before-you-buy-vacant-land-a-due-diligence-checklist/",
+    "kind": "article",
+    "posted_at": "2026-10-06"
+   },
+   {
+    "label": "Liberty Title & Escrow (Dec 3, 2026), 'What Is a Title Commitment? What Homebuyers Should Look for Before Closing': Schedule B exceptions can include recorded easements or subdivision restrictions; ask for the recorded easement to see where it runs and what rights it grants, because it can affect a fence, shed, patio, or addition",
+    "url": "https://libtitle.com/what-is-a-title-commitment-what-homebuyers-should-look-for-before-closing/",
+    "kind": "article",
+    "posted_at": "2026-12-03"
+   },
+   {
+    "label": "Neuhaus Realty Group (May 13, 2026), Ed Neuhaus, 'How to Use AI to Buy a House': AI is useful for explaining contract clauses and translating real estate jargon in plain English, but it should not be trusted for current HOA rules, ordinances, or other answers that depend on today's data",
+    "url": "https://neuhausre.com/how-to-buy-a-house-with-ai/",
+    "kind": "article",
+    "posted_at": "2026-05-13"
+   }
+  ],
+  "popularity": null,
+  "tags": [
+   "land",
+   "property",
+   "buying a home",
+   "title commitment",
+   "easement",
+   "zoning",
+   "deed restrictions",
+   "legal jargon",
+   "family"
+  ]
+ },
+ {
   "slug": "have-your-bot-catalog-a-collection-and-track-new-releases",
   "title": "Have your bot catalog a collection and follow new releases",
   "category": "family",
