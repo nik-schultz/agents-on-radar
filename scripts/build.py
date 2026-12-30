@@ -843,6 +843,10 @@ for x in ucs:
         phone_note += f'<p class="small">Self-hosting? <a href="{u(EM_GUIDE)}">Give Hermes Agent its own email inbox</a>: a dedicated account, an allowlist of one and the sender check that stops forged mail.</p>'
     if x["slug"] in HERMES_SLACK_UCS:  # 2026-12-16 weekly SEO: Hermes Slack guide
         phone_note += f'<p class="small">Want this in Slack? <a href="{u(SL_GUIDE)}">Hermes Agent Slack setup</a>: build the app from the Hermes manifest and allow only yourself.</p>'
+    if x["slug"] == "have-your-bot-check-in-weekly-on-your-new-year-goals":
+        phone_note += f'<p class="small">More: <a href="{u(MUSE_GUIDE)}#goals">how to use Meta Muse</a> · <a href="{u("/bot-checkup/")}">check what your assistant can access</a> · <a href="{u(INSTR_GUIDE)}">how to write instructions for an AI agent</a>.</p>'
+    if x["slug"] == "check-an-ai-agent-skill-before-you-install-it":
+        phone_note += f'<p class="small">More: <a href="{u("/bot-checkup/")}">check your assistant permissions with Bot Checkup</a> · <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a></p>'
     _mod = x.get("last_checked") or x["date_added"]  # same value as the HowTo dateModified below
     relx = REL_X.get(x["slug"], [])
     relx_html = ('<section class="related-x"><h2>Related</h2><ul class="ex-list">' + "".join(
@@ -2728,6 +2732,12 @@ SRC.update({
  "muse_ca": ("Meta (Nov 18, 2026): Meta welcomes Loblaw as first Canadian retail partner to Muse", "https://about.fb.com/news/2026/11/meta-welcomes-loblaw-as-first-canadian-retail-partner-to-muse/"),
  "muse_eu": ("Meta (Dec 7, 2026): Meet Muse, your personal AI agent, now in the EU", "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"),
  "muse_in": ("Meta (Dec 15, 2026): Muse is now available in India", "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"),
+ "muse_network": ("Meta (Dec 21, 2026): Muse Network: Connect Your Muses and Get More Done Together", "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"),
+ "muse_data": ("Meta Help Center: How to manage your Muse data", "https://www.meta.com/help/superintelligence/2225571704857152/"),
+ "oc_slack_setup": ("OpenClaw docs: Slack setup", "https://docs.openclaw.ai/channels/slack/setup"),
+ "oc_slack_access": ("OpenClaw docs: Slack access control", "https://docs.openclaw.ai/channels/slack/access-control"),
+ "oc_imap": ("OpenClaw docs: IMAP email trigger", "https://docs.openclaw.ai/automation/imap"),
+ "oc_gmail": ("OpenClaw docs: Gmail Pub/Sub triggers", "https://docs.openclaw.ai/automation/cron-jobs/gmail"),
  "muse_win": ("Microsoft Store: Muse from Meta (Windows app, listed by Meta)", "https://apps.microsoft.com/detail/9ppfk9b2fp5m"),
  "muse_il": ("Ctech (Dec 17, 2026): Meta launches its AI agent Muse in Israel", "https://www.calcalistech.com/ctechnews/article/rjcfqzwb7g"),
  "muse_il2": ("Israel Hayom (Dec 17, 2026): Meta launches its AI agent in Israel, including on WhatsApp", "https://www.israelhayom.com/2026/12/17/meta-launches-its-ai-agent-in-israel-including-on-whatsapp/"),
@@ -2768,6 +2778,8 @@ MU_FAQ = [
   "Yes, with your approval every time. Meta recommends paying with Link by Stripe, which issues a one-time card number for each purchase so your real card stays private. Muse can also log in to a shop with credentials saved in its Secure Credential Store and pay with your saved card. Check the total and the shop's terms before you approve; you're responsible for the purchase.", None),
  ("Does Muse keep working after I close the app?",
   "Yes, for longer tasks. Meta says Muse keeps working after you close the app and comes back when something changes or when it needs your approval, for example before it sends an email or makes a purchase. Each Muse has its own virtual computer in the cloud.", None),
+ ("Can Muse affect the ads I see on Facebook and Instagram?",
+  "Yes, if the Interests Connector is on. Muse then shares a summary of your interests and shopping preferences with your other Meta apps. Meta says this won't be used to personalize ads before March 31, 2027. To stop sharing the summary, go to Settings, then Connectors, select the Interests Connector and choose Disconnect.", None),
  ("How do I stop Muse or delete what it knows?",
   "Ask it to stop or undo in chat (some actions, like a sent email, can't be undone). Disconnect any app in Settings, then Connectors; what it learned may stay in its memory, so also ask it to forget. Resetting Muse permanently deletes all its information, chats, files and active tasks.", None),
 ]
@@ -2799,6 +2811,11 @@ mu_body = f"""<article class="wrap narrow explainer">{mub}
 <li><b>“Always allow” is sticky.</b> It lets Muse take that kind of action for that Connector from now on without asking. Save it for read-only jobs you've watched work.</li></ul></section>
 <section class="reveal" id="payments"><h2>Letting Muse pay for things</h2>
 <p>Muse always asks for your approval before it completes a purchase. Meta recommends <b>Link by Stripe</b>, which makes a one-time card number for each purchase so your real card number stays private; Muse can also log in to a shop with saved credentials and use your saved card. Check the total and the shop's terms first: you're responsible for what Muse buys, and it varies by country, shop and checkout ({C('muse_pay', 'Meta Help Center')}). Related: {_ua('pay-with-a-single-use-virtual-card')} and {_ua('let-your-ai-shop-for-you-with-shop-pay')}.</p></section>
+<section class="reveal" id="december-updates"><h2>December 2026 changes: Muse Network, goals and ads</h2><ul class="big-list">
+<li id="muse-network"><b>Muse Network (announced Dec 21, 2026).</b> Your Muse can work with the Muse of someone you trust to coordinate plans, like a family pickup or a dinner. Open the <b>Network</b> tab in the Muse app's side menu, or ask your Muse to help send an invite. By default, your Muse checks with you before sharing details beyond what you've allowed for that connection. You can read the full conversation on the connection page. Shared spaces can be private or public, so check which one you're sharing ({C('muse_network','Meta')}). Try it with {_ua('let-your-muse-sort-out-plans-with-your-partner-or-friends-muse')}.</li>
+<li id="goals"><b>Goals.</b> Muse tracks your personal goals and sends check-ins. Find them in the <b>Goals</b> tab, where you can also delete a goal from its three-dot menu ({C('muse_data','Meta Help Center')}). For the new year: {_ua('have-your-bot-check-in-weekly-on-your-new-year-goals')}.</li>
+<li id="interests"><b>Interests Connector.</b> When it's connected, Muse shares a summary of your interests and shopping preferences with your other Meta apps to personalize content and ads. Meta says it's connected automatically if you signed up on or after Dec 22, 2026; earlier users can turn it on themselves. Even when it's on, Meta says the summary won't be used to personalize ads before March 31, 2027. To stop sharing it: <b>Settings → Connectors → Interests Connector → Disconnect</b> ({C('muse_data','Meta Help Center')}).</li>
+<li><b>Model training is a separate setting.</b> With a secure virtual machine, Muse uses your interactions to improve Meta's AI models by default. Turn it off in <b>Settings → Data controls → Help improve our AI models</b> ({C('muse_data','Meta Help Center')}). More checks: <a href="{u('/bot-checkup/')}">Bot Checkup</a>.</li></ul></section>
 <section class="reveal" id="first-jobs"><h2>Good first jobs for Muse</h2><ul class="big-list">
 <li><b>Chores:</b> {_ua('hand-your-most-hated-chores-to-a-personal-agent')}.</li>
 <li><b>Family:</b> {_ua('sunday-family-calendar-check')}, {_ua('school-email-digest')} or {_ua('medication-reminders-for-a-parent')} (reminders are built in).</li>
@@ -2818,7 +2835,7 @@ mu_body = f"""<article class="wrap narrow explainer">{mub}
 <p>Of the big personal agents, Muse and Tasks in Gemini can be used free: Gemini in six countries (<a href="{u(GT_GUIDE)}">how to use Tasks in Gemini</a>). ChatGPT dots (<a href="{u(DOTS_GUIDE)}">how to use them</a>), Grok Bot and Claude Cowork need a paid plan. Side by side: <a href="{u(PA_GUIDE)}">ChatGPT dots vs Grok Bot vs Meta Muse</a>.</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(MU_FAQ)}</section>
 <section class="glass explain-card"><h2>Next step</h2><p>Before you connect email or a card, run the free <a href="{u('/bot-checkup/')}">Bot Checkup</a> for the Muse settings worth changing. Then write your first job's rules in the free <a href="{u('/bot-instructions/')}">bot instruction builder</a> (no sign-up, nothing stored) and paste them into Muse. Or follow a <a href="{u('/blueprints/')}">blueprint</a> step by step.</p></section>
-<section class="reveal"><h2>Sources</h2>{_src_list(['muse_help','muse_perm','muse_conn','muse_pay','muse_subs','muse_tokens','muse_hc','muse_us','muse_sg','muse_au','muse_ca','muse_uk','muse_eu','muse_in','muse_il','muse_il2','muse_win'])}</section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['muse_help','muse_perm','muse_conn','muse_pay','muse_subs','muse_tokens','muse_hc','muse_us','muse_sg','muse_au','muse_ca','muse_uk','muse_eu','muse_in','muse_il','muse_il2','muse_win','muse_network','muse_data'])}</section>
 </article>"""
 page(MUSE_GUIDE, "How to use Meta Muse: free plan, first job, safe settings", _mu_desc, mu_body,
      [muld, _art_ld(MUSE_GUIDE, "How to use Meta Muse: your first job, step by step", _mu_desc, published="2026-11-24"), _faq_ld(MU_FAQ),
@@ -3817,11 +3834,27 @@ ocsetup_body = f"""<article class="wrap narrow explainer">{ocsb}
 <p>The docs call Telegram the fastest channel to set up: it only needs a bot token from @BotFather. The default DM policy is <b>pairing</b>: a stranger who messages your bot gets a code and nothing happens until you approve it ({C('oc_tg', 'OpenClaw Telegram docs')}).</p>
 {copybox("openclaw pairing list telegram\nopenclaw pairing approve telegram <CODE>", "Approve your own pairing code", "oc-pair")}
 <p class="small">Codes are 8 characters and expire after an hour. Approve only yourself. You can also approve in the dashboard under Settings, then Channels, then DM access requests ({C('oc_pair', 'Pairing docs')}). Running Hermes Agent instead? <a href="{u(TG_GUIDE)}">Hermes Agent Telegram setup</a> · <a href="{u(DC_GUIDE)}">Discord</a> · <a href="{u(WA_GUIDE)}">WhatsApp</a>.</p></section>
+<section class="reveal" id="slack"><h2>Connect OpenClaw to Slack</h2>
+<p>Socket Mode is OpenClaw's default way to connect to Slack. Get OpenClaw working in the dashboard first, then:</p>
+<ol class="rules">
+<li><b>Install the Slack plugin.</b> Run <code>openclaw plugins install @openclaw/slack</code>.</li>
+<li><b>Create a Slack app.</b> At api.slack.com/apps, choose Create New App, then From a manifest, and pick your workspace. Copy the Socket Mode manifest from {C('oc_slack_setup','OpenClaw Slack setup docs')}. The Minimal manifest grants fewer permissions and is enough for direct messages, channel history, mentions and slash commands.</li>
+<li><b>Get the two tokens.</b> Under Basic Information → App-Level Tokens, generate an app-level token with <code>connections:write</code>. Then install the app to your workspace and copy the Bot User OAuth Token. Add both to the <code>channels.slack</code> configuration as the official docs show. Keep tokens private.</li>
+<li><b>Start the Gateway and pair yourself.</b> Run <code>openclaw gateway</code> (or restart the service), then send your bot a direct message. Slack direct messages default to pairing. Approve only your own code:</li></ol>
+{copybox("openclaw pairing approve slack <CODE>", "Approve your own Slack pairing code", "oc-slack-pair")}
+<p>Start in direct messages. If you add a channel, invite the app to that channel and keep <code>requireMention</code> on so the bot answers when it's mentioned ({C('oc_slack_access','OpenClaw Slack access control')}). Running Hermes Agent instead? See <a href="{u(SL_GUIDE)}">Hermes Agent Slack setup</a>.</p></section>
+<section class="reveal" id="email"><h2>Connect OpenClaw to email</h2>
+<p>OpenClaw can start an agent when new email arrives. This is an advanced step: both documented options need a separate reader agent and a working sandbox.</p>
+<div class="table-wrap glass"><table class="rank-table"><thead><tr><th scope="col">Option</th><th scope="col">What it needs</th><th scope="col">Good to know</th></tr></thead><tbody>
+<tr><td><b>IMAP email trigger</b></td><td class="small">An existing mailbox that supports IMAP, a signed-in model for the reader agent, and a sandbox ({C('oc_imap','OpenClaw IMAP docs')})</td><td class="small">It doesn't send email or change message flags, and it needs no public webhook. It ignores mail that was already there when monitoring began. Only senders on your <code>allowedSenders</code> list reach the agent; an empty list disables that account.</td></tr>
+<tr><td><b>Gmail Pub/Sub</b></td><td class="small">Google Cloud tools, <code>gog</code> authorized for the Gmail account, OpenClaw hooks, a reachable HTTPS endpoint and a sandbox ({C('oc_gmail','OpenClaw Gmail docs')})</td><td class="small">The docs recommend a restricted reader agent. Their example sets <code>deliver: false</code>, which logs completion without announcing a summary.</td></tr>
+</tbody></table></div>
+<p>For most people, the IMAP trigger is the simpler starting point. Use a separate mailbox, allow only the senders you need, and send yourself a new test email from an allowed address. Emails can hide instructions meant for the agent, so don't hand incoming mail to an agent with broad access: <a href="{u(SAFE_GUIDE)}">is it safe to give an AI agent your email?</a></p></section>
 <section class="reveal warn glass" id="safety"><h2>Before you let it act: 6 rules</h2><ol class="rules">
 <li><b>Use a spare machine and separate accounts.</b> Not your main email or bank logins ({C('ms_oc', 'Microsoft')}).</li>
 <li><b>Keep the Gateway private.</b> Don't expose it to the internet; if you must reach it remotely, read OpenClaw's exposure runbook first ({C('oc_sec', 'OpenClaw security')}).</li>
 <li><b>Keep pairing on.</b> Never set the DM policy to open; approve only people you know.</li>
-<li><b>Treat skills as code.</b> Install only skills from authors you trust and read them first: <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a></li>
+<li><b>Treat skills as code.</b> Install only skills from authors you trust and read them first: {_ua('check-an-ai-agent-skill-before-you-install-it')}; <a href="{u(OCSAFE_GUIDE)}">is OpenClaw safe?</a></li>
 <li><b>Treat what it reads as untrusted.</b> Emails and web pages can hide instructions for the agent ({C('oc_pi', 'OpenClaw prompt injection')}): {_ua('keep-hidden-instructions-in-email-from-steering-your-bot')}.</li>
 <li><b>Start read-only, and back it up.</b> A morning summary before anything that sends, buys or deletes; then {_ua('back-up-your-ai-agent-and-move-it-to-a-new-computer')} and {_ua('keep-an-ai-agent-from-deleting-your-files')}.</li></ol></section>
 <section class="reveal" id="fix"><h2>If setup fails</h2>
@@ -3834,7 +3867,7 @@ ocsetup_body = f"""<article class="wrap narrow explainer">{ocsb}
 <section class="reveal" id="next"><h2>What to hand it first</h2><p>Any of our {len(bps)} <a href="{u('/blueprints/')}">blueprints</a> works as instructions for OpenClaw. Good first ones: {_ba('morning-inbox-briefing')} and {_ba('web-page-watcher')}. Still choosing? <a href="{u(CLAW_GUIDE)}">OpenClaw vs Hermes Agent</a> (Hermes has a desktop app: <a href="{u(HMI_GUIDE)}">how to install Hermes Agent</a>) or <a href="{u(ALT_GUIDE)}">OpenClaw alternatives for beginners</a>. Rather not run a computer at all? <a href="{u(PA_GUIDE)}">Hosted personal agents compared</a>.</p></section>
 <section class="block narrow" id="faq"><h2>Questions</h2>{_faq_html(OCS_FAQ)}</section>
 <section class="glass explain-card"><h2>Next step</h2><p>Write your first job's rules in the free <a href="{u('/bot-instructions/')}">bot instructions builder</a> (no sign-up, nothing stored) or with the <a href="{u(INSTR_GUIDE)}">6-part AI agent instructions template</a>, then paste them into the dashboard chat.</p></section>
-<section class="reveal"><h2>Sources</h2>{_src_list(['oc_start','oc_install','oc_sec','oc_pair','oc_tg','oc_what','oc_pi','oc_uninst','ms_oc'])}</section>
+<section class="reveal"><h2>Sources</h2>{_src_list(['oc_start','oc_install','oc_sec','oc_pair','oc_tg','oc_slack_setup','oc_slack_access','oc_imap','oc_gmail','oc_what','oc_pi','oc_uninst','ms_oc'])}</section>
 </article>"""
 page(OCSETUP_GUIDE, "How to set up OpenClaw safely (Mac, Windows, Linux)", _ocs2_desc, ocsetup_body,
      [ocsld, _art_ld(OCSETUP_GUIDE, "How to set up OpenClaw safely (Mac, Windows, Linux)", _ocs2_desc, published="2026-12-02"), _faq_ld(OCS_FAQ),
@@ -4251,6 +4284,7 @@ news_body = f"""<div class="nb nb--top" aria-label="Top story and trending">
 <section class="nb-side" aria-labelledby="ns-hot"><h2 class="nb-label" id="ns-hot">🔥 Trending <span class="nb-why">most engagement on X, weighted toward newer posts</span></h2>{"".join(news_tile(n, "l", art_on=True, i=k + 1) for k, n in enumerate(NEWS_TREND))}</section></div>
 {f'<section class="nb-sec" aria-labelledby="ns-week"><h2 class="nb-label" id="ns-week">This week <span class="nb-why">{len(_week)} more stories</span></h2><div class="nt-grid">{_grid(_week, 4)}</div></section>' if _week else ''}
 <details class="nb-sec nb-earlier" id="ns-earlier"><summary class="nb-label">Earlier <span class="nb-why">{len(_earlier)} more from the last 2 weeks · tap to open</span></summary><div class="nt-grid">{_grid(_earlier, 4 + len(_week))}</div></details>
+<section class="nb-sec" id="put-it-to-work"><h2 class="nb-label">Put it to work</h2><p>Planning the new year? <a href="{u("/use-cases/have-your-bot-look-back-at-your-year-before-you-plan-the-next-one/")}">Have your bot look back at 2026</a>, then <a href="{u("/use-cases/have-your-bot-check-in-weekly-on-your-new-year-goals/")}">set up weekly check-ins on your goals</a>. Using Muse? See <a href="{u(MUSE_GUIDE)}#december-updates">what changed in Meta Muse in December</a>. Review your permissions with the free <a href="{u("/bot-checkup/")}">Bot Checkup</a>, and <a href="{u("/use-cases/check-an-ai-agent-skill-before-you-install-it/")}">check any new agent skill before installing it</a>.</p></section>
 <p class="small nb-arch"><a href="{u('/news/archive/')}">Older AI news: {len(NEWS_OLD)} stories before {nice_date((TODAY - datetime.timedelta(days=NEWS_ARCH_DAYS)).isoformat())} in the archive →</a></p>"""
 cat_counts = " · ".join(f"{NEWS_CAT_ICON.get(c,'')} {e(c)}: {sum(1 for n in NEWS if n['category']==c)}" for c in NEWS_CATS if any(n['category']==c for n in NEWS))
 bc, bld = crumbs([("Home", "/"), ("Latest in AI", None)])
@@ -4611,6 +4645,17 @@ F += ["## How to switch OpenClaw or Hermes to a cheaper model", f"URL: {absu(u(C
 F += ["## What is an AI agent? (in simple terms)", f"URL: {absu(u('/what-can-bots-do/'))}"] + [f"- {q} {a}" for q, a in EXPLAIN_FAQ] + [""]
 F += ["## AI agent cost calculator", f"URL: {absu(u(LESS))}#calculator", "Monthly cost = runs per month x (input tokens x input price + output tokens x output price) / 1,000,000. Months use 30 days, 22 weekdays or 4 weeks. Batch halves the price at " + ", ".join(BATCH_PROVS) + ". Not included: caching, tool fees, voice, taxes, free tiers. Worked examples (cheapest vs priciest fitting model):"] + [f"- {c['title']}: {c['n']} run(s) per {c['unit']}, about {c['in']:,} tokens in and {c['out']:,} out per run; " + (lambda r: f"{r[0][1]['p']} {r[0][1]['m']} {money(r[0][0])}/month vs {r[-1][1]['p']} {r[-1][1]['m']} {money(r[-1][0])}/month")(calc_rows(c['n']*dict((k, m) for k, _, m in CALC_UNITS)[c['unit']], c['in'], c['out'], 'small', False)) for c in CALC_PRESETS] + [""]
 F += ["## AI price table", f"URL: {absu(u(PRICING))}", f"Checked: {PR['checked_on']}. USD per 1M tokens, standard tier. Official sources only.", "Cheapest AI API by job: " + CHEAP_TXT] + [f"Q: {q} A: {a}" for q, a, _ in PRICING_FAQ] + [f"- {r['provider']} {r['model']}: input {r['input']}, output {r['output']}" + (f", cached input {r['cached_input']}" if r['cached_input'] is not None else "") + (f". {r['note']}" if r['note'] else "") + f" Source: {r['source_url']}" for r in PR["api"]] + ["Plans:"] + [f"- {r['provider']} {r['plan']}: {r['price']} {r['period']}".rstrip() + f" Source: {r['source_url']}" for r in PR["consumer"]] + [""]
+F += ["### Meta Muse: December 2026 changes", f"URL: {absu(u(MUSE_GUIDE))}#december-updates",
+ "- Muse Network (announced Dec 21, 2026): connect your Muse with the Muse of someone you trust from the Network tab in the Muse app's side menu, or ask Muse to send an invite. By default Muse checks with you before sharing details beyond what you allowed for that connection. You can read the full conversation on the connection page. Shared spaces can be private or public.",
+ "- Goals: Muse tracks personal goals and sends check-ins. Goals are in the Goals tab, where you can delete them.",
+ "- Interests Connector: when connected, Muse shares a summary of interests and shopping preferences with other Meta apps to personalize content and ads. It is connected automatically for people who signed up on or after Dec 22, 2026. Meta says the summary won't personalize ads before March 31, 2027. Disconnect in Settings → Connectors → Interests Connector → Disconnect.",
+ "- Model training (secure virtual machine): turn off in Settings → Data controls → Help improve our AI models.",
+ f"- Source: {SRC['muse_network'][1]}", f"- Source: {SRC['muse_data'][1]}", "",
+ "### OpenClaw: Slack and email", f"URL: {absu(u(OCSETUP_GUIDE))}#slack",
+ "- Slack: install the plugin with openclaw plugins install @openclaw/slack. Create a Slack app from the Socket Mode manifest in the official docs; the Minimal manifest covers DMs, channel history, mentions and slash commands. Create an app-level token with connections:write, install the app to the workspace, copy the Bot User OAuth Token, configure channels.slack and start the Gateway.",
+ "- Slack DMs default to pairing. Approve your own code with openclaw pairing approve slack <CODE>. For channels, invite the app and keep requireMention on.",
+ f"- Email ({absu(u(OCSETUP_GUIDE))}#email): the IMAP trigger and Gmail Pub/Sub both need a separate reader agent and a sandbox. The IMAP trigger doesn't send email or change message flags, needs no public webhook, ignores existing mail and only passes mail from allowedSenders.",
+ f"- Sources: {SRC['oc_slack_setup'][1]} ; {SRC['oc_slack_access'][1]} ; {SRC['oc_imap'][1]} ; {SRC['oc_gmail'][1]}", ""]
 open(os.path.join(OUT, "llms-full.txt"), "w").write("\n".join(F))
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 if cfg.get("cname"): open(os.path.join(OUT, "CNAME"), "w").write(cfg["cname"].strip() + "\n")

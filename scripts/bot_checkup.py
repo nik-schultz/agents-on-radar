@@ -314,6 +314,9 @@ def render_page_inner(u, d, news, nice_date, watch_cfg, nl_action, nl_email_fiel
 <div class="hero-ctas"><button type="button" class="btn" id="ck-copy">Copy the rules</button><button type="button" class="btn btn-ghost" id="ck-dl">Download .txt</button><span class="small" id="ck-copied" role="status" aria-live="polite"></span></div>
 <p class="small muted">Rules are instructions the assistant tries to follow. They don't replace the settings above, and assistants can still make mistakes. Need rules for one job in a plain chat app? Use the free <a href="{u('/bot-instructions/')}">instruction writer</a>.</p></div></section>
 
+<section class="wrap block" id="year-end-review"><h2>A start-of-year check for your assistants</h2>
+<p>Starting 2027 with new routines? Before you add another one, stop any scheduled tasks you no longer read and disconnect apps you no longer use. New to Meta Muse? See <a href="{u("/how-to-use-meta-muse/")}">how to use Meta Muse</a>. If you want help keeping a goal, <a href="{u("/use-cases/have-your-bot-check-in-weekly-on-your-new-year-goals/")}">set up a weekly goal check-in</a>. And before adding anything someone else made to your agent, <a href="{u("/use-cases/check-an-ai-agent-skill-before-you-install-it/")}">check the skill before you install it</a>.</p></section>
+
 <section class="wrap block" id="watch" aria-labelledby="ck-watch-h"><h2 id="ck-watch-h">Want an email when this changes? <span class="ck-soon">Coming soon · no charge today</span></h2>
 <p class="muted">Checkup Watch would save your setup and email you when a vendor change affects it. It isn't built yet — join the interest list and we'll email you if it opens. Full detail on <a href="{u('/services/')}">Services</a>.</p>
 {_compare(u, "watch")}

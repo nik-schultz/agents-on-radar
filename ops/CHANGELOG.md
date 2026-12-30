@@ -1,3 +1,13 @@
+## 2026-12-30 — Weekly SEO run
+- Research: Google autocomplete showed "are claude skills safe", "how to know if a claude skill is safe", "ai accountability partner", "ai habit tracker", "meta muse goals", "chatgpt new year resolution" and "openclaw slack integration"; Reddit and web results confirmed beginner interest. Skipped today's noon subscription/free-trial cancellation topic and tomorrow's shared family calendar topic.
+- Shipped 2 new use cases (199 -> 201): `/use-cases/have-your-bot-check-in-weekly-on-your-new-year-goals/` and `/use-cases/check-an-ai-agent-skill-before-you-install-it/`. Added hand-picked links from 6 existing use cases and links out to related pages and guides.
+- Improved `/how-to-set-up-openclaw/` from the open backlog: added Slack (#slack) and email (#email) sections from official OpenClaw docs.
+- Refreshed `/how-to-use-meta-muse/` with Muse Network, Goals, the Interests Connector and model training controls, plus an FAQ. Fixed `/bot-checkup/`'s Muse Interests Connector path, previously "Settings → Interests", to Meta's documented "Settings → Connectors → Interests Connector → Disconnect", and added a start-of-year check section. Added a "Put it to work" section at the end of `/news/`; the news feed itself was already updated by this morning's news routine.
+- The build regenerated llms.txt, llms-full.txt, sitemap.xml, search index and JSON-LD. New use cases have BreadcrumbList, HowTo and FAQPage markup.
+- Outreach drafts AE–AG: `ops/drafts/outreach-2026-12-30-AE-AG.md`, drafts only; nothing sent.
+- Checks: validate.py (201 use cases, 12 blueprints, 0 errors), build.py (305 indexed pages + 404), check_links.py (30,352 links, 0 broken internal), test_today.py (33 OK), test_bot_checkup.py (16 OK).
+- Deploy: pre-check at 10:26 AM CT found no deploy or build running; origin/main matched publish (53e2d8a12), and the last Pages run 52759631729 had succeeded.
+
 ## 2026-12-30 Site health check (~7:18 AM CT)
 - Live: home, `/today/`, `/today/archive/`, `/robots.txt`, `/sitemap.xml`, `/use-cases/`, and `/news/` return 200; all 302 sitemap URLs returned 200 before the edit. `scripts/check_today.py` OK at 7:19 AM CT (Wednesday, Dec 30 on `/today/` and the home Today box; `/today/archive/` 200). The AM news deploy had already landed, and its deploy line was already staged in this log.
 - Internal links: 30,042 scanned before the edit, 0 broken internal; internal `#fragment` links: 1,680 checked, 0 missing. After the edit: 30,124 scanned, 0 broken internal.
@@ -9,6 +19,7 @@
 - Bugs found: none that needed a source fix.
 - Improvement: added `/use-cases/research-land-or-a-property-before-you-buy/` from the open BACKLOG item "Research land or a property before buying and summarize the legal jargon". The page tells visitors to upload the papers they already have, such as a title commitment, recorded easements, deed restrictions, or a zoning letter, and get each legal term explained in plain words next to the original wording, plus questions for the title company, county planning staff, or an attorney. The prompt says not to guess zoning or legal access, not to rely on the AI's memory for current rules, and not to decide whether the property is safe to buy. Sources: Randal Jenkins Team, Oct 6, 2026; Liberty Title & Escrow, Dec 3, 2026; Neuhaus Realty Group, May 13, 2026. Marked the backlog item done. Nothing added above the main content; home page stays a short overview, with the new job only in the existing Newest jobs list. Use cases 198 -> 199.
 - Validation: `validate.py` (199 use cases, 12 blueprints, 0 errors), `build.py` (303 indexed pages + 404), `check_links.py` (30,124 links, 0 broken internal), `test_today.py` (33 OK).
+- Deploy: `main` commit `6bcab5c7`, `publish` commit `53e2d8a1`; GitHub Actions Pages run `52759631729` succeeded. Post-deploy live check at 7:28 AM CT: the new land-and-property page returns 200 and its copy button works at 1366, 390 and 320 px; all 303 sitemap URLs return 200; `scripts/check_today.py` is OK (Wednesday, Dec 30; `/today/archive/` 200).
 
 ## 2026-12-29 — Midday trending watch
 - Added 2 use cases (198 total): `have-your-bot-track-holiday-returns-and-remind-you-before-deadlines` (Easy, shopping — tomorrow's Job of the Day) and `have-your-bot-catalog-a-collection-and-track-new-releases` (Medium, family). Both have non-X primary sources.

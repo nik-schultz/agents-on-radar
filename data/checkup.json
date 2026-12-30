@@ -128,6 +128,10 @@
       "label": "Gemini Apps Help: Use & manage Connected Apps in Gemini",
       "url": "https://support.google.com/gemini/answer/13695044"
     },
+    "muse_data": {
+      "label": "Meta Help Center: How to manage your Muse data",
+      "url": "https://www.meta.com/help/superintelligence/2225571704857152/"
+    },
     "muse_interests": {
       "label": "Meta Muse blog: Introducing the Muse Interests Connector",
       "url": "https://muse.ai/blog/muse-interests-connector"
@@ -365,9 +369,13 @@
             "any"
           ],
           "title": "Review or turn off the Interests connector (ad sharing)",
-          "why": "On by default for new Muse users with other Meta profiles. Muse builds a summary of your interests and shopping preferences from your chats and shares that summary (not full chats) with Facebook and Instagram; Meta says it will start using it to personalize ads no earlier than March 31. You can edit, remove items, or disconnect it any time.",
-          "path": "Settings → Interests",
-          "source": "muse_interests"
+          "why": "If you signed up for Muse on or after Dec 22, 2026, Meta connects this automatically; earlier users can turn it on themselves. Muse shares a summary of your interests and shopping preferences, which you can view and ask Muse to change, with your other Meta apps. Meta says it won't use the summary to personalize ads before March 31, 2027.",
+          "path": "Settings → Connectors → Interests Connector → Disconnect",
+          "source": "muse_data",
+          "also": [
+            "muse_interests"
+          ],
+          "note": "These steps were checked on Meta's Help Center on Dec 30, 2026."
         },
         {
           "id": "muse-web",

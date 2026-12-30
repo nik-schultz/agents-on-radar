@@ -1082,7 +1082,7 @@ Bugs/complaints: none found on the site or in feedback scans.
 - [x] Skydive Windows (Dec 15 item): /how-to-use-chatgpt-skydive/ updated for Windows (Dec 18) and the Plus/Business Standard holiday trial until Jan 2, 2027. Still open: update again after Jan 2 when the trial ends, and when Pro reaches the EEA, UK and Switzerland.
 - [x] Hermes gateway troubleshooting (open since Dec 9): new /hermes-agent-gateway-troubleshooting/.
 - [x] Hermes + Gmail/Outlook via MCP or connectors: DONE 2026-12-29, new /hermes-agent-gmail-setup/.
-- [ ] OpenClaw Slack / email sections on /how-to-set-up-openclaw/ (docs.openclaw.ai only): still open.
+- [x] OpenClaw Slack / email sections on /how-to-set-up-openclaw/ (docs.openclaw.ai only): still open. DONE 2026-12-30: added #slack and #email to /how-to-set-up-openclaw/.
 - [ ] Comparison page: add Skydive and the Gemini agent to /chatgpt-dots-vs-grok-bot-vs-meta-muse/ (autocomplete today: "gemini agent vs muse", "gemini agent vs claude duet", "grok bot vs muse").
 - [x] (DONE 2026-12-29: per-app sections added) "how to build an AI agent in chatgpt / with claude / in copilot / with gemini" and "how to make an ai agent for free" appear in autocomplete; /how-to-build-an-ai-agent-without-coding/ is not in the WebSearch top 5. Consider per-app sections (ChatGPT, Claude, Gemini, Copilot) from official docs.
 - [ ] Page weight still open: /use-cases/ 385 KB, /news/archive/2026-11/ 358 KB, /news/ 242 KB.
@@ -1101,7 +1101,7 @@ Bugs/complaints: none found on the site or in feedback scans.
 - Site feedback/bugs: none found. X url:botsdothat.com since Dec 14: only @botsdothat's own posts and the @judyeusk Dec 14/15 link already logged; 'bots do that' phrase matches are unrelated replies. HN Algolia: 0 for botsdothat. Web search: own pages and a sitetoolbase domain listing only. Reddit direct fetch 403; Reddit JSON via web fetch worked for measuring thread scores.
 
 ### Midday trending run (2026-12-23)
-- [ ] **Safety check before installing third-party agent skills**: HN story (Dec 2026, 333 pts / 101 comments: JFrog report on 4,000 malicious agent skills on `skills.sh` delivering a Windows infostealer). Strong candidate for a plain-English beginner safety use case or Bot Checkup rule once corroborated with vendor guidance.
+- [x] **Safety check before installing third-party agent skills**: HN story (Dec 2026, 333 pts / 101 comments: JFrog report on 4,000 malicious agent skills on `skills.sh` delivering a Windows infostealer). Strong candidate for a plain-English beginner safety use case or Bot Checkup rule once corroborated with vendor guidance. DONE 2026-12-30: /use-cases/check-an-ai-agent-skill-before-you-install-it/.
 - [ ] **Claude Artifacts with camera & mic (launched Dec 22, 2026 on all plans)**: people are building quick voice- and camera-reactive mini-apps in chat without coding (Indie Hackers, Anthropic @ClaudeDevs). Watch for concrete everyday non-developer workflows beyond demos/games.
 - [ ] **Program structured workouts into Garmin / fitness watches via agent** (Eric Burdullis Substack, Dec 2): needs a second independent source before adding as a standalone health/fitness job.
 - [ ] **8 AI Employees running as scheduled routines inside Claude Code** (Reddit r/ClaudeAI `1yq5lol`, Dec 21, MIT open source): developer-skewed today; watch for beginner-friendly wrap-ups.
@@ -1149,16 +1149,25 @@ Bugs/complaints: none found on the site or in feedback scans.
 - [ ] Page weight: /use-cases/ fell from 419 KB to 341 KB this run; /news/archive/2026-11/ is now the largest at 352 KB (previously 358 KB). Consider further trimming of monthly news archives.
 - [ ] Cloudflare Web Analytics: suspected automated US mobile traffic continued on Dec 23-25 and Dec 28-29 (~580-593/day, mostly no referrer); keep comparing desktop-only numbers.
 - [ ] Rankings dropped: only "AI agent examples for everyday life" found botsdothat.com in the WebSearch top 5 (#2). Recheck core queries, /hermes-agent-gmail-setup/ and the no-code guide. Search Console still unavailable.
-- [ ] Open from Dec 22: OpenClaw Slack / email sections; add Skydive and the Gemini agent to the comparison page.
+- [ ] Open from Dec 22: add Skydive and the Gemini agent to the comparison page. (OpenClaw Slack / email sections done 2026-12-30.)
 
 ## Midday trending 2026-12-29
 - [x] Added `have-your-bot-track-holiday-returns-and-remind-you-before-deadlines` (Easy, shopping; Komando Dec 26, PYMNTS Dec 24, Meta Muse on X Dec 26, 68 likes / 21 replies / 21,039 views) — easiest new entry, for tomorrow's Job of the Day (Dec 30).
 - [x] Added `have-your-bot-catalog-a-collection-and-track-new-releases` (Medium, family; Assistant Benchmark Dec 28, Chad Sheppard YouTube Dec 27, 35,971 views, and his companion article).
 - [x] Extended `see-what-your-ai-remembers-about-you-and-clean-it-up`, `time-sensitive-inbox-watcher`, `team-of-agents-with-roles`, `build-a-small-app-by-describing-it`, and `turn-documents-into-a-podcast` with 5 non-X links.
-- Watch: New Year resolution coach — weekly check-ins on personal goals are timely before Jan 1 (Meta says Muse builds action plans for goals: https://ai.meta.com/muse/; Grok Bot users on X discussed 2027 goal check-ins Dec 26-28). Could be a strong seasonal entry for the first days of January; overlaps somewhat with `have-your-bot-look-back-at-your-year-before-you-plan-the-next-one`, which is a one-time review.
+- Watch: New Year resolution coach — weekly check-ins on personal goals are timely before Jan 1 (Meta says Muse builds action plans for goals: https://ai.meta.com/muse/; Grok Bot users on X discussed 2027 goal check-ins Dec 26-28). Could be a strong seasonal entry for the first days of January; overlaps somewhat with `have-your-bot-look-back-at-your-year-before-you-plan-the-next-one`, which is a one-time review. DONE 2026-12-30: /use-cases/have-your-bot-check-in-weekly-on-your-new-year-goals/.
 - Watch: Automatic flight check-in — Assistant Benchmark (Dec 28) mentioned an agent checking in for a flight, but some airlines block agents, which makes this riskier for beginners. Keep watching for official airline support.
 - Watch: Car and product recall checks — the same Dec 28 newsletter mentioned an agent calling a Ford dealership to schedule a recall appointment. Needs a second independent everyday example.
 - Watch: Local discovery — a Claude Duet guide suggests finding 52 new places near existing routes (https://timeline.place/guides/duet-credit-2027, updated Dec 23). Overlaps with `weekend-family-activities`.
 - Watch: Home camera summaries remain on the watch list from Dec 28; still needs an independent second example.
 - Skipped: money-saving and deal posts, developer-only agent tools, and product launch news without an everyday workflow. Kakao Hearts is a closed beta in Korea.
 - Mentions/feedback: no new mentions found on X, HN, web search, YouTube, OpenAI Community, or n8n Community. GitHub issue #6 remains open with no new comments. Bugs/complaints about BotsDoThat: none found. Reddit's public JSON returned 403 from the box and old.reddit showed a landing page; used web search and web fetch instead.
+
+## Weekly SEO run 2026-12-30 (Wed)
+- [x] New Year goal check-ins: /use-cases/have-your-bot-check-in-weekly-on-your-new-year-goals/.
+- [x] Third-party skill safety: /use-cases/check-an-ai-agent-skill-before-you-install-it/.
+- [x] OpenClaw Slack / email sections; Muse guide and Bot Checkup refreshed for Muse Network, goals and the Interests Connector.
+- [ ] Comparison page still needs Skydive and the Gemini agent: /chatgpt-dots-vs-grok-bot-vs-meta-muse/.
+- [ ] Bot Checkup: other settings on /bot-checkup/ still show the Nov 19, 2026 check date; recheck them against vendor docs.
+- [ ] After mid-January, review whether the seasonal "A start-of-year check" section on /bot-checkup/ should become a general routine-review section.
+- [ ] Possible gap: personal AI agent that reminds people to stay in touch with friends (r/openclaw, OpenClaw Mobile blog); overlaps the holiday-card and year look-back pages.
