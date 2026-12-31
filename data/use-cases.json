@@ -9953,12 +9953,6 @@
     "measured_at": "2026-12-22"
    },
    {
-    "label": "Manas Takalpati (Feb 7, 2026): Using ChatGPT as an ADHD body double, with a task-launcher prompt for the smallest first step and check-in prompts",
-    "url": "https://www.manast.me/blog/chatgpt-adhd-body-double",
-    "kind": "article",
-    "posted_at": "2026-02-07"
-   },
-   {
     "label": "OpenAI Help Center: Scheduled tasks in ChatGPT (recurring check-ins, notifications, plan limits, tasks inside Projects)",
     "url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
     "kind": "official"
@@ -21527,5 +21521,75 @@
    "apple-silicon"
   ],
   "seo_title": "Run a private, offline AI assistant on your Mac"
+ },
+ {
+  "slug": "check-who-an-unknown-email-sender-is-before-you-reply",
+  "title": "Check who an unknown email sender is before you reply",
+  "seo_title": "Check who an unknown email sender is before you reply",
+  "category": "inbox",
+  "source_date": "2026-12-16",
+  "date_added": "2026-12-31",
+  "last_checked": "2026-12-31",
+  "origin": "site-health-2026-12-31",
+  "summary": "An email from someone you do not know can be a real person, a sales pitch, or someone pretending to be a company. Paste the message, or the sender's name and address, into an AI assistant and ask who it appears to be, whether the address matches the name, and what looks off. Do not reply, click a link, or open an attachment until you have checked. Treat the answer as a starting point, not proof.",
+  "what_the_bot_does": [
+   "Reads the email you paste, including the sender name, the sender address, and the reply-to address if you include it.",
+   "Says in plain words who the sender claims to be and what they want.",
+   "Points out mismatches, such as a company name sent from a personal or lookalike address, or a reply address that is different from the sender.",
+   "Looks up public information about the sender or company when it can search the web, and says when it could not check.",
+   "Suggests a safe next step, such as contacting the company through a phone number or website you already know, instead of using the links in the email."
+  ],
+  "what_you_end_up_with": "A plain-language note on who the unknown sender appears to be, what does not match, and whether it is safer to ignore the email or check through a contact you already trust.",
+  "difficulty": "Easy",
+  "tools": [
+   {
+    "id": "chatgpt",
+    "note": "Paste the email and ask who the sender appears to be before you reply"
+   },
+   {
+    "id": "claude",
+    "note": "Paste the email and ask it to separate what the message claims from what it can check"
+   },
+   {
+    "id": "gemini",
+    "note": "Paste the sender details and ask for mismatches and a safe next step"
+   }
+  ],
+  "prompt": "I got an email from someone I do not know. I want to understand who sent it before I reply.\n\nHere is the email. I removed anything I do not want to share:\n[paste the sender name, sender address, reply-to address, subject, and message]\n\nPlease:\n1. Say who the sender claims to be, and what they want from me.\n2. Compare the display name with the email address and the reply-to address. Point out a lookalike domain, a personal mailbox signing as a company, or a reply address that is different.\n3. If you can search the web, check whether the sender or company has a public presence that matches this email. Say what you found and where. If you cannot check, say so.\n4. Separate what the email itself says from anything you looked up, and from guesses.\n5. List the warning signs, if any, in plain words. If you do not see warning signs, say that too. Do not say the sender is definitely safe.\n6. Tell me a safe next step. Do not tell me to reply, click a link, open an attachment, or send money or personal details.\n7. Do not invent a person's name, job, or company if the email and public sources do not show it.\n\nKeep it short.",
+  "setup": [
+   "Copy the sender name, the sender address, the reply-to address if it is shown, the subject, and the message. Leave out account numbers, passwords, and anything else you do not want to share.",
+   "Paste the prompt into ChatGPT, Claude, or Gemini, and fill in the email.",
+   "Read the mismatches first. A friendly name is not proof of who sent the email.",
+   "If the email claims to be from a bank, a store, or another company you use, contact them with a phone number or website you already know. Do not use the contact details in the email.",
+   "If you are still unsure, do not reply."
+  ],
+  "watch_out": [
+   "Do not click links or open attachments in an unexpected email while you are checking it.",
+   "An AI can be wrong about who someone is, and a polished email can still be a scam. Use the answer to decide what to check next, not as proof.",
+   "Do not paste passwords, one-time codes, or full account numbers into the chat.",
+   "If the sender asks you to keep it secret, pay quickly, or move the conversation to another app, stop and check with someone you trust."
+  ],
+  "sources": [
+   {
+    "label": "MailAccess, Chrome Web Store (updated Nov 13, 2026), 'Who sent this email?': shows who is behind an email in Gmail and checks for a company name sent from a domain that isn't theirs, lookalike domains, newly registered domains, replies that go to a different address, and personal mailboxes signing as a company",
+    "url": "https://chromewebstore.google.com/detail/mailaccess-who-sent-this/jpjfljhokpccffgajgnmlakkcgmllcmd",
+    "kind": "article",
+    "posted_at": "2026-11-13"
+   },
+   {
+    "label": "Get Claude Skills, Inbox Triage by alirezarezvani (updated Jul 17, 2026): for new senders, research their legitimacy and relevance, then recommend how to respond; draft replies but never send them",
+    "url": "https://www.getclaudeskills.com/skills/inbox-triage-alirezarezvani",
+    "kind": "article",
+    "posted_at": "2026-07-17"
+   }
+  ],
+  "popularity": null,
+  "tags": [
+   "email",
+   "unknown sender",
+   "scam check",
+   "inbox",
+   "before you reply"
+  ]
  }
 ]

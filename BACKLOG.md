@@ -1045,7 +1045,7 @@ Bugs/complaints: none found on the site or in feedback scans.
 
 ## Midday trending 2026-12-18
 - [ ] Commitments & promises tracker across email, texts and calls (Product Hunt Weaver Dec 12, readywhen Dec 2, Worklin Open Commitments Tracker, Pinpoint): candidate Easy/Medium job "have your bot catch promises you made in emails and texts so you don't drop the ball". Check overlap with keep-one-to-do-list-that-builds-itself-from-your-email-chats-and-meetings before adding as a standalone job vs. extending that entry.
-- [ ] Unknown-sender background check before replying (Show HN "I made a Gmail extension that finds out the person behind an email", 105 pts / 6 comments Dec 16; Claude inbox-triage sender-research skill): candidate Easy inbox-safety job or extension for inbox triage.
+- [x] (2026-12-31 done) Unknown-sender background check before replying (Show HN "I made a Gmail extension that finds out the person behind an email", 105 pts / 6 comments Dec 16; Claude inbox-triage sender-research skill): candidate Easy inbox-safety job or extension for inbox triage.
 - [ ] Raycast Agents (launched Dec 17, free with existing Claude or ChatGPT plan, macOS native app with browser use and automations): candidate tool addition in data/tools.json once everyday non-developer setups emerge.
 - [ ] Brazil's Nubank MCP server for AI agents (HN 133 pts / 66 comments, Dec 15): watch for mainstream bank MCP connectors (strictly read-only/spending-summary scope, no deal/money-saving).
 - [ ] AI Hulud malicious campaign targeting AI agents (HN 108 pts / 76 comments, Dec 13, air.security): candidate safety note for Bot Checkup or skill-vetting guidance.

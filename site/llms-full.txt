@@ -3809,7 +3809,6 @@ Watch out:
 
 Sources:
 - Reddit r/ChatGPT (Oct 28, 2026): "I used ChatGPT Plus to build an executive function coaching system for my adult son. Here's what we actually did." One main chat, Projects per task, one question at a time, a five-minute first step: https://www.reddit.com/r/ChatGPT/comments/1xhu06h/i_used_chatgpt_plus_to_build_an_executive/
-- Manas Takalpati (Feb 7, 2026): Using ChatGPT as an ADHD body double, with a task-launcher prompt for the smallest first step and check-in prompts: https://www.manast.me/blog/chatgpt-adhd-body-double
 - OpenAI Help Center: Scheduled tasks in ChatGPT (recurring check-ins, notifications, plan limits, tasks inside Projects): https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt
 - OpenAI Help Center: Projects in ChatGPT (keep the chats, files and instructions for one job together): https://help.openai.com/en/articles/10169521-projects-in-chatgpt
 - David Caccavella (2026-12-02), 'how I surrendered all my privacy to agents': someone with executive-function trouble built an accountability agent that logs meals and weight from a quick message and nags about a daily 10 AM must-do ('Ahem. Neck exercises'); his point is that it works because it has enough context and friction is near zero, though he gets there by recording audio, screen and location all day: https://dthree.github.io/posts/surrendered-my-privacy-to-agents/
@@ -7958,6 +7957,51 @@ Sources:
 - Flavio Copes (Dec 25, 2026), 'A deep dive into Skyfall': hands-on breakdown of how Skyfall runs locally on Apple's Neural Engine, its benchmarks, and where it stalls and asks you to verify: https://flaviocopes.com/skyfall/
 - YouTube (Dec 18, 2026), 'freefall GitHub Offline Desktop Agent Dry Run on macOS' (Alex Hitt): 8-minute walkthrough testing an offline macOS desktop agent on Apple Silicon: https://www.youtube.com/watch?v=f2T1VcpfevQ
 - YouTube (Nov 28, 2026), 'Nod: Complete Free Personal AI Agent, 0 Cloud [Self-Hosted]' (AwesomeFOSS): walkthrough of running n8n's open-source Nod agent locally with zero cloud dependency: https://www.youtube.com/watch?v=RmWnMqphb48
+
+## Check who an unknown email sender is before you reply
+URL: https://botsdothat.com/use-cases/check-who-an-unknown-email-sender-is-before-you-reply/
+Category: Inbox, calls & paperwork | Difficulty: Easy | Added: 2026-12-31
+Popularity: not measured
+
+An email from someone you do not know can be a real person, a sales pitch, or someone pretending to be a company. Paste the message, or the sender's name and address, into an AI assistant and ask who it appears to be, whether the address matches the name, and what looks off. Do not reply, click a link, or open an attachment until you have checked. Treat the answer as a starting point, not proof.
+
+What the bot does:
+1. Reads the email you paste, including the sender name, the sender address, and the reply-to address if you include it.
+2. Says in plain words who the sender claims to be and what they want.
+3. Points out mismatches, such as a company name sent from a personal or lookalike address, or a reply address that is different from the sender.
+4. Looks up public information about the sender or company when it can search the web, and says when it could not check.
+5. Suggests a safe next step, such as contacting the company through a phone number or website you already know, instead of using the links in the email.
+
+What you end up with: A plain-language note on who the unknown sender appears to be, what does not match, and whether it is safer to ignore the email or check through a contact you already trust.
+
+Tools: ChatGPT, Claude, Gemini
+
+Prompt:
+I got an email from someone I do not know. I want to understand who sent it before I reply.
+
+Here is the email. I removed anything I do not want to share:
+[paste the sender name, sender address, reply-to address, subject, and message]
+
+Please:
+1. Say who the sender claims to be, and what they want from me.
+2. Compare the display name with the email address and the reply-to address. Point out a lookalike domain, a personal mailbox signing as a company, or a reply address that is different.
+3. If you can search the web, check whether the sender or company has a public presence that matches this email. Say what you found and where. If you cannot check, say so.
+4. Separate what the email itself says from anything you looked up, and from guesses.
+5. List the warning signs, if any, in plain words. If you do not see warning signs, say that too. Do not say the sender is definitely safe.
+6. Tell me a safe next step. Do not tell me to reply, click a link, open an attachment, or send money or personal details.
+7. Do not invent a person's name, job, or company if the email and public sources do not show it.
+
+Keep it short.
+
+Watch out:
+- Do not click links or open attachments in an unexpected email while you are checking it.
+- An AI can be wrong about who someone is, and a polished email can still be a scam. Use the answer to decide what to check next, not as proof.
+- Do not paste passwords, one-time codes, or full account numbers into the chat.
+- If the sender asks you to keep it secret, pay quickly, or move the conversation to another app, stop and check with someone you trust.
+
+Sources:
+- MailAccess, Chrome Web Store (updated Nov 13, 2026), 'Who sent this email?': shows who is behind an email in Gmail and checks for a company name sent from a domain that isn't theirs, lookalike domains, newly registered domains, replies that go to a different address, and personal mailboxes signing as a company: https://chromewebstore.google.com/detail/mailaccess-who-sent-this/jpjfljhokpccffgajgnmlakkcgmllcmd
+- Get Claude Skills, Inbox Triage by alirezarezvani (updated Jul 17, 2026): for new senders, research their legitimacy and relevance, then recommend how to respond; draft replies but never send them: https://www.getclaudeskills.com/skills/inbox-triage-alirezarezvani
 
 ## Blueprint: Morning Inbox Briefing
 URL: https://botsdothat.com/blueprints/morning-inbox-briefing/
