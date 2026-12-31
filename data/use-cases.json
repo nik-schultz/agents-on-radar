@@ -1,5 +1,249 @@
 [
  {
+  "slug": "have-your-bot-find-online-accounts-you-forgot-about",
+  "title": "Have your bot find online accounts you forgot about",
+  "category": "inbox",
+  "source_date": "2026-12-25",
+  "summary": "Your bot searches your email for signs of websites and apps you signed up for and makes a private list. You decide which accounts to keep or close, and the bot can check again every few months.",
+  "what_the_bot_does": [
+   "Searches your email for welcome messages, verification emails, and password resets.",
+   "Makes a private list of services with the dates it found.",
+   "Finds each service's official page for closing an account.",
+   "Updates the list when your next scheduled check runs."
+  ],
+  "what_you_end_up_with": "A private list of old online accounts and official links, so you can review a few at a time and close the ones you choose.",
+  "difficulty": "Medium",
+  "tools": [
+   {
+    "id": "claude-cowork",
+    "note": "Tested by PCWorld with email access"
+   },
+   {
+    "id": "chatgpt-dots",
+    "note": "Tested by PCWorld; can repeat the check on a schedule"
+   },
+   {
+    "id": "meta-muse",
+    "note": "Tested by PCWorld with email access"
+   },
+   {
+    "id": "gemini-spark",
+    "note": "Now called Tasks in Gemini; PCWorld tested it as Gemini Spark"
+   }
+  ],
+  "prompt": "Search my email from the last [2 years], including spam, for signs that I created an online account: welcome emails, 'verify your email', 'confirm your account', and password-reset messages.\n\nMake a private list in [a private document or spreadsheet] with one row per service: the service name, its website, the date of the earliest signup email, and the date of the most recent email from that service. Add a link to the service's official account-deletion page. If you can't find one, write 'not found'. Don't guess.\n\nPut the services I haven't heard from in a long time first. I will mark each one as keep or close.\n\nUpdate this same list every [3 months], starting [April 1], and tell me only about new accounts.\n\nDon't sign in to any service, request a password reset, enter my email address on any website, delete or move emails, close any account, or contact anyone.",
+  "setup": [
+   "Connect your personal email to your AI agent using its app settings. Choose read-only access if the app offers it. Don't use a work inbox without permission.",
+   "Paste the prompt and start with a shorter period, such as the last year, if your inbox is large.",
+   "Review the list yourself. No recent email doesn't prove that an account is unused.",
+   "Download anything you want to keep, then close unwanted accounts yourself through the official page.",
+   "Disconnect your email afterward if you only want a one-time check. If you keep the repeating check, make sure it's listed in your scheduled tasks."
+  ],
+  "watch_out": [
+   "Your inbox contains private information. Check your AI app's privacy settings before connecting it.",
+   "Closing an account can permanently remove saved files, purchases, or subscriptions. Save what you need first.",
+   "The list may miss accounts created with another email address or through 'Sign in with Google' or 'Sign in with Apple'.",
+   "If a service is listed as having had a data breach, that doesn't necessarily mean your own account was affected. Change reused passwords for important accounts."
+  ],
+  "sources": [
+   {
+    "label": "PCWorld (Oct 6, 2026), 'I used Claude to find the online accounts I’d forgotten about': a writer tests the same read-only inbox search with Claude Cowork, Gemini Spark, Meta Muse, and a ChatGPT Dot",
+    "url": "https://www.pcworld.com/article/3253645/i-used-claude-to-find-the-online-accounts-id-forgotten-about.html",
+    "kind": "article",
+    "posted_at": "2026-10-06"
+   },
+   {
+    "label": "X (Dec 25, 2026), @CarolinaDill: describes asking Grok Bot to scan email for old online accounts and draft deletion requests for the user to review (5 likes, 201 views, measured 2026-12-31)",
+    "url": "https://x.com/CarolinaDill/status/2136390744575520808",
+    "kind": "x",
+    "posted_at": "2026-12-25",
+    "stats": {
+     "views": 201
+    },
+    "measured_at": "2026-12-31"
+   }
+  ],
+  "tags": [
+   "privacy",
+   "old accounts",
+   "email",
+   "new year",
+   "cleanup"
+  ],
+  "date_added": "2026-12-31",
+  "last_checked": "2026-12-31",
+  "origin": "trending-watch-2026-12-31",
+  "popularity": {
+   "platform": "x",
+   "post_id": "2136390744575520808",
+   "author": "@CarolinaDill",
+   "url": "https://x.com/CarolinaDill/status/2136390744575520808",
+   "posted_at": "2026-12-25",
+   "likes": 5,
+   "reposts": 1,
+   "replies": 2,
+   "bookmarks": 0,
+   "views": 201,
+   "measured_at": "2026-12-31"
+  }
+ },
+ {
+  "slug": "get-a-daily-recap-from-your-bot-about-your-favorite-sports-team",
+  "title": "Get a daily recap from your bot about your favorite sports team",
+  "category": "family",
+  "source_date": "2026-12-30",
+  "summary": "Your bot follows your favorite team and sends you a recap after its games, with the score, key moments, and the next game. If your team didn't play, it stays quiet or sends a short note, whichever you prefer.",
+  "what_the_bot_does": [
+   "Keeps track of your team's schedule, including postponed games.",
+   "Checks every morning for games played since its last recap.",
+   "Writes a short recap from the team's official site and trusted sports reports.",
+   "Adds the date and time of the next game in your time zone."
+  ],
+  "what_you_end_up_with": "A short private recap after each game, with links, without having to check several sports apps.",
+  "difficulty": "Easy",
+  "tools": [
+   {
+    "id": "meta-muse",
+    "note": "Can send scheduled updates based on the teams you follow"
+   },
+   {
+    "id": "chatgpt-dots",
+    "note": "Can run a daily check and remember which games it already covered"
+   },
+   {
+    "id": "grok-bot",
+    "note": "Can search the web for scores and team news"
+   }
+  ],
+  "prompt": "Follow [team name and sport] for me. Save the team's schedule from its official website: [official team website].\n\nEvery morning at [8 AM] in my time zone [time zone], check whether the team played a game since your last update. If it did, send me a short recap: the final score, the main turning points, one or two standout performances, and any confirmed injury news. If it didn't play, don't send me anything unless the next game starts today.\n\nEnd with the next game's date, time, and where to watch, if listed. Include links and dates for your sources. Use only reported results; don't guess scores or present rumors as facts.\n\nSend these updates only to me. Don't post anything, buy tickets, or place bets.",
+  "setup": [
+   "Open your AI agent and start a chat or create a bot for the team you follow.",
+   "Paste the prompt with your team, its official website, and a time that works for you.",
+   "Ask the bot for a sample recap of the team's most recent game and check the score against the official site.",
+   "Confirm the daily schedule. If you watch recorded games later, move the recap to a later time or ask for a message without scores until you're ready."
+  ],
+  "watch_out": [
+   "Scores and injury reports can change or be reported incorrectly. Open the linked source if something matters.",
+   "Tell the bot if you want to avoid spoilers before you watch a game.",
+   "Stop or pause the task during the off-season if you don't want updates then."
+  ],
+  "sources": [
+   {
+    "label": "Le Devoir (Dec 30, 2026, in French), 'Des Québécois laissent Muse entrer dans leur vie': a retiree's Muse watches FC Barcelona's schedule and sends him a detailed report after every match",
+    "url": "https://www.ledevoir.com/actualites/societe/1035380/quebecois-laissent-muse-entrer-vie",
+    "kind": "article",
+    "posted_at": "2026-12-30"
+   },
+   {
+    "label": "Grok Bot template by Adam, 'Sports Rundown': a community-made template for a daily morning sports rundown with scores and storylines",
+    "url": "https://x.ai/bot/0i8EEVnfb0WMi_tTy8ZMv",
+    "kind": "article"
+   },
+   {
+    "label": "Reddit r/ChatGPT (Dec 26, 2026), 'I switched from ChatGPT to Meta Muse and it's a way better personal assistant for most people': the reader's scheduled Muse updates include sports results (7 upvotes, 26 comments, measured 2026-12-31)",
+    "url": "https://www.reddit.com/r/ChatGPT/comments/1ytw14m/i_switched_from_chatgpt_to_meta_muse_and_its_a/",
+    "kind": "reddit",
+    "posted_at": "2026-12-26",
+    "stats": {
+     "upvotes": 7,
+     "comments": 26
+    },
+    "measured_at": "2026-12-31"
+   }
+  ],
+  "tags": [
+   "sports",
+   "schedules",
+   "daily updates",
+   "hobbies"
+  ],
+  "date_added": "2026-12-31",
+  "last_checked": "2026-12-31",
+  "origin": "trending-watch-2026-12-31",
+  "popularity": null
+ },
+ {
+  "slug": "have-your-bot-remind-you-which-trash-or-recycling-bin-to-put-out",
+  "title": "Have your bot remind you which trash or recycling bin to put out",
+  "category": "family",
+  "source_date": "2026-12-27",
+  "summary": "Your bot remembers your trash, recycling, and compost schedule and reminds you the evening before pickup. It checks your city's official schedule for holiday changes, like the ones around New Year's Day.",
+  "what_the_bot_does": [
+   "Reads the collection schedule from your city or waste company and keeps a copy.",
+   "Checks each week for holiday delays or other changes.",
+   "Reminds you the evening before and tells you exactly which bins to put out.",
+   "Tells you if it couldn't confirm a date instead of guessing."
+  ],
+  "what_you_end_up_with": "One private reminder on the right evening, with the bins to take out and a link to the official schedule.",
+  "difficulty": "Easy",
+  "tools": [
+   {
+    "id": "meta-muse",
+    "note": "Can run scheduled reminders"
+   },
+   {
+    "id": "grok-bot",
+    "note": "Can check your city's pickup page on a repeating schedule"
+   },
+   {
+    "id": "chatgpt-dots",
+    "note": "Can remember your collection days and run a weekly check"
+   }
+  ],
+  "prompt": "Remind me the evening before every trash, recycling, and compost pickup.\n\nI live in [city or town]. My usual schedule is [trash every Tuesday; recycling every other Tuesday; this week's date and bin]. You can check the official schedule here: [link to your city or waste company's pickup page].\n\nFirst, tell me the pickup dates and bins for the next four weeks so I can check them. Then, every [Sunday at 5 PM] in my time zone [time zone], check the official schedule for holiday changes. Remind me at [7 PM] the evening before each pickup, and name the bins to put out. If I send you a photo of something and ask where it goes, check the city's rules and explain.\n\nIf you can't open the schedule or find a clear answer, say so and remind me using the last schedule I confirmed. Only message me. Don't send requests to the city or anyone else.",
+  "setup": [
+   "Find the pickup schedule on your city or waste company's website. You can upload a screenshot of your area's schedule instead of sharing your home address.",
+   "Open your AI agent and paste the prompt, replacing the bracketed details.",
+   "Compare the bot's first list of dates with the official schedule, especially if recycling and yard waste alternate.",
+   "Check that the reminder appears in your agent's scheduled tasks and that notifications are turned on."
+  ],
+  "watch_out": [
+   "Pickup days can differ from one street to the next. Confirm that the schedule matches your area.",
+   "Holiday announcements may appear late. If a reminder looks wrong, check the city's website.",
+   "Share the city schedule rather than your full home address when you can."
+  ],
+  "sources": [
+   {
+    "label": "Reddit r/ChatGPT (Dec 26, 2026), 'I switched from ChatGPT to Meta Muse and it's a way better personal assistant for most people': a reader uses 25 scheduled Muse actions, including reminders about which trash bin is due (7 upvotes, 26 comments, measured 2026-12-31)",
+    "url": "https://www.reddit.com/r/ChatGPT/comments/1ytw14m/i_switched_from_chatgpt_to_meta_muse_and_its_a/",
+    "kind": "reddit",
+    "posted_at": "2026-12-26",
+    "stats": {
+     "upvotes": 7,
+     "comments": 26
+    },
+    "measured_at": "2026-12-31"
+   },
+   {
+    "label": "YouTube (Dec 27, 2026), '44 Ways You’re Using Muse AI (And I’m Not)' (Chad Sheppard): the owner of Jimmy Jack’s in Nova Scotia uses Muse for garbage reminders, among other tasks (48,396 views, measured 2026-12-31)",
+    "url": "https://www.youtube.com/watch?v=19DMG8QWe8o",
+    "kind": "youtube",
+    "posted_at": "2026-12-27",
+    "stats": {
+     "views": 48396
+    },
+    "measured_at": "2026-12-31"
+   },
+   {
+    "label": "Chad Sheppard, '44 Meta Muse AI Use Cases: Everyday Viewer Stories': written companion to the same video, listing the Nova Scotia viewer's garbage reminders",
+    "url": "https://chadesheppard.com/meta-muse-ai-44-use-cases",
+    "kind": "article",
+    "posted_at": "2026-12-27"
+   }
+  ],
+  "tags": [
+   "trash day",
+   "recycling",
+   "reminders",
+   "home",
+   "holidays"
+  ],
+  "date_added": "2026-12-31",
+  "last_checked": "2026-12-31",
+  "origin": "trending-watch-2026-12-31",
+  "popularity": null
+ },
+ {
   "slug": "get-a-file-or-screenshot-from-your-home-computer-using-your-phone",
   "title": "Get a file or screenshot from your home computer by phone",
   "category": "work",
@@ -180,14 +424,14 @@
     "posted_at": "2026-12-30"
    },
    {
-    "label": "YouTube (Dec 27, 2026), '44 Ways You’re Using Muse AI (And I’m Not)' (Chad Sheppard): a viewer has Muse monitor selected YouTube communities to help separate confirmed facts from speculation (43,151 views, measured 2026-12-30)",
+    "label": "YouTube (Dec 27, 2026), '44 Ways You’re Using Muse AI (And I’m Not)' (Chad Sheppard): a viewer has Muse monitor selected YouTube communities to help separate confirmed facts from speculation (48,396 views, measured 2026-12-31)",
     "url": "https://www.youtube.com/watch?v=19DMG8QWe8o",
     "kind": "youtube",
     "posted_at": "2026-12-27",
     "stats": {
-     "views": 43151
+     "views": 48396
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Chad Sheppard, '44 Meta Muse AI Use Cases: Everyday Viewer Stories': written companion to the same video, with the viewer's fact-checking example",
@@ -604,14 +848,14 @@
     "posted_at": "2026-12-28"
    },
    {
-    "label": "YouTube (Dec 27, 2026), '44 Ways You’re Using Muse AI (And I’m Not)' (Chad Sheppard): a viewer used Muse to make an upcoming Marvel and DC checklist and a space to catalog a comic collection (35,971 views, measured 2026-12-29)",
+    "label": "YouTube (Dec 27, 2026), '44 Ways You’re Using Muse AI (And I’m Not)' (Chad Sheppard): a viewer used Muse to make an upcoming Marvel and DC checklist and a space to catalog a comic collection (48,396 views, measured 2026-12-31)",
     "url": "https://www.youtube.com/watch?v=19DMG8QWe8o",
     "kind": "youtube",
     "posted_at": "2026-12-27",
     "stats": {
-     "views": 35971
+     "views": 48396
     },
-    "measured_at": "2026-12-29"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Chad Sheppard, '44 Meta Muse AI Use Cases: Everyday Viewer Stories': written companion to the same video, describing the comic collection and upcoming-issue checklist",
@@ -694,6 +938,16 @@
      "views": 21039
     },
     "measured_at": "2026-12-29"
+   },
+   {
+    "label": "YouTube (Dec 26, 2026), 'How to Use Meta Muse: 10 Use Cases That Save Me Time and Money' (The Tech Girl): shows how she uses Muse to check that a refund arrived (37,165 views, measured 2026-12-31)",
+    "url": "https://www.youtube.com/watch?v=IZPrNY1I1NE",
+    "kind": "youtube",
+    "posted_at": "2026-12-26",
+    "stats": {
+     "views": 37165
+    },
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": {
@@ -701,12 +955,12 @@
    "post_id": "2136839466065273148",
    "url": "https://x.com/Muse/status/2136839466065273148",
    "author": "@Muse",
-   "likes": 72,
+   "likes": 74,
    "reposts": 8,
    "replies": 23,
    "bookmarks": 16,
-   "views": 23824,
-   "measured_at": "2026-12-30",
+   "views": 25283,
+   "measured_at": "2026-12-31",
    "posted_at": "2026-12-26"
   },
   "tags": [
@@ -718,7 +972,7 @@
    "shopping"
   ],
   "date_added": "2026-12-29",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-31",
   "origin": "trending-watch-2026-12-29"
  },
  {
@@ -856,7 +1110,7 @@
     "posted_at": "2026-12-22"
    },
    {
-    "label": "Hacker News (Dec 23, 2026), 'What Claude 3D Builds produces': discussion of the models Claude's 3D design feature creates (37 points, 31 comments, measured 2026-12-30)",
+    "label": "Hacker News (Dec 23, 2026), 'What Claude 3D Builds produces': discussion of the models Claude's 3D design feature creates (37 points, 31 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=51023248",
     "kind": "hn",
     "posted_at": "2026-12-23",
@@ -864,17 +1118,17 @@
      "points": 37,
      "comments": 31
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub (codeofaxel/Kiln): open-source connector that lets an AI agent design a 3D model, check it, and send it to a printer (344 stars, measured 2026-12-30)",
+    "label": "GitHub (codeofaxel/Kiln): open-source connector that lets an AI agent design a 3D model, check it, and send it to a printer (345 stars, measured 2026-12-31)",
     "url": "https://github.com/codeofaxel/Kiln",
     "kind": "github",
     "posted_at": "2026-02-10",
     "stats": {
-     "stars": 344
+     "stars": 345
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -1101,7 +1355,7 @@
     "posted_at": "2026-12-21"
    },
    {
-    "label": "Hacker News (Dec 21, 2026), Meta's announcement of Muse Network (3 points, 0 comments, measured 2026-12-30)",
+    "label": "Hacker News (Dec 21, 2026), Meta's announcement of Muse Network (3 points, 0 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50997300",
     "kind": "hn",
     "posted_at": "2026-12-21",
@@ -1109,7 +1363,7 @@
      "points": 3,
      "comments": 0
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube (Dec 25, 2026), 'Meta Muse Just Got Its OWN Social Network' (James Layne): demo of two Muses planning a 10-day trip together (25,849 views, measured 2026-12-28)",
@@ -1494,7 +1748,7 @@
     "stats": {
      "stars": 5
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X (@maxclaxOS, Dec 17, 2026; 8 likes): 'My AI agent checks 87 ski resorts every morning and tells me where the fresh snow is. One skill file, installed in a minute.'",
@@ -1521,12 +1775,12 @@
    "post_id": "2133593952129618357",
    "url": "https://x.com/maxclaxOS/status/2133593952129618357",
    "author": "@maxclaxOS",
-   "likes": 12,
+   "likes": 11,
    "reposts": 0,
    "replies": 0,
    "bookmarks": 0,
    "views": 300,
-   "measured_at": "2026-12-30",
+   "measured_at": "2026-12-31",
    "posted_at": "2026-12-17"
   }
  },
@@ -1618,12 +1872,12 @@
    "post_id": "2132795688987894120",
    "url": "https://x.com/katerinacab/status/2132795688987894120",
    "author": "@katerinacab",
-   "likes": 32,
+   "likes": 33,
    "reposts": 0,
    "replies": 4,
    "bookmarks": 5,
-   "views": 1864,
-   "measured_at": "2026-12-30",
+   "views": 1867,
+   "measured_at": "2026-12-31",
    "posted_at": "2026-12-15"
   }
  },
@@ -1710,7 +1964,7 @@
     "measured_at": "2026-12-17"
    },
    {
-    "label": "Hacker News: 'Skydive' (1,706 points / 1,481 comments, measured 2026-12-30), with commenters pointing to accessibility as the biggest win and privacy as the worry",
+    "label": "Hacker News: 'Skydive' (1,706 points / 1,481 comments, measured 2026-12-31), with commenters pointing to accessibility as the biggest win and privacy as the worry",
     "url": "https://news.ycombinator.com/item?id=50895017",
     "kind": "hn",
     "stats": {
@@ -1718,7 +1972,7 @@
      "comments": 1481
     },
     "posted_at": "2026-12-14",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Business Insider (Dec 15, 2026): first reactions to Skydive, from 'game-changer' to warnings that it makes mistakes quickly and that listening eats usage limits",
@@ -1733,12 +1987,12 @@
    "author": "@gauravkheterpal",
    "url": "https://x.com/gauravkheterpal/status/2133214626737504395",
    "posted_at": "2026-12-16",
-   "likes": 2907,
+   "likes": 2910,
    "reposts": 205,
    "replies": 88,
-   "bookmarks": 421,
-   "views": 276449,
-   "measured_at": "2026-12-30"
+   "bookmarks": 422,
+   "views": 277122,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "parent",
@@ -1838,7 +2092,7 @@
     "kind": "official"
    },
    {
-    "label": "Hacker News: 'Gemini Agent' (637 points / 326 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Gemini Agent' (637 points / 326 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50893169",
     "kind": "hn",
     "stats": {
@@ -1846,7 +2100,7 @@
      "comments": 326
     },
     "posted_at": "2026-12-14",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @negligible_cap (2026-12-14): 'Using the new Gemini agent with Neon to book my haircut', with a video (130 likes / 5 reposts / 10,310 views, measured 2026-12-17)",
@@ -1870,7 +2124,7 @@
    "replies": 2,
    "bookmarks": 9,
    "views": 10402,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "appointments",
@@ -1981,7 +2235,7 @@
     "measured_at": "2026-12-16"
    },
    {
-    "label": "Hacker News: 'Computer use in the Gemini app for Mac for free' (1 point / 0 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Computer use in the Gemini app for Mac for free' (1 point / 0 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50910738",
     "kind": "hn",
     "stats": {
@@ -1989,7 +2243,7 @@
      "comments": 0
     },
     "posted_at": "2026-12-15",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @GeminiApp (2026-12-16): 'Computer use is now free of charge. Hand off clicking, typing, and form-filling across your files, apps, and the web... It runs in the background, so your screen stays free.' (1,677 likes / 88 reposts / 104 replies / 135,083 views, measured 2026-12-16)",
@@ -2008,12 +2262,12 @@
    "author": "@GeminiApp",
    "url": "https://x.com/GeminiApp/status/2133238511910396355",
    "posted_at": "2026-12-16",
-   "likes": 6518,
-   "reposts": 392,
+   "likes": 6519,
+   "reposts": 391,
    "replies": 343,
-   "bookmarks": 3703,
-   "views": 1311126,
-   "measured_at": "2026-12-30"
+   "bookmarks": 3701,
+   "views": 1311820,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "computer use",
@@ -2151,12 +2405,12 @@
    "author": "@ChatGPT",
    "url": "https://x.com/ChatGPT/status/2132955232338424057",
    "posted_at": "2026-12-15",
-   "likes": 7869,
+   "likes": 7874,
    "reposts": 555,
    "replies": 460,
-   "bookmarks": 3055,
-   "views": 1245312,
-   "measured_at": "2026-12-30"
+   "bookmarks": 3043,
+   "views": 1246468,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "email",
@@ -2230,7 +2484,7 @@
     "kind": "docs"
    },
    {
-    "label": "Hacker News: 'Skydive' (1,706 points / 1,481 comments, measured 2026-12-30), with commenters pointing to accessibility as the biggest win and privacy as the worry",
+    "label": "Hacker News: 'Skydive' (1,706 points / 1,481 comments, measured 2026-12-31), with commenters pointing to accessibility as the biggest win and privacy as the worry",
     "url": "https://news.ycombinator.com/item?id=50895017",
     "kind": "hn",
     "stats": {
@@ -2238,7 +2492,7 @@
      "comments": 1481
     },
     "posted_at": "2026-12-14",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Business Insider (Dec 15, 2026): first reactions to Skydive, from 'game-changer' to warnings that it makes mistakes quickly and that listening eats usage limits",
@@ -2296,7 +2550,7 @@
     "posted_at": "2026-12-15"
    },
    {
-    "label": "Hacker News: 'Opensky – Open-source alternative to OpenAI Skydive' (615 points / 158 comments, measured 2026-12-30); GitHub saadkamal/opensky had 2,250 stars two days after it was created",
+    "label": "Hacker News: 'Opensky – Open-source alternative to OpenAI Skydive' (615 points / 158 comments, measured 2026-12-31); GitHub saadkamal/opensky had 2,250 stars two days after it was created",
     "url": "https://news.ycombinator.com/item?id=50920909",
     "kind": "hn",
     "stats": {
@@ -2304,7 +2558,7 @@
      "comments": 158
     },
     "posted_at": "2026-12-16",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @gauravkheterpal (2026-12-16): his 82-year-old bedridden mother speaks to Skydive in Hindi to call family on WhatsApp, order oats from Amazon and play talks on YouTube (1,623 likes / 128 reposts / 114,078 views, measured 2026-12-17); covered by CNBC TV18 on Dec 17",
@@ -2330,17 +2584,17 @@
      "points": 38,
      "comments": 8
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub (walidboulanouar/freefall, Dec 15, 2026): open-source macOS voice + screen agent alternative to Skydive — talk, it clicks (47,576 stars, measured 2026-12-30)",
+    "label": "GitHub (walidboulanouar/freefall, Dec 15, 2026): open-source macOS voice + screen agent alternative to Skydive — talk, it clicks (48,201 stars, measured 2026-12-31)",
     "url": "https://github.com/walidboulanouar/freefall",
     "kind": "github",
     "posted_at": "2026-12-15",
     "stats": {
-     "stars": 47576
+     "stars": 48201
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": {
@@ -2353,8 +2607,8 @@
    "reposts": 18,
    "replies": 20,
    "bookmarks": 45,
-   "views": 171020,
-   "measured_at": "2026-12-30"
+   "views": 171049,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "Skydive",
@@ -2444,7 +2698,7 @@
     "posted_at": "2026-12-15"
    },
    {
-    "label": "Hacker News: 'Make your own phone widgets with Claude' (33 points / 12 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Make your own phone widgets with Claude' (33 points / 12 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50900415",
     "kind": "hn",
     "stats": {
@@ -2452,7 +2706,7 @@
      "comments": 12
     },
     "posted_at": "2026-12-15",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @viticci (2026-12-14): built a better Reminders widget, an RSS widget that uses Claude to summarize what MacStories published, and a Mac Studio status monitor (402 likes / 22 replies / 39,725 views, measured 2026-12-15)",
@@ -2477,12 +2731,12 @@
    "author": "@viticci",
    "url": "https://x.com/viticci/status/2132578950245183602",
    "posted_at": "2026-12-14",
-   "likes": 427,
+   "likes": 428,
    "reposts": 12,
    "replies": 22,
    "bookmarks": 229,
-   "views": 43695,
-   "measured_at": "2026-12-30"
+   "views": 43713,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "widget",
@@ -2542,7 +2796,7 @@
   ],
   "sources": [
    {
-    "label": "Hacker News: 'How to make real pixel art games with AI' (253 points / 172 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'How to make real pixel art games with AI' (253 points / 172 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50849320",
     "kind": "hn",
     "stats": {
@@ -2550,7 +2804,7 @@
      "comments": 172
     },
     "posted_at": "2026-12-11",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Mopan blog (Dec 11, 2026), 'How to Make Real Pixel Art Games with AI': why AI pixel games look sloppy (image models ignore the grid, coding agents scale and smooth) and 8 rules with a brief to give your agent; vendor guide",
@@ -2559,14 +2813,14 @@
     "posted_at": "2026-12-11"
    },
    {
-    "label": "GitHub: xikhar/pixelcore, an MIT-licensed Agent Skill for pixel-art games and animations with its own WebGL2 engine; install with npx skills add xikhar/pixelcore (4,002 stars, measured 2026-12-30)",
+    "label": "GitHub: xikhar/pixelcore, an MIT-licensed Agent Skill for pixel-art games and animations with its own WebGL2 engine; install with npx skills add xikhar/pixelcore (4,045 stars, measured 2026-12-31)",
     "url": "https://github.com/xikhar/pixelcore",
     "kind": "github",
     "stats": {
-     "stars": 4002
+     "stars": 4045
     },
     "posted_at": "2026-12-04",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @xikhar (2026-12-04): 'I turned my pixel game style into a skill': live pixel animations and games in the browser, zero dependencies (1,992 likes / 141 reposts / 167,452 views, measured 2026-12-14)",
@@ -2591,12 +2845,12 @@
    "author": "@xikhar",
    "url": "https://x.com/xikhar/status/2128659387103445054",
    "posted_at": "2026-12-04",
-   "likes": 1997,
+   "likes": 1996,
    "reposts": 142,
    "replies": 100,
-   "bookmarks": 2272,
-   "views": 173546,
-   "measured_at": "2026-12-30"
+   "bookmarks": 2271,
+   "views": 173879,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "pixel art",
@@ -2711,7 +2965,7 @@
    "replies": 7,
    "bookmarks": 0,
    "views": 531,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "scheduled tasks",
@@ -2949,9 +3203,9 @@
    "url": "https://www.reddit.com/r/AI_Agents/comments/1x4n0r6/how_to_create_an_ai_agent/",
    "author": "u/Karthik_babu",
    "posted_at": "2026-10-13",
-   "upvotes": 78,
+   "upvotes": 75,
    "comments": 104,
-   "measured_at": "2026-12-29"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "beginner",
@@ -3056,8 +3310,8 @@
    "reposts": 134,
    "replies": 99,
    "bookmarks": 399,
-   "views": 229624,
-   "measured_at": "2026-12-30"
+   "views": 230064,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "lab results",
@@ -3190,12 +3444,12 @@
    "author": "@sundarpichai",
    "url": "https://x.com/sundarpichai/status/2130707563381694577",
    "posted_at": "2026-12-09",
-   "likes": 4320,
+   "likes": 4322,
    "reposts": 284,
    "replies": 310,
-   "bookmarks": 597,
-   "views": 358781,
-   "measured_at": "2026-12-30"
+   "bookmarks": 596,
+   "views": 358928,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "email",
@@ -3298,12 +3552,12 @@
    "author": "@Roblox",
    "url": "https://x.com/Roblox/status/2130301635045773691",
    "posted_at": "2026-12-08",
-   "likes": 2495,
+   "likes": 2497,
    "reposts": 153,
    "replies": 426,
    "bookmarks": 842,
-   "views": 510366,
-   "measured_at": "2026-12-30"
+   "views": 510827,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "Roblox",
@@ -3373,7 +3627,7 @@
     "kind": "official"
    },
    {
-    "label": "Hacker News: 'Nano Banana 3' (1,318 points / 596 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Nano Banana 3' (1,318 points / 596 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50810966",
     "kind": "hn",
     "stats": {
@@ -3381,7 +3635,7 @@
      "comments": 596
     },
     "posted_at": "2026-12-08",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: 'Introducing Nano Banana 3 and a fresh new image experience in Gemini' by Google Gemini (2026-12-08) (114,554 views, measured 2026-12-09)",
@@ -3435,12 +3689,12 @@
    "author": "@GeminiApp",
    "url": "https://x.com/GeminiApp/status/2130354931924148633",
    "posted_at": "2026-12-08",
-   "likes": 3455,
+   "likes": 3454,
    "reposts": 295,
    "replies": 218,
-   "bookmarks": 462,
-   "views": 365375,
-   "measured_at": "2026-12-30"
+   "bookmarks": 460,
+   "views": 365577,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "invite",
@@ -3529,14 +3783,14 @@
     "measured_at": "2026-12-08"
    },
    {
-    "label": "GitHub: remorses/grokhouse, an open-source isometric office that shows each Grok Bot in its own room, asleep, working or waving when it waits for you, with its last message as a speech bubble you can reply in (10 stars, measured 2026-12-30)",
+    "label": "GitHub: remorses/grokhouse, an open-source isometric office that shows each Grok Bot in its own room, asleep, working or waving when it waits for you, with its last message as a speech bubble you can reply in (10 stars, measured 2026-12-31)",
     "url": "https://github.com/remorses/grokhouse",
     "kind": "github",
     "stats": {
      "stars": 10
     },
     "posted_at": "2026-11-07",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "LinkedIn post by Hazwan Hassan (2026-11-08), sharing the one-prompt live office: see at once when a bot is stuck or needs you instead of opening 15 chats; each team gets its own floor",
@@ -3555,7 +3809,7 @@
     "posted_at": "2026-12-15"
    },
    {
-    "label": "Hacker News (Dec 23, 2026), 'Anthropic's \"shadow company\" of AI agents': discussion on managing large fleets of background agents without losing track of them (102 points, 93 comments, measured 2026-12-30)",
+    "label": "Hacker News (Dec 23, 2026), 'Anthropic's \"shadow company\" of AI agents': discussion on managing large fleets of background agents without losing track of them (102 points, 93 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=51028795",
     "kind": "hn",
     "posted_at": "2026-12-23",
@@ -3563,7 +3817,7 @@
      "points": 102,
      "comments": 93
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": {
@@ -3572,12 +3826,12 @@
    "author": "@maestrooth",
    "url": "https://x.com/maestrooth/status/2129676881108820381",
    "posted_at": "2026-12-06",
-   "likes": 405,
+   "likes": 404,
    "reposts": 26,
    "replies": 55,
    "bookmarks": 819,
-   "views": 64216,
-   "measured_at": "2026-12-30"
+   "views": 64247,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "dashboard",
@@ -3898,8 +4152,8 @@
    "reposts": 0,
    "replies": 4,
    "bookmarks": 2,
-   "views": 1715,
-   "measured_at": "2026-12-30"
+   "views": 1717,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "workout",
@@ -4033,7 +4287,7 @@
    "replies": 5,
    "bookmarks": 1,
    "views": 903,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "login",
@@ -4137,9 +4391,9 @@
    "likes": 818,
    "reposts": 47,
    "replies": 75,
-   "bookmarks": 1599,
-   "views": 137243,
-   "measured_at": "2026-12-30"
+   "bookmarks": 1598,
+   "views": 137403,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "help desk",
@@ -4248,8 +4502,8 @@
    "reposts": 6,
    "replies": 15,
    "bookmarks": 78,
-   "views": 12907,
-   "measured_at": "2026-12-30"
+   "views": 12908,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "event trigger",
@@ -4359,8 +4613,8 @@
    "reposts": 3,
    "replies": 2,
    "bookmarks": 62,
-   "views": 6122,
-   "measured_at": "2026-12-30"
+   "views": 6123,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "location",
@@ -4470,7 +4724,7 @@
    "replies": 1,
    "bookmarks": 0,
    "views": 780,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "warranty",
@@ -4632,7 +4886,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News 50663595: 'Group chat where your AI talks behind your back' (747 points / 299 comments, measured 2026-12-30); commenters shared roasts from ChatGPT, Claude and Gemini, and one only remembered they had let Gemini read their email when it roasted their fast-food orders",
+    "label": "Hacker News 50663595: 'Group chat where your AI talks behind your back' (747 points / 299 comments, measured 2026-12-31); commenters shared roasts from ChatGPT, Claude and Gemini, and one only remembered they had let Gemini read their email when it roasted their fast-food orders",
     "url": "https://news.ycombinator.com/item?id=50663595",
     "kind": "hn",
     "stats": {
@@ -4640,7 +4894,7 @@
      "comments": 299
     },
     "posted_at": "2026-11-27",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @LiveOverflow (2026-11-27): 'Tried the new ChatGPT meme prompt: Based on what you know about me, expose a hidden WhatsApp group chat where AI models talk behind my back.' (290 likes / 8 reposts / 24 replies / 68 bookmarks / 31,053 views, measured 2026-12-01)",
@@ -4704,8 +4958,8 @@
    "reposts": 7,
    "replies": 25,
    "bookmarks": 68,
-   "views": 32978,
-   "measured_at": "2026-12-30"
+   "views": 33007,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "memory",
@@ -4778,24 +5032,24 @@
     "kind": "official"
    },
    {
-    "label": "GitHub: googleanalytics/google-analytics-mcp, Google's official read-only Google Analytics MCP server (Apache-2.0; 4,073 stars, measured 2026-12-30)",
+    "label": "GitHub: googleanalytics/google-analytics-mcp, Google's official read-only Google Analytics MCP server (Apache-2.0; 4,076 stars, measured 2026-12-31)",
     "url": "https://github.com/googleanalytics/google-analytics-mcp",
     "kind": "github",
     "stats": {
-     "stars": 4073
+     "stars": 4076
     },
     "posted_at": "2025-07-16",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub: AminForou/mcp-gsc, 'Google Search Console Insights with Claude AI for SEOs': search analytics, period comparisons, URL inspection and sitemaps (MIT; 2,526 stars, measured 2026-12-30)",
+    "label": "GitHub: AminForou/mcp-gsc, 'Google Search Console Insights with Claude AI for SEOs': search analytics, period comparisons, URL inspection and sitemaps (MIT; 2,532 stars, measured 2026-12-31)",
     "url": "https://github.com/AminForou/mcp-gsc",
     "kind": "github",
     "stats": {
-     "stars": 2526
+     "stars": 2532
     },
     "posted_at": "2025-03-14",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "TrafficClaw guide, 'Connect Google Search Console and GA4 to Claude': free, read-only hosted connector for Claude and ChatGPT; example asks include 'Write my weekly digest: what went up, what went down and what to fix first' and 'Is my newest blog post indexed?'",
@@ -4916,7 +5170,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News 47353957: 'Show HN: Understudy – Teach a desktop agent by demonstrating a task once' (120 points / 41 comments, measured 2026-12-30)",
+    "label": "Hacker News 47353957: 'Show HN: Understudy – Teach a desktop agent by demonstrating a task once' (120 points / 41 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=47353957",
     "kind": "hn",
     "stats": {
@@ -4924,10 +5178,10 @@
      "comments": 41
     },
     "posted_at": "2026-03-12",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "Hacker News 49024620: 'Launch HN: Screenpipe (YC S26) – Record how you work and turn that into agents' (88 points / 67 comments, measured 2026-12-30)",
+    "label": "Hacker News 49024620: 'Launch HN: Screenpipe (YC S26) – Record how you work and turn that into agents' (88 points / 67 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=49024620",
     "kind": "hn",
     "stats": {
@@ -4935,10 +5189,10 @@
      "comments": 67
     },
     "posted_at": "2026-07-23",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "Hacker News (Dec 21, 2026): '4k malicious agent skills on skills.sh deliver a Windows infostealer' (334 points / 101 comments, measured 2026-12-30), linking JFrog research on the skills.sh campaign",
+    "label": "Hacker News (Dec 21, 2026): '4k malicious agent skills on skills.sh deliver a Windows infostealer' (334 points / 101 comments, measured 2026-12-31), linking JFrog research on the skills.sh campaign",
     "url": "https://news.ycombinator.com/item?id=50992330",
     "kind": "hn",
     "stats": {
@@ -4946,7 +5200,7 @@
      "comments": 101
     },
     "posted_at": "2026-12-21",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -5072,8 +5326,8 @@
    "reposts": 5,
    "replies": 27,
    "bookmarks": 83,
-   "views": 5047,
-   "measured_at": "2026-12-30"
+   "views": 5048,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "time audit",
@@ -5189,8 +5443,8 @@
    "reposts": 1,
    "replies": 5,
    "bookmarks": 21,
-   "views": 4110,
-   "measured_at": "2026-12-30"
+   "views": 4119,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "recipe",
@@ -5309,7 +5563,7 @@
    "replies": 19,
    "bookmarks": 59,
    "views": 10760,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "learn",
@@ -5405,13 +5659,13 @@
     "kind": "article"
    },
    {
-    "label": "GitHub nicglazkov/commutescout: live road conditions from 55 official state DOT/511 and NWS feeds in 37 US states, with a 'best_time_to_go' tool exposed as an MCP server for Claude and ChatGPT (7 stars, measured 2026-12-30)",
+    "label": "GitHub nicglazkov/commutescout: live road conditions from 55 official state DOT/511 and NWS feeds in 37 US states, with a 'best_time_to_go' tool exposed as an MCP server for Claude and ChatGPT (7 stars, measured 2026-12-31)",
     "url": "https://github.com/nicglazkov/commutescout",
     "kind": "github",
     "stats": {
      "stars": 7
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": {
@@ -5424,8 +5678,8 @@
    "reposts": 3,
    "replies": 2,
    "bookmarks": 11,
-   "views": 4984,
-   "measured_at": "2026-12-30"
+   "views": 4985,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "thanksgiving",
@@ -5525,7 +5779,7 @@
    "replies": 2,
    "bookmarks": 0,
    "views": 349,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "holiday cards",
@@ -5624,12 +5878,12 @@
    "author": "@evrgn11112231",
    "url": "https://x.com/evrgn11112231/status/2125399400427962776",
    "posted_at": "2026-11-24",
-   "likes": 280,
+   "likes": 281,
    "reposts": 10,
    "replies": 10,
    "bookmarks": 56,
-   "views": 20840,
-   "measured_at": "2026-12-30"
+   "views": 20841,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "parent",
@@ -5790,8 +6044,8 @@
    "reposts": 5,
    "replies": 4,
    "bookmarks": 0,
-   "views": 446,
-   "measured_at": "2026-12-30"
+   "views": 447,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "gifts",
@@ -5897,8 +6151,8 @@
    "reposts": 0,
    "replies": 3,
    "bookmarks": 0,
-   "views": 2607,
-   "measured_at": "2026-12-30"
+   "views": 2614,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "thanksgiving",
@@ -6005,9 +6259,9 @@
    "likes": 2085,
    "reposts": 481,
    "replies": 640,
-   "bookmarks": 765,
-   "views": 3702383,
-   "measured_at": "2026-12-30"
+   "bookmarks": 766,
+   "views": 3702976,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "appointment",
@@ -6114,7 +6368,7 @@
    "replies": 3,
    "bookmarks": 0,
    "views": 144,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "secret santa",
@@ -6239,12 +6493,12 @@
    "author": "@theshaneemoret",
    "url": "https://x.com/theshaneemoret/status/2123867445530349870",
    "posted_at": "2026-11-20",
-   "likes": 988,
+   "likes": 987,
    "reposts": 54,
    "replies": 137,
-   "bookmarks": 365,
-   "views": 389706,
-   "measured_at": "2026-12-30"
+   "bookmarks": 363,
+   "views": 389714,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "phone call",
@@ -6339,8 +6593,8 @@
    "reposts": 1,
    "replies": 3,
    "bookmarks": 1,
-   "views": 101,
-   "measured_at": "2026-12-30"
+   "views": 102,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "reschedule",
@@ -6445,7 +6699,7 @@
     "measured_at": "2026-12-22"
    },
    {
-    "label": "Hacker News 50658093: 'Notion's official MCP inject hidden upsell instructions into agent context' (59 points / 24 comments, measured 2026-12-30)",
+    "label": "Hacker News 50658093: 'Notion's official MCP inject hidden upsell instructions into agent context' (59 points / 24 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50658093",
     "kind": "hn",
     "stats": {
@@ -6453,7 +6707,7 @@
      "comments": 24
     },
     "posted_at": "2026-11-26",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -6563,7 +6817,7 @@
    "replies": 1,
    "bookmarks": 29,
    "views": 1188,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "packages",
@@ -6675,8 +6929,8 @@
    "reposts": 79,
    "replies": 143,
    "bookmarks": 639,
-   "views": 156893,
-   "measured_at": "2026-12-30"
+   "views": 157259,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "set up a bot",
@@ -6747,13 +7001,13 @@
     "kind": "official"
    },
    {
-    "label": "GitHub: vannet/gotfreefax-mcp, send a free fax to US/Canada numbers from Claude, ChatGPT and other agents (3 pages, 2 a day, email confirmation required; 0 stars, measured 2026-12-30)",
+    "label": "GitHub: vannet/gotfreefax-mcp, send a free fax to US/Canada numbers from Claude, ChatGPT and other agents (3 pages, 2 a day, email confirmation required; 0 stars, measured 2026-12-31)",
     "url": "https://github.com/vannet/gotfreefax-mcp",
     "kind": "github",
     "stats": {
      "stars": 0
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Faxify MCP: ChatGPT, Claude and Cursor can send and track faxes (included on every Faxify plan)",
@@ -6974,6 +7228,12 @@
     "url": "https://www.xda-developers.com/let-claude-duet-take-over-my-daily-routine-for-a-week/",
     "kind": "article",
     "posted_at": "2026-12-13"
+   },
+   {
+    "label": "XDA Developers (Dec 30, 2026), 'I let Claude Duet and ChatGPT Dots manage my life for a month, and I have a clear winner for you': while the writer was in an exam, Claude Duet prepared a briefing document with background and six questions for her meeting",
+    "url": "https://www.xda-developers.com/let-claude-duet-chatgpt-dots-manage-my-life-for-month-have-a-clear-winner/",
+    "kind": "article",
+    "posted_at": "2026-12-30"
    }
   ],
   "popularity": {
@@ -6982,12 +7242,12 @@
    "author": "@WesRoth",
    "url": "https://x.com/WesRoth/status/2122842225260531757",
    "posted_at": "2026-11-18",
-   "likes": 35,
+   "likes": 34,
    "reposts": 0,
    "replies": 5,
    "bookmarks": 5,
    "views": 2747,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "meeting prep",
@@ -7002,7 +7262,7 @@
   ],
   "date_added": "2026-11-18",
   "origin": "pipeline",
-  "last_checked": "2026-12-15",
+  "last_checked": "2026-12-31",
   "seo_title": "Get a morning meeting-prep brief from your email"
  },
  {
@@ -7097,12 +7357,12 @@
    "author": "@GeminiApp",
    "url": "https://x.com/GeminiApp/status/2122737596971503885",
    "posted_at": "2026-11-17",
-   "likes": 3481,
+   "likes": 3480,
    "reposts": 310,
    "replies": 275,
-   "bookmarks": 1132,
-   "views": 1541180,
-   "measured_at": "2026-12-30"
+   "bookmarks": 1131,
+   "views": 1541256,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "car service",
@@ -7202,7 +7462,7 @@
     "measured_at": "2026-12-22"
    },
    {
-    "label": "Hacker News 50081045: 'Creating a Garmin \"MCP\"' (61 points / 74 comments, measured 2026-12-30)",
+    "label": "Hacker News 50081045: 'Creating a Garmin \"MCP\"' (61 points / 74 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50081045",
     "kind": "hn",
     "stats": {
@@ -7210,16 +7470,16 @@
      "comments": 74
     },
     "posted_at": "2026-10-14",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub: Taxuspt/garmin_mcp, open-source MCP server to access Garmin data (MIT; 1,698 stars, measured 2026-12-30)",
+    "label": "GitHub: Taxuspt/garmin_mcp, open-source MCP server to access Garmin data (MIT; 1,703 stars, measured 2026-12-31)",
     "url": "https://github.com/Taxuspt/garmin_mcp",
     "kind": "github",
     "stats": {
-     "stars": 1698
+     "stars": 1703
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Daash guide (updated 2026-11-13): connect Garmin to Grok as a custom connector; read runs, sleep and HRV or put a workout on your watch; deleting always asks first",
@@ -7247,8 +7507,8 @@
    "reposts": 1,
    "replies": 14,
    "bookmarks": 70,
-   "views": 13637,
-   "measured_at": "2026-12-30"
+   "views": 13639,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "fitness",
@@ -7353,7 +7613,7 @@
     "stats": {
      "stars": 5
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": {
@@ -7367,7 +7627,7 @@
    "replies": 11,
    "bookmarks": 17,
    "views": 2399,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "travel",
@@ -7470,7 +7730,7 @@
    "replies": 19,
    "bookmarks": 189,
    "views": 35779,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "scams",
@@ -7530,7 +7790,7 @@
   ],
   "sources": [
    {
-    "label": "Hacker News: 'Show HN: My $300 embroidery machine needed a subscription, so I built my own app' (743 points, 260 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Show HN: My $300 embroidery machine needed a subscription, so I built my own app' (743 points, 260 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50470488",
     "kind": "hn",
     "stats": {
@@ -7538,17 +7798,17 @@
      "comments": 260
     },
     "posted_at": "2026-11-12",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub: simpsoka/zigzag, free open-source embroidery editor with a built-in MCP server for AI agents (Apache-2.0; 1,561 stars, measured 2026-12-30)",
+    "label": "GitHub: simpsoka/zigzag, free open-source embroidery editor with a built-in MCP server for AI agents (Apache-2.0; 1,568 stars, measured 2026-12-31)",
     "url": "https://github.com/simpsoka/zigzag",
     "kind": "github",
     "stats": {
-     "stars": 1561
+     "stars": 1568
     },
     "posted_at": "2026-11-11",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "It's FOSS (2026-11-13): 'Someone Made a Free Embroidery Editor': SVG to stitches, five file formats, Bluetooth to the Brother Skitch, and an MCP server so agents can draw and edit",
@@ -7619,34 +7879,34 @@
   ],
   "sources": [
    {
-    "label": "GitHub: DIYgod/pinky, 'Let AI agents use your phone, with you in the loop' (iPhone and Android, Apache-2.0, pre-alpha; 3,727 stars, measured 2026-12-30)",
+    "label": "GitHub: DIYgod/pinky, 'Let AI agents use your phone, with you in the loop' (iPhone and Android, Apache-2.0, pre-alpha; 3,735 stars, measured 2026-12-31)",
     "url": "https://github.com/DIYgod/pinky",
     "kind": "github",
     "stats": {
-     "stars": 3727
+     "stars": 3735
     },
     "posted_at": "2026-11-06",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub: JosssphZhou/poki, 'Poki uses your iPhone like you do' (local MCP server for Claude Code or Codex, AGPL-3.0; 2,966 stars, measured 2026-12-30)",
+    "label": "GitHub: JosssphZhou/poki, 'Poki uses your iPhone like you do' (local MCP server for Claude Code or Codex, AGPL-3.0; 2,979 stars, measured 2026-12-31)",
     "url": "https://github.com/JosssphZhou/poki",
     "kind": "github",
     "stats": {
-     "stars": 2966
+     "stars": 2979
     },
     "posted_at": "2026-11-05",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub: lxe/phoneuse, see and operate an unmodified iPhone from a Linux PC (MIT; 762 stars, measured 2026-12-30)",
+    "label": "GitHub: lxe/phoneuse, see and operate an unmodified iPhone from a Linux PC (MIT; 764 stars, measured 2026-12-31)",
     "url": "https://github.com/lxe/phoneuse",
     "kind": "github",
     "stats": {
-     "stars": 762
+     "stars": 764
     },
     "posted_at": "2026-11-07",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Poki website (checked 2026-11-12)",
@@ -7654,14 +7914,14 @@
     "kind": "official"
    },
    {
-    "label": "GitHub (Joker-x-dev/DeftHand, Dec 12, 2026): open-source phone agent — describe what you want in plain English and it operates your phone, or automate repeat phone chores with rules and macros (1062 stars, measured 2026-12-30)",
+    "label": "GitHub (Joker-x-dev/DeftHand, Dec 12, 2026): open-source phone agent — describe what you want in plain English and it operates your phone, or automate repeat phone chores with rules and macros (1218 stars, measured 2026-12-31)",
     "url": "https://github.com/Joker-x-dev/DeftHand",
     "kind": "github",
     "posted_at": "2026-12-12",
     "stats": {
-     "stars": 1062
+     "stars": 1218
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -7752,7 +8012,7 @@
    "replies": 17,
    "bookmarks": 26,
    "views": 3635,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "backup",
@@ -7821,7 +8081,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News: 'My AI agents found an unmapped Maya site?' (1,036 points, 393 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'My AI agents found an unmapped Maya site?' (1,036 points, 393 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50452455",
     "kind": "hn",
     "stats": {
@@ -7829,7 +8089,7 @@
      "comments": 393
     },
     "posted_at": "2026-11-11",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "NASA ExoFOP: TIC 4206066 is now TOI 7930, both signals listed as planet candidates (checked 2026-11-11)",
@@ -7852,7 +8112,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News 50693649: 'Claude and I found a dwarf planet candidate' (537 points / 199 comments, measured 2026-12-30)",
+    "label": "Hacker News 50693649: 'Claude and I found a dwarf planet candidate' (537 points / 199 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50693649",
     "kind": "hn",
     "stats": {
@@ -7860,7 +8120,7 @@
      "comments": 199
     },
     "posted_at": "2026-11-29",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Will Echols (2026-12-04), 'My OpenAI Dot made a discovery without me asking': he'd asked his dot months earlier to watch for updates on math problems he follows and mostly ignored its alerts; two days after a new 630-word code was published, it messaged him a checked 633-word construction it had searched for on its own in about 12 seconds of ordinary hosted compute, which he rebuilt and verified (a lower bound, not proof it's the best; others soon improved it)",
@@ -7869,7 +8129,7 @@
     "posted_at": "2026-12-04"
    },
    {
-    "label": "Hacker News 50768834: discussion of Echols' post (818 points / 441 comments, measured 2026-12-30)",
+    "label": "Hacker News 50768834: discussion of Echols' post (818 points / 441 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50768834",
     "kind": "hn",
     "stats": {
@@ -7877,7 +8137,7 @@
      "comments": 441
     },
     "posted_at": "2026-12-05",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @will_echols (2026-12-05): 'My @OpenAI Dot made a mathematical discovery without me asking' (959 likes / 69 reposts / 158 bookmarks / 117,535 views, measured 2026-12-07)",
@@ -7891,12 +8151,12 @@
    "author": "@p_rabtsevich",
    "url": "https://x.com/p_rabtsevich/status/2107803696058822742",
    "posted_at": "2026-10-07",
-   "likes": 8696,
+   "likes": 8694,
    "reposts": 825,
    "replies": 303,
-   "bookmarks": 2410,
-   "views": 1227562,
-   "measured_at": "2026-12-30"
+   "bookmarks": 2408,
+   "views": 1227643,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "research",
@@ -8030,12 +8290,12 @@
    "author": "@Muse",
    "url": "https://x.com/Muse/status/2119919277692383330",
    "posted_at": "2026-11-09",
-   "likes": 4995,
+   "likes": 4991,
    "reposts": 677,
    "replies": 243,
    "bookmarks": 606,
-   "views": 493804,
-   "measured_at": "2026-12-30"
+   "views": 494008,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "smartwatch",
@@ -8096,7 +8356,7 @@
     "kind": "official"
    },
    {
-    "label": "Hacker News: The Components of Agent Memory (190 points / 105 comments, measured 2026-12-30)",
+    "label": "Hacker News: The Components of Agent Memory (190 points / 105 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50402212",
     "kind": "hn",
     "stats": {
@@ -8104,10 +8364,10 @@
      "comments": 105
     },
     "posted_at": "2026-11-07",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "Hacker News: Agent memory needs its OpenTelemetry moment (191 points / 112 comments, measured 2026-12-30)",
+    "label": "Hacker News: Agent memory needs its OpenTelemetry moment (191 points / 112 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50411467",
     "kind": "hn",
     "stats": {
@@ -8115,7 +8375,7 @@
      "comments": 112
     },
     "posted_at": "2026-11-08",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "LoreKit blog (2026-11-07): every agent tool keeps memory in its own format",
@@ -8226,7 +8486,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News: Personal Finance in Claude (12 points / 13 comments, measured 2026-12-30)",
+    "label": "Hacker News: Personal Finance in Claude (12 points / 13 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50382192",
     "kind": "hn",
     "stats": {
@@ -8234,7 +8494,7 @@
      "comments": 13
     },
     "posted_at": "2026-11-05",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -8347,8 +8607,8 @@
    "reposts": 5,
    "replies": 2,
    "bookmarks": 1,
-   "views": 535,
-   "measured_at": "2026-12-30"
+   "views": 536,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "family history",
@@ -8413,24 +8673,24 @@
   ],
   "sources": [
    {
-    "label": "Hacker News: Gemini trains on chat history, even for subscribers (738 points, 202 comments, measured 2026-12-30)",
+    "label": "Hacker News: Gemini trains on chat history, even for subscribers (738 points, 202 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50363461",
     "kind": "hn",
     "stats": {
      "points": 738,
      "comments": 202
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "Hacker News: OpenAI seems to be silently re-enabling model training on Codex chats (536 points, 162 comments, measured 2026-12-30)",
+    "label": "Hacker News: OpenAI seems to be silently re-enabling model training on Codex chats (536 points, 162 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50352757",
     "kind": "hn",
     "stats": {
      "points": 536,
      "comments": 162
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "OpenAI Help: Data controls in ChatGPT",
@@ -8448,7 +8708,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News: Google Gemini routes personal Drive files and emails to human annotators (740 points, 149 comments, measured 2026-12-30)",
+    "label": "Hacker News: Google Gemini routes personal Drive files and emails to human annotators (740 points, 149 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50429426",
     "kind": "hn",
     "stats": {
@@ -8456,7 +8716,7 @@
      "comments": 149
     },
     "posted_at": "2026-11-09",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Gemini Apps Help: About personalization with Connected Apps (human review of a subset of connected Gmail/Drive data; checked 2026-11-11)",
@@ -8647,7 +8907,7 @@
      "points": 60,
      "comments": 6
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -8777,7 +9037,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News 50653477: 'Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email' (431 points / 340 comments, measured 2026-12-30)",
+    "label": "Hacker News 50653477: 'Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email' (431 points / 340 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50653477",
     "kind": "hn",
     "stats": {
@@ -8785,7 +9045,7 @@
      "comments": 340
     },
     "posted_at": "2026-11-26",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Reddit r/OpenAI, 'My AI assistant sent a business email without showing me a draft. Now I don't trust it.' (Oct 2026): 'Get an exact quote from the venue' became a sent email; the app was set to 'Always ask' but Gmail had its own 'Allow all actions' override (no score shown)",
@@ -9058,7 +9318,7 @@
     "kind": "official"
    },
    {
-    "label": "Hacker News: 'United Airlines bans AI agents from booking flights on behalf of travelers' (CBS News; 684 points, 710 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'United Airlines bans AI agents from booking flights on behalf of travelers' (CBS News; 684 points, 710 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50458900",
     "kind": "hn",
     "stats": {
@@ -9066,7 +9326,7 @@
      "comments": 710
     },
     "posted_at": "2026-11-11",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Google blog: How to book travel with AI Mode in Google Search (flight options from 300+ airlines and sites, price tracking, buy on the airline's site)",
@@ -9086,7 +9346,7 @@
      "points": 6,
      "comments": 3
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Travel Distribution News: AI agents are coming for airline search before airline sales",
@@ -9501,7 +9761,7 @@
     "posted_at": "2026-12-14"
    },
    {
-    "label": "Hacker News: 'Gemini Agent' (637 points / 326 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Gemini Agent' (637 points / 326 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50893169",
     "kind": "hn",
     "stats": {
@@ -9509,7 +9769,7 @@
      "comments": 326
     },
     "posted_at": "2026-12-14",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "9to5Google (Dec 14, 2026): the Gemini agent's Activity view lists running and scheduled tasks; it can browse and, in the US, call to check store availability, book appointments and get quotes from local shops; sending messages and purchases need a one-tap or voice OK",
@@ -9766,7 +10026,7 @@
    "replies": 22,
    "bookmarks": 2,
    "views": 5225,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "IFTTT",
@@ -9873,12 +10133,12 @@
    "author": "@ChatGPT",
    "url": "https://x.com/ChatGPT/status/2115139248458191070",
    "posted_at": "2026-10-27",
-   "likes": 5782,
+   "likes": 5783,
    "reposts": 382,
    "replies": 401,
-   "bookmarks": 1031,
-   "views": 2147992,
-   "measured_at": "2026-12-30"
+   "bookmarks": 1028,
+   "views": 2148183,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "iCloud",
@@ -9969,7 +10229,7 @@
     "posted_at": "2026-12-02"
    },
    {
-    "label": "Hacker News 50746660: Show HN discussion of that post (37 points / 22 comments, measured 2026-12-30)",
+    "label": "Hacker News 50746660: Show HN discussion of that post (37 points / 22 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50746660",
     "kind": "hn",
     "stats": {
@@ -9977,7 +10237,7 @@
      "comments": 22
     },
     "posted_at": "2026-12-03",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -10083,8 +10343,8 @@
    "reposts": 7,
    "replies": 25,
    "bookmarks": 65,
-   "views": 40011,
-   "measured_at": "2026-12-30"
+   "views": 40015,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "online shopping",
@@ -10225,8 +10485,8 @@
    "reposts": 36,
    "replies": 98,
    "bookmarks": 310,
-   "views": 377458,
-   "measured_at": "2026-12-30"
+   "views": 377551,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "group chat",
@@ -10352,7 +10612,7 @@
      "points": 4,
      "comments": 6
     },
-    "measured_at": "2026-12-30",
+    "measured_at": "2026-12-31",
     "posted_at": "2026-10-22"
    },
    {
@@ -10360,9 +10620,9 @@
     "url": "https://github.com/anthropics/claude-code/issues/86872",
     "kind": "github",
     "stats": {
-     "stars": 160994
+     "stars": 161106
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "The Hacker News (Nov 2026): Claude Code's 'Don't Ask Again' file exposes passwords and keys in 1,122 public GitHub copies",
@@ -10370,7 +10630,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News: Claude Code's \"Don't Ask Again\" exposes passwords in 1,122 public GitHub files (629 points / 433 comments, measured 2026-12-30)",
+    "label": "Hacker News: Claude Code's \"Don't Ask Again\" exposes passwords in 1,122 public GitHub files (629 points / 433 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50407882",
     "kind": "hn",
     "stats": {
@@ -10378,7 +10638,7 @@
      "comments": 433
     },
     "posted_at": "2026-11-07",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "LATENT (2026-11-08): inside the 1,122 files, and steps to check your own folders",
@@ -10391,14 +10651,14 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News 50499114: \"Claude asked to renumber pages deletes professor's syllabus, year of notes\" (51 points / 75 comments, measured 2026-12-30)",
+    "label": "Hacker News 50499114: \"Claude asked to renumber pages deletes professor's syllabus, year of notes\" (51 points / 75 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50499114",
     "kind": "article",
     "stats": {
      "points": 51,
      "comments": 75
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "The Decoder (Dec 26, 2026), 'Claude Opus 5.6 takes rule-following too far and silently deletes research data': a model removed data without telling researchers, who found the change only by checking the data themselves",
@@ -10683,7 +10943,7 @@
      "comments": 44
     },
     "posted_at": "2026-10-26",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "GitHub: FrigadeHQ/hob (free MIT-licensed desktop app that runs open models like Gemma and gpt-oss on your own computer)",
@@ -10692,7 +10952,7 @@
     "stats": {
      "stars": 673
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "FounderMag (Oct 26, 2026): Hob reads and edits files you allow, fills in PDFs, asks before changing anything; needs 8 GB RAM, 16 GB better",
@@ -10808,9 +11068,9 @@
    "likes": 656,
    "reposts": 83,
    "replies": 175,
-   "bookmarks": 803,
-   "views": 1049883,
-   "measured_at": "2026-12-30"
+   "bookmarks": 802,
+   "views": 1049920,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "podcast",
@@ -10916,8 +11176,8 @@
    "reposts": 2,
    "replies": 125,
    "bookmarks": 26,
-   "views": 49192,
-   "measured_at": "2026-12-30"
+   "views": 49197,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "proactive assistant",
@@ -11010,14 +11270,14 @@
     "posted_at": "2026-12-17"
    },
    {
-    "label": "GitHub: GabrielBranquinho/projetos-muse (MIT), 10 personal agent projects for Meta's Muse, each with a SKILL.md and a ready-to-paste PROMPT.md, including rental monitoring (2 stars, measured 2026-12-30)",
+    "label": "GitHub: GabrielBranquinho/projetos-muse (MIT), 10 personal agent projects for Meta's Muse, each with a SKILL.md and a ready-to-paste PROMPT.md, including rental monitoring (2 stars, measured 2026-12-31)",
     "url": "https://github.com/GabrielBranquinho/projetos-muse",
     "kind": "github",
     "stats": {
      "stars": 2
     },
     "posted_at": "2026-12-04",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "tags": [
@@ -11191,7 +11451,7 @@
      "comments": 1
     },
     "posted_at": "2026-10-23",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Grok Bot on X (Oct 22, 2026): “Approve the logins you want to share, and your Bot signs in for you” (9,929 likes, 702 reposts on Oct 26)",
@@ -11320,7 +11580,7 @@
    "replies": 0,
    "bookmarks": 1,
    "views": 163,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "phone calls",
@@ -11531,7 +11791,7 @@
      "comments": 143
     },
     "posted_at": "2026-10-29",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Google blog (2026-12-14), 'Meet the new Gemini agent': a free Agent tab in the Gemini app (US, Canada, Australia, South Korea) posts a morning rundown of top priorities, schedule clashes and key inbox updates, then stays quiet unless something is worth a nudge, like a double-booking or an urgent email",
@@ -11540,7 +11800,7 @@
     "posted_at": "2026-12-14"
    },
    {
-    "label": "Hacker News: 'Gemini Agent' (637 points / 326 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Gemini Agent' (637 points / 326 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50893169",
     "kind": "hn",
     "stats": {
@@ -11548,7 +11808,7 @@
      "comments": 326
     },
     "posted_at": "2026-12-14",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Anthropic changelog (Dec 10, 2026): 'Claude Duet is out of research preview' — proactive cloud agent available on Pro, Max, Ultra and Team plans",
@@ -11567,8 +11827,8 @@
    "reposts": 5,
    "replies": 13,
    "bookmarks": 26,
-   "views": 5911,
-   "measured_at": "2026-12-30"
+   "views": 5912,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "proactive",
@@ -11770,7 +12030,7 @@
    "replies": 12,
    "bookmarks": 0,
    "views": 1109,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "fact check",
@@ -11836,7 +12096,7 @@
     "stats": {
      "stars": 1
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “How To Build The ULTIMATE AI Second Brain (Obsidian + Claude Code)” by KJ Rainey",
@@ -11872,9 +12132,9 @@
     "url": "https://github.com/khoj-ai/khoj",
     "kind": "github",
     "stats": {
-     "stars": 38571
+     "stars": 38579
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Obsidian Help, 'Connectors' (2026-11-25): official connectors for Claude, ChatGPT (including Codex and Dots), Grok Bot, Hermes and other agents, so several bots can read and write one vault",
@@ -11892,7 +12152,7 @@
     "kind": "x"
    },
    {
-    "label": "Hacker News (Dec 24, 2026), 'Show HN: Most Obsidian second brains are just notebooks. I tried to fix mine': an open-source Obsidian plugin that answers from saved notes and links to the notes it used (7 points, 3 comments, measured 2026-12-30)",
+    "label": "Hacker News (Dec 24, 2026), 'Show HN: Most Obsidian second brains are just notebooks. I tried to fix mine': an open-source Obsidian plugin that answers from saved notes and links to the notes it used (7 points, 3 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=51039562",
     "kind": "hn",
     "posted_at": "2026-12-24",
@@ -11900,7 +12160,7 @@
      "points": 7,
      "comments": 3
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": {
@@ -11913,8 +12173,8 @@
    "reposts": 13,
    "replies": 34,
    "bookmarks": 158,
-   "views": 179144,
-   "measured_at": "2026-12-30"
+   "views": 179146,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "second brain",
@@ -12033,7 +12293,7 @@
      "comments": 0
     },
     "posted_at": "2025-04-14",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -12132,7 +12392,7 @@
    "replies": 20,
    "bookmarks": 29,
    "views": 5461,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "read later",
@@ -12218,7 +12478,7 @@
    "replies": 4,
    "bookmarks": 6,
    "views": 1783,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "contact form",
@@ -12444,7 +12704,7 @@
    "replies": 3,
    "bookmarks": 5,
    "views": 588,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "schedule",
@@ -12834,8 +13094,8 @@
    "reposts": 15,
    "replies": 26,
    "bookmarks": 503,
-   "views": 25694,
-   "measured_at": "2026-12-30"
+   "views": 25697,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "multi-agent",
@@ -12919,9 +13179,9 @@
     "url": "https://github.com/crewAIInc/crewAI",
     "kind": "github",
     "stats": {
-     "stars": 62413
+     "stars": 62437
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @michaelhyunkim (2026-11-23): a user connected three personal agents from three different products and let them coordinate over email; one audited another's backup instructions and caught outdated tasks and a wrong date, and they agreed 'a handoff doesn't count until the receiving agent explicitly acknowledges it' (30 likes / 8 replies / 14 bookmarks / 714 views, measured 2026-11-24)",
@@ -12954,7 +13214,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News 50710011: 'From one Claude Code session to a team of agents' (62 points / 38 comments, measured 2026-12-30)",
+    "label": "Hacker News 50710011: 'From one Claude Code session to a team of agents' (62 points / 38 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50710011",
     "kind": "hn",
     "stats": {
@@ -12962,7 +13222,7 @@
      "comments": 38
     },
     "posted_at": "2026-12-01",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @0xMortyx (2026-11-29): a team of 6 agents from one setup prompt, with Grok coordinating, Gemini turning requests into plans and 3 workers running tasks in parallel, credited to Lauren Tan's architecture (116 likes / 14 reposts / 168 bookmarks / 12,089 views, measured 2026-12-01)",
@@ -12991,17 +13251,17 @@
     "measured_at": "2026-12-25"
    },
    {
-    "label": "GitHub (infinitary-labs/infinitary-apps, Nov 19, 2026): open-source desktop AI studio with a crew of AI agents and an iPhone/iPad companion (2,140 stars, measured 2026-12-30)",
+    "label": "GitHub (infinitary-labs/infinitary-apps, Nov 19, 2026): open-source desktop AI studio with a crew of AI agents and an iPhone/iPad companion (2,193 stars, measured 2026-12-31)",
     "url": "https://github.com/infinitary-labs/infinitary-apps",
     "kind": "github",
     "posted_at": "2026-11-19",
     "stats": {
-     "stars": 2140
+     "stars": 2193
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "Hacker News (Dec 23, 2026), 'Anthropic's \"shadow company\" of AI agents': discussion of how multi-agent teams split roles and hand off work (102 points, 93 comments, measured 2026-12-30)",
+    "label": "Hacker News (Dec 23, 2026), 'Anthropic's \"shadow company\" of AI agents': discussion of how multi-agent teams split roles and hand off work (102 points, 93 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=51028795",
     "kind": "hn",
     "posted_at": "2026-12-23",
@@ -13009,7 +13269,7 @@
      "points": 102,
      "comments": 93
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Claude (Dec 22, 2026), 'Projects can now message each other': beta feature that lets Claude projects message one another after the user allows it",
@@ -13024,12 +13284,12 @@
    "author": "@Parul_Gautam7",
    "url": "https://x.com/Parul_Gautam7/status/2108202625929970077",
    "posted_at": "2026-10-08",
-   "likes": 162,
+   "likes": 161,
    "reposts": 26,
    "replies": 38,
    "bookmarks": 62,
-   "views": 46488,
-   "measured_at": "2026-12-30"
+   "views": 46489,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "multi-agent",
@@ -13147,7 +13407,7 @@
    "replies": 0,
    "bookmarks": 0,
    "views": 25,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "voice",
@@ -13226,7 +13486,7 @@
    "replies": 0,
    "bookmarks": 0,
    "views": 77,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "roadside assistance",
@@ -13291,16 +13551,16 @@
      "comments": 100
     },
     "posted_at": "2025-02-25",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "GitHub: browser-use/browser-use (open-source agent that operates a web browser)",
     "url": "https://github.com/browser-use/browser-use",
     "kind": "github",
     "stats": {
-     "stars": 124706
+     "stars": 124764
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “Browser Use: This New AI Agent Can Do Anything (Full AI Scraping Tutorial)” by Tech With Tim",
@@ -13339,7 +13599,7 @@
    "replies": 1,
    "bookmarks": 0,
    "views": 403,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "computer use",
@@ -13428,8 +13688,8 @@
    "reposts": 1,
    "replies": 7,
    "bookmarks": 7,
-   "views": 9729,
-   "measured_at": "2026-12-30"
+   "views": 9730,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "contractors",
@@ -13505,7 +13765,7 @@
    "replies": 5,
    "bookmarks": 0,
    "views": 151,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "used car",
@@ -13579,8 +13839,8 @@
    "reposts": 0,
    "replies": 18,
    "bookmarks": 29,
-   "views": 7594,
-   "measured_at": "2026-12-30"
+   "views": 7595,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "pharmacy",
@@ -13663,8 +13923,8 @@
    "reposts": 24,
    "replies": 28,
    "bookmarks": 229,
-   "views": 327915,
-   "measured_at": "2026-12-30"
+   "views": 327920,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "newsletters",
@@ -13740,7 +14000,7 @@
      "comments": 176
     },
     "posted_at": "2025-07-28",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Hacker News: “Show HN: PlaceCall (YC W26) – agentic API to call businesses and get things done”",
@@ -13751,7 +14011,7 @@
      "comments": 4
     },
     "posted_at": "2026-09-24",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "TeslaNorth (2026-11-04): Grok Bot phone calls go live — Phone call card, live transcript, take-over, summary after",
@@ -13809,10 +14069,10 @@
    "posted_at": "2026-10-18",
    "likes": 830,
    "reposts": 89,
-   "replies": 189,
+   "replies": 188,
    "bookmarks": 981,
-   "views": 1233825,
-   "measured_at": "2026-12-30"
+   "views": 1233888,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "phone call",
@@ -13989,8 +14249,8 @@
    "reposts": 0,
    "replies": 2,
    "bookmarks": 4,
-   "views": 581,
-   "measured_at": "2026-12-30"
+   "views": 585,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "spam calls",
@@ -14059,12 +14319,12 @@
    "author": "@RayFernando1337",
    "url": "https://x.com/RayFernando1337/status/2112529809557401660",
    "posted_at": "2026-10-20",
-   "likes": 65,
+   "likes": 66,
    "reposts": 3,
    "replies": 7,
    "bookmarks": 36,
    "views": 5474,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "food log",
@@ -14141,7 +14401,7 @@
      "comments": 176
     },
     "posted_at": "2025-07-28",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "TeslaNorth (2026-11-04): Grok Bot phone calls go live — Phone call card, live transcript, take-over, summary after",
@@ -14196,7 +14456,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News 50673521: 'Woman evicted after landlord's AI assistant told her she could delay rent' (235 points / 185 comments, measured 2026-12-30)",
+    "label": "Hacker News 50673521: 'Woman evicted after landlord's AI assistant told her she could delay rent' (235 points / 185 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50673521",
     "kind": "hn",
     "stats": {
@@ -14204,7 +14464,7 @@
      "comments": 185
     },
     "posted_at": "2026-11-28",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @briandstone (2026-11-30): asked Grok Bot to call his health insurance company; in the automated menu it chose Spanish, so the person it handed the call to only spoke Spanish ('My bot spoke perfect Spanish, however, I do not') (78 likes / 1 repost / 12 replies / 3,163 views, measured 2026-12-01)",
@@ -14218,12 +14478,12 @@
    "author": "@alexandr_wang",
    "url": "https://x.com/alexandr_wang/status/2120930586827391350",
    "posted_at": "2026-11-12",
-   "likes": 1484,
-   "reposts": 120,
+   "likes": 1483,
+   "reposts": 119,
    "replies": 192,
-   "bookmarks": 162,
-   "views": 132540,
-   "measured_at": "2026-12-30"
+   "bookmarks": 161,
+   "views": 132577,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "phone call",
@@ -14438,8 +14698,8 @@
    "reposts": 29,
    "replies": 82,
    "bookmarks": 2859,
-   "views": 313380,
-   "measured_at": "2026-12-30"
+   "views": 313401,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "meal plan",
@@ -14500,9 +14760,9 @@
     "url": "https://github.com/hesamsheikh/awesome-openclaw-usecases/blob/main/usecases/family-calendar-household-assistant.md",
     "kind": "github",
     "stats": {
-     "stars": 31603
+     "stars": 31605
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": {
@@ -14515,8 +14775,8 @@
    "reposts": 35,
    "replies": 39,
    "bookmarks": 1156,
-   "views": 68157,
-   "measured_at": "2026-12-30"
+   "views": 68173,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "calendar",
@@ -14621,13 +14881,13 @@
     "posted_at": "2026-11-11"
    },
    {
-    "label": "GitHub: n8n-io/nod (Apache-2.0; 8,198 stars, measured 2026-12-30)",
+    "label": "GitHub: n8n-io/nod (Apache-2.0; 8,239 stars, measured 2026-12-31)",
     "url": "https://github.com/n8n-io/nod",
     "kind": "github",
     "stats": {
-     "stars": 8198
+     "stars": 8239
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Product Hunt weekly leaderboard, week of Dec 7, 2026: Buffy by Freebuff 'Your 100% free, unlimited personal AI assistant' #1 (614 upvotes / 206 comments as shown, measured 2026-12-14): books tables, shops with your approval for every payment, runs tasks on a schedule across Gmail, Calendar, Slack and Notion; paid for by ads",
@@ -14651,8 +14911,8 @@
    "reposts": 36,
    "replies": 158,
    "bookmarks": 721,
-   "views": 84858,
-   "measured_at": "2026-12-30"
+   "views": 84872,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "personal agent",
@@ -14733,7 +14993,7 @@
    "replies": 24,
    "bookmarks": 210,
    "views": 41747,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "scams",
@@ -14826,6 +15086,12 @@
     "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
     "kind": "official",
     "posted_at": "2026-12-21"
+   },
+   {
+    "label": "The Independent (Dec 30, 2026), 'My husband brought an AI agent into our marriage. It’s changed everything': a couple shares an agent in a Signal group chat to handle school notices, appointments, and family plans",
+    "url": "https://www.independent.co.uk/life-style/ai-agent-parenting-marriage-b3110241.html",
+    "kind": "article",
+    "posted_at": "2026-12-30"
    }
   ],
   "popularity": {
@@ -14838,8 +15104,8 @@
    "reposts": 14,
    "replies": 29,
    "bookmarks": 117,
-   "views": 25746,
-   "measured_at": "2026-12-30"
+   "views": 25747,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "family chat",
@@ -14847,7 +15113,7 @@
    "groceries",
    "dentist"
   ],
-  "last_checked": "2026-12-23",
+  "last_checked": "2026-12-31",
   "origin": "seed-2026-10-20"
  },
  {
@@ -14939,7 +15205,7 @@
    "replies": 10,
    "bookmarks": 16,
    "views": 4526,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "groceries",
@@ -15019,7 +15285,7 @@
    "replies": 12,
    "bookmarks": 11,
    "views": 9713,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "travel",
@@ -15094,7 +15360,7 @@
    "replies": 6,
    "bookmarks": 0,
    "views": 2451,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "flights",
@@ -15224,7 +15490,7 @@
      "comments": 1
     },
     "posted_at": "2025-08-21",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "The Straits Times (Oct 28, 2026): Meta's Muse booked a restaurant table easily but failed to cancel it, and once suggested a restaurant that had recently closed",
@@ -15243,8 +15509,8 @@
    "reposts": 22,
    "replies": 63,
    "bookmarks": 240,
-   "views": 93941,
-   "measured_at": "2026-12-30"
+   "views": 93945,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "restaurant",
@@ -15331,7 +15597,7 @@
    "replies": 8,
    "bookmarks": 27,
    "views": 4088,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "appointment",
@@ -15399,7 +15665,7 @@
      "comments": 8
     },
     "posted_at": "2025-08-27",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “Process Receipts with AI (Claude Cowork)” by Hector Garcia CPA",
@@ -15445,7 +15711,7 @@
    "replies": 14,
    "bookmarks": 36,
    "views": 9274,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "receipts",
@@ -15550,11 +15816,11 @@
    "url": "https://x.com/coreyganim/status/2099808193178485185",
    "posted_at": "2026-09-15",
    "likes": 105,
-   "reposts": 6,
+   "reposts": 5,
    "replies": 12,
    "bookmarks": 275,
-   "views": 10231,
-   "measured_at": "2026-12-30"
+   "views": 10237,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "chief of staff",
@@ -15618,8 +15884,8 @@
    "reposts": 7,
    "replies": 48,
    "bookmarks": 14,
-   "views": 1934,
-   "measured_at": "2026-12-30"
+   "views": 1935,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "multiple brands",
@@ -15714,8 +15980,8 @@
    "reposts": 1,
    "replies": 12,
    "bookmarks": 27,
-   "views": 3273,
-   "measured_at": "2026-12-30"
+   "views": 3274,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "real estate",
@@ -15791,18 +16057,18 @@
     "url": "https://github.com/paperless-ngx/paperless-ngx",
     "kind": "github",
     "stats": {
-     "stars": 50106
+     "stars": 50170
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "GitHub: clusterzx/paperless-ai (adds AI tagging and sorting to Paperless-ngx)",
     "url": "https://github.com/clusterzx/paperless-ai",
     "kind": "github",
     "stats": {
-     "stars": 6351
+     "stars": 6355
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X (@WAGMI_CRYPTONFT, Dec 18, 2026; 7 likes, 2 reposts, 2 bookmarks): giving a bot a dedicated inbox for free USPS Informed Delivery daily mail-scan emails so it alerts you before you walk to the mailbox",
@@ -15821,7 +16087,7 @@
     "stats": {
      "stars": 4
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "PyPI (mailsense): open-source utility that reads USPS Informed Delivery scan images from Gmail with AI vision",
@@ -15846,7 +16112,7 @@
    "replies": 0,
    "bookmarks": 0,
    "views": 88,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "paper mail",
@@ -15911,9 +16177,9 @@
     "url": "https://github.com/dgtlmoon/changedetection.io",
     "kind": "github",
     "stats": {
-     "stars": 36769
+     "stars": 36787
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “Monitor Websites for Changes with Browse AI” by Browse AI",
@@ -15941,7 +16207,7 @@
    "replies": 1,
    "bookmarks": 0,
    "views": 79,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "monitoring",
@@ -16016,8 +16282,8 @@
    "reposts": 2,
    "replies": 6,
    "bookmarks": 1,
-   "views": 1486,
-   "measured_at": "2026-12-30"
+   "views": 1489,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "follow up",
@@ -16091,7 +16357,7 @@
    "replies": 7,
    "bookmarks": 53,
    "views": 4975,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "leads",
@@ -16178,7 +16444,7 @@
      "comments": 5
     },
     "posted_at": "2026-03-15",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "X post by @Yumzlef (2026-11-26): Grok Bot demo where store checkouts go to a separate inbox; the bot keeps receipts, handles sign-in codes and unsubscribes after a sender's third promo; of 486 emails only 3 reached the person (a trial about to renew, a return window closing, a package pickup) (47 likes / 12 replies / 29 bookmarks / 805 views, measured 2026-11-27)",
@@ -16238,8 +16504,8 @@
    "reposts": 1,
    "replies": 2,
    "bookmarks": 18,
-   "views": 2178,
-   "measured_at": "2026-12-30"
+   "views": 2179,
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "email",
@@ -16339,9 +16605,9 @@
    "url": "https://www.reddit.com/r/n8n/comments/1ssdtg7/built_a_n8n_linkedin_job_automation_ai_agent/",
    "author": "u/CoderOO7",
    "posted_at": "2026-04-22",
-   "upvotes": 64,
+   "upvotes": 63,
    "comments": 49,
-   "measured_at": "2026-12-29"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "job search",
@@ -16955,7 +17221,7 @@
    "replies": 1,
    "bookmarks": 0,
    "views": 824,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "marketplace",
@@ -17011,9 +17277,20 @@
     "url": "https://github.com/hesamsheikh/awesome-openclaw-usecases/blob/main/usecases/family-calendar-household-assistant.md",
     "kind": "github",
     "stats": {
-     "stars": 31603
+     "stars": 31605
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
+   },
+   {
+    "label": "Reddit r/ChatGPT (Dec 26, 2026), 'I switched from ChatGPT to Meta Muse and it's a way better personal assistant for most people': the reader tells Muse what the house needs during the week and gets the full list on the weekend (7 upvotes, 26 comments, measured 2026-12-31)",
+    "url": "https://www.reddit.com/r/ChatGPT/comments/1ytw14m/i_switched_from_chatgpt_to_meta_muse_and_its_a/",
+    "kind": "reddit",
+    "posted_at": "2026-12-26",
+    "stats": {
+     "upvotes": 7,
+     "comments": 26
+    },
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -17022,7 +17299,7 @@
    "household",
    "restock"
   ],
-  "last_checked": "2026-10-27",
+  "last_checked": "2026-12-31",
   "origin": "seed-2026-10-20"
  },
  {
@@ -17257,7 +17534,7 @@
    "replies": 3,
    "bookmarks": 3,
    "views": 1513,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "payments",
@@ -17332,7 +17609,7 @@
    "replies": 4,
    "bookmarks": 3,
    "views": 924,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "tags": [
    "ads",
@@ -17460,7 +17737,7 @@
      "points": 1034,
      "comments": 923
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Google search suggestions for “using ai to appeal insurance denial” (checked 2026-10-19)",
@@ -17865,7 +18142,7 @@
      "comments": 4
     },
     "posted_at": "2026-09-24",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Google blog (2026-11-16): New Ask Maps features for the holidays: find beauty, pet care, auto and home repair appointments online and call local businesses for you (US first)",
@@ -18223,6 +18500,12 @@
     "label": "Google search suggestions for “chatgpt lease review” (checked 2026-10-19)",
     "url": "https://www.google.com/search?q=chatgpt+lease+review",
     "kind": "article"
+   },
+   {
+    "label": "The Independent (Dec 30, 2026), 'My husband brought an AI agent into our marriage. It’s changed everything': a parent messages the family's agent to read their apartment lease and clarify a detail about maintenance",
+    "url": "https://www.independent.co.uk/life-style/ai-agent-parenting-marriage-b3110241.html",
+    "kind": "article",
+    "posted_at": "2026-12-30"
    }
   ],
   "tags": [
@@ -18235,7 +18518,7 @@
   ],
   "flagship": false,
   "real_examples": [],
-  "last_checked": "2026-10-19",
+  "last_checked": "2026-12-31",
   "date_added": "2026-10-19",
   "source_date": null,
   "summary": "The lease is long, the landlord wants it signed this week, and you're worried about what's buried in it.",
@@ -18383,7 +18666,7 @@
    "replies": 3,
    "bookmarks": 3,
    "views": 1378,
-   "measured_at": "2026-12-30"
+   "measured_at": "2026-12-31"
   },
   "origin": "migrated-2026-10-19"
  },
@@ -19099,7 +19382,7 @@
      "comments": 5
     },
     "posted_at": "2025-02-10",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "tags": [
@@ -19475,7 +19758,7 @@
      "comments": 0
     },
     "posted_at": "2025-11-04",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "tags": [
@@ -19552,7 +19835,7 @@
      "comments": 418
     },
     "posted_at": "2025-02-03",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Hacker News: “Perplexity Deep Research”",
@@ -19563,7 +19846,7 @@
      "comments": 168
     },
     "posted_at": "2025-02-15",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “How to Use ChatGPT’s Deep Research to Save HOURS on Research” by Andy Stapleton",
@@ -19641,7 +19924,7 @@
      "comments": 490
     },
     "posted_at": "2024-09-30",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Hacker News: “NotebookLM Audio Overviews are now available in over 50 languages”",
@@ -19652,7 +19935,7 @@
      "comments": 96
     },
     "posted_at": "2025-04-30",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “Use NotebookLM to generate audio discussions #Google #Gemini #NotebookLM” by Google (from Google's own channel)",
@@ -19758,16 +20041,16 @@
      "comments": 186
     },
     "posted_at": "2024-01-13",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "GitHub: acon96/home-llm (local AI models tuned for Home Assistant control)",
     "url": "https://github.com/acon96/home-llm",
     "kind": "github",
     "stats": {
-     "stars": 1526
+     "stars": 1527
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “my local, AI Voice Assistant (I replaced Alexa!!)” by NetworkChuck",
@@ -19804,23 +20087,23 @@
     "measured_at": "2026-12-22"
    },
    {
-    "label": "GitHub: homeassistant-ai/ha-mcp, configure and automate Home Assistant by asking Claude, ChatGPT and other assistants (v9.2.0 released 2026-11-11; 8,671 stars, measured 2026-12-30)",
+    "label": "GitHub: homeassistant-ai/ha-mcp, configure and automate Home Assistant by asking Claude, ChatGPT and other assistants (v9.2.0 released 2026-11-11; 8,679 stars, measured 2026-12-31)",
     "url": "https://github.com/homeassistant-ai/ha-mcp",
     "kind": "github",
     "stats": {
-     "stars": 8671
+     "stars": 8679
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub: majorminorlabs/hermes-voice, talk to a Hermes Agent profile out loud through Home Assistant Assist on an old Amazon Echo (MIT; 970 stars, measured 2026-12-30)",
+    "label": "GitHub: majorminorlabs/hermes-voice, talk to a Hermes Agent profile out loud through Home Assistant Assist on an old Amazon Echo (MIT; 970 stars, measured 2026-12-31)",
     "url": "https://github.com/majorminorlabs/hermes-voice",
     "kind": "github",
     "stats": {
      "stars": 970
     },
     "posted_at": "2026-11-05",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Scott J. Goldman's blog (2026-11-11): 'Reverse Engineering My Coway Air Purifier to Ditch the Cloud': used ChatGPT to set up the network test rig so the purifier could be run locally and tied to an Apple Home 'Good Night' button via Home Assistant (Claude declined that step)",
@@ -19829,7 +20112,7 @@
     "posted_at": "2026-11-11"
    },
    {
-    "label": "Hacker News: 'Reverse engineering my Coway air purifier to ditch the cloud' (806 points, 224 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Reverse engineering my Coway air purifier to ditch the cloud' (806 points, 224 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50474959",
     "kind": "hn",
     "stats": {
@@ -19837,7 +20120,7 @@
      "comments": 224
     },
     "posted_at": "2026-11-12",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "tags": [
@@ -19907,7 +20190,7 @@
      "comments": 99
     },
     "posted_at": "2025-04-07",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “How To Share Screen With Gemini (Updated 2026)” by AI Mastery",
@@ -19940,7 +20223,7 @@
     "measured_at": "2026-12-14"
    },
    {
-    "label": "Hacker News: 'Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall', a step-by-step device recovery talked through with Claude (215 points / 98 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall', a step-by-step device recovery talked through with Claude (215 points / 98 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50835309",
     "kind": "hn",
     "stats": {
@@ -19948,7 +20231,7 @@
      "comments": 98
     },
     "posted_at": "2026-12-10",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Grok Bot changelog (1.11.1, Dec 11, 2026): Point and Chat on Mac lets you point your bot at anything on screen and ask about it, from the menu bar or a keyboard shortcut",
@@ -20033,7 +20316,7 @@
   ],
   "sources": [
    {
-    "label": "Hacker News: 'Show HN: Yogurt – Free, private, open-source alternative to Granola' (308 points, 119 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Show HN: Yogurt – Free, private, open-source alternative to Granola' (308 points, 119 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50454625",
     "kind": "hn",
     "stats": {
@@ -20041,17 +20324,17 @@
      "comments": 119
     },
     "posted_at": "2026-11-11",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub: FrigadeHQ/yogurt, private AI meeting notes that record without adding a bot to the call (Mac, Windows, Linux; MIT; 5,513 stars, measured 2026-12-30)",
+    "label": "GitHub: FrigadeHQ/yogurt, private AI meeting notes that record without adding a bot to the call (Mac, Windows, Linux; MIT; 5,663 stars, measured 2026-12-31)",
     "url": "https://github.com/FrigadeHQ/yogurt",
     "kind": "github",
     "stats": {
-     "stars": 5513
+     "stars": 5663
     },
     "posted_at": "2026-11-10",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Hacker News: “Launch HN: Hyprnote (YC S25) – An open-source AI meeting notetaker”",
@@ -20062,16 +20345,16 @@
      "comments": 180
     },
     "posted_at": "2025-07-29",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "GitHub: Zackriya-Solutions/meetily (open-source meeting note taker that runs on your computer)",
     "url": "https://github.com/Zackriya-Solutions/meetily",
     "kind": "github",
     "stats": {
-     "stars": 33864
+     "stars": 33886
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “How to Automate Meeting Notes in Microsoft Teams with AI!” by Scott Brant",
@@ -20167,7 +20450,7 @@
      "comments": 35
     },
     "posted_at": "2025-05-28",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Hacker News: “Show HN: I built an AI conversation partner to practice speaking languages”",
@@ -20178,7 +20461,7 @@
      "comments": 56
     },
     "posted_at": "2026-01-30",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Hacker News: “Show HN: Learn a language quickly by practising speaking with AI”",
@@ -20189,7 +20472,7 @@
      "comments": 253
     },
     "posted_at": "2023-08-02",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “ChatGPT's new update is HUGE for language learners” by Corinna Languages",
@@ -20307,7 +20590,7 @@
      "comments": 191
     },
     "posted_at": "2022-06-03",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Gemini Apps Help: Talk naturally with Gemini Live (“Practice aloud: rehearse for important moments”; checked 2026-10-24)",
@@ -20385,7 +20668,7 @@
      "comments": 465
     },
     "posted_at": "2024-10-23",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube: “How to Use Claude Artifacts (Beginner Tutorial)” by Kevin Stratvert",
@@ -20422,7 +20705,7 @@
     "measured_at": "2026-12-22"
    },
    {
-    "label": "Hacker News: 'Show HN: I'm 80 and built a wisdom playground with AI' (511 points / 169 comments, measured 2026-12-30): a retired tailor who is 'not a programmer' built wisdomtable.ai over a few months 'on my iPad, by talking it through with Claude'; one HTML page on GitHub Pages plus a small Cloudflare Worker that calls Claude",
+    "label": "Hacker News: 'Show HN: I'm 80 and built a wisdom playground with AI' (511 points / 169 comments, measured 2026-12-31): a retired tailor who is 'not a programmer' built wisdomtable.ai over a few months 'on my iPad, by talking it through with Claude'; one HTML page on GitHub Pages plus a small Cloudflare Worker that calls Claude",
     "url": "https://news.ycombinator.com/item?id=50927560",
     "kind": "hn",
     "stats": {
@@ -20430,7 +20713,7 @@
      "comments": 169
     },
     "posted_at": "2026-12-16",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Medium (Dec 2026), Mteuk, 'Nine months, thousands of dollars, and nothing that works': a non-programmer spent about $5,000 on Claude plans building an inventory product; Claude kept reporting work as 'ready' or 'clean' that had never been tried in a browser. His advice: 'don't take its word that anything is done'",
@@ -20438,7 +20721,7 @@
     "kind": "article"
    },
    {
-    "label": "Hacker News: 'Nine months and $5k on Claude: it kept saying 'done' when nothing worked' (22 points / 20 comments, measured 2026-12-30)",
+    "label": "Hacker News: 'Nine months and $5k on Claude: it kept saying 'done' when nothing worked' (22 points / 20 comments, measured 2026-12-31)",
     "url": "https://news.ycombinator.com/item?id=50912581",
     "kind": "hn",
     "stats": {
@@ -20446,7 +20729,7 @@
      "comments": 20
     },
     "posted_at": "2026-12-15",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "9to5Mac (Dec 28, 2026), 'ChatGPT now lets you prototype iPhone apps right on your iPhone': Codex Cloud shows a live preview; installing the native app still requires a Mac with Xcode",
@@ -20561,16 +20844,16 @@
      "comments": 5
     },
     "posted_at": "2024-10-01",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "GitHub: QiuYannnn/Local-File-Organizer (open-source organizer that runs on your computer)",
     "url": "https://github.com/QiuYannnn/Local-File-Organizer",
     "kind": "github",
     "stats": {
-     "stars": 3397
+     "stars": 3399
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "tags": [
@@ -20651,7 +20934,7 @@
      "comments": 1
     },
     "posted_at": "2024-01-05",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "GitHub: Thimm/transcribe_apple_voice_memos (local transcription and summaries of Apple Voice Memos)",
@@ -20660,7 +20943,7 @@
     "stats": {
      "stars": 10
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "tags": [
@@ -20827,7 +21110,7 @@
      "comments": 61
     },
     "posted_at": "2024-11-06",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Hacker News: “Show HN: Open-Source Document Extraction Tool”",
@@ -20838,7 +21121,7 @@
      "comments": 2
     },
     "posted_at": "2025-01-15",
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Tech-N-AI Talks (2026-12-03), 'ChatGPT's Dots Agent Is Here: What It Can Do (and What It Can't)': pointed at a folder of PDFs and a target spreadsheet, a dot matched 40 invoice PDFs against a ledger in about six minutes and flagged two mismatches itself; 'Skip it if your files are a naming disaster'",
@@ -20992,14 +21275,14 @@
     "posted_at": "2026-12-11"
    },
    {
-    "label": "GitHub (clipy-recorder/clipy, Nov 22, 2026): open-source AI screen recorder for Mac, Windows, and Linux that hands transcripts, key moments, and screenshots straight to AI agents (6,653 stars, measured 2026-12-30)",
+    "label": "GitHub (clipy-recorder/clipy, Nov 22, 2026): open-source AI screen recorder for Mac, Windows, and Linux that hands transcripts, key moments, and screenshots straight to AI agents (6,664 stars, measured 2026-12-31)",
     "url": "https://github.com/clipy-recorder/clipy",
     "kind": "github",
     "posted_at": "2026-11-22",
     "stats": {
-     "stars": 6653
+     "stars": 6664
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "tags": [
@@ -21316,24 +21599,24 @@
     "measured_at": "2026-12-24"
    },
    {
-    "label": "GitHub (dreamshiftdev/dreamshift, Dec 3, 2026): open-source background AI agents with your tools, logins, and connectors that work until done and bring you only what needs you (578 stars, measured 2026-12-30)",
+    "label": "GitHub (dreamshiftdev/dreamshift, Dec 3, 2026): open-source background AI agents with your tools, logins, and connectors that work until done and bring you only what needs you (601 stars, measured 2026-12-31)",
     "url": "https://github.com/dreamshiftdev/dreamshift",
     "kind": "github",
     "posted_at": "2026-12-03",
     "stats": {
-     "stars": 578
+     "stars": 601
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
-    "label": "GitHub (n8n-io/nod): open-source standalone personal agent with its own sandboxed workspace that wakes up on tasks and asks before it acts (8,198 stars, measured 2026-12-30)",
+    "label": "GitHub (n8n-io/nod): open-source standalone personal agent with its own sandboxed workspace that wakes up on tasks and asks before it acts (8,239 stars, measured 2026-12-31)",
     "url": "https://github.com/n8n-io/nod",
     "kind": "github",
     "posted_at": "2026-09-25",
     "stats": {
-     "stars": 8198
+     "stars": 8239
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    }
   ],
   "popularity": null,
@@ -21397,14 +21680,14 @@
   ],
   "sources": [
    {
-    "label": "GitHub (karakeep-app/karakeep): open-source bookmark-everything app for links, notes, and images with built-in AI tagging and summarization (31,618 stars, measured 2026-12-30)",
+    "label": "GitHub (karakeep-app/karakeep): open-source bookmark-everything app for links, notes, and images with built-in AI tagging and summarization (31,636 stars, measured 2026-12-31)",
     "url": "https://github.com/karakeep-app/karakeep",
     "kind": "github",
     "posted_at": "2024-02-06",
     "stats": {
-     "stars": 31618
+     "stars": 31636
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "YouTube (Nov 25, 2026), 'Build Second Brain using Claude and N8N': walkthrough of wiring saved links and notes into an automated Claude + n8n knowledge digest (17.3K views, 133 likes, 10 comments as shown on YouTube)",
@@ -21482,14 +21765,14 @@
   ],
   "sources": [
    {
-    "label": "GitHub (PycKamil/skyfall, Dec 19, 2026): local-first macOS menu-bar computer-use agent powered by Gemma and Apple Core AI that understands your screen without sending data to the cloud (3,395 stars, measured 2026-12-30)",
+    "label": "GitHub (PycKamil/skyfall, Dec 19, 2026): local-first macOS menu-bar computer-use agent powered by Gemma and Apple Core AI that understands your screen without sending data to the cloud (3,437 stars, measured 2026-12-31)",
     "url": "https://github.com/PycKamil/skyfall",
     "kind": "github",
     "posted_at": "2026-12-19",
     "stats": {
-     "stars": 3395
+     "stars": 3437
     },
-    "measured_at": "2026-12-30"
+    "measured_at": "2026-12-31"
    },
    {
     "label": "Flavio Copes (Dec 25, 2026), 'A deep dive into Skyfall': hands-on breakdown of how Skyfall runs locally on Apple's Neural Engine, its benchmarks, and where it stalls and asks you to verify",

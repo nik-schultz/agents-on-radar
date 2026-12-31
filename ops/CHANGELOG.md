@@ -1,3 +1,10 @@
+## 2026-12-31 — Midday trending watch
+- Added 3 use cases (205 -> 208): `have-your-bot-remind-you-which-trash-or-recycling-bin-to-put-out` (Easy, family), `get-a-daily-recap-from-your-bot-about-your-favorite-sports-team` (Easy, family), and `have-your-bot-find-online-accounts-you-forgot-about` (Medium, inbox). Today's (Dec 31) job is unchanged. Set `data/today.json` override for Jan 1, 2027 to the trash-and-recycling reminder, the easiest of today's additions, because this morning's unknown-sender entry would otherwise have been picked alphabetically.
+- Extended 5 entries with 5 non-X sources: `review-a-lease-before-signing`, `household-restock-list`, `have-your-bot-track-holiday-returns-and-remind-you-before-deadlines`, `run-family-logistics-from-the-group-chat`, and `get-a-meeting-prep-brief-every-morning`.
+- Refreshed popularity stats: 95 existing X posts (plus the new accounts entry), 2 Reddit popularity blocks, 78 HN links (72 unique stories), 43 GitHub links (41 unique), and 2 existing YouTube links. Source mix: X 16% of 1,201 links (37% of community links), 0 X-only.
+- Validation: `validate.py` (208 use cases, 12 blueprints, 0 errors), `build.py` (313 indexed pages + 404), `check_links.py` (31,118 links, 0 broken), `test_bot_builder.py` (38 OK), `test_bot_checkup.py` (16 OK), `test_today.py` (33 OK).
+- Site mentions/feedback: no newly posted mentions; found three older X citations from Nov 30–Dec 2, 2026 CT not previously logged (see BACKLOG.md). GitHub issue #6 remains open without comments.
+
 ## 2026-12-31 (weekly newsletter routine, ~9:30 AM CT) — BotsDoThat Weekly #11
 - Web issue: https://botsdothat.com/newsletter/2026-12-31/ (also on /newsletter/ and /newsletter/feed.xml). Subject: "Grok 5 beta, Gemini 4 code theft and New Year plans" (51 chars). Preview: "The last AI news of 2026, five jobs of the day, and four practical ways to start the new year with AI, each with a prompt to copy." sent_on null.
 - Changes (from Dec 25–31 Today editions): `xai-grok-5-limited-beta`, `codex-cloud-iphone-app-previews`, `google-gemini-4-models-code-stolen-testing-environment`, `grok-bot-merchant-product-catalogs`, `alibaba-qwen-image-3-5`.
@@ -7,8 +14,8 @@
 - Sponsor check (Stripe live): the key belongs to the Missed Inbox account (acct_1UeOfPG6nsqg6p5F, missedinbox.com), not BotsDoThat. Since Dec 24: 0 checkout sessions, 0 charges. Read-only Gmail search found no BotsDoThat sponsor payment. BotsDoThat bookings could not be verified directly in its own Stripe account; no paid Newsletter issue or Bundle booking found. Used house ad for /advertise/ mentioning code FIRST2 (first 2 newsletter slots free).
 - Email files: `ops/newsletter/issue-11-email.html`, `issue-11-email-body.html`, `issue-11-email-body-ascii.html`, `issue-11-email-body-ascii.txt`, `issue-11-meta.txt` (dark branded layout, header logo, no "Talk soon", hello@botsdothat.com footer).
 - Checks: validate 205 use cases / 12 blueprints 0 errors; build 310 indexed pages + 404; check_links 30,812 links, 0 broken internal; test_today (33), test_bot_builder (38), test_bot_checkup (16) OK; check_today --site site OK (Thursday, Dec 31).
-- Kit: draft ID pending (being built in Kit UI). No test email sent; not sent, scheduled, or published.
-- Deploy: pending.
+- Kit: draft ID 27962411 (https://app.kit.com/campaigns/27962411/draft; Text only template, ASCII HTML block, subject + preview set, in-editor preview verified; sender/recipient step not opened; no test email; not sent, scheduled or published). No test email sent; not sent, scheduled, or published.
+- Deploy: pushed `publish -> main` (`cf80aaf1c`); local main `c491f6ff5` (previous publish `87b8e64c4`); GitHub Actions run 52990458812 succeeded at 9:27 AM CT. Pre-check: no other deploy or build running, origin/main = publish. Live 200 verified on issue page, archive, and RSS, with issue content present. This deploy line is committed locally and goes out with the next deploy.
 - newsletter issue ready, waiting on Nik's send approval
 
 ## 2026-12-31 Site health check (~7:19 AM CT)

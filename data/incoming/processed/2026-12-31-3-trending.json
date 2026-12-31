@@ -1,0 +1,88 @@
+{
+ "slug": "have-your-bot-find-online-accounts-you-forgot-about",
+ "title": "Have your bot find online accounts you forgot about",
+ "category": "inbox",
+ "source_date": "2026-12-25",
+ "summary": "Your bot searches your email for signs of websites and apps you signed up for and makes a private list. You decide which accounts to keep or close, and the bot can check again every few months.",
+ "what_the_bot_does": [
+  "Searches your email for welcome messages, verification emails, and password resets.",
+  "Makes a private list of services with the dates it found.",
+  "Finds each service's official page for closing an account.",
+  "Updates the list when your next scheduled check runs."
+ ],
+ "what_you_end_up_with": "A private list of old online accounts and official links, so you can review a few at a time and close the ones you choose.",
+ "difficulty": "Medium",
+ "tools": [
+  {
+   "id": "claude-cowork",
+   "note": "Tested by PCWorld with email access"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "Tested by PCWorld; can repeat the check on a schedule"
+  },
+  {
+   "id": "meta-muse",
+   "note": "Tested by PCWorld with email access"
+  },
+  {
+   "id": "gemini-spark",
+   "note": "Now called Tasks in Gemini; PCWorld tested it as Gemini Spark"
+  }
+ ],
+ "prompt": "Search my email from the last [2 years], including spam, for signs that I created an online account: welcome emails, 'verify your email', 'confirm your account', and password-reset messages.\n\nMake a private list in [a private document or spreadsheet] with one row per service: the service name, its website, the date of the earliest signup email, and the date of the most recent email from that service. Add a link to the service's official account-deletion page. If you can't find one, write 'not found'. Don't guess.\n\nPut the services I haven't heard from in a long time first. I will mark each one as keep or close.\n\nUpdate this same list every [3 months], starting [April 1], and tell me only about new accounts.\n\nDon't sign in to any service, request a password reset, enter my email address on any website, delete or move emails, close any account, or contact anyone.",
+ "setup": [
+  "Connect your personal email to your AI agent using its app settings. Choose read-only access if the app offers it. Don't use a work inbox without permission.",
+  "Paste the prompt and start with a shorter period, such as the last year, if your inbox is large.",
+  "Review the list yourself. No recent email doesn't prove that an account is unused.",
+  "Download anything you want to keep, then close unwanted accounts yourself through the official page.",
+  "Disconnect your email afterward if you only want a one-time check. If you keep the repeating check, make sure it's listed in your scheduled tasks."
+ ],
+ "watch_out": [
+  "Your inbox contains private information. Check your AI app's privacy settings before connecting it.",
+  "Closing an account can permanently remove saved files, purchases, or subscriptions. Save what you need first.",
+  "The list may miss accounts created with another email address or through 'Sign in with Google' or 'Sign in with Apple'.",
+  "If a service is listed as having had a data breach, that doesn't necessarily mean your own account was affected. Change reused passwords for important accounts."
+ ],
+ "sources": [
+  {
+   "label": "PCWorld (Oct 6, 2026), 'I used Claude to find the online accounts I’d forgotten about': a writer tests the same read-only inbox search with Claude Cowork, Gemini Spark, Meta Muse, and a ChatGPT Dot",
+   "url": "https://www.pcworld.com/article/3253645/i-used-claude-to-find-the-online-accounts-id-forgotten-about.html",
+   "kind": "article",
+   "posted_at": "2026-10-06"
+  },
+  {
+   "label": "X (Dec 25, 2026), @CarolinaDill: describes asking Grok Bot to scan email for old online accounts and draft deletion requests for the user to review (5 likes, 201 views, measured 2026-12-31)",
+   "url": "https://x.com/CarolinaDill/status/2136390744575520808",
+   "kind": "x",
+   "posted_at": "2026-12-25",
+   "stats": {
+    "views": 201
+   },
+   "measured_at": "2026-12-31"
+  }
+ ],
+ "tags": [
+  "privacy",
+  "old accounts",
+  "email",
+  "new year",
+  "cleanup"
+ ],
+ "date_added": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "origin": "trending-watch-2026-12-31",
+ "popularity": {
+  "platform": "x",
+  "post_id": "2136390744575520808",
+  "author": "@CarolinaDill",
+  "url": "https://x.com/CarolinaDill/status/2136390744575520808",
+  "posted_at": "2026-12-25",
+  "likes": 5,
+  "reposts": 1,
+  "replies": 2,
+  "bookmarks": 0,
+  "views": 201,
+  "measured_at": "2026-12-31"
+ }
+}

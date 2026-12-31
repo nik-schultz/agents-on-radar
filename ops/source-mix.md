@@ -5,6 +5,30 @@ Why this exists: Nik asked (2026-10-24) for use cases to be sourced from more th
 How it's counted: each link in a use case's `sources` list, grouped by platform. "Community links" = X + Reddit + Hacker News + YouTube + GitHub + Product Hunt. Official docs, news and blogs and Google search-demand lookups are counted separately.
 
 
+## After midday trending run (2026-12-31)
+
+- Use cases: **208**; source links: **1201**
+- X share of source links: **196/1201 = 16%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **196/524 = 37%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **145**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 293
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 651 | 180 |
+| X | 196 | 115 |
+| YouTube | 114 | 78 |
+| Hacker News | 80 | 53 |
+| Reddit | 71 | 57 |
+| GitHub | 43 | 31 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 20 | 17 |
+
+Top domains: x.com (196), youtube.com (114), news.ycombinator.com (80), reddit.com (67), github.com (43), help.openai.com (39), support.google.com (32), google.com (26), support.claude.com (24), producthunt.com (20), blog.google (19), theverge.com (16)
+
+What changed (2026-12-31 midday trending run): new use cases `have-your-bot-remind-you-which-trash-or-recycling-bin-to-put-out` (Reddit, YouTube, Chad Sheppard's companion article), `get-a-daily-recap-from-your-bot-about-your-favorite-sports-team` (Le Devoir, Grok Bot community template, Reddit), and `have-your-bot-find-online-accounts-you-forgot-about` (PCWorld, X); extended 5 entries with 5 non-X links. 12 of 13 new links are non-X.
+
 ## After midday trending run (2026-12-30)
 
 - Use cases: **204**; source links: **1187**

@@ -1,0 +1,75 @@
+{
+ "slug": "get-a-daily-recap-from-your-bot-about-your-favorite-sports-team",
+ "title": "Get a daily recap from your bot about your favorite sports team",
+ "category": "family",
+ "source_date": "2026-12-30",
+ "summary": "Your bot follows your favorite team and sends you a recap after its games, with the score, key moments, and the next game. If your team didn't play, it stays quiet or sends a short note, whichever you prefer.",
+ "what_the_bot_does": [
+  "Keeps track of your team's schedule, including postponed games.",
+  "Checks every morning for games played since its last recap.",
+  "Writes a short recap from the team's official site and trusted sports reports.",
+  "Adds the date and time of the next game in your time zone."
+ ],
+ "what_you_end_up_with": "A short private recap after each game, with links, without having to check several sports apps.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "meta-muse",
+   "note": "Can send scheduled updates based on the teams you follow"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "Can run a daily check and remember which games it already covered"
+  },
+  {
+   "id": "grok-bot",
+   "note": "Can search the web for scores and team news"
+  }
+ ],
+ "prompt": "Follow [team name and sport] for me. Save the team's schedule from its official website: [official team website].\n\nEvery morning at [8 AM] in my time zone [time zone], check whether the team played a game since your last update. If it did, send me a short recap: the final score, the main turning points, one or two standout performances, and any confirmed injury news. If it didn't play, don't send me anything unless the next game starts today.\n\nEnd with the next game's date, time, and where to watch, if listed. Include links and dates for your sources. Use only reported results; don't guess scores or present rumors as facts.\n\nSend these updates only to me. Don't post anything, buy tickets, or place bets.",
+ "setup": [
+  "Open your AI agent and start a chat or create a bot for the team you follow.",
+  "Paste the prompt with your team, its official website, and a time that works for you.",
+  "Ask the bot for a sample recap of the team's most recent game and check the score against the official site.",
+  "Confirm the daily schedule. If you watch recorded games later, move the recap to a later time or ask for a message without scores until you're ready."
+ ],
+ "watch_out": [
+  "Scores and injury reports can change or be reported incorrectly. Open the linked source if something matters.",
+  "Tell the bot if you want to avoid spoilers before you watch a game.",
+  "Stop or pause the task during the off-season if you don't want updates then."
+ ],
+ "sources": [
+  {
+   "label": "Le Devoir (Dec 30, 2026, in French), 'Des Québécois laissent Muse entrer dans leur vie': a retiree's Muse watches FC Barcelona's schedule and sends him a detailed report after every match",
+   "url": "https://www.ledevoir.com/actualites/societe/1035380/quebecois-laissent-muse-entrer-vie",
+   "kind": "article",
+   "posted_at": "2026-12-30"
+  },
+  {
+   "label": "Grok Bot template by Adam, 'Sports Rundown': a community-made template for a daily morning sports rundown with scores and storylines",
+   "url": "https://x.ai/bot/0i8EEVnfb0WMi_tTy8ZMv",
+   "kind": "article"
+  },
+  {
+   "label": "Reddit r/ChatGPT (Dec 26, 2026), 'I switched from ChatGPT to Meta Muse and it's a way better personal assistant for most people': the reader's scheduled Muse updates include sports results (7 upvotes, 26 comments, measured 2026-12-31)",
+   "url": "https://www.reddit.com/r/ChatGPT/comments/1ytw14m/i_switched_from_chatgpt_to_meta_muse_and_its_a/",
+   "kind": "reddit",
+   "posted_at": "2026-12-26",
+   "stats": {
+    "upvotes": 7,
+    "comments": 26
+   },
+   "measured_at": "2026-12-31"
+  }
+ ],
+ "tags": [
+  "sports",
+  "schedules",
+  "daily updates",
+  "hobbies"
+ ],
+ "date_added": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "origin": "trending-watch-2026-12-31",
+ "popularity": null
+}

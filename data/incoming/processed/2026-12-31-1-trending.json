@@ -1,0 +1,81 @@
+{
+ "slug": "have-your-bot-remind-you-which-trash-or-recycling-bin-to-put-out",
+ "title": "Have your bot remind you which trash or recycling bin to put out",
+ "category": "family",
+ "source_date": "2026-12-27",
+ "summary": "Your bot remembers your trash, recycling, and compost schedule and reminds you the evening before pickup. It checks your city's official schedule for holiday changes, like the ones around New Year's Day.",
+ "what_the_bot_does": [
+  "Reads the collection schedule from your city or waste company and keeps a copy.",
+  "Checks each week for holiday delays or other changes.",
+  "Reminds you the evening before and tells you exactly which bins to put out.",
+  "Tells you if it couldn't confirm a date instead of guessing."
+ ],
+ "what_you_end_up_with": "One private reminder on the right evening, with the bins to take out and a link to the official schedule.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "meta-muse",
+   "note": "Can run scheduled reminders"
+  },
+  {
+   "id": "grok-bot",
+   "note": "Can check your city's pickup page on a repeating schedule"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "Can remember your collection days and run a weekly check"
+  }
+ ],
+ "prompt": "Remind me the evening before every trash, recycling, and compost pickup.\n\nI live in [city or town]. My usual schedule is [trash every Tuesday; recycling every other Tuesday; this week's date and bin]. You can check the official schedule here: [link to your city or waste company's pickup page].\n\nFirst, tell me the pickup dates and bins for the next four weeks so I can check them. Then, every [Sunday at 5 PM] in my time zone [time zone], check the official schedule for holiday changes. Remind me at [7 PM] the evening before each pickup, and name the bins to put out. If I send you a photo of something and ask where it goes, check the city's rules and explain.\n\nIf you can't open the schedule or find a clear answer, say so and remind me using the last schedule I confirmed. Only message me. Don't send requests to the city or anyone else.",
+ "setup": [
+  "Find the pickup schedule on your city or waste company's website. You can upload a screenshot of your area's schedule instead of sharing your home address.",
+  "Open your AI agent and paste the prompt, replacing the bracketed details.",
+  "Compare the bot's first list of dates with the official schedule, especially if recycling and yard waste alternate.",
+  "Check that the reminder appears in your agent's scheduled tasks and that notifications are turned on."
+ ],
+ "watch_out": [
+  "Pickup days can differ from one street to the next. Confirm that the schedule matches your area.",
+  "Holiday announcements may appear late. If a reminder looks wrong, check the city's website.",
+  "Share the city schedule rather than your full home address when you can."
+ ],
+ "sources": [
+  {
+   "label": "Reddit r/ChatGPT (Dec 26, 2026), 'I switched from ChatGPT to Meta Muse and it's a way better personal assistant for most people': a reader uses 25 scheduled Muse actions, including reminders about which trash bin is due (7 upvotes, 26 comments, measured 2026-12-31)",
+   "url": "https://www.reddit.com/r/ChatGPT/comments/1ytw14m/i_switched_from_chatgpt_to_meta_muse_and_its_a/",
+   "kind": "reddit",
+   "posted_at": "2026-12-26",
+   "stats": {
+    "upvotes": 7,
+    "comments": 26
+   },
+   "measured_at": "2026-12-31"
+  },
+  {
+   "label": "YouTube (Dec 27, 2026), '44 Ways You’re Using Muse AI (And I’m Not)' (Chad Sheppard): the owner of Jimmy Jack’s in Nova Scotia uses Muse for garbage reminders, among other tasks (48,396 views, measured 2026-12-31)",
+   "url": "https://www.youtube.com/watch?v=19DMG8QWe8o",
+   "kind": "youtube",
+   "posted_at": "2026-12-27",
+   "stats": {
+    "views": 48396
+   },
+   "measured_at": "2026-12-31"
+  },
+  {
+   "label": "Chad Sheppard, '44 Meta Muse AI Use Cases: Everyday Viewer Stories': written companion to the same video, listing the Nova Scotia viewer's garbage reminders",
+   "url": "https://chadesheppard.com/meta-muse-ai-44-use-cases",
+   "kind": "article",
+   "posted_at": "2026-12-27"
+  }
+ ],
+ "tags": [
+  "trash day",
+  "recycling",
+  "reminders",
+  "home",
+  "holidays"
+ ],
+ "date_added": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "origin": "trending-watch-2026-12-31",
+ "popularity": null
+}
