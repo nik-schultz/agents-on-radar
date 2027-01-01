@@ -1,0 +1,87 @@
+{
+ "slug": "have-your-bot-suggest-a-weekly-social-media-feed-cleanup",
+ "title": "Have your bot suggest a weekly social media feed cleanup",
+ "category": "work",
+ "source_date": "2026-12-31",
+ "summary": "Your bot looks at your social media feed and the accounts you follow, then suggests what to mute, unfollow, or see less of. It remembers the accounts you always want to keep, and you make the changes yourself.",
+ "what_the_bot_does": [
+  "Reviews your recent feed or the screenshots you send.",
+  "Lists accounts and topics that don't match what you want to see, with a reason for each.",
+  "Leaves accounts on your keep list alone.",
+  "Checks again each week and remembers which suggestions you rejected."
+ ],
+ "what_you_end_up_with": "A short weekly list of suggestions for making your feed calmer and more useful.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "meta-muse",
+   "note": "Can review your Facebook and Instagram feeds and suggest changes"
+  },
+  {
+   "id": "grok-bot",
+   "note": "Can review the accounts you follow and follow a keep list"
+  },
+  {
+   "id": "chatgpt-dots",
+   "note": "Can review feeds or screenshots on a weekly schedule"
+  }
+ ],
+ "prompt": "Help me clean up my [Instagram, Facebook, or X] feed.\n\nI want to see more of [topics and people]. I want to see less of [topics or types of posts]. Always keep these accounts: [friends, family, and other accounts to keep].\n\nStart by reviewing my recent feed or the screenshots I send. Give me up to 10 suggestions. For each one, name the account or topic, say why you're suggesting a change, and suggest muting, unfollowing, or showing less. Don't suggest blocking anyone.\n\nEvery [Sunday at 5 PM] in my time zone [time zone], do the same review and tell me only about new suggestions. Remember the suggestions I reject so you don't repeat them.\n\nOnly make suggestions. Don't unfollow, mute, block, post, like, or message anyone. I'll make the changes myself.",
+ "setup": [
+  "Pick one social network and write a short list of accounts you want to keep.",
+  "Connect that network to your agent with its official sign-in, or take a few screenshots of your feed. Crop out private messages.",
+  "Paste the prompt and review the first list. Make any changes you want in the social app yourself.",
+  "Turn down unwanted suggestions in the chat so your bot remembers them, and check that the weekly review is scheduled."
+ ],
+ "watch_out": [
+  "Some people who let a bot unfollow accounts automatically later found it had removed people they wanted to keep. Make the changes yourself.",
+  "Your bot may not be able to see everything in your account. If it can't open your feed, screenshots are a simple alternative.",
+  "Don't paste your social media password into a chat."
+ ],
+ "sources": [
+  {
+   "label": "iGeeksBlog (Dec 29, 2026), 'Meta’s Muse can tune your Instagram feed: Here’s how to use it': a writer has Muse explain what his Instagram feed is built on, then asks to see more or less of certain topics",
+   "url": "https://www.igeeksblog.com/use-meta-muse-instagram/",
+   "kind": "article",
+   "posted_at": "2026-12-29"
+  },
+  {
+   "label": "X (Dec 30, 2026), @CreeCoder: a Grok Bot reviews the accounts he follows, protects a keep list, and unfollowed accounts only after approval; it now runs weekly (371 likes, 35,275 views, measured 2027-01-01)",
+   "url": "https://x.com/CreeCoder/status/2138195503560953870",
+   "kind": "x",
+   "posted_at": "2026-12-30",
+   "stats": {
+    "views": 35275
+   },
+   "measured_at": "2027-01-01"
+  },
+  {
+   "label": "The Indian Express (Dec 26, 2026), 'I let Meta’s Muse AI manage parts of my daily life. Here’s what happened': a writer asks Muse to tidy his Facebook news feed by changing its sensitive content setting",
+   "url": "https://indianexpress.com/article/technology/artificial-intelligence/i-let-metas-muse-ai-manage-parts-of-my-daily-life-11021484/",
+   "kind": "article",
+   "posted_at": "2026-12-26"
+  }
+ ],
+ "tags": [
+  "social media",
+  "feed",
+  "weekly review",
+  "privacy"
+ ],
+ "date_added": "2027-01-01",
+ "last_checked": "2027-01-01",
+ "origin": "trending-watch-2027-01-01",
+ "popularity": {
+  "platform": "x",
+  "post_id": "2138195503560953870",
+  "author": "@CreeCoder",
+  "url": "https://x.com/CreeCoder/status/2138195503560953870",
+  "posted_at": "2026-12-30",
+  "likes": 371,
+  "reposts": 9,
+  "replies": 116,
+  "bookmarks": 134,
+  "views": 35275,
+  "measured_at": "2027-01-01"
+ }
+}

@@ -5,6 +5,30 @@ Why this exists: Nik asked (2026-10-24) for use cases to be sourced from more th
 How it's counted: each link in a use case's `sources` list, grouped by platform. "Community links" = X + Reddit + Hacker News + YouTube + GitHub + Product Hunt. Official docs, news and blogs and Google search-demand lookups are counted separately.
 
 
+## After midday trending run (2027-01-01)
+
+- Use cases: **212**; source links: **1218**
+- X share of source links: **199/1218 = 16%**
+- X share of community links (X, Reddit, Hacker News, YouTube, GitHub, Product Hunt): **199/529 = 38%**
+- X-only use cases (every source is an X post): **0** (0%)
+- Use cases with at least one non-X community source (Reddit, Hacker News, YouTube, GitHub, Product Hunt): **146**
+- x.com URLs anywhere in the file (sources + popularity blocks + examples): 298
+
+| Platform | Source links | Use cases citing it |
+|---|---:|---:|
+| Official docs, news and blogs | 663 | 184 |
+| X | 199 | 118 |
+| YouTube | 114 | 78 |
+| Hacker News | 81 | 53 |
+| Reddit | 72 | 58 |
+| GitHub | 43 | 31 |
+| Search demand (Google) | 26 | 22 |
+| Product Hunt | 20 | 17 |
+
+Top domains: x.com (199), youtube.com (114), news.ycombinator.com (81), reddit.com (68), github.com (43), help.openai.com (39), support.google.com (32), google.com (26), support.claude.com (24), producthunt.com (20), blog.google (19), theverge.com (16)
+
+What changed (2027-01-01 midday trending run): new use cases `have-your-bot-turn-family-recipes-into-a-growing-cookbook` (Tom's Guide, Any.do, X), `have-your-bot-suggest-a-weekly-social-media-feed-cleanup` (iGeeksBlog, X, The Indian Express), and `have-your-bot-send-a-weekly-magazine-to-your-kindle` (LBOR, X, Reddit, Amazon); extended 5 entries with 5 non-X links. 12 of 15 new links are non-X.
+
 ## After midday trending run (2026-12-31)
 
 - Use cases: **208**; source links: **1201**

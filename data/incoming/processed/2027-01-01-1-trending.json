@@ -1,0 +1,72 @@
+{
+ "slug": "have-your-bot-turn-family-recipes-into-a-growing-cookbook",
+ "title": "Have your bot turn family recipes into a growing cookbook",
+ "category": "family",
+ "source_date": "2026-12-25",
+ "summary": "Send your bot photos of old recipe cards and it turns them into a neat cookbook with a cover and a contents page. It can add new recipes from a folder on a schedule, so the collection keeps growing.",
+ "what_the_bot_does": [
+  "Reads the photos of handwritten or printed recipes you upload.",
+  "Types up each recipe in the same format and keeps track of who it came from.",
+  "Asks you about words or amounts it can't read instead of guessing.",
+  "Checks a folder each week for new recipe photos and adds them to the cookbook."
+ ],
+ "what_you_end_up_with": "A private, printable family cookbook that you can keep adding to.",
+ "difficulty": "Easy",
+ "tools": [
+  {
+   "id": "chatgpt-dots",
+   "note": "Can make a printable recipe book from photos"
+  },
+  {
+   "id": "grok-bot",
+   "note": "Can collect recipes into a family cookbook"
+  },
+  {
+   "id": "claude-cowork",
+   "note": "Can work through a folder of recipe photos"
+  }
+ ],
+ "prompt": "Turn my family recipes into a private cookbook called [name of cookbook]. Start with the photos I'm sending now.\n\nFor each recipe, write down the name, who it came from (if I told you), ingredients, and step-by-step directions. Keep the original wording and amounts. Mark anything you can't read as [unclear] and ask me about it. Don't invent ingredients, cooking times, or credits.\n\nShow me the first recipes to check. After I approve them, make a cookbook with a simple cover and a contents page, and save it as a PDF in [where to save it].\n\nEvery [Sunday at 6 PM] in my time zone [time zone], check [folder for new recipe photos] for new photos. Add any new recipes, skip duplicates, and keep the previous version of the cookbook. If there's nothing new, don't message me.\n\nKeep the cookbook private. Don't share, publish, or print anything unless I ask.",
+ "setup": [
+  "Take clear, well-lit photos of three to five recipe cards. If you know who a recipe came from, write their name in a note.",
+  "Upload the photos to your AI agent and paste the prompt, replacing the bracketed details.",
+  "Compare the first typed recipes with the originals, especially amounts and cooking temperatures.",
+  "Put later photos in the folder you chose and confirm the weekly check appears in your agent's scheduled tasks. If your agent can't watch a folder, send it new photos whenever you have them."
+ ],
+ "watch_out": [
+  "Faded handwriting can be misread. Keep your original cards and check every recipe before cooking from it.",
+  "Keep the cookbook for your own family. Don't publish recipes copied from cookbooks or websites.",
+  "Old cards may show handwriting, addresses, or phone numbers you don't want others to see. Check the PDF before sharing it."
+ ],
+ "sources": [
+  {
+   "label": "Tom's Guide (Dec 25, 2026), 'I scanned handwritten holiday recipes into ChatGPT Dots — now I have a lush recipe book': a writer photographs about 12 handwritten and printed recipes, and his ChatGPT Dot makes a printable cookbook, crediting the recipes and adding more later",
+   "url": "https://www.tomsguide.com/ai/chatgpt/i-scanned-handwritten-holiday-recipes-into-chatgpt-dots-now-i-have-a-lush-recipe-book",
+   "kind": "article",
+   "posted_at": "2026-12-25"
+  },
+  {
+   "label": "Any.do (Dec 26, 2026), 'How to Preserve Family Recipes With AI': advises asking an AI agent to transcribe a handwritten recipe faithfully before making an easier version to cook from",
+   "url": "https://www.any.do/blog/preserve-family-recipes-ai/",
+   "kind": "article",
+   "posted_at": "2026-12-26"
+  },
+  {
+   "label": "X (Dec 30, 2026), @CarolinaDill: passes along a story about a family recipe book, with Grok Bot turning recipe reels into full recipes",
+   "url": "https://x.com/CarolinaDill/status/2138350147511988538",
+   "kind": "x",
+   "posted_at": "2026-12-30"
+  }
+ ],
+ "tags": [
+  "recipes",
+  "family",
+  "cookbook",
+  "photos",
+  "cooking"
+ ],
+ "date_added": "2027-01-01",
+ "last_checked": "2027-01-01",
+ "origin": "trending-watch-2027-01-01",
+ "popularity": null
+}

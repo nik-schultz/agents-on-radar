@@ -1,0 +1,93 @@
+{
+ "slug": "have-your-bot-send-a-weekly-magazine-to-your-kindle",
+ "title": "Have your bot send a weekly magazine to your Kindle",
+ "category": "family",
+ "source_date": "2026-12-30",
+ "summary": "Your bot picks articles from websites you like, turns them into an ebook, and sends it to your Kindle once a week. You can read away from your phone and browser tabs.",
+ "what_the_bot_does": [
+  "Looks for new articles on the topics and websites you choose.",
+  "Skips articles it has already sent and anything it can't read.",
+  "Builds an ebook file with a cover, a contents page, and links to the original articles.",
+  "Sends the ebook to your own Kindle address on the day you choose."
+ ],
+ "what_you_end_up_with": "A personal magazine of a few long reads waiting on your Kindle each week.",
+ "difficulty": "Medium",
+ "tools": [
+  {
+   "id": "grok-bot",
+   "note": "Can build an ebook and email it to Kindle on a schedule"
+  },
+  {
+   "id": "meta-muse",
+   "note": "Readers have used it to make ebooks from saved articles"
+  },
+  {
+   "id": "n8n",
+   "note": "An option if you want to build the steps as an automation"
+  }
+ ],
+ "prompt": "Make me a personal weekly magazine for my Kindle.\n\nPick 5 articles from the past week about [topics], starting with [websites you like]. Use only articles anyone can read for free, or give a short summary and a link if an article is behind a paywall. Keep each author's name, the publication, and the original link.\n\nCombine them into one EPUB ebook file with a cover, a contents page, and one chapter per article.\n\nFirst, give me a test issue in this chat and wait for my approval. After I approve, every [Sunday at 6 AM] in my time zone [time zone], make a new issue and email it from [my sending email] to [my Send-to-Kindle address] only.\n\nRemember which articles you've sent so you don't repeat them. If sending fails, check the sent mail and tell me instead of sending again. Never send the magazine to anyone else.",
+ "setup": [
+  "On Amazon, open Manage Your Content & Devices, then Preferences, then Personal Document Settings. Find your Send-to-Kindle address there.",
+  "In the same settings, add the email address your bot will send from to the Approved Personal Document E-mail List.",
+  "Paste the prompt into your agent and read the test issue. You can upload that test file yourself at Amazon's Send to Kindle page.",
+  "Approve the weekly schedule once the test looks right. If a later issue doesn't arrive, check the approved sender list first."
+ ],
+ "watch_out": [
+  "Some email connections can't send larger attachments. Ask your bot to give you the file in the chat if that happens, or to make smaller issues.",
+  "Start with a few websites and a weekly issue, then adjust the topics based on what you actually read.",
+  "Keep the magazine for your own reading and don't share copies of other people's articles."
+ ],
+ "sources": [
+  {
+   "label": "LBOR (Dec 30, 2026), Luke O'Regan, 'I Built a Weekly Kindle Magazine With an AI Agent: What Worked and What Didn’t': uses Grok Bot to turn articles into an EPUB for Kindle, starting with test issues before the first scheduled Sunday issue",
+   "url": "https://lbor.dev/weekly-kindle-magazine-ai-agent/",
+   "kind": "article",
+   "posted_at": "2026-12-30"
+  },
+  {
+   "label": "X (Dec 23, 2026), @nicbstme: his agent picks articles every morning and turns them into an ebook journal for his Kindle (2,074 likes, 422,234 views, measured 2027-01-01)",
+   "url": "https://x.com/nicbstme/status/2135869046872793419",
+   "kind": "x",
+   "posted_at": "2026-12-23",
+   "stats": {
+    "views": 422234
+   },
+   "measured_at": "2027-01-01"
+  },
+  {
+   "label": "Reddit r/MuseAgent (Dec 20, 2026), 'Putting my phone away in 2027 with Muse': a reader saves links during the week and has Muse turn them into a personal morning Kindle EPUB",
+   "url": "https://www.reddit.com/r/MuseAgent/comments/1ypkql4/putting_my_phone_away_in_2027_with_muse/",
+   "kind": "reddit",
+   "posted_at": "2026-12-20"
+  },
+  {
+   "label": "Amazon Send to Kindle: official instructions for finding your Kindle email address and approving sender addresses",
+   "url": "https://www.amazon.com/sendtokindle/email",
+   "kind": "official"
+  }
+ ],
+ "tags": [
+  "reading",
+  "Kindle",
+  "ebooks",
+  "weekly",
+  "articles"
+ ],
+ "date_added": "2027-01-01",
+ "last_checked": "2027-01-01",
+ "origin": "trending-watch-2027-01-01",
+ "popularity": {
+  "platform": "x",
+  "post_id": "2135869046872793419",
+  "author": "@nicbstme",
+  "url": "https://x.com/nicbstme/status/2135869046872793419",
+  "posted_at": "2026-12-23",
+  "likes": 2074,
+  "reposts": 121,
+  "replies": 156,
+  "bookmarks": 2828,
+  "views": 422234,
+  "measured_at": "2027-01-01"
+ }
+}
