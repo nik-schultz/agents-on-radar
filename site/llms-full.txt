@@ -3649,7 +3649,6 @@ Watch out:
 Sources:
 - Walmart newsroom (Oct 30, 2026): "Sparky Makes Holiday Magic Real": take a picture of your handwritten list or export your list from the Notes app, and Sparky builds a ready-to-go cart; six new holiday features: https://corporate.walmart.com/news/2026/10/sparky-shopping-assistant-expansion
 - PPC Land (Oct 30, 2026): how the list-to-cart works in Walmart's own example: matched item by item to the shopper's usual store, a brand bought before flagged out of stock, options picked for new items: https://ppc.land/walmarts-ai-agent-sparky-turns-photos-of-handwritten-lists-into-carts/
-- Winning With Walmart: "Walmart Adds Six Holiday Features To Sparky As The Assistant Reaches Canada": list photo or Notes export builds the cart; what the release doesn't say about ranking: https://winningwithwalmart.com/walmart-adds-six-holiday-features-to-sparky-as-the-assistant-reaches-canada/
 - Market & Tech (Nov 2, 2026): Sparky assembles a cart from a list photo that the customer can inspect before checkout; Walmart has published no accuracy or correction data: https://marketandtech.com/en/news/2026-11-02-ecom-walmart-sparky-list-to-cart/
 - Hip2Save hands-on (Oct 14, 2026): "Sparky took my messy handwritten note and turned it into a real shopping list", then refined it with follow-up requests: https://hip2save.com/deals/walmart-sparky/
 
@@ -3921,6 +3920,7 @@ Watch out:
 
 Sources:
 - Reddit r/ChatGPT (Oct 28, 2026): "I used ChatGPT Plus to build an executive function coaching system for my adult son. Here's what we actually did." One main chat, Projects per task, one question at a time, a five-minute first step: https://www.reddit.com/r/ChatGPT/comments/1xhu06h/i_used_chatgpt_plus_to_build_an_executive/
+- Manas Takalpati (Feb 7, 2026): Using ChatGPT as an ADHD body double, with a task-launcher prompt for the smallest first step and check-in prompts: https://www.manast.me/blog/chatgpt-adhd-body-double
 - OpenAI Help Center: Scheduled tasks in ChatGPT (recurring check-ins, notifications, plan limits, tasks inside Projects): https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt
 - OpenAI Help Center: Projects in ChatGPT (keep the chats, files and instructions for one job together): https://help.openai.com/en/articles/10169521-projects-in-chatgpt
 - David Caccavella (2026-12-02), 'how I surrendered all my privacy to agents': someone with executive-function trouble built an accountability agent that logs meals and weight from a quick message and nags about a daily 10 AM must-do ('Ahem. Neck exercises'); his point is that it works because it has enough context and friction is near zero, though he gets there by recording audio, screen and location all day: https://dthree.github.io/posts/surrendered-my-privacy-to-agents/
@@ -8118,6 +8118,52 @@ Sources:
 - MailAccess, Chrome Web Store (updated Nov 13, 2026), 'Who sent this email?': shows who is behind an email in Gmail and checks for a company name sent from a domain that isn't theirs, lookalike domains, newly registered domains, replies that go to a different address, and personal mailboxes signing as a company: https://chromewebstore.google.com/detail/mailaccess-who-sent-this/jpjfljhokpccffgajgnmlakkcgmllcmd
 - Get Claude Skills, Inbox Triage by alirezarezvani (updated Jul 17, 2026): for new senders, research their legitimacy and relevance, then recommend how to respond; draft replies but never send them: https://www.getclaudeskills.com/skills/inbox-triage-alirezarezvani
 
+## Have your bot remind you to stay in touch with friends
+URL: https://botsdothat.com/use-cases/have-your-bot-remind-you-to-stay-in-touch-with-friends/
+Category: Family & home | Difficulty: Easy | Added: 2027-01-01
+Popularity: not measured
+
+It is easy to lose touch with friends and family when everyday life gets busy. Give your AI assistant a short list of people you want to keep up with, and it can send you a weekly reminder about who to call or text, along with a detail from your last conversation.
+
+What the bot does:
+1. Keeps a list of the people you choose, how often you want to contact each one, and when you last spoke.
+2. Checks that list once a week and reminds you about a few people who are due for a call or message.
+3. Uses your notes to suggest something to ask about, such as how a recent move or job interview went.
+4. Updates the list when you tell it you spoke to someone, and removes or pauses reminders for anyone you name.
+
+What you end up with: One short private reminder each week with the people you could reach out to and a natural way to start the conversation.
+
+Tools: ChatGPT, Grok Bot (personal agents), OpenClaw
+
+Prompt:
+Help me stay in touch with my friends and family. Start by showing me a plan, and create the schedule only after I say yes.
+
+Here are the people I want to keep up with (first name or nickname | how often I want to reach out | when we last spoke | something I want to remember):
+[Name | every month | December 2026 | recently moved to a new city]
+[Name | every two weeks | unknown | had a job interview]
+[add more lines]
+
+Save this list in: [name of a private notes file you can read and update]
+Every [Sunday] at [10 AM], in [my time zone]:
+1. Read the saved list and tell me about up to [3] people I haven't spoken with in as long as I intended.
+2. For each person, include one detail from my notes that I could ask about. Leave it out if I didn't write anything down.
+3. If I don't know when we last spoke, mark that date as unknown. Don't guess.
+4. If nobody is due, say so in one sentence.
+
+When I tell you I spoke to someone, update that person's existing entry with the date and any short note I give you. If I say skip, pause, or remove someone, do that.
+
+Send reminders only to me. Never call, text, email, or look up anyone. Don't connect to my messages or contacts, and stop all reminders if I ask you to.
+
+Watch out:
+- Keep other people's private information out of the list. You don't need phone numbers, addresses, health details, or copies of entire conversations.
+- The assistant may not know about conversations that happened in person or in another app. Update the list yourself if a reminder seems out of date.
+- If a friend asked you not to contact them, remove them from the list.
+- Write or say the message yourself. Use the reminder to start the conversation, and skip a week whenever you want.
+
+Sources:
+- Operator.io (updated May 31, 2026), 'Keep in touch with people using OpenClaw': an agent keeps a list of people, how often to contact them, when you last spoke, and useful notes, then reminds you and updates the list: https://operator.io/blog/keep-in-touch-with-your-agent
+- Mem, 'Personal CRM and Relationship Follow-Ups': an agent remembers conversation details and brings back follow-ups; the user decides whether and when to contact each person: https://get.mem.ai/agent-use-cases/personal-crm
+
 ## Blueprint: Morning Inbox Briefing
 URL: https://botsdothat.com/blueprints/morning-inbox-briefing/
 Goal: Wake up to a short summary of what's in your email and what needs you today.
@@ -10004,7 +10050,7 @@ Q: How current are these prices? A: Every price comes from the provider's offici
 - Google gemini-4-neon: input 3, output 15, cached input 0.15. New Nov 18, 2026; sits between Carbon and Hydrogen. Same price across the full 1M-token context; cached input is implicit caching only. Not on the free tier. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time). Source: https://aistudio.google.com/docs/pricing
 - Google gemini-helium: input 1.5, output 7.5, cached input 0.075. New Dec 18, 2026; succeeds Gemini Hydrogen with >40% fewer output tokens at the same price across the full 1M-token context window. Implicit caching only; free tier available. Source: https://ai.google.dev/gemini-api/docs/pricing
 - Google gemini-4-hydrogen: input 1.5, output 7.5, cached input 0.075. Fast Gemini 4 model for everyday and agent work, released Nov 12, 2026; same price across the full 1M-token context. Free tier available. From Jan 12, 2027, cache writes cost 1.25x the input price (developers can opt out ahead of time). Source: https://aistudio.google.com/docs/pricing
-- Google gemini-3.8-flash: input 0.75, output 3.75, cached input 0.075. Price through Dec 31, 2026; $1.50 / $7.50 (cached $0.15) from Jan 1, 2027. Since Dec 1, 2026, API calls to the retired Gemini 2.5 Pro are routed here and billed at this price. Free tier available. Source: https://aistudio.google.com/docs/pricing
+- Google gemini-3.8-flash: input 1.5, output 7.5, cached input 0.15. Current price since Jan 1, 2027, when the introductory price ended ($0.75 / $3.75, cached $0.075, through Dec 31, 2026). Since Dec 1, 2026, API calls to the retired Gemini 2.5 Pro are routed here and billed at this price. Free tier available. Source: https://aistudio.google.com/docs/pricing
 - Google gemini-3.5-flash-lite: input 0.3, output 2.5, cached input 0.03. Newer Flash-Lite. Since Dec 1, 2026, API calls to the retired Gemini 2.5 Flash are routed here and billed at this price (Gemini 2.5 Flash-Lite stays available). Free tier available. Source: https://aistudio.google.com/docs/pricing
 - Google gemini-3.1-flash-lite: input 0.25, output 1.5, cached input 0.025. Text/image/video input. Free tier available. Source: https://aistudio.google.com/docs/pricing
 - xAI grok-5-beta: input 2, output 6. List price; 50% off during the beta ($1.00 / $3.00). API access is limited to selected enterprise teams during the beta; 576K context. Source: https://docs.x.ai/docs/models

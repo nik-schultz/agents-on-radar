@@ -9430,11 +9430,6 @@
     "posted_at": "2026-10-30"
    },
    {
-    "label": "Winning With Walmart: \"Walmart Adds Six Holiday Features To Sparky As The Assistant Reaches Canada\": list photo or Notes export builds the cart; what the release doesn't say about ranking",
-    "url": "https://winningwithwalmart.com/walmart-adds-six-holiday-features-to-sparky-as-the-assistant-reaches-canada/",
-    "kind": "article"
-   },
-   {
     "label": "Market & Tech (Nov 2, 2026): Sparky assembles a cart from a list photo that the customer can inspect before checkout; Walmart has published no accuracy or correction data",
     "url": "https://marketandtech.com/en/news/2026-11-02-ecom-walmart-sparky-list-to-cart/",
     "kind": "article",
@@ -10211,6 +10206,12 @@
      "comments": 24
     },
     "measured_at": "2026-12-22"
+   },
+   {
+    "label": "Manas Takalpati (Feb 7, 2026): Using ChatGPT as an ADHD body double, with a task-launcher prompt for the smallest first step and check-in prompts",
+    "url": "https://www.manast.me/blog/chatgpt-adhd-body-double",
+    "kind": "article",
+    "posted_at": "2026-02-07"
    },
    {
     "label": "OpenAI Help Center: Scheduled tasks in ChatGPT (recurring check-ins, notifications, plan limits, tasks inside Projects)",
@@ -21873,6 +21874,74 @@
    "scam check",
    "inbox",
    "before you reply"
+  ]
+ },
+ {
+  "slug": "have-your-bot-remind-you-to-stay-in-touch-with-friends",
+  "title": "Have your bot remind you to stay in touch with friends",
+  "seo_title": "Have your bot remind you to stay in touch with friends",
+  "category": "family",
+  "source_date": "2026-05-31",
+  "date_added": "2027-01-01",
+  "last_checked": "2027-01-01",
+  "origin": "site-health-2027-01-01",
+  "summary": "It is easy to lose touch with friends and family when everyday life gets busy. Give your AI assistant a short list of people you want to keep up with, and it can send you a weekly reminder about who to call or text, along with a detail from your last conversation.",
+  "what_the_bot_does": [
+   "Keeps a list of the people you choose, how often you want to contact each one, and when you last spoke.",
+   "Checks that list once a week and reminds you about a few people who are due for a call or message.",
+   "Uses your notes to suggest something to ask about, such as how a recent move or job interview went.",
+   "Updates the list when you tell it you spoke to someone, and removes or pauses reminders for anyone you name."
+  ],
+  "what_you_end_up_with": "One short private reminder each week with the people you could reach out to and a natural way to start the conversation.",
+  "difficulty": "Easy",
+  "tools": [
+   {
+    "id": "chatgpt",
+    "note": "Create a weekly task through Scheduled and point it to a list your assistant can read"
+   },
+   {
+    "id": "grok-bot",
+    "note": "Save a weekly routine that sends the reminder only to you"
+   },
+   {
+    "id": "openclaw",
+    "note": "Operator.io describes an OpenClaw setup that keeps one list and updates it after each conversation; more technical to set up"
+   }
+  ],
+  "prompt": "Help me stay in touch with my friends and family. Start by showing me a plan, and create the schedule only after I say yes.\n\nHere are the people I want to keep up with (first name or nickname | how often I want to reach out | when we last spoke | something I want to remember):\n[Name | every month | December 2026 | recently moved to a new city]\n[Name | every two weeks | unknown | had a job interview]\n[add more lines]\n\nSave this list in: [name of a private notes file you can read and update]\nEvery [Sunday] at [10 AM], in [my time zone]:\n1. Read the saved list and tell me about up to [3] people I haven't spoken with in as long as I intended.\n2. For each person, include one detail from my notes that I could ask about. Leave it out if I didn't write anything down.\n3. If I don't know when we last spoke, mark that date as unknown. Don't guess.\n4. If nobody is due, say so in one sentence.\n\nWhen I tell you I spoke to someone, update that person's existing entry with the date and any short note I give you. If I say skip, pause, or remove someone, do that.\n\nSend reminders only to me. Never call, text, email, or look up anyone. Don't connect to my messages or contacts, and stop all reminders if I ask you to.",
+  "setup": [
+   "Pick a few people to start with. Write down first names or nicknames and how often you would like to contact each person.",
+   "Save the list in a private note that your assistant can read. If your assistant cannot update saved notes, keep the list yourself and give it the updated version.",
+   "Fill in the prompt and paste it into your assistant. Review the proposed list and schedule before turning it on.",
+   "Run the first reminder by hand and check that the names and dates are right. Then turn on the weekly schedule and notifications.",
+   "After you call or message someone, tell the assistant when you spoke. If you also spoke to them in person, include that so the dates stay accurate."
+  ],
+  "watch_out": [
+   "Keep other people's private information out of the list. You don't need phone numbers, addresses, health details, or copies of entire conversations.",
+   "The assistant may not know about conversations that happened in person or in another app. Update the list yourself if a reminder seems out of date.",
+   "If a friend asked you not to contact them, remove them from the list.",
+   "Write or say the message yourself. Use the reminder to start the conversation, and skip a week whenever you want."
+  ],
+  "sources": [
+   {
+    "label": "Operator.io (updated May 31, 2026), 'Keep in touch with people using OpenClaw': an agent keeps a list of people, how often to contact them, when you last spoke, and useful notes, then reminds you and updates the list",
+    "url": "https://operator.io/blog/keep-in-touch-with-your-agent",
+    "kind": "article",
+    "posted_at": "2026-05-31"
+   },
+   {
+    "label": "Mem, 'Personal CRM and Relationship Follow-Ups': an agent remembers conversation details and brings back follow-ups; the user decides whether and when to contact each person",
+    "url": "https://get.mem.ai/agent-use-cases/personal-crm",
+    "kind": "article"
+   }
+  ],
+  "popularity": null,
+  "tags": [
+   "friends",
+   "family",
+   "stay in touch",
+   "reminders",
+   "relationships"
   ]
  }
 ]

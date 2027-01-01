@@ -951,7 +951,8 @@ Bugs/complaints: none found on the site or in feedback scans.
 - [ ] Re-check next week: do /how-to-use-chatgpt-skydive/ and /how-to-use-the-gemini-agent/ appear for "how to use skydive", "chatgpt skydive release date", "gemini agent tab"? And does /how-to-use-grok-bot/ reach the top 5 for "how to use grok bot" (still docs.grok.com x4 + learn.grok.com on Dec 15)?
 - [ ] Comparison page: add Skydive and the Gemini agent as rows on /chatgpt-dots-vs-grok-bot-vs-meta-muse/ (or a new "ChatGPT Skydive vs Gemini agent vs Grok Bot" page); comparison queries keep appearing and the page dropped out of the top 5 on Dec 15.
 - [ ] Page weight still open: /news/archive/2026-11/ 358 KB, /use-cases/ 356 KB, /news/ 243 KB.
-- [ ] Gemini 3.8 Flash doubles Jan 1, 2027 ($1.50 / $7.50): update ai-pricing.json and blueprint numbers on the first run in January. Gemini 4 cache writes cost 1.25x input from Jan 12, 2027.
+- [x] Gemini 3.8 Flash doubles Jan 1, 2027 ($1.50 / $7.50): update ai-pricing.json and blueprint numbers on the first run in January. DONE 2027-01-01 site health.
+- [ ] Gemini 4 cache writes cost 1.25x input from Jan 12, 2027.
 - [ ] Gemini 4 Argon is deprecated (routes to Carbon since Dec 15); drop the gemini-4-argon row once Google removes it from the pricing page.
 - [ ] xAI SuperGrok price is the only not_verified consumer price left.
 
@@ -1086,7 +1087,8 @@ Bugs/complaints: none found on the site or in feedback scans.
 - [ ] Comparison page: add Skydive and the Gemini agent to /chatgpt-dots-vs-grok-bot-vs-meta-muse/ (autocomplete today: "gemini agent vs muse", "gemini agent vs claude duet", "grok bot vs muse").
 - [x] (DONE 2026-12-29: per-app sections added) "how to build an AI agent in chatgpt / with claude / in copilot / with gemini" and "how to make an ai agent for free" appear in autocomplete; /how-to-build-an-ai-agent-without-coding/ is not in the WebSearch top 5. Consider per-app sections (ChatGPT, Claude, Gemini, Copilot) from official docs.
 - [ ] Page weight still open: /use-cases/ 385 KB, /news/archive/2026-11/ 358 KB, /news/ 242 KB.
-- [ ] Gemini 3.8 Flash doubles Jan 1, 2027 ($1.50 / $7.50): update ai-pricing.json on the first run in January. Gemini 4 cache writes 1.25x input from Jan 12, 2027.
+- [x] Gemini 3.8 Flash doubles Jan 1, 2027 ($1.50 / $7.50): update ai-pricing.json on the first run in January. DONE 2027-01-01 site health.
+- [ ] Gemini 4 cache writes 1.25x input from Jan 12, 2027.
 - [x] Gemini 4 Argon dropped from the price table (no longer on Google's pricing page).
 - [ ] Cloudflare Web Analytics: US mobile spike on Dec 16-18 and Dec 21 (~550/day, no referrer) looks automated; compare desktop-only numbers next week.
 - [ ] Recheck next week: "how to use skydive on windows", "hermes agent gateway not running", "hermes agent email setup", cost guide (#4 today), comparison (#4 today).
@@ -1144,7 +1146,7 @@ Bugs/complaints: none found on the site or in feedback scans.
 
 ## Weekly SEO run 2026-12-29 (Tue)
 - [x] New /hermes-agent-gmail-setup/; expanded /how-to-build-an-ai-agent-without-coding/ with ChatGPT, Claude, Gemini, Microsoft Copilot and free-option sections.
-- [ ] Gemini 3.8 Flash: still promotional $0.75 / $3.75 (cached $0.075) through Dec 31, 2026; update to $1.50 / $7.50 (cached $0.15) on the first run from Jan 1, 2027.
+- [x] Gemini 3.8 Flash: still promotional $0.75 / $3.75 (cached $0.075) through Dec 31, 2026; update to $1.50 / $7.50 (cached $0.15) on the first run from Jan 1, 2027. DONE 2027-01-01 site health; verified on Google pricing page.
 - [ ] Skydive: update /how-to-use-chatgpt-skydive/ after the holiday trial ends Jan 2, 2027.
 - [ ] Page weight: /use-cases/ fell from 419 KB to 341 KB this run; /news/archive/2026-11/ is now the largest at 352 KB (previously 358 KB). Consider further trimming of monthly news archives.
 - [ ] Cloudflare Web Analytics: suspected automated US mobile traffic continued on Dec 23-25 and Dec 28-29 (~580-593/day, mostly no referrer); keep comparing desktop-only numbers.
@@ -1170,7 +1172,7 @@ Bugs/complaints: none found on the site or in feedback scans.
 - [ ] Comparison page still needs Skydive and the Gemini agent: /chatgpt-dots-vs-grok-bot-vs-meta-muse/.
 - [ ] Bot Checkup: other settings on /bot-checkup/ still show the Nov 19, 2026 check date; recheck them against vendor docs.
 - [ ] After mid-January, review whether the seasonal "A start-of-year check" section on /bot-checkup/ should become a general routine-review section.
-- [ ] Possible gap: personal AI agent that reminds people to stay in touch with friends (r/openclaw, OpenClaw Mobile blog); overlaps the holiday-card and year look-back pages.
+- [x] Possible gap: personal AI agent that reminds people to stay in touch with friends (r/openclaw, OpenClaw Mobile blog); overlaps the holiday-card and year look-back pages. DONE 2027-01-01 site health: /use-cases/have-your-bot-remind-you-to-stay-in-touch-with-friends/.
 
 ## Midday trending 2026-12-30
 - [x] Added `have-your-bot-check-news-stories-against-the-original-sources` (Easy, work; Digital Trends Dec 30, Chad Sheppard YouTube Dec 27, 43,151 views).
