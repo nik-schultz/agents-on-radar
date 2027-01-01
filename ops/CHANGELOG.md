@@ -3,7 +3,7 @@
 - No MAJOR release, no model list price change (ai-pricing.json untouched), no new use case. Today picks for Dec 31 unchanged (no override).
 - X: re-measured 83 posts on items dated Dec 17+ plus the new Musk post (measured 2026-12-31T20:32:09Z; raw in research/news_x_2026_12_31_pm.json.txt, local only). Applied with research/news_apply_2026_12_31_pm.py.
 - Checks: validate (208 use cases, 0 errors), build (313 pages + 404), check_links (31,125 links, 0 broken internal), check_today --site site OK (Thursday, Dec 31).
-
+- Deploy: main `a2a3054a0`, publish `30b137ccd` (1c1d07c0a..30b137ccd); GitHub Actions run 53033996932. This deploy line is committed locally and goes out with the next deploy.
 ## 2026-12-31 — Midday trending watch
 - Added 3 use cases (205 -> 208): `have-your-bot-remind-you-which-trash-or-recycling-bin-to-put-out` (Easy, family), `get-a-daily-recap-from-your-bot-about-your-favorite-sports-team` (Easy, family), and `have-your-bot-find-online-accounts-you-forgot-about` (Medium, inbox). Today's (Dec 31) job is unchanged. Set `data/today.json` override for Jan 1, 2027 to the trash-and-recycling reminder, the easiest of today's additions, because this morning's unknown-sender entry would otherwise have been picked alphabetically.
 - Extended 5 entries with 5 non-X sources: `review-a-lease-before-signing`, `household-restock-list`, `have-your-bot-track-holiday-returns-and-remind-you-before-deadlines`, `run-family-logistics-from-the-group-chat`, and `get-a-meeting-prep-brief-every-morning`.
@@ -2206,3 +2206,13 @@ Reviewed every feature claim, plan limit, menu path, command and config key in o
 - No major public release; no model list-price change (ai-pricing.json unchanged; Qwen-Audio-4 audio prices are outside the text-model table, and the scheduled Jan 1 Gemini price change is already noted). No new use case for BACKLOG.md. Today picks automatic (data/today.json unchanged).
 - Validation: validate.py 0 errors, build.py 308 pages + 404, check_links 0 broken internal, test_today 33 OK, test_bot_builder 38 OK, test_bot_checkup 16 OK, check_today --site site OK.
 - Deployed: main 4a9e5e0c, publish e7a83c5f; Actions run 52966197165 succeeded. Live check_today OK (Thursday, Dec 31); live news feed shows all 3 new items. This deploy line is committed locally and published with the next deploy.
+
+## 2027-01-01 AM news run (6:30 AM CT)
+- Checked openai.com/news RSS, blog.google RSS, x.ai/news + docs.x.ai (models, release notes), TechCrunch AI, The Verge AI, SiliconANGLE AI, 9to5Google, and X (official lab/product accounts since the Dec 31 PM run).
+- MAJOR: upgraded `xai-grok-5-limited-beta` (Dec 31) from notable to major after SpaceXSI's official "Introducing Grok 5" post (x.ai/news/grok-5): beta you apply to join at grok.com, API limited to selected enterprise teams, list $2/$6 per 1M tokens, 50% off during beta. New headline/explainer, official source, X block switched to @SpaceXSI's announcement; Musk post kept in more_sources.
+- Added 3 Dec 31 items: `anthropic-claude-chat-titles-shared-with-sift` (notable; Claude Help Center + @AnthropicAI apology post), `openai-codex-app-git-diffs-analytics-off-bug` (notable; @thsottiaux post), `river-ai-river-1-base-open-model` (minor; new NEWS_CO "River AI").
+- AI pricing: added grok-5-beta row ($2.00 / $6.00 list, beta $1.00 / $3.00; cached price not listed) from docs.x.ai/docs/models, checked 2027-01-01.
+- Refreshed X likes/reposts/views on 84 items dated >= Dec 17 plus 3 new posts (measured 2027-01-01T12:30:43Z). Raw response kept locally in research/.
+- Skipped: Grok 5 fan demo posts and unverified "Gemini 4 Neon 2 soon" chatter (rumor); FAA option on Air Space Intelligence stake (not consumer AI).
+- Today picks automatic (Jan 1 has no dated items; fills from Dec 31 with Grok 5 on top).
+
